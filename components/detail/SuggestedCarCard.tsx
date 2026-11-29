@@ -73,7 +73,7 @@ const SuggestedCarCard: FunctionComponent<Props> = ({
       {/* Beside the name, flush to the card with its border drawn over it.
           Above the name it needs no border, and the card's larger corner
           would clip the photo's own */}
-      <div className="w-32 aspect-[3/2] shrink-0 self-stretch overflow-hidden md:w-full md:rounded-lg">
+      <div className="w-[128px] aspect-[3/2] shrink-0 self-stretch overflow-hidden md:w-full md:rounded-lg">
         <Image
           alt=""
           sizes={sizes}
