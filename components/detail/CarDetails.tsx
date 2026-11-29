@@ -218,7 +218,7 @@ const CarDetails: FunctionComponent<Props> = ({
                 car={other}
                 action={{
                   href: comparisonPathOf([car, other]),
-                  label: `Bera ${carName(car, [car])} saman við ${carName(other, [other])}`,
+                  label: `Bera saman við ${carName(other)}`,
                   text: 'Bera saman',
                   icon: <CompareIcon size={14} />,
                 }}
