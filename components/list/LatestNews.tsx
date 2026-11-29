@@ -29,7 +29,7 @@ const LatestNews: FunctionComponent<Props> = ({
   <Link
     href={latest.path}
     className={clsx(
-      'group max-w-[33em] flex items-center gap-4 text-tint no-underline md:gap-5 lg:w-[25.5rem] lg:shrink-0',
+      'group max-w-[33em] flex items-center gap-4 text-tint no-underline md:gap-5 lg:w-[25.5rem] lg:max-w-full lg:shrink-0',
       className,
     )}
   >

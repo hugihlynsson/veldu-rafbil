@@ -312,8 +312,9 @@ export default function CarList({ latest }: Props) {
         <Title />
 
         {/* The newest update beside the intro from lg, where the intro alone
-            leaves half the header empty, and under it on narrower screens.
-            The header gives up some of its right padding there for it */}
+            leaves half the header empty, and under it on narrower screens or
+            where large text leaves no room beside it. The header gives up
+            some of its right padding there for it */}
         <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-10">
           <Intro />
 
