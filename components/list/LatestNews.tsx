@@ -34,7 +34,7 @@ const LatestNews: FunctionComponent<Props> = ({
     )}
   >
     {latest.image && (
-      <div className="w-32 h-[89px] shrink-0 overflow-hidden rounded-lg bg-cloud">
+      <div className="w-[128px] h-[89px] shrink-0 overflow-hidden rounded-lg bg-cloud">
         {/* The size the box renders at, so the 1x/2x pair is 128 and 256 */}
         <Image
           preload={preload}
