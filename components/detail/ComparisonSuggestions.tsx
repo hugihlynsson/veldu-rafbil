@@ -72,7 +72,7 @@ const ComparisonSuggestions: FunctionComponent<Props> = ({
             action={{
               href: comparisonPath([...slugs, carSlug(car)]),
               rel: comparisonLinkRel([...slugs, car]),
-              label: `Bæta ${car.label} við samanburðinn`,
+              label: `Bæta við samanburðinn: ${car.label}`,
               text: 'Bæta við',
               icon: <PlusIcon size={12} />,
               iconWithText: true,
