@@ -2031,6 +2031,7 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-11-26","slug":"peugeot-e-308-sw-base","label":"Peugeot e-308 SW","added":true,"price":{"to":6290000}},
   {"date":"2026-11-27","slug":"citroen-e-c5-aircross-comfort-range","label":"Citroën ë-C5 Aircross Comfort Range","added":true,"price":{"to":6700000},"delivery":{"to":"2027"}},
   {"date":"2026-11-27","slug":"citroen-e-c5-aircross-long-range","label":"Citroën ë-C5 Aircross Long Range","added":true,"price":{"to":7800000},"delivery":{"to":"2027"}},
+  {"date":"2026-11-30","slug":"mg-mg4-urban-long-range","label":"MG MG4 Urban Long Range","price":{"from":4390000,"to":4190000}},
 ]
 
 export default carChanges

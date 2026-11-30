@@ -2049,7 +2049,7 @@ const newCars: Array<NewCar> = [
     model: 'MG4 Urban',
     subModel: 'Long Range',
     heroImageName: 'mg-mg4-alt',
-    price: 4_390_000,
+    price: 4_190_000,
     sellerUrl: 'https://www.mgmotor.is/configurator/mg4-urban',
     acceleration: 9.5,
     capacity: 53,
