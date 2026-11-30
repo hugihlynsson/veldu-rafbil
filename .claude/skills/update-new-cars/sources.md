@@ -39,15 +39,15 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Lexus         | 2026-11-28 | —          | TZ unpriced; estimated from NL prices          |
 | Mazda         | 2026-11-25 | 2026-11-25 | 6e; CX-6e 11-16                                |
 | Mercedes-Benz | 2026-11-24 | 2026-11-23 | AMG GT, unpriced; C, GLA, GLB, GLC, CLA 11-16  |
-| MG            | 2026-11-16 | 2026-11-16 |                                                |
+| MG            | 2026-11-30 | 2026-11-30 | MG4 Urban adds a 54 kWh Comfort trim           |
 | Mini          | 2026-11-06 | —          | List lacks the Aceman                          |
-| Nissan        | 2026-11-10 | 2026-10-31 | nissan.is says 8.990.000 for the Evolve 4WD    |
+| Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only    |
 | Opel          | —          | —          | No price published; see 2026-11-10 note        |
 | Peugeot       | 2026-11-28 | 2026-11-05 | e-308 and SW from their PDF; rest 11-28 pages  |
 | Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29         |
 | Porsche       | 2026-11-12 | 2026-10-30 |                                                |
 | Range Rover   | 2026-11-06 | 2026-10-14 |                                                |
-| Renault       | 2026-11-19 | 2026-11-18 |                                                |
+| Renault       | 2026-11-30 | 2026-11-30 |                                                |
 | Škoda         | 2026-11-26 | 2026-11-24 | Peaq and Elroq; Enyaq 11-10; Epiq 11-09        |
 | Smart         | 2026-11-10 | 2026-11-02 |                                                |
 | Subaru        | 2026-11-23 | 2026-11-23 |                                                |
@@ -530,3 +530,11 @@ than the one last read for Audi, BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai,
 JAC, Jeep, Kia, Leapmotor, Mazda, Mercedes-Benz, MG, Mini, Nissan, Polestar,
 Porsche, Range Rover, Renault, Škoda, Smart, Subaru, Suzuki, Volkswagen, Volvo
 and XPENG.
+
+**Read on 2026-11-30**: BL reissued its MG, Nissan and Renault lists that
+day (the Renault one shows no date on the listing; its `documentId` gives
+it). The MG4 Urban list adds a 54 kWh Comfort at 4.190.000 below the 54 kWh
+Premium's 4.590.000, so the Long Range entry dropped 200.000 kr. to the new
+entry trim; a red "Design Edition" (54 kWh, 4.690.000) is a special edition,
+not an entry. Every other MG, Nissan and Renault price matched, and every
+range in the lists was at or above the car list's.

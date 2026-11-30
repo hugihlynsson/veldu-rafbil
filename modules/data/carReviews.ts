@@ -1106,7 +1106,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'JAC E30X er nettur hlaðbakur í smábílaflokki, hannaður sem lipur borgarbíll. Hann hentar sérlega vel sem annar bíll heimilisins eða fyrir þá sem aka mest innanbæjar og vilja komast á nýjan rafbíl á hagstæðu verði.',
       'Þótt drægnin sé stutt á mælikvarða allra rafbíla kemst hann lengra en flestir í sínum verðflokki, sem dugar léttilega í dags daglega og í styttri ferðalög milli landshluta. Hann er líka sneggri upp á hundraðið en flestir keppinautar, sem gerir hann skemmtilega sprækan í umferðinni.',
-      'Helstu gallarnir eru að hann er meðal þeirra sem hlaða hægast, skottið er fremur lítið og hann má ekki draga kerru. Ef pláss og langferðir skipta máli býður MG MG4 Urban Long Range á sama verði upp á mun stærra skott, leyfi fyrir kerrudrætti og um 40% styttri hleðslustopp.',
+      'Helstu gallarnir eru að hann er meðal þeirra sem hlaða hægast, skottið er fremur lítið og hann má ekki draga kerru. Ef pláss og langferðir skipta máli býður MG MG4 Urban Long Range, 200.000 kr. ódýrari, upp á mun stærra skott, leyfi fyrir kerrudrætti og um 40% styttri hleðslustopp.',
       'Fyrir fólk sem leitar að ódýrum og snaggaralegum skutlbíl er E30X fínn kostur, en hann er síður sniðinn fyrir mikil ferðalög.',
     ],
     questions: [
@@ -1121,8 +1121,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvaða langferðir ræður hann við?',
       'Hvernig reynist hann í vetrarkulda?',
     ],
-    facts: 'a2a2030b4468',
-    model: 'gemini-3.8-flash, thinking medium',
+    facts: 'd745828e8c10',
   },
   'jeep-avenger-base': {
     paragraphs: [
@@ -1497,11 +1496,11 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Leapmotor B03X Design er lítill jepplingur sem hentar einkum vel til daglegra nota í þéttbýli og styttri ferða. Hann býður upp á þægilega setustöðu og er með allra ódýrustu rafbílunum á landinu.',
       'Þótt hann drífi fremur stutt miðað við alla rafbíla nær hann samt lengra en flestir keppinautar í sínum verðflokki, sem gerir hann mjög hagkvæman á hvern kílómetra drægni. Hann er jafnframt sprækari og hleður hraðar en margir aðrir á svipuðu verði, svo hleðslustoppin verða styttri þegar farið er út á þjóðveginn.',
-      'Bíllinn hefur þó sína galla, sérstaklega fyrir íslenskar aðstæður, því hann er eingöngu framhjóladrifinn og má alls ekki draga kerru. Þeir sem þurfa meira pláss og vilja geta tekið kerru með í för ættu frekar að skoða MG MG4 Urban Long Range, sem kostar aðeins meira en hefur 170 lítrum stærra skott og leyfir 500 kílógramma drátt.',
+      'Bíllinn hefur þó sína galla, sérstaklega fyrir íslenskar aðstæður, því hann er eingöngu framhjóladrifinn og má alls ekki draga kerru. Þeir sem þurfa meira pláss og vilja geta tekið kerru með í för ættu frekar að skoða MG MG4 Urban Long Range, sem kostar 100.000 kr. meira en hefur 170 lítrum stærra skott og leyfir 500 kílógramma drátt.',
       'Fyrir þá sem leita að ódýrum og liprum hversdagsbíl gefur B03X Design engu að síður mikið fyrir peninginn.',
     ],
     questions: [
-      'Hvað fæ ég umfram Life-útfærsluna?',
+      'Hvað fæst umfram Life-útfærsluna?',
       'Borgar sig að taka hann frekar en Life?',
       'Borgar sig að taka Leapmotor B05 Design?',
       'Er afturdrifið á Leapmotor B05 betra?',
@@ -1512,14 +1511,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er plássið fyrir fjölskyldu?',
       'Hvernig dugar hann í lengri ferðum?',
     ],
-    facts: '8cd80e62f81c',
-    model: 'gemini-3.8-flash, thinking medium',
+    facts: 'a9884782af34',
   },
   'leapmotor-b05-design': {
     paragraphs: [
       'Leapmotor B05 Design er meðalstór hlaðbakur sem hentar vel þeim sem vilja hagkvæman og lipran bíl í daglegan akstur og lengri ferðir án þess að sprengja fjárhagsáætlunina.',
       'Þótt bíllinn drífi fremur stutt drífur hann samt lengst allra í sínum verðflokki og er jafnframt ódýrastur á hvern kílómetra drægni. Hann er sérlega sprækur í daglegri umferð, sneggstur keppinautanna upp á hundraðið, og hleður hraðar á langferðum svo hleðslustopp verða styttri.',
-      'Helsti gallinn er skottið, sem er minna en hjá flestum, og svo má hann alls ekki draga kerru sem getur verið bagalegt hér á landi. Sé þörf á meira flutningsrými kemur MG MG4 Urban Long Range sterklega til greina með 232 lítrum stærra skott, en þar er fórnað töluverðri drægni og afli.',
+      'Helsti gallinn er skottið, sem er minna en hjá flestum, og svo má hann alls ekki draga kerru sem getur verið bagalegt hér á landi. Sé þörf á meira flutningsrými kemur MG MG4 Urban Long Range sterklega til greina, 300.000 kr. ódýrari og með 232 lítrum stærra skott, en þar er fórnað töluverðri drægni og afli.',
       'Fyrir kaupendur sem horfa fyrst og fremst í hámarksdrægni og snerpu fyrir peninginn er þessi bíll engu að síður eitt allra hagkvæmasta valið.',
     ],
     questions: [
@@ -1534,8 +1532,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve hratt hleður hann í langferðum?',
       'Hvernig er plássið í aftursætunum?',
     ],
-    facts: 'ba7c8accb3b4',
-    model: 'gemini-3.8-flash, thinking medium',
+    facts: '7289b01f0507',
   },
   'leapmotor-b10-design': {
     paragraphs: [
@@ -2318,8 +2315,8 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'mg-mg4-urban-long-range': {
     paragraphs: [
       'MG MG4 Urban Long Range er fimm sæta hlaðbakur sem hentar vel sem sparneytinn innanbæjarbíll eða hagkvæmur kostur fyrir minni fjölskyldur. Hann sker sig fyrst og fremst úr fyrir lágt kaupverð miðað við notagildið.',
-      'Þótt hann drífi fremur stutt á heildina litið er hann meðal þeirra langdrægustu í sínum verðflokki, sem dugar prýðilega í helgarferðir milli landshluta yfir sumarið. Þá hleður hann hraðar en flestir keppinautar hans og er mjög ódýr á hvern kílómetra drægni.',
-      'Helsti gallinn er að bíllinn er hægari í viðbragði en gengur og gerist, auk þess sem framhjóladrifið gefur ekki sama öryggi í hálku og snjó og fjórhjóladrif. Ef meiri drægni og meira afl skipta máli er Leapmotor B05 Design 100.000 kr. dýrari en býður upp á 66 km meiri drægni og um 25% styttri hleðslustopp.',
+      'Þótt hann drífi fremur stutt á heildina litið er hann meðal þeirra langdrægustu í sínum verðflokki, sem dugar prýðilega í helgarferðir milli landshluta yfir sumarið, og hann er með ódýrustu bílunum á hvern kílómetra drægni. Skottið er með þeim stærstu á þessu verði og hann má draga 500 kg, sem fáir keppinautar hans mega.',
+      'Helsti gallinn er að bíllinn er hægari í viðbragði en gengur og gerist og hleður ekki nema í meðallagi hratt, auk þess sem framhjóladrifið gefur ekki sama öryggi í hálku og snjó og fjórhjóladrif. Ef meiri drægni og meira afl skipta máli er Leapmotor B05 Design 300.000 kr. dýrari en býður upp á 66 km meiri drægni og um 25% styttri hleðslustopp, á kostnað skottsins.',
       'Fyrir þá sem vilja ódýran og einfaldan rafbíl sem kemst tiltölulega langt fyrir peninginn er MG4 Urban Long Range afar fýsilegur kostur.',
     ],
     questions: [
@@ -2327,15 +2324,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er hann miðað við JAC E30X?',
       'Er Leapmotor B03X Design betri kostur?',
       'Dugar Standard Range útfærslan?',
-      'Borgar sig að taka frekar Standard Range?',
+      'Hvað dregur kerra mikið úr drægninni?',
       'Er hann of hægur í framúrakstri?',
       'Finnst mikið fyrir aflleysinu daglega?',
       'Hvernig reynist framhjóladrifið í snjó?',
       'Kemst hann á Akureyri á einni hleðslu?',
       'Dugar hann sem aðalbíll fyrir fjölskyldu?',
     ],
-    facts: '8d2fb0f9e420',
-    model: 'gemini-3.8-flash, thinking medium',
+    facts: '154824537494',
   },
   'mg-mgs5-comfort': {
     paragraphs: [
