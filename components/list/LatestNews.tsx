@@ -29,12 +29,12 @@ const LatestNews: FunctionComponent<Props> = ({
   <Link
     href={latest.path}
     className={clsx(
-      'group max-w-[33em] flex items-center gap-4 text-tint no-underline md:gap-5 lg:w-[25.5rem] lg:shrink-0',
+      'group max-w-[33em] flex items-center gap-4 text-tint no-underline md:gap-5 lg:w-[25.5rem] lg:max-w-full lg:shrink-0',
       className,
     )}
   >
     {latest.image && (
-      <div className="w-32 h-[89px] shrink-0 overflow-hidden rounded-lg bg-cloud">
+      <div className="w-[128px] h-[89px] shrink-0 overflow-hidden rounded-lg bg-cloud">
         {/* The size the box renders at, so the 1x/2x pair is 128 and 256 */}
         <Image
           preload={preload}

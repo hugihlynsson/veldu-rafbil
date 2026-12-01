@@ -205,110 +205,122 @@ const ChatInput: React.FunctionComponent<Props> = ({
   }
 
   return (
-    <div
-      className={clsx(
-        'fixed left-1/2 -translate-x-1/2 z-1000 pointer-events-none flex flex-col-reverse items-center gap-3 duration-300',
-        // On the page only the hiding fades: a transition on the bottom drags
-        // the bar behind a keyboard on its way in. A sheet is only ever on a
-        // desktop, so there it rises from the page's place as the sheet opens
-        // and goes back down as it leaves. Invisible once hidden, so a hidden
-        // bar takes no tab or tap meant for what is in its place.
-        lifted
-          ? 'bottom-12 starting:bottom-6 group-data-[state=leaving]/modal:bottom-6 transition-[bottom,opacity,visibility] ease-out-cubic'
-          : 'bottom-[calc(1rem+var(--keyboard-inset))] sm:bottom-[calc(1.5rem+var(--keyboard-inset))] transition-[opacity,visibility]',
-        lifted &&
-          placeTaken &&
-          'starting:opacity-0 group-data-[state=leaving]/modal:opacity-0 group-data-[state=leaving]/modal:duration-200',
-        hide && 'opacity-0 invisible',
-      )}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
-          setIsFocused(false)
-          onFocusRingChange(false)
-        }
-      }}
+    // A landmark that draws no box of its own, so whatever holds the bar lays
+    // out as if it were not there
+    <aside
+      aria-label="Spjall"
+      aria-hidden={hide || undefined}
+      className="contents"
     >
-      <form
-        ref={formRef}
-        onSubmit={onSubmit}
+      <div
         className={clsx(
-          'pointer-events-auto flex items-center gap-2 p-2 pl-5 bg-veil/70 backdrop-blur-xl rounded-full shadow-(--shadow-pill) w-80 max-w-[90vw] transition-[width,scale] duration-300 ease-in-out border border-edge',
-          showFocusRing && 'outline-2 outline-offset-2 outline-focus',
-          isFocused ? 'w-[400px] scale-100' : 'scale-[0.98] hover:scale-100',
-          animateIn && 'animate-bar-in',
+          'fixed left-1/2 -translate-x-1/2 z-1000 pointer-events-none flex flex-col-reverse items-center gap-3 duration-300',
+          // On the page only the hiding fades: a transition on the bottom drags
+          // the bar behind a keyboard on its way in. A sheet is only ever on a
+          // desktop, so there it rises from the page's place as the sheet opens
+          // and goes back down as it leaves. Invisible once hidden, so a hidden
+          // bar takes no tab or tap meant for what is in its place.
+          lifted
+            ? 'bottom-12 starting:bottom-6 group-data-[state=leaving]/modal:bottom-6 transition-[bottom,opacity,visibility] ease-out-cubic'
+            : 'bottom-[calc(1rem+var(--keyboard-inset))] sm:bottom-[calc(1.5rem+var(--keyboard-inset))] transition-[opacity,visibility]',
+          lifted &&
+            placeTaken &&
+            'starting:opacity-0 group-data-[state=leaving]/modal:opacity-0 group-data-[state=leaving]/modal:duration-200',
+          hide && 'opacity-0 invisible',
         )}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setIsFocused(false)
+            onFocusRingChange(false)
+          }
+        }}
       >
-        <input
-          ref={inputRef}
-          type="text"
-          maxLength={MAX_QUESTION_LENGTH}
-          value={value}
-          onChange={handleInputChange}
-          onFocus={handleFocus}
-          onClick={handleClick}
-          placeholder="Spurðu Veldu Rafbíl"
-          // The ring lives on the form, so it wraps the whole pill
-          className="flex-1 border-0 bg-transparent py-2 text-base font-normal text-tint outline-none placeholder:text-stone disabled:opacity-60"
-        />
-        <button
-          onFocus={handleFocusRing}
-          aria-label={carsLeft ? `Sía listann: ${carsLeft}` : 'Senda skilaboð'}
-          type="submit"
-          // A busy chat takes no message, but the list still takes a filter
-          disabled={(disabled && !filter) || !value.trim()}
-          // Keeps the input's blur from clearing the suggestions before the
-          // click lands; Safari does not focus buttons on click
-          onMouseDown={(event) => event.preventDefault()}
+        <form
+          ref={formRef}
+          onSubmit={onSubmit}
           className={clsx(
-            'appearance-none h-9 flex items-center justify-center gap-1.5 bg-sky border-0 rounded-full text-on-sky cursor-pointer transition duration-200 shrink-0 hover:enabled:bg-sky-hover disabled:opacity-40 disabled:cursor-not-allowed',
-            filter ? 'px-3.5 text-sm font-semibold whitespace-nowrap' : 'w-9',
+            'pointer-events-auto flex items-center gap-2 p-2 pl-5 bg-veil/70 backdrop-blur-xl rounded-full shadow-(--shadow-pill) w-80 max-w-[90vw] transition-[width,scale] duration-300 ease-in-out border border-edge',
+            showFocusRing && 'outline-2 outline-offset-2 outline-focus',
+            isFocused ? 'w-[400px] scale-100' : 'scale-[0.98] hover:scale-100',
+            animateIn && 'animate-bar-in',
           )}
         >
-          {carsLeft ? (
-            <>
-              <SearchIcon size={15} />
-              {carsLeft}
-            </>
-          ) : (
-            <SendIcon size={20} />
-          )}
-        </button>
-      </form>
-
-      {filterSuggestions && hasTyped && (
-        // Its own boundary: suspending on the chunk would otherwise swap out
-        // the input mid-word, and the keystrokes typed meanwhile with it
-        <Suspense fallback={null}>
-          <FilterSuggestions
-            // Kept reading while a send waits on it, should the input be left
-            active={(isFocused || sendWhenRead !== null) && value.trim() !== ''}
-            text={value}
-            filters={filterSuggestions.filters}
-            onApply={filterSuggestions.onApply}
-            onShownChange={(shown) => {
-              filterPills.current = shown
-            }}
-            onAction={handleAction}
-            onAsk={ask}
+          <input
+            ref={inputRef}
+            type="text"
+            maxLength={MAX_QUESTION_LENGTH}
+            value={value}
+            onChange={handleInputChange}
+            onFocus={handleFocus}
+            onClick={handleClick}
+            placeholder="Spurðu Veldu Rafbíl"
+            // The ring lives on the form, so it wraps the whole pill
+            className="flex-1 border-0 bg-transparent py-2 text-base font-normal text-tint outline-none placeholder:text-stone disabled:opacity-60"
           />
-        </Suspense>
-      )}
+          <button
+            onFocus={handleFocusRing}
+            aria-label={
+              carsLeft ? `Sía listann: ${carsLeft}` : 'Senda skilaboð'
+            }
+            type="submit"
+            // A busy chat takes no message, but the list still takes a filter
+            disabled={(disabled && !filter) || !value.trim()}
+            // Keeps the input's blur from clearing the suggestions before the
+            // click lands; Safari does not focus buttons on click
+            onMouseDown={(event) => event.preventDefault()}
+            className={clsx(
+              'appearance-none h-9 flex items-center justify-center gap-1.5 bg-sky border-0 rounded-full text-on-sky cursor-pointer transition duration-200 shrink-0 hover:enabled:bg-sky-hover disabled:opacity-40 disabled:cursor-not-allowed',
+              filter ? 'px-3.5 text-sm font-semibold whitespace-nowrap' : 'w-9',
+            )}
+          >
+            {carsLeft ? (
+              <>
+                <SearchIcon size={15} />
+                {carsLeft}
+              </>
+            ) : (
+              <SendIcon size={20} />
+            )}
+          </button>
+        </form>
 
-      <SuggestionPills
-        label="Tillögur að spurningum"
-        pills={
-          isFocused && !hasMessages && !value
-            ? selectedSuggestions.map((suggestion, index) => ({
-                key: suggestion,
-                content: suggestion,
-                onClick: () => handleSuggestionClick(suggestion),
-                // Top last, once the input has widened under them
-                enterDelay: 0.45 - index * 0.1,
-              }))
-            : []
-        }
-      />
-    </div>
+        {filterSuggestions && hasTyped && (
+          // Its own boundary: suspending on the chunk would otherwise swap out
+          // the input mid-word, and the keystrokes typed meanwhile with it
+          <Suspense fallback={null}>
+            <FilterSuggestions
+              // Kept reading while a send waits on it, should the input be left
+              active={
+                (isFocused || sendWhenRead !== null) && value.trim() !== ''
+              }
+              text={value}
+              filters={filterSuggestions.filters}
+              onApply={filterSuggestions.onApply}
+              onShownChange={(shown) => {
+                filterPills.current = shown
+              }}
+              onAction={handleAction}
+              onAsk={ask}
+            />
+          </Suspense>
+        )}
+
+        <SuggestionPills
+          label="Tillögur að spurningum"
+          pills={
+            isFocused && !hasMessages && !value
+              ? selectedSuggestions.map((suggestion, index) => ({
+                  key: suggestion,
+                  content: suggestion,
+                  onClick: () => handleSuggestionClick(suggestion),
+                  // Top last, once the input has widened under them
+                  enterDelay: 0.45 - index * 0.1,
+                }))
+              : []
+          }
+        />
+      </div>
+    </aside>
   )
 }
 

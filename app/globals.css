@@ -115,6 +115,9 @@
   /* The page inside its gutters: what a container query asks for to mean
      "this has the page's full width" */
   --container-wide: 944px;
+  /* The least the copy beside the latest update takes before the update
+     wraps under it, in the copy's own em */
+  --container-lead: 30em;
 
   /* Radii, written at their round-corner size. A continuous corner of the
      same radius hugs the corner more tightly, so `--corner` grows them where
