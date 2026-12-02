@@ -19,8 +19,9 @@ import { viewParsers, viewUrlKeys, type View } from './view'
 
 // The list's state as a query string and back, built from the parsers and
 // keys useListState hands nuqs, so a link round-trips here as it does on the
-// page. The page itself never imports this: it is what the tests hold the
-// URL to, kept out of the modules every visitor downloads.
+// page. The list never imports this, and a car's page only once its bar sends
+// someone to the list: it is what the tests hold the URL to, kept out of the
+// modules every visitor downloads.
 
 /**
  * A query as Next hands a page its `searchParams`. A parameter given more

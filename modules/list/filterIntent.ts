@@ -719,7 +719,7 @@ export const readsAsQuestion = (text: string): boolean => {
 // dráttarkrók" or "hvað kostar þessi", rather than ask for cars
 const pointingWords = new Set(
   `hann hans honum hun hana henni hennar thessi thennan thessum thessa thessari
-  thessarar billinn bilinn bilnum bilsins`
+  thessarar thetta thessu billinn bilinn bilnum bilsins`
     .trim()
     .split(/\s+/),
 )

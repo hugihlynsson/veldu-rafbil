@@ -198,9 +198,11 @@ export default function CarList({ latest }: Props) {
   // open they would go into the car's address and leave with it. The list
   // they narrow takes the scroll then, rather than the car last shown.
   const filtersFromSheet = useRef<Filters | null>(null)
+  // Once: a second back before the first has landed would leave the list too
   const applyFiltersFromSheet = (next: Filters) => {
+    const closing = filtersFromSheet.current !== null
     filtersFromSheet.current = next
-    closeCarSheet()
+    if (!closing) closeCarSheet()
   }
   const applyAskedFilters = useEffectEvent(applySuggestedFilters)
   useEffect(() => {

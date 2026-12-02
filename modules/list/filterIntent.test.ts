@@ -456,6 +456,7 @@ describe('pointsAtCarInView', () => {
     expect(pointsAtCarInView('Hvað kostar þessi?')).toBe(true)
     expect(pointsAtCarInView('Getur bíllinn dregið 1500 kg')).toBe(true)
     expect(pointsAtCarInView('Hvaða bílar draga meira en hún')).toBe(true)
+    expect(pointsAtCarInView('Kemst kerra aftan í þetta?')).toBe(true)
   })
 
   it('leaves a wish for cars to the list', () => {
