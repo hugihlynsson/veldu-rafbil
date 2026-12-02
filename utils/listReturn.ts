@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
+import type { Filters } from '@/modules/list/filters'
+
 const STORAGE_KEY = 'veldu-rafbil-list-search'
 
 /**
@@ -15,13 +17,24 @@ export const rememberListSearch = (search: string) => {
   }
 }
 
-const readListHref = (): string => {
+const readListSearch = (): string => {
   try {
     const search = sessionStorage.getItem(STORAGE_KEY)
-    return search?.startsWith('?') ? `/${search}` : '/'
+    return search?.startsWith('?') ? search : ''
   } catch {
-    return '/'
+    return ''
   }
+}
+
+const readListHref = (): string => `/${readListSearch()}`
+
+/**
+ * The list as it was left, with these filters in place of its own. Fetches
+ * the query module on the way, which no page loads up front.
+ */
+export const filteredListHref = async (filters: Filters): Promise<string> => {
+  const { searchWithFilters } = await import('@/modules/list/query')
+  return `/${searchWithFilters(readListSearch(), filters)}`
 }
 
 const noSubscription = () => () => {}

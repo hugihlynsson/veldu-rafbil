@@ -32,7 +32,8 @@ interface Props {
   placeTaken?: boolean
   /** Called once the chat has closed, so the car's card can take the focus */
   onShowCar: (car: Car) => void
-  /** The list's filters, which the bar suggests changes to as it is typed in */
+  /** The filters the bar suggests changes to as it is typed in: the list's,
+   * or none on a car's page, where applying them goes to the list */
   filters?: Filters
   onApplyFilters?: (filters: Filters) => void
   /** The cars the page it is on is about, which each question carries */
@@ -74,6 +75,13 @@ export default function ChatContainer({
   const { session } = conversation
   const isChatOpen = wantsChatOpen && chatModal.isLoaded && session !== null
 
+  // Over a car, only to someone who has not yet started talking to the
+  // advisor, whose next question is more likely about its answer than a
+  // search
+  const offersFilters =
+    !isChatOpen &&
+    (about ? about.length === 1 && !conversation.hasMessages : !container)
+
   // Keeps the input above a phone keyboard rather than behind it
   useKeyboardInset()
 
@@ -101,8 +109,8 @@ export default function ChatContainer({
       sendMessage={conversation.send}
       starters={starters}
       filterSuggestions={
-        !isChatOpen && !container && filters && onApplyFilters
-          ? { filters, onApply: onApplyFilters }
+        offersFilters && filters && onApplyFilters
+          ? { filters, onApply: onApplyFilters, aboutCar: Boolean(about) }
           : undefined
       }
     />

@@ -42,6 +42,13 @@ const serializeFilterValues = createSerializer(filterParsers, {
 export const serializeFilters = (filters: Filters): string =>
   serializeFilterValues(valuesFromFilters(filters))
 
+/**
+ * A list query with these filters in place of the ones it held, and its
+ * sorting and view kept: the list as it was left, asked something new
+ */
+export const searchWithFilters = (search: string, filters: Filters): string =>
+  serializeFilterValues(search, valuesFromFilters(filters))
+
 const loadSortingValues = createLoader(sortingParsers, {
   urlKeys: sortingUrlKeys,
 })
