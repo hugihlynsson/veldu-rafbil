@@ -1,24 +1,31 @@
-import { measureLineStats, prepare } from '@chenglou/pretext'
+import type * as Pretext from '@chenglou/pretext'
 import { useLayoutEffect, useRef } from 'react'
+
+// Its line-breaking tables are tens of kilobytes, and the pills that use this
+// come with the chat bar every visitor loads, so they are fetched with the
+// first thing to fit, or ahead of it by whoever expects one
+let pretext: typeof Pretext | undefined
+export const loadShrinkwrap = () =>
+  import('@chenglou/pretext').then((module) => (pretext = module))
 
 // Holds a bubble of pre-line text to the narrowest width that wraps it into
 // no more lines than its max-width does, so the lines come out even rather
 // than one long one over a short last one. CSS can neither balance a box's
 // lines nor size it to the lines it ends up with. The element needs
 // `white-space: pre-line` and `overflow-wrap: break-word`, as that is how the
-// text is measured.
-const useShrinkwrap = <T extends HTMLElement>(text: string) => {
+// text is measured. Without text it leaves the element to size itself.
+const useShrinkwrap = <T extends HTMLElement>(text: string | undefined) => {
   const ref = useRef<T>(null)
 
   useLayoutEffect(() => {
     const element = ref.current
     const parent = element?.parentElement
-    if (!element || !parent) return
+    if (!element || !parent || text === undefined) return
 
     let observer: ResizeObserver | undefined
     let cancelled = false
 
-    const fit = () => {
+    const fit = ({ measureLineStats, prepare }: typeof Pretext) => {
       const style = getComputedStyle(element)
       const parentStyle = getComputedStyle(parent)
       const font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
@@ -40,9 +47,12 @@ const useShrinkwrap = <T extends HTMLElement>(text: string) => {
           parseFloat(parentStyle.paddingRight)
         // Nothing to fit to until the dialog it sits in is shown
         if (parentWidth <= 0) return
+        // A max-width in pixels stands on its own: the parent can be sized to
+        // the element, as a centred stack is to its widest pill, and would
+        // hold it to the width it has, give or take a rounded pixel
         const maxWidth = style.maxWidth.endsWith('%')
           ? (parentWidth * parseFloat(style.maxWidth)) / 100
-          : Math.min(parentWidth, parseFloat(style.maxWidth) || Infinity)
+          : parseFloat(style.maxWidth) || parentWidth
         const stats = (width: number) =>
           paragraphs.map((paragraph) => measureLineStats(paragraph, width))
         const lineCount = (width: number) =>
@@ -70,12 +80,17 @@ const useShrinkwrap = <T extends HTMLElement>(text: string) => {
       observer.observe(parent)
     }
 
-    // Measured against the fallback face, every line would come out wrong
-    if (document.fonts.status === 'loaded') fit()
+    // Measured against the fallback face, every line would come out wrong.
+    // Once both are in, it fits before paint, so a bubble never shows unfit.
+    if (pretext && document.fonts.status === 'loaded') fit(pretext)
     else
-      void document.fonts.ready.then(() => {
-        if (!cancelled) fit()
-      })
+      void Promise.all([loadShrinkwrap(), document.fonts.ready]).then(
+        ([module]) => {
+          if (!cancelled) fit(module)
+        },
+        // Unfitted is a fair fallback when the chunk will not load
+        () => {},
+      )
 
     return () => {
       cancelled = true

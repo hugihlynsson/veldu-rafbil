@@ -151,7 +151,7 @@
   --animate-follow-up-in: rise 0.4s var(--ease-out-expo) backwards;
   --animate-car-in: rise 0.5s var(--ease-out-expo) backwards;
   --animate-pill-in: pill-in 0.3s ease-out backwards;
-  --animate-pill-out: pill-out 0.2s ease-in forwards;
+  --animate-pill-out: pill-out 0.14s ease-in forwards;
   --animate-typing: typing 1.4s infinite;
   --animate-late-in: hero-in 0.3s ease-out 2s backwards;
   --animate-step-next: step-next 0.25s var(--ease-out-cubic) 0.08s backwards;
@@ -178,10 +178,12 @@
   @keyframes pill-in {
     from {
       opacity: 0;
-      transform: perspective(400px) translateY(10px) rotateX(40deg) scale(0.95);
+      filter: blur(2px);
+      transform: perspective(400px) translateY(10px) rotateX(15deg) scale(0.95);
     }
     to {
       opacity: 1;
+      filter: blur(0);
       transform: perspective(400px) translateY(0) rotateX(0) scale(1);
     }
   }
@@ -189,11 +191,13 @@
   @keyframes pill-out {
     from {
       opacity: 1;
+      filter: blur(0);
       transform: perspective(400px) translateY(0) rotateX(0) scale(1);
     }
     to {
       opacity: 0;
-      transform: perspective(400px) translateY(10px) rotateX(40deg) scale(0.95);
+      filter: blur(2px);
+      transform: perspective(400px) translateY(10px) rotateX(15deg) scale(0.95);
     }
   }
 

@@ -37,6 +37,11 @@ const noAction: BarAction = { text: '', filter: null }
 // past the route's own timeout, for a chunk that never arrives
 const READ_WAIT = 2_000
 
+export interface ChatInputQuestions {
+  list: ReadonlyArray<string>
+  onPick: (question: string) => void
+}
+
 interface Props {
   onOpenChat: () => void
   hide?: boolean
@@ -61,6 +66,8 @@ interface Props {
   placeTaken?: boolean
   /** The questions offered to start on; the general ones when left out */
   starters?: ReadonlyArray<string>
+  /** The questions to go on with, which an open chat offers in their place */
+  questions?: ChatInputQuestions
   /** Left out where the list is not what the bar can answer with, as
    * inside the chat */
   filterSuggestions?: {
@@ -87,6 +94,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
   lifted = false,
   placeTaken = false,
   starters = CHAT_SUGGESTIONS,
+  questions,
   filterSuggestions,
 }) => {
   const [isFocused, setIsFocused] = useState(false)
@@ -311,17 +319,23 @@ const ChatInput: React.FunctionComponent<Props> = ({
 
         <SuggestionPills
           label="Tillögur að spurningum"
-          pills={
-            isFocused && !hasMessages && !value
-              ? selectedSuggestions.map((suggestion, index) => ({
-                  key: suggestion,
-                  content: suggestion,
-                  onClick: () => handleSuggestionClick(suggestion),
-                  // Top last, once the input has widened under them
-                  enterDelay: 0.45 - index * 0.1,
-                }))
+          pills={(questions
+            ? value
+              ? []
+              : questions.list
+            : isFocused && !hasMessages && !value
+              ? selectedSuggestions
               : []
-          }
+          ).map((question, index) => ({
+            key: question,
+            content: question,
+            onClick: () =>
+              questions
+                ? questions.onPick(question)
+                : handleSuggestionClick(question),
+            // Top last, once the input has widened under them
+            enterDelay: Math.max(0, 0.45 - index * 0.1),
+          }))}
         />
       </div>
     </aside>
