@@ -88,6 +88,8 @@ const useShrinkwrap = <T extends HTMLElement>(text: string | undefined) => {
         ([module]) => {
           if (!cancelled) fit(module)
         },
+        // Unfitted is a fair fallback when the chunk will not load
+        () => {},
       )
 
     return () => {

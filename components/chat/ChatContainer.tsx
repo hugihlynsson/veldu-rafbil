@@ -92,7 +92,7 @@ export default function ChatContainer({
       {...composer.inputProps}
       onIntent={() => {
         chatModal.load()
-        void loadShrinkwrap()
+        loadShrinkwrap().catch(() => {})
         conversation.load()
         track({ name: 'chat_bar_focused' })
       }}
