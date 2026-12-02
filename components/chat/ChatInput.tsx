@@ -18,7 +18,7 @@ import clsx from 'clsx'
 import dynamic from 'next/dynamic'
 import type { Filters } from '@/modules/list/filters'
 import { agree } from '@/modules/copy/plural'
-import SuggestionPills from '@/components/SuggestionPills'
+import SuggestionPills, { type Pill } from '@/components/SuggestionPills'
 import SearchIcon from '@/components/SearchIcon'
 import SendIcon from '@/components/SendIcon'
 import type { BarAction } from '@/components/filters/FilterSuggestions'
@@ -61,6 +61,8 @@ interface Props {
   placeTaken?: boolean
   /** The questions offered to start on; the general ones when left out */
   starters?: ReadonlyArray<string>
+  /** The questions to go on with, which an open chat offers in their place */
+  questions?: Pill[]
   /** Left out where the list is not what the bar can answer with, as
    * inside the chat */
   filterSuggestions?: {
@@ -87,6 +89,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
   lifted = false,
   placeTaken = false,
   starters = CHAT_SUGGESTIONS,
+  questions,
   filterSuggestions,
 }) => {
   const [isFocused, setIsFocused] = useState(false)
@@ -312,15 +315,19 @@ const ChatInput: React.FunctionComponent<Props> = ({
         <SuggestionPills
           label="Tillögur að spurningum"
           pills={
-            isFocused && !hasMessages && !value
-              ? selectedSuggestions.map((suggestion, index) => ({
-                  key: suggestion,
-                  content: suggestion,
-                  onClick: () => handleSuggestionClick(suggestion),
-                  // Top last, once the input has widened under them
-                  enterDelay: 0.45 - index * 0.1,
-                }))
-              : []
+            questions
+              ? value
+                ? []
+                : questions
+              : isFocused && !hasMessages && !value
+                ? selectedSuggestions.map((suggestion, index) => ({
+                    key: suggestion,
+                    content: suggestion,
+                    onClick: () => handleSuggestionClick(suggestion),
+                    // Top last, once the input has widened under them
+                    enterDelay: 0.45 - index * 0.1,
+                  }))
+                : []
           }
         />
       </div>

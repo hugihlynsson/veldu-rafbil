@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import ChatInput from './ChatInput'
+import type { Pill } from '@/components/SuggestionPills'
 import type { Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
 import { CHAT_SUGGESTIONS } from '@/modules/chat/suggestions'
@@ -86,7 +87,7 @@ export default function ChatContainer({
   useKeyboardInset()
 
   // One input in two places: showModal() makes everything outside it inert
-  const chatInput = (
+  const chatInput = (questions?: Pill[]) => (
     <ChatInput
       {...composer.inputProps}
       onIntent={() => {
@@ -108,6 +109,7 @@ export default function ChatContainer({
       hasMessages={conversation.hasMessages}
       sendMessage={conversation.send}
       starters={starters}
+      questions={questions}
       filterSuggestions={
         offersFilters && filters && onApplyFilters
           ? { filters, onApply: onApplyFilters, aboutCar: Boolean(about) }
@@ -124,7 +126,7 @@ export default function ChatContainer({
         // its chunk in, and the one above would hide the engine with it.
         // Strict Mode remounts what reappears, and the engine stops the
         // question just sent as it unmounts.
-        <Suspense fallback={chatInput}>
+        <Suspense fallback={chatInput()}>
           <ChatModal
             session={session}
             composer={chatInput}
@@ -140,9 +142,9 @@ export default function ChatContainer({
           />
         </Suspense>
       ) : container ? (
-        createPortal(chatInput, container)
+        createPortal(chatInput(), container)
       ) : (
-        chatInput
+        chatInput()
       )}
     </>
   )

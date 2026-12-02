@@ -27,40 +27,48 @@ import TypingIndicator from './TypingIndicator'
 import { getConversationId } from '@/utils/chatStorage'
 import { track } from '@/utils/track'
 import useScrollEdges from '@/utils/useScrollEdges'
-import SuggestionPills from '@/components/SuggestionPills'
+import SuggestionPills, { type Pill } from '@/components/SuggestionPills'
+import useInView from '@/utils/useInView'
 
 /**
- * The questions to go on with, at the foot of the last turn: over the input
- * while the answer is short, and after it when it is long, so they never
- * stand over any of it
+ * The room the questions to go on with take at the foot of the last turn,
+ * held by an unseen copy of them. The questions themselves stand on the
+ * input, as the ones to start on do, and only while this room is in view, so
+ * they never stand over the answer.
  */
-const NextQuestions: React.FunctionComponent<{
+const QuestionsRoom: React.FunctionComponent<{
   questions: ReadonlyArray<string>
-  onSendMessage: (text: string) => void
-}> = ({ questions, onSendMessage }) => (
-  <div className="mt-auto pt-4 px-5">
+  roomRef: (element: HTMLElement | null) => void
+}> = ({ questions, roomRef }) => (
+  // As wide as the input at rest, so the copy wraps as the questions do: a
+  // focused input is wider, and wraps them to no more lines
+  <div
+    ref={roomRef}
+    aria-hidden
+    inert
+    className="invisible mt-auto pt-4 mx-auto w-80 max-w-[90vw]"
+  >
     <SuggestionPills
-      label="Tillögur að spurningum"
-      pills={questions.map((question, index) => ({
+      label=""
+      pills={questions.map((question) => ({
         key: question,
         content: question,
-        onClick: () => onSendMessage(question),
-        enterDelay: index * 0.08,
+        onClick: () => {},
       }))}
     />
   </div>
 )
 
 /**
- * The page in view, at the foot of a conversation not yet on it, with its
- * questions to start on. Scrolled to as the chat opens, past the last
+ * The page in view, at the foot of a conversation not yet on it, with room
+ * for its questions to start on. Scrolled to as the chat opens, past the last
  * question's own scroll, as it is what is new here.
  */
 const PendingPage: React.FunctionComponent<{
   slugs: string[]
   questions: ReadonlyArray<string>
-  onSendMessage: (text: string) => void
-}> = ({ slugs, questions, onSendMessage }) => {
+  roomRef: (element: HTMLElement | null) => void
+}> = ({ slugs, questions, roomRef }) => {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     ref.current?.scrollIntoView({ block: 'end' })
@@ -71,7 +79,7 @@ const PendingPage: React.FunctionComponent<{
       <div className="px-5">
         <PageMarker slugs={slugs} animate={false} current />
       </div>
-      <NextQuestions questions={questions} onSendMessage={onSendMessage} />
+      <QuestionsRoom questions={questions} roomRef={roomRef} />
     </div>
   )
 }
@@ -80,8 +88,9 @@ interface Props {
   /** Once the chat has closed, with the car picked from an answer if one was */
   onDone: (pickedCar?: Car) => void
   session: ChatSession
-  /** Inside the dialog, since showModal() makes the page outside it inert */
-  composer: React.ReactNode
+  /** Inside the dialog, since showModal() makes the page outside it inert,
+   * with the questions to go on with standing on it */
+  composer: (questions: Pill[]) => React.ReactNode
   /** Focused after open: showModal() would land on the close button */
   composerRef: React.RefObject<HTMLInputElement | null>
   /** The slugs of the cars the page is about, on a car's page or a comparison */
@@ -136,12 +145,15 @@ const ChatModal: React.FunctionComponent<Props> = ({
     about !== undefined && sameCarSet(slugs, about)
   // With its own questions, in place of the last answer's, which are about
   // where it was asked
-  const pendingPage = isNewPage(messages, about) && (
-    <PendingPage
-      slugs={about!}
-      questions={pageStarters}
-      onSendMessage={session.send}
-    />
+  const isPending = isNewPage(messages, about)
+  const questions = isPending
+    ? pageStarters
+    : status === 'streaming'
+      ? []
+      : followUps
+  const room = useInView()
+  const pendingPage = isPending && (
+    <PendingPage slugs={about!} questions={questions} roomRef={room.ref} />
   )
 
   const turns = groupIntoTurns(
@@ -260,10 +272,10 @@ const ChatModal: React.FunctionComponent<Props> = ({
                             />
                           )}
                         {pendingPage ||
-                          (status !== 'streaming' && followUps.length > 0 && (
-                            <NextQuestions
-                              questions={followUps}
-                              onSendMessage={session.send}
+                          (questions.length > 0 && (
+                            <QuestionsRoom
+                              questions={questions}
+                              roomRef={room.ref}
                             />
                           ))}
                       </>
@@ -282,7 +294,17 @@ const ChatModal: React.FunctionComponent<Props> = ({
             </div>
           </section>
 
-          {composer}
+          {composer(
+            room.inView
+              ? questions.map((question, index) => ({
+                  key: question,
+                  content: question,
+                  onClick: () => session.send(question),
+                  // Bottom first, rising from the input
+                  enterDelay: (questions.length - 1 - index) * 0.06,
+                }))
+              : [],
+          )}
         </>
       )}
     </Modal>
