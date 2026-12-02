@@ -1,3 +1,5 @@
+import cars from '@/modules/data/cars'
+import carFilter from '@/modules/list/carFilter'
 import {
   filterUrlKeys,
   type FilterKey,
@@ -8,6 +10,7 @@ import {
   serializeFilters,
   type SearchParams,
 } from '@/modules/list/query'
+import { getAnswerCars } from './cars'
 import { MAX_LIST_QUERY, type ChatMessage } from './message'
 
 // As Next hands a page its query: a key given twice is a list
@@ -38,13 +41,27 @@ export const readListMarker = (marker: string): string | undefined => {
   return list.length <= MAX_LIST_QUERY ? list : undefined
 }
 
-/**
- * The filters an answer offers to open the list with, read again on arrival
- * as the stored metadata comes back from the browser
- */
-export const getAnswerList = (message: ChatMessage): Filters | undefined => {
-  const list = message.role === 'assistant' ? message.metadata?.list : undefined
-  if (!list) return undefined
+/** The filters of a stored list, as the list will apply them */
+export const readStoredList = (list: string): Filters | undefined => {
   const filters = getFiltersFromQuery(queryOf(list))
   return Object.keys(filters).length > 0 ? filters : undefined
+}
+
+export interface AnswerList {
+  filters: Filters
+  /** The list's own count, never the model's */
+  count: number
+}
+
+/**
+ * The list an answer offers to open, read again on arrival as the stored
+ * metadata comes back from the browser. Nothing when it holds no more cars
+ * than the answer's own cards, which it would only repeat.
+ */
+export const getAnswerList = (message: ChatMessage): AnswerList | undefined => {
+  const list = message.role === 'assistant' ? message.metadata?.list : undefined
+  const filters = list ? readStoredList(list) : undefined
+  if (!filters) return undefined
+  const count = cars.filter(carFilter(filters)).length
+  return count > getAnswerCars(message).length ? { filters, count } : undefined
 }

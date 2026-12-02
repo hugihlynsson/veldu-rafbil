@@ -14,7 +14,7 @@ import {
   groupIntoTurns,
 } from '@/modules/chat/message'
 import { isAwaitingText, unansweredReason } from '@/modules/chat/progress'
-import { getAnswerCars, getAnswerComparison } from '@/modules/chat/cars'
+import { getAnswerComparison } from '@/modules/chat/cars'
 import { getAnswerList } from '@/modules/chat/answerList'
 import type { Filters } from '@/modules/list/filters'
 import { getRandomSuggestions } from '@/modules/chat/suggestions'
@@ -142,7 +142,8 @@ const ChatModal: React.FunctionComponent<Props> = ({
   const answerComparison =
     about && sameCarSet(answerCars.map(carSlug), about) ? [] : answerCars
   // Not held back elsewhere, as the comparison is: a filter reads the same
-  // on any page
+  // on any page. One link under an answer, and the list holds the cars the
+  // comparison would.
   const answerList =
     lastMessage && listFrom ? getAnswerList(lastMessage) : undefined
   const [pageStarters] = useState(() =>
@@ -274,22 +275,19 @@ const ChatModal: React.FunctionComponent<Props> = ({
                             }}
                           />
                         )}
+                        {status !== 'streaming' && answerList && listFrom && (
+                          <ListAnswerCars
+                            list={answerList}
+                            from={listFrom}
+                            animate={animateExtras}
+                            onOpen={(filters) => {
+                              picked.current = { filters }
+                              close()
+                            }}
+                          />
+                        )}
                         {status !== 'streaming' &&
-                          lastMessage &&
-                          answerList &&
-                          listFrom && (
-                            <ListAnswerCars
-                              filters={answerList}
-                              shownCars={getAnswerCars(lastMessage).length}
-                              from={listFrom}
-                              animate={animateExtras}
-                              onOpen={(filters) => {
-                                picked.current = { filters }
-                                close()
-                              }}
-                            />
-                          )}
-                        {status !== 'streaming' &&
+                          !answerList &&
                           answerComparison.length > 0 && (
                             <CompareAnswerCars
                               cars={answerComparison}

@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest'
 
-import { getAnswerList, readListMarker } from './answerList'
+import { getAnswerList, readListMarker, readStoredList } from './answerList'
 import type { ChatMessage } from './message'
 import cars from '@/modules/data/cars'
+import carFilter from '@/modules/list/carFilter'
 import { getFiltersFromQuery } from '@/modules/list/query'
 
-const answer = (list: string): ChatMessage => ({
+const answer = (list: string, carIds: string[] = []): ChatMessage => ({
   id: 'a',
   role: 'assistant',
   parts: [{ type: 'text', text: 'Svar.' }],
-  metadata: { list },
+  metadata: { list, cars: carIds },
 })
 
 describe('readListMarker', () => {
@@ -17,12 +18,12 @@ describe('readListMarker', () => {
     expect(readListMarker('draegni=600&drif=AWD')).toBe('draegni=600&drif=AWD')
   })
 
-  // What the route stores is what the button opens: the two have to agree
-  it('round-trips through what the button reads', () => {
+  // What the route stores is what the link opens: the two have to agree
+  it('round-trips through what the link reads', () => {
     const list = readListMarker(
       'merki=Kia,Range Rover&verd=8000000&saeti=7&hrodun=6.5&frambod=faanlegir',
     )!
-    expect(getAnswerList(answer(list))).toEqual(
+    expect(readStoredList(list)).toEqual(
       getFiltersFromQuery({
         merki: 'Kia,Range Rover',
         verd: '8000000',
@@ -64,10 +65,42 @@ describe('readListMarker', () => {
 
 describe('getAnswerList', () => {
   it('reads the filters an answer offers', () => {
-    expect(getAnswerList(answer('draegni=600&drif=AWD,RWD'))).toEqual({
+    expect(getAnswerList(answer('draegni=600&drif=AWD,RWD'))?.filters).toEqual({
       range: 600,
       drive: ['AWD', 'RWD'],
     })
+  })
+
+  it('counts the cars as the list does', () => {
+    const filters = { seats: 7 }
+    expect(getAnswerList(answer('saeti=7'))?.count).toBe(
+      cars.filter(carFilter(filters)).length,
+    )
+  })
+
+  // The link would only repeat the cards above it
+  it('offers nothing when the list holds no more than the answer shows', () => {
+    const sevenSeaters = cars.filter(carFilter({ seats: 7 }))
+    expect(
+      getAnswerList(
+        answer(
+          'saeti=7',
+          sevenSeaters.map((car) => car.id),
+        ),
+      ),
+    ).toBeUndefined()
+    expect(
+      getAnswerList(
+        answer(
+          'saeti=7',
+          sevenSeaters.slice(1).map((car) => car.id),
+        ),
+      ),
+    ).toBeDefined()
+  })
+
+  it('offers nothing for a list with no car in it', () => {
+    expect(getAnswerList(answer('verd=1000000'))).toBeUndefined()
   })
 
   // The metadata comes back from the browser's storage
