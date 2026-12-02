@@ -24,12 +24,16 @@ interface Props {
   message: Message
   isLastUserMessage: boolean
   animate: boolean
+  /** Over the message and scrolled into view with it, as the page a
+   * question brings into the conversation is */
+  leadIn?: React.ReactNode
 }
 
 const ChatMessage: React.FunctionComponent<Props> = ({
   message,
   isLastUserMessage,
   animate,
+  leadIn,
 }) => {
   const ref = useRef<HTMLDivElement>(null)
   // As it was on arrival: a question scrolls into view once, and not again
@@ -61,6 +65,7 @@ const ChatMessage: React.FunctionComponent<Props> = ({
         isUser ? 'items-end' : 'items-start',
       )}
     >
+      {leadIn}
       {isUser ? (
         <Question
           text={message.parts

@@ -21,37 +21,57 @@ import type { ChatSession } from './ChatEngine'
 import ChatHeader from './ChatHeader'
 import ChatMessage from './ChatMessage'
 import PageMarker from './PageMarker'
-import FollowUpSuggestions from './FollowUpSuggestions'
 import MentionedCars from './MentionedCars'
 import CompareAnswerCars from './CompareAnswerCars'
 import TypingIndicator from './TypingIndicator'
 import { getConversationId } from '@/utils/chatStorage'
 import { track } from '@/utils/track'
 import useScrollEdges from '@/utils/useScrollEdges'
+import SuggestionPills from '@/components/SuggestionPills'
 
 /**
- * The page in view, at the foot of a conversation not yet on it,
- * with questions to start on. Scrolled to as the chat opens, past the last
+ * The questions to go on with, at the foot of the last turn: over the input
+ * while the answer is short, and after it when it is long, so they never
+ * stand over any of it
+ */
+const NextQuestions: React.FunctionComponent<{
+  questions: ReadonlyArray<string>
+  onSendMessage: (text: string) => void
+}> = ({ questions, onSendMessage }) => (
+  <div className="mt-auto pt-4 px-5">
+    <SuggestionPills
+      label="Tillögur að spurningum"
+      pills={questions.map((question, index) => ({
+        key: question,
+        content: question,
+        onClick: () => onSendMessage(question),
+        enterDelay: index * 0.08,
+      }))}
+    />
+  </div>
+)
+
+/**
+ * The page in view, at the foot of a conversation not yet on it, with its
+ * questions to start on. Scrolled to as the chat opens, past the last
  * question's own scroll, as it is what is new here.
  */
 const PendingPage: React.FunctionComponent<{
   slugs: string[]
-  suggestions: string[]
+  questions: ReadonlyArray<string>
   onSendMessage: (text: string) => void
-}> = ({ slugs, suggestions, onSendMessage }) => {
+}> = ({ slugs, questions, onSendMessage }) => {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     ref.current?.scrollIntoView({ block: 'end' })
   }, [])
 
   return (
-    <div ref={ref} className="scroll-mb-24">
-      <PageMarker slugs={slugs} animate={false} current pending />
-      <FollowUpSuggestions
-        suggestions={suggestions}
-        animate={false}
-        onSendMessage={onSendMessage}
-      />
+    <div ref={ref} className="mt-auto pt-4 scroll-mb-24">
+      <div className="px-5">
+        <PageMarker slugs={slugs} animate={false} current />
+      </div>
+      <NextQuestions questions={questions} onSendMessage={onSendMessage} />
     </div>
   )
 }
@@ -95,11 +115,10 @@ const ChatModal: React.FunctionComponent<Props> = ({
   const animateExtras = lastMessage?.id !== settledIdOnOpen
   const lastAssistantText =
     lastMessage?.role === 'assistant' ? getMessageText(lastMessage) : ''
-  const lastMessageFollowUps = getFollowUps(lastMessage)
   // The last answer's offers are about where it was asked, which this page
   // may not be: its follow-ups and its comparison wait for a question here
   const elsewhere = askedElsewhere(messages, about)
-  const followUps = elsewhere ? [] : lastMessageFollowUps
+  const followUps = elsewhere ? [] : getFollowUps(lastMessage)
   const answerCars =
     lastMessage?.role === 'assistant' && !elsewhere
       ? getAnswerComparison(lastMessage)
@@ -115,10 +134,12 @@ const ChatModal: React.FunctionComponent<Props> = ({
   const pages = pagesStarted(messages)
   const isCurrent = (slugs: string[]) =>
     about !== undefined && sameCarSet(slugs, about)
+  // With its own questions, in place of the last answer's, which are about
+  // where it was asked
   const pendingPage = isNewPage(messages, about) && (
     <PendingPage
       slugs={about!}
-      suggestions={pageStarters}
+      questions={pageStarters}
       onSendMessage={session.send}
     />
   )
@@ -180,7 +201,7 @@ const ChatModal: React.FunctionComponent<Props> = ({
 
             <div
               ref={scrollEdges.ref}
-              className="flex-1 overflow-y-auto pt-2 pb-21 flex flex-col"
+              className="flex-1 overflow-y-auto pt-2 pb-24 flex flex-col"
             >
               {turns.map((turn, index) => {
                 const isLastTurn = index === turns.length - 1
@@ -195,22 +216,21 @@ const ChatModal: React.FunctionComponent<Props> = ({
                     )}
                   >
                     {turn.map((message) => (
-                      <React.Fragment key={message.id}>
-                        <ChatMessage
-                          message={message}
-                          isLastUserMessage={message.id === lastUserMessageId}
-                          animate={!idsOnOpen.has(message.id)}
-                        />
-                        {/* Under the question rather than over it, as a
-                            question scrolls to the top as it is sent */}
-                        {pages.has(message.id) && (
-                          <PageMarker
-                            slugs={pages.get(message.id)!}
-                            animate={!idsOnOpen.has(message.id)}
-                            current={isCurrent(pages.get(message.id)!)}
-                          />
-                        )}
-                      </React.Fragment>
+                      <ChatMessage
+                        key={message.id}
+                        message={message}
+                        isLastUserMessage={message.id === lastUserMessageId}
+                        animate={!idsOnOpen.has(message.id)}
+                        leadIn={
+                          pages.has(message.id) && (
+                            <PageMarker
+                              slugs={pages.get(message.id)!}
+                              animate={!idsOnOpen.has(message.id)}
+                              current={isCurrent(pages.get(message.id)!)}
+                            />
+                          )
+                        }
+                      />
                     ))}
 
                     {isLastTurn && (
@@ -239,14 +259,13 @@ const ChatModal: React.FunctionComponent<Props> = ({
                               animate={animateExtras}
                             />
                           )}
-                        {status !== 'streaming' && followUps.length > 0 && (
-                          <FollowUpSuggestions
-                            suggestions={followUps}
-                            animate={animateExtras}
-                            onSendMessage={session.send}
-                          />
-                        )}
-                        {pendingPage}
+                        {pendingPage ||
+                          (status !== 'streaming' && followUps.length > 0 && (
+                            <NextQuestions
+                              questions={followUps}
+                              onSendMessage={session.send}
+                            />
+                          ))}
                       </>
                     )}
                   </div>
