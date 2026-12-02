@@ -116,7 +116,7 @@ describe('streamChat', () => {
     const { message } = await read(
       await streamChat({
         model: modelSaying([
-          'Þessir fara lengst.\n[listi:draeg',
+          'Þessir fara lengst.\n[list:draeg',
           'ni=600&drif=AWD]\n[listi:saeti=7]\n',
         ]),
         messages: [question],

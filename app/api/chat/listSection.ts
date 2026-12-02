@@ -75,9 +75,9 @@ const filterLines = filterKeys
  * as the rest of the prompt is, so the provider's cache still hits.
  */
 export const listSection = `Listinn:
-- Þegar spurt er um hóp bíla sem sía á listanum á vefnum lýsir, til dæmis bíla sem fara meira en 600 km eða sjö sæta bíla undir 8 milljónum, merktu síuna á eftir svarinu, á undan framhaldsspurningunum, í þessu nákvæma sniði: [listi:<sía>]
+- Þegar spurt er um hóp bíla sem sía á listanum á vefnum lýsir, til dæmis bíla sem fara meira en 600 km eða sjö sæta bíla undir 8 milljónum, merktu síuna á eftir svarinu, á undan framhaldsspurningunum, í þessu nákvæma sniði: [list:<sía>]
 - Undir svarinu birtist þá hnappur sem opnar listann með síunni og segir hve margir bílar eru í hópnum
-- Sían er skrifuð eins og í vefslóð listans: lykill=gildi, og & á milli lykla, til dæmis [listi:draegni=600&drif=AWD]. Lyklarnir eru:
+- Sían er skrifuð eins og í vefslóð listans: lykill=gildi, og & á milli lykla, til dæmis [list:draegni=600&drif=AWD]. Lyklarnir eru:
 ${filterLines}
 - Skrifaðu tölur án punkta og bila, og tugabrot með punkti
 - Notaðu aðeins lyklana sem spurningin kallar á, og merktu aðeins einn lista í hverju svari

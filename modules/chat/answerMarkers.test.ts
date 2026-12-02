@@ -20,7 +20,8 @@ const answer = `Já, Toyota bZ4X er fjórhjóladrifinn.
 
 [car:toyota-bz4x-awd]
 [car:toyota-bz4x-touring-awd]
-[listi:drif=AWD&merki=Toyota]
+[list:drif=AWD&merki=Toyota]
+[listi:saeti=7]
 [q:Hvað fer hann langt?]
 [q:Er fjórhjóladrif nauðsynlegt fyrir innanbæjarakstur?]
 [q:Hvaða aðrir sambærilegir bílar eru fjórhjóladrifnir?]
@@ -39,7 +40,8 @@ const markers: AnswerMarkers = {
     'Hvaða aðrir sambærilegir bílar eru fjórhjóladrifnir?',
   ],
   cars: ['toyota-bz4x-awd', 'toyota-bz4x-touring-awd'],
-  lists: ['drif=AWD&merki=Toyota'],
+  // Either spelling, as the model writes both
+  lists: ['drif=AWD&merki=Toyota', 'saeti=7'],
 }
 
 const streamed = (chunks: string[]) => {
@@ -72,7 +74,7 @@ describe('splitting markers out of an answer', () => {
   // Nothing of a marker may flash on screen before it is recognised
   it('never shows part of a marker', () => {
     for (const chunk of streamed([...answer]).shown) {
-      expect(chunk).not.toMatch(/\[|q:|car:|listi:/)
+      expect(chunk).not.toMatch(/\[|q:|car:|list:|listi:/)
     }
   })
 
@@ -117,7 +119,7 @@ describe('splitting markers out of an answer', () => {
   it('takes a list marker out wherever it sits, and keeps its query as written', () => {
     expect(
       splitMarkers(
-        'Þessir fara lengst [listi: draegni=600&drif=AWD ] í listanum.',
+        'Þessir fara lengst [list: draegni=600&drif=AWD ] í listanum.',
       ),
     ).toEqual({
       text: 'Þessir fara lengst  í listanum.',

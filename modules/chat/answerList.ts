@@ -24,7 +24,7 @@ const queryOf = (text: string): SearchParams => {
 }
 
 /**
- * The query of a [listi:…] marker as the list will read it, or nothing if any
+ * The query of a [list:…] marker as the list will read it, or nothing if any
  * key in it does not read as a filter. Whole or not at all: a price the
  * parser dropped would offer every car at any price under an answer about
  * the cheap ones.

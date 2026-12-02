@@ -212,7 +212,7 @@ describe('the assistant system prompt', () => {
         key,
       ).toBeDefined()
     }
-    const markers = [...listSection.matchAll(/\[listi:([^\]<]+)\]/g)]
+    const markers = [...listSection.matchAll(/\[list:([^\]<]+)\]/g)]
     expect(markers.length).toBeGreaterThan(0)
     for (const [, query = ''] of markers) {
       expect(readListMarker(query), query).toBeDefined()
