@@ -6,14 +6,14 @@ import { useLayoutEffect, useRef } from 'react'
 // than one long one over a short last one. CSS can neither balance a box's
 // lines nor size it to the lines it ends up with. The element needs
 // `white-space: pre-line` and `overflow-wrap: break-word`, as that is how the
-// text is measured.
-const useShrinkwrap = <T extends HTMLElement>(text: string) => {
+// text is measured. Without text it leaves the element to size itself.
+const useShrinkwrap = <T extends HTMLElement>(text: string | undefined) => {
   const ref = useRef<T>(null)
 
   useLayoutEffect(() => {
     const element = ref.current
     const parent = element?.parentElement
-    if (!element || !parent) return
+    if (!element || !parent || text === undefined) return
 
     let observer: ResizeObserver | undefined
     let cancelled = false
