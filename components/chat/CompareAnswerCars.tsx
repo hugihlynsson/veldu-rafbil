@@ -30,7 +30,8 @@ const CompareAnswerCars: React.FunctionComponent<Props> = ({
   <div className={clsx('px-5 -mt-2 mb-4', animate && 'animate-follow-up-in')}>
     <Link
       href={comparisonPathOf(cars)}
-      aria-label={`Bera saman ${listNames(cars.map((car) => carName(car, cars)))}`}
+      // Opening with the words shown, so it can be named by them
+      aria-label={`Bera þá saman: ${listNames(cars.map((car) => carName(car, cars)))}`}
       onClick={() => {
         // The chat is on a car's page and a comparison too, whose own query
         // is not the list's to go back to

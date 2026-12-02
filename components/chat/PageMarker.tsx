@@ -10,7 +10,6 @@ import { resolveSlugs } from '@/modules/detail/slugs'
 
 interface Props {
   slugs: ReadonlyArray<string>
-  animate: boolean
   /** The page being shown, which a link would only reload */
   current: boolean
 }
@@ -21,11 +20,7 @@ interface Props {
  * about "him" or "them" names the cars it means. On a page not yet asked
  * about, it waits at the foot of the chat for the question that will bring it.
  */
-const PageMarker: React.FunctionComponent<Props> = ({
-  slugs,
-  animate,
-  current,
-}) => {
+const PageMarker: React.FunctionComponent<Props> = ({ slugs, current }) => {
   // A stored conversation can name a car that has since left the list
   const { cars, slugs: resolvedSlugs } = resolveSlugs(slugs)
   if (cars.length === 0) return null
@@ -45,10 +40,9 @@ const PageMarker: React.FunctionComponent<Props> = ({
 
   return (
     <div
-      className={clsx(
-        'flex items-center gap-3 self-stretch mb-4',
-        animate && 'animate-message-in',
-      )}
+      // Comes in with the question it stands over, so it has no entrance
+      // of its own
+      className="flex items-center gap-3 self-stretch mb-4"
     >
       <span aria-hidden className="h-px flex-1 bg-line" />
       {current ? (

@@ -71,7 +71,7 @@ const PendingPage: React.FunctionComponent<{
   return (
     <div ref={ref} className="mt-auto pt-4 scroll-mb-24">
       <div className="px-5">
-        <PageMarker slugs={slugs} animate={false} current />
+        <PageMarker slugs={slugs} current />
       </div>
       <QuestionsRoom questions={questions} roomRef={roomRef} />
     </div>
@@ -137,14 +137,15 @@ const ChatModal: React.FunctionComponent<Props> = ({
   const pages = pagesStarted(messages)
   const isCurrent = (slugs: string[]) =>
     about !== undefined && sameCarSet(slugs, about)
-  // With its own questions, in place of the last answer's, which are about
-  // where it was asked
+  // A new page has its own questions, in place of the last answer's, which
+  // are about where it was asked. None while an answer is on its way, as the
+  // chat takes no question then, and each once, as a pill is keyed by its
+  // text and a model can repeat itself.
   const isPending = isNewPage(messages, about)
-  const questions = isPending
-    ? pageStarters
-    : status === 'streaming'
+  const questions =
+    status === 'streaming' || status === 'submitted'
       ? []
-      : followUps
+      : [...new Set(isPending ? pageStarters : followUps)]
   const room = useInView()
   const pendingPage = isPending && (
     <PendingPage slugs={about!} questions={questions} roomRef={room.ref} />
@@ -231,7 +232,6 @@ const ChatModal: React.FunctionComponent<Props> = ({
                           pages.has(message.id) && (
                             <PageMarker
                               slugs={pages.get(message.id)!}
-                              animate={!idsOnOpen.has(message.id)}
                               current={isCurrent(pages.get(message.id)!)}
                             />
                           )

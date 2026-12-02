@@ -90,7 +90,9 @@ const PillButton: React.FunctionComponent<{
         // words would otherwise outrun on a phone. A line's height held by
         // the minimum rather than the padding, so a second line adds less.
         'max-w-[min(400px,90vw)] min-h-11.5 bg-raised/70 backdrop-blur-xl border border-edge rounded-2xl px-4 py-2 text-sm font-medium text-tint cursor-pointer transition duration-200 text-center shadow-(--shadow-chip)',
-        text !== undefined && 'whitespace-pre-line wrap-break-word',
+        text !== undefined
+          ? 'whitespace-pre-line wrap-break-word'
+          : 'whitespace-nowrap',
         'hover:bg-raised/90 hover:text-tint hover:-translate-y-0.5 hover:shadow-(--shadow-chip-hover)',
         'active:translate-y-0',
         leaving ? 'pointer-events-none animate-pill-out' : 'animate-pill-in',

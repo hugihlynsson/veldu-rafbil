@@ -1,5 +1,12 @@
-import { measureLineStats, prepare } from '@chenglou/pretext'
+import type * as Pretext from '@chenglou/pretext'
 import { useLayoutEffect, useRef } from 'react'
+
+// Its line-breaking tables are tens of kilobytes, and the pills that use this
+// come with the chat bar every visitor loads, so they are fetched with the
+// first thing to fit, or ahead of it by whoever expects one
+let pretext: typeof Pretext | undefined
+export const loadShrinkwrap = () =>
+  import('@chenglou/pretext').then((module) => (pretext = module))
 
 // Holds a bubble of pre-line text to the narrowest width that wraps it into
 // no more lines than its max-width does, so the lines come out even rather
@@ -18,7 +25,7 @@ const useShrinkwrap = <T extends HTMLElement>(text: string | undefined) => {
     let observer: ResizeObserver | undefined
     let cancelled = false
 
-    const fit = () => {
+    const fit = ({ measureLineStats, prepare }: typeof Pretext) => {
       const style = getComputedStyle(element)
       const parentStyle = getComputedStyle(parent)
       const font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
@@ -73,12 +80,15 @@ const useShrinkwrap = <T extends HTMLElement>(text: string | undefined) => {
       observer.observe(parent)
     }
 
-    // Measured against the fallback face, every line would come out wrong
-    if (document.fonts.status === 'loaded') fit()
+    // Measured against the fallback face, every line would come out wrong.
+    // Once both are in, it fits before paint, so a bubble never shows unfit.
+    if (pretext && document.fonts.status === 'loaded') fit(pretext)
     else
-      void document.fonts.ready.then(() => {
-        if (!cancelled) fit()
-      })
+      void Promise.all([loadShrinkwrap(), document.fonts.ready]).then(
+        ([module]) => {
+          if (!cancelled) fit(module)
+        },
+      )
 
     return () => {
       cancelled = true

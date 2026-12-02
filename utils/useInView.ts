@@ -23,14 +23,22 @@ const useInView = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries.at(-1)
-        if (entry) {
-          setInView(entry.isIntersecting && entry.intersectionRatio >= 0.95)
-        }
+        if (!entry) return
+        // One taller than the view can never be 95% in it, so filling the
+        // view counts too
+        const fills =
+          entry.rootBounds !== null &&
+          entry.intersectionRect.height >= entry.rootBounds.height * 0.95
+        setInView(
+          entry.isIntersecting && (entry.intersectionRatio >= 0.95 || fills),
+        )
       },
       {
         root,
         rootMargin: `0px 0px -${covered}px 0px`,
-        threshold: [0, 0.95, 1],
+        // Fine-grained, so one too tall to reach 95% still reports as it
+        // comes to fill the view
+        threshold: Array.from({ length: 21 }, (_, step) => step / 20),
       },
     )
     observer.observe(element)

@@ -334,7 +334,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
                 ? questions.onPick(question)
                 : handleSuggestionClick(question),
             // Top last, once the input has widened under them
-            enterDelay: 0.45 - index * 0.1,
+            enterDelay: Math.max(0, 0.45 - index * 0.1),
           }))}
         />
       </div>

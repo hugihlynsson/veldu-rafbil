@@ -10,6 +10,7 @@ import { carSlug } from '@/modules/data/getCarId'
 import { CHAT_SUGGESTIONS } from '@/modules/chat/suggestions'
 import type { Filters } from '@/modules/list/filters'
 import useChunk from '@/utils/useChunk'
+import { loadShrinkwrap } from '@/utils/useShrinkwrap'
 import useComposer from '@/utils/useComposer'
 import useConversation from '@/utils/useConversation'
 import useKeyboardInset from '@/utils/useKeyboardInset'
@@ -91,6 +92,7 @@ export default function ChatContainer({
       {...composer.inputProps}
       onIntent={() => {
         chatModal.load()
+        void loadShrinkwrap()
         conversation.load()
         track({ name: 'chat_bar_focused' })
       }}
