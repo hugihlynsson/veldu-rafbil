@@ -30,14 +30,16 @@ const PageMarker: React.FunctionComponent<Props> = ({
   const { cars, slugs: resolvedSlugs } = resolveSlugs(slugs)
   if (cars.length === 0) return null
 
-  const label = (
-    <>
-      <span className="font-semibold">
-        {cars.length === 1 ? 'Bíll:' : 'Samanburður:'}
-      </span>{' '}
-      {cars.map((car) => carName(car, cars)).join(', ')}
-    </>
-  )
+  const names = cars.map((car) => carName(car, cars)).join(', ')
+  // A name alone reads as the car; a list of them needs saying what it is
+  const label =
+    cars.length === 1 ? (
+      names
+    ) : (
+      <>
+        <span className="font-semibold">Samanburður:</span> {names}
+      </>
+    )
   const text =
     'min-w-0 text-xs leading-snug font-medium text-stone text-balance text-center'
 

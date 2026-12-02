@@ -26,7 +26,8 @@ const CompareAnswerCars: React.FunctionComponent<Props> = ({
   cars,
   animate,
 }) => (
-  <div className={clsx('px-5 mb-4', animate && 'animate-follow-up-in')}>
+  // Drawn up to the cards it is about, its tap area kept
+  <div className={clsx('px-5 -mt-2 mb-4', animate && 'animate-follow-up-in')}>
     <Link
       href={comparisonPathOf(cars)}
       aria-label={`Bera saman ${listNames(cars.map((car) => carName(car, cars)))}`}
