@@ -81,7 +81,8 @@ const useShrinkwrap = <T extends HTMLElement>(text: string | undefined) => {
     }
 
     // Measured against the fallback face, every line would come out wrong.
-    // Once both are in, it fits before paint, so a bubble never shows unfit.
+    // Once both are in, it fits before paint; until then, as when the chat
+    // opens faster than the chunk arrives, it shows unfit for a moment.
     if (pretext && document.fonts.status === 'loaded') fit(pretext)
     else
       void Promise.all([loadShrinkwrap(), document.fonts.ready]).then(

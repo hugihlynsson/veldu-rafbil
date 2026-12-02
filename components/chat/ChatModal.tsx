@@ -322,8 +322,9 @@ const ChatModal: React.FunctionComponent<Props> = ({
           </section>
 
           {composer({
-            list: room.inView ? questions : [],
+            list: questions,
             onPick: session.send,
+            concealed: !room.inView,
           })}
         </>
       )}

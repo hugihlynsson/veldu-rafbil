@@ -112,6 +112,7 @@ export default function ChatContainer({
       }}
       onOpenChat={() => {
         chatModal.load()
+        loadShrinkwrap().catch(() => {})
         if (!wantsChatOpen) track({ name: 'chat_opened' })
         setWantsChatOpen(true)
         setHasMoved(true)

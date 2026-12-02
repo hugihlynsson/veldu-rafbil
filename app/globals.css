@@ -118,6 +118,8 @@
   /* The least the copy beside the latest update takes before the update
      wraps under it, in the copy's own em */
   --container-lead: 30em;
+  /* The chat bar, widened as it is typed in, and the most its questions take */
+  --container-bar: 400px;
 
   /* Radii, written at their round-corner size. A continuous corner of the
      same radius hugs the corner more tightly, so `--corner` grows them where

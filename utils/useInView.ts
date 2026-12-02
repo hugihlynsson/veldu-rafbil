@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const scrollerOf = (element: HTMLElement): HTMLElement | null => {
   for (let node = element.parentElement; node; node = node.parentElement) {
@@ -7,16 +7,23 @@ const scrollerOf = (element: HTMLElement): HTMLElement | null => {
   return null
 }
 
+// In view once no more than a fractional scroll's sliver is cut off, and out
+// again only once it is clearly gone, so a bounce at the end of a scroll does
+// not flick what it shows in and out
+const SHOW_WITHIN = 4
+const HIDE_PAST = 16
+
 /**
- * Whether an element is in view in the scroller it sits in, all but the
- * sliver a fractional scroll can leave off. The scroller's bottom padding is
- * left for what stands over its foot, like the chat's input, so what is under
- * that is not in view. Returns a ref callback for the element along with it.
+ * Whether an element is in view in the scroller it sits in. The scroller's
+ * bottom padding is left for what stands over its foot, like the chat's
+ * input, so what is under that is not in view. Returns a ref callback for the
+ * element along with it.
  */
 const useInView = () => {
+  const [element, setElement] = useState<HTMLElement | null>(null)
   const [inView, setInView] = useState(false)
 
-  const ref = (element: HTMLElement | null) => {
+  useEffect(() => {
     if (!element) return
     const root = scrollerOf(element)
     const covered = root ? parseFloat(getComputedStyle(root).paddingBottom) : 0
@@ -24,21 +31,28 @@ const useInView = () => {
       (entries) => {
         const entry = entries.at(-1)
         if (!entry) return
-        // One taller than the view can never be 95% in it, so filling the
-        // view counts too
+        const cut =
+          entry.boundingClientRect.height - entry.intersectionRect.height
+        // One taller than the view can never be wholly in it, so filling
+        // the view counts too
         const fills =
           entry.rootBounds !== null &&
           entry.intersectionRect.height >= entry.rootBounds.height * 0.95
-        setInView(
-          entry.isIntersecting && (entry.intersectionRatio >= 0.95 || fills),
+        setInView((was) =>
+          !entry.isIntersecting
+            ? false
+            : cut <= SHOW_WITHIN || fills
+              ? true
+              : cut > HIDE_PAST
+                ? false
+                : was,
         )
       },
       {
         root,
         rootMargin: `0px 0px -${covered}px 0px`,
-        // Fine-grained, so one too tall to reach 95% still reports as it
-        // comes to fill the view
-        threshold: Array.from({ length: 21 }, (_, step) => step / 20),
+        // Fine enough to hear of each pixel band above on any likely height
+        threshold: Array.from({ length: 51 }, (_, step) => step / 50),
       },
     )
     observer.observe(element)
@@ -46,9 +60,9 @@ const useInView = () => {
       observer.disconnect()
       setInView(false)
     }
-  }
+  }, [element])
 
-  return { ref, inView }
+  return { ref: setElement, inView }
 }
 
 export default useInView
