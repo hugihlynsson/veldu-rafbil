@@ -189,7 +189,7 @@ describe('the assistant system prompt', () => {
     expect(systemPrompt).toContain('sæktu tengil hvers bíls')
   })
 
-  // Asked for a group, it wrote out every car in it; the list does that better
+  // A group is offered as the list, never written out in full
   it('asks for a group of cars as a list marker, named in brief', () => {
     expect(systemPrompt).toContain(listSection)
     expect(systemPrompt).toContain('Teldu aldrei upp alla bílana í hópnum')

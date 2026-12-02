@@ -27,6 +27,7 @@ const useInView = () => {
     if (!element) return
     const root = scrollerOf(element)
     const covered = root ? parseFloat(getComputedStyle(root).paddingBottom) : 0
+    let first = true
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries.at(-1)
@@ -38,6 +39,9 @@ const useInView = () => {
         const fills =
           entry.rootBounds !== null &&
           entry.intersectionRect.height >= entry.rootBounds.height * 0.95
+        // The first reading has nothing to hold to, so it splits the band
+        const held = first ? cut <= HIDE_PAST : undefined
+        first = false
         setInView((was) =>
           !entry.isIntersecting
             ? false
@@ -45,14 +49,15 @@ const useInView = () => {
               ? true
               : cut > HIDE_PAST
                 ? false
-                : was,
+                : (held ?? was),
         )
       },
       {
         root,
         rootMargin: `0px 0px -${covered}px 0px`,
-        // Fine enough to hear of each pixel band above on any likely height
-        threshold: Array.from({ length: 51 }, (_, step) => step / 50),
+        // Every half percent, so the cut is heard within SHOW_WITHIN up to
+        // 800px tall, past which a room fills any view it is in
+        threshold: Array.from({ length: 201 }, (_, step) => step / 200),
       },
     )
     observer.observe(element)

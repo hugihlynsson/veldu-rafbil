@@ -1,4 +1,4 @@
-import cars from '@/modules/data/cars'
+import cars, { type Car } from '@/modules/data/cars'
 import carFilter from '@/modules/list/carFilter'
 import {
   filterUrlKeys,
@@ -55,13 +55,23 @@ export interface AnswerList {
 
 /**
  * The list an answer offers to open, read again on arrival as the stored
- * metadata comes back from the browser. Nothing when it holds no more cars
- * than the answer's own cards, which it would only repeat.
+ * metadata comes back from the browser. Nothing when every car it holds is
+ * among the answer's own cards, which it would only repeat: the cards are the
+ * model's pick, and need not be the list's cars at all.
  */
 export const getAnswerList = (message: ChatMessage): AnswerList | undefined => {
   const list = message.role === 'assistant' ? message.metadata?.list : undefined
   const filters = list ? readStoredList(list) : undefined
   if (!filters) return undefined
-  const count = cars.filter(carFilter(filters)).length
-  return count > getAnswerCars(message).length ? { filters, count } : undefined
+  const listed = cars.filter(carFilter(filters))
+  const shown = new Set(getAnswerCars(message).map(({ id }) => id))
+  return listed.some(({ id }) => !shown.has(id))
+    ? { filters, count: listed.length }
+    : undefined
 }
+
+/** Whether the list holds every one of these cars, as by the filters alone */
+export const listHolds = (
+  list: AnswerList,
+  someCars: ReadonlyArray<Car>,
+): boolean => someCars.every(carFilter(list.filters))

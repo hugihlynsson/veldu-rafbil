@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { getAnswerList, readListMarker, readStoredList } from './answerList'
+import {
+  getAnswerList,
+  listHolds,
+  readListMarker,
+  readStoredList,
+} from './answerList'
 import type { ChatMessage } from './message'
 import cars from '@/modules/data/cars'
 import carFilter from '@/modules/list/carFilter'
@@ -97,6 +102,30 @@ describe('getAnswerList', () => {
         ),
       ),
     ).toBeDefined()
+  })
+
+  // The cards are the model's pick, and a list no larger can still be
+  // cars it never named
+  it('offers a list of other cars than the answer shows, however few', () => {
+    const makes = Map.groupBy(cars, (car) => car.make)
+    const [make, ofMake] = [...makes].find(([, list]) => list.length <= 3)!
+    const others = cars.filter((car) => car.make !== make).slice(0, 3)
+    expect(
+      getAnswerList(
+        answer(
+          `merki=${make}`,
+          others.map((car) => car.id),
+        ),
+      )?.count,
+    ).toBe(ofMake.length)
+  })
+
+  it('tells whether the list holds cars, by its filters', () => {
+    const list = getAnswerList(answer('saeti=7'))!
+    const sevenSeaters = cars.filter(carFilter({ seats: 7 }))
+    const fiveSeater = cars.find((car) => !carFilter({ seats: 7 })(car))!
+    expect(listHolds(list, sevenSeaters.slice(0, 3))).toBe(true)
+    expect(listHolds(list, [sevenSeaters[0]!, fiveSeater])).toBe(false)
   })
 
   it('offers nothing for a list with no car in it', () => {

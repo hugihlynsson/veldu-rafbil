@@ -15,7 +15,7 @@ import {
 } from '@/modules/chat/message'
 import { isAwaitingText, unansweredReason } from '@/modules/chat/progress'
 import { getAnswerCars, getAnswerComparison } from '@/modules/chat/cars'
-import { getAnswerList } from '@/modules/chat/answerList'
+import { getAnswerList, listHolds } from '@/modules/chat/answerList'
 import type { Filters } from '@/modules/list/filters'
 import { getRandomSuggestions } from '@/modules/chat/suggestions'
 import Modal, { panelMotion } from '@/components/Modal'
@@ -142,10 +142,14 @@ const ChatModal: React.FunctionComponent<Props> = ({
   const answerComparison =
     about && sameCarSet(answerCars.map(carSlug), about) ? [] : answerCars
   // Not held back elsewhere, as the comparison is: a filter reads the same
-  // on any page. One link under an answer, and the list holds the cars the
-  // comparison would.
+  // on any page
   const answerList =
     lastMessage && listFrom ? getAnswerList(lastMessage) : undefined
+  // One link under an answer, where the list holds the cars the comparison
+  // would; both, where the model picked cars outside it
+  const offersComparison =
+    answerComparison.length > 0 &&
+    !(answerList && listHolds(answerList, answerComparison))
   const [pageStarters] = useState(() =>
     about ? getRandomSuggestions(starters, 3) : [],
   )
@@ -290,14 +294,12 @@ const ChatModal: React.FunctionComponent<Props> = ({
                             }}
                           />
                         )}
-                        {status !== 'streaming' &&
-                          !answerList &&
-                          answerComparison.length > 0 && (
-                            <CompareAnswerCars
-                              cars={answerComparison}
-                              animate={animateExtras}
-                            />
-                          )}
+                        {status !== 'streaming' && offersComparison && (
+                          <CompareAnswerCars
+                            cars={answerComparison}
+                            animate={animateExtras}
+                          />
+                        )}
                         {pendingPage ||
                           (questions.length > 0 && (
                             <QuestionsRoom

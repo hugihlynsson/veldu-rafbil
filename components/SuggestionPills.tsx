@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useLayoutEffect, useState } from 'react'
 import clsx from 'clsx'
 
 import { arrive, depart, type Presence } from '@/modules/presence'
@@ -91,6 +91,12 @@ const PillButton: React.FunctionComponent<{
   // One that arrives concealed has nothing on screen to play an exit from
   const [hasShown, setHasShown] = useState(!concealed)
   if (!concealed && !hasShown) setHasShown(true)
+  // Nor does one that goes while concealed: an exit would flash it back up,
+  // or, faded out already, never end to let it go. Before paint, so neither
+  // shows.
+  useLayoutEffect(() => {
+    if (leaving && concealed) onLeft()
+  }, [leaving, concealed, onLeft])
 
   return (
     <button
