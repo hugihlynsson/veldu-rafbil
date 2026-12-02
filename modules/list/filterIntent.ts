@@ -714,3 +714,23 @@ export const readsAsQuestion = (text: string): boolean => {
     .find((word) => word !== '')
   return first !== undefined && questionOpeners.has(first)
 }
+
+// Folded. The words that point at a car already in view, "er hann með
+// dráttarkrók" or "hvað kostar þessi", rather than ask for cars
+const pointingWords = new Set(
+  `hann hans honum hun hana henni hennar thessi thennan thessum thessa thessari
+  thessarar thetta thessu billinn bilinn bilnum bilsins`
+    .trim()
+    .split(/\s+/),
+)
+
+/**
+ * Whether the text, typed with one car in view, is about that car rather than
+ * a wish for the list. Asked of a car, "er hann með meira en 500 km drægni"
+ * reads as a range to filter on, and the pills it brought would answer a
+ * question no one asked.
+ */
+export const pointsAtCarInView = (text: string): boolean =>
+  foldText(text)
+    .split(/[^\p{L}]+/u)
+    .some((word) => pointingWords.has(word))

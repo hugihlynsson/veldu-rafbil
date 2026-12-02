@@ -134,13 +134,17 @@ sets is what it has to stop, which is what its hourly budget is for.
 - **Keep anything per-request out of the chat's system prompt.** It inlines the
   whole car list, and the provider's prompt caching only hits on an identical
   prefix.
-- **A model never writes a filter value.** The parser reads what a request
-  states outright, for free; a model only picks from options written in the
-  code or from the numbers the request gives. Options about where cars stand,
-  like "cheap", are cut from the car data so they move with it; ones about
-  something else, like a caravan's weight, are fixed. A suggestion is tapped,
-  or sent from the bar's button once that shows how many cars it leaves, never
-  applied for you, since a wrong filter quietly empties the list.
+- **The pills' model never writes a filter value.** The parser reads what a
+  request states outright, for free; the model behind the pills only picks
+  from options written in the code or from the numbers the request gives.
+  Options about where cars stand, like "cheap", are cut from the car data so
+  they move with it; ones about something else, like a caravan's weight, are
+  fixed. The advisor is the exception: it has every car and the page it was
+  asked on in front of it, so it may write a filter itself, like "cheaper than
+  this one". Whoever wrote it, a filter goes back through its own parser
+  before it is shown, and is tapped, or sent from the bar's button once that
+  shows how many cars it leaves, never applied for you, since a wrong filter
+  quietly empties the list.
 - **Ask before you spend money on a model, unless it is Jev.** An eval, a
   review run or a one-off call to Gemini, Claude or any other provider is a
   real bill, and even a dollar is a lot for something run once — ask first and

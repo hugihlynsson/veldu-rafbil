@@ -61,10 +61,13 @@ interface Props {
   placeTaken?: boolean
   /** The questions offered to start on; the general ones when left out */
   starters?: ReadonlyArray<string>
-  /** Left out where the list is not what is in view, as inside the chat */
+  /** Left out where the list is not what the bar can answer with, as
+   * inside the chat */
   filterSuggestions?: {
     filters: Filters
     onApply: (filters: Filters) => void
+    /** Typed with one car in view, on its page or in a sheet */
+    aboutCar: boolean
   }
 }
 
@@ -294,6 +297,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
                 (isFocused || sendWhenRead !== null) && value.trim() !== ''
               }
               text={value}
+              aboutCar={filterSuggestions.aboutCar}
               filters={filterSuggestions.filters}
               onApply={filterSuggestions.onApply}
               onShownChange={(shown) => {

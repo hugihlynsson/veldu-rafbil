@@ -6,6 +6,7 @@ import {
   MAX_INTENT_LENGTH,
   needsModel,
   parseFilterIntent,
+  pointsAtCarInView,
   readsAsQuestion,
 } from '@/modules/list/filterIntent'
 import {
@@ -72,6 +73,8 @@ interface Props {
   /** Mounted on while hidden, so the pills it showed can play their exit */
   active: boolean
   text: string
+  /** Typed with one car in view, whose questions about it are no filter */
+  aboutCar?: boolean
   filters: Filters
   onApply: (filters: Filters) => void
   /** The pills on screen, or null, for the input to report a send past them */
@@ -98,6 +101,7 @@ const unread = { text: '', suggestions: [], asksAdvisor: false, at: 0 }
 export default function FilterSuggestions({
   active,
   text,
+  aboutCar = false,
   filters,
   onApply,
   onShownChange,
@@ -110,8 +114,11 @@ export default function FilterSuggestions({
   // A request typed past before it was answered, for the next one to name
   const unanswered = useRef<string | undefined>(undefined)
 
+  // Read, and settled as the advisor's, without asking the route
+  const askedOfCar = aboutCar && pointsAtCarInView(text)
   // The route refuses a longer one, and the parser reads no further
-  const request = active ? text.trim().slice(0, MAX_INTENT_LENGTH) : ''
+  const request =
+    active && !askedOfCar ? text.trim().slice(0, MAX_INTENT_LENGTH) : ''
 
   // Cleared or left, the pills go at once rather than after the pause
   if (request === '' && shown.text !== '') {
@@ -197,7 +204,8 @@ export default function FilterSuggestions({
   // Text in a bar that is not reading it has not been read, rather than read
   // as asking for nothing
   const readText =
-    shown.text === request && (request !== '' || text.trim() === '')
+    shown.text === request &&
+    (request !== '' || text.trim() === '' || askedOfCar)
       ? text.trim()
       : null
   const report = useEffectEvent(() => onAction({ text: readText, filter }))

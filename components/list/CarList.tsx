@@ -5,6 +5,7 @@ import {
   type SyntheticEvent,
   useDeferredValue,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
 } from 'react'
@@ -49,6 +50,7 @@ import prefersReducedMotion from '@/utils/prefersReducedMotion'
 import { useFilters, useSorting, useView } from '@/utils/useListState'
 import { rememberListSearch } from '@/utils/listReturn'
 import {
+  closeCarSheet,
   opensInSheet,
   scrollSheetToTop,
   showCarSheet,
@@ -192,6 +194,17 @@ export default function CarList({ latest }: Props) {
   // popstate is done, which Next renders in, and would cut a scroll short.
   const openedSheetCar = useRef(sheetCar)
   const lastSheetCar = useRef(sheetCar)
+  // Filters asked for in a sheet wait for it to close, as set while it is
+  // open they would go into the car's address and leave with it. The list
+  // they narrow takes the scroll then, rather than the car last shown.
+  const filtersFromSheet = useRef<Filters | null>(null)
+  // Once: a second back before the first has landed would leave the list too
+  const applyFiltersFromSheet = (next: Filters) => {
+    const closing = filtersFromSheet.current !== null
+    filtersFromSheet.current = next
+    if (!closing) closeCarSheet()
+  }
+  const applyAskedFilters = useEffectEvent(applySuggestedFilters)
   useEffect(() => {
     const opened = openedSheetCar.current
     const last = lastSheetCar.current
@@ -199,6 +212,14 @@ export default function CarList({ latest }: Props) {
     if (sheetCar) {
       if (!last) openedSheetCar.current = sheetCar
       return
+    }
+    const asked = filtersFromSheet.current
+    if (last && asked) {
+      const timer = setTimeout(() => {
+        filtersFromSheet.current = null
+        applyAskedFilters(asked)
+      })
+      return () => clearTimeout(timer)
     }
     if (!last || last.id === opened?.id) return
     const card = document.getElementById(last.id)
@@ -302,7 +323,7 @@ export default function CarList({ latest }: Props) {
     starters: sheetChat?.starters,
     onShowCar: showCar,
     filters,
-    onApplyFilters: applySuggestedFilters,
+    onApplyFilters: sheetChat ? applyFiltersFromSheet : applySuggestedFilters,
   })
   return (
     <div className="max-w-page mx-auto">

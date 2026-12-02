@@ -11,6 +11,7 @@ import {
   MIN_TOWING,
   needsModel,
   parseFilterIntent,
+  pointsAtCarInView,
   readGroundClearance,
   readsAsQuestion,
   readTowing,
@@ -446,5 +447,27 @@ describe('readGroundClearance', () => {
     expect(readGroundClearance('18', 'cm')).toBe(180)
     expect(readGroundClearance('18', 'mm')).toBeUndefined()
     expect(readGroundClearance('18,5', 'sentimetrar')).toBe(185)
+  })
+})
+
+describe('pointsAtCarInView', () => {
+  it('reads a question about the car in view', () => {
+    expect(pointsAtCarInView('Er hann með meira en 500 km drægni?')).toBe(true)
+    expect(pointsAtCarInView('Hvað kostar þessi?')).toBe(true)
+    expect(pointsAtCarInView('Getur bíllinn dregið 1500 kg')).toBe(true)
+    expect(pointsAtCarInView('Hvaða bílar draga meira en hún')).toBe(true)
+    expect(pointsAtCarInView('Kemst kerra aftan í þetta?')).toBe(true)
+  })
+
+  it('leaves a wish for cars to the list', () => {
+    expect(
+      pointsAtCarInView('Hvaða bílar eru með meira en 600 km drægni?'),
+    ).toBe(false)
+    expect(pointsAtCarInView('7 sæta undir 9 milljónum')).toBe(false)
+    expect(pointsAtCarInView('Er til fjórhjóladrifinn bíll undir 6 mill')).toBe(
+      false,
+    )
+    // Handa holds hana, and is no pointer
+    expect(pointsAtCarInView('Bíll handa fimm manna fjölskyldu')).toBe(false)
   })
 })
