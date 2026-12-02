@@ -1,13 +1,15 @@
 import type { TextStreamPart, ToolSet } from 'ai'
 
 // The model is asked to end each answer with a [car:<ref>] marker for each car
-// it recommends and a [q:<question>] marker for each follow-up. A question is
-// 8-12 words and a ref under 60 characters: an opening with no `]` further
-// than this after it is the model writing one in prose, and swallowing it
-// would eat the answer.
+// it recommends, a [q:<question>] marker for each follow-up and, for a group
+// of cars a filter describes, a [listi:<query>] marker. A question is 8-12
+// words, a ref under 60 characters and a query a few keys: an opening with no
+// `]` further than this after it is the model writing one in prose, and
+// swallowing it would eat the answer.
 const kinds = {
   followUps: { open: '[q:', longest: 300 },
   cars: { open: '[car:', longest: 100 },
+  lists: { open: '[listi:', longest: 400 },
 }
 const close = ']'
 
@@ -17,7 +19,10 @@ const longestOpen = Math.max(
   ...kindNames.map((kind) => kinds[kind].open.length),
 )
 
-/** What the markers held, in the order written. Car refs are not checked. */
+/**
+ * What the markers held, in the order written. Car refs and list queries are
+ * not checked.
+ */
 export type AnswerMarkers = Record<Kind, string[]>
 
 const nextOpening = (text: string, from: number) => {
@@ -52,7 +57,7 @@ const heldOpening = (text: string): number => {
  * and would otherwise leave blank lines at the bottom of every answer.
  */
 export const createMarkerSplitter = () => {
-  const found: AnswerMarkers = { followUps: [], cars: [] }
+  const found: AnswerMarkers = { followUps: [], cars: [], lists: [] }
   let pending = ''
 
   // Only completed markers are cut here. What is held back — an unfinished
@@ -108,6 +113,7 @@ export const createMarkerSplitter = () => {
     found: (): AnswerMarkers => ({
       followUps: [...found.followUps],
       cars: [...found.cars],
+      lists: [...found.lists],
     }),
   }
 }
@@ -155,6 +161,7 @@ export const markerTransform =
         const markers = splitter.found()
         found.followUps.push(...markers.followUps)
         found.cars.push(...markers.cars)
+        found.lists.push(...markers.lists)
         splitters.delete(part.id)
         controller.enqueue(part)
       },

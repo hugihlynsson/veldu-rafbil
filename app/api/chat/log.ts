@@ -120,6 +120,8 @@ export const chatLogEvent = (
     // By slug, as the pages' own events name a car, so an answer can be
     // followed to the cars opened from it
     cars: finish.cars.map((id) => carSlug({ id })),
+    // The list's query, so an offer can be followed to the list_opened tap
+    list: finish.list,
     tokenUsage: finish.usage,
     toolCalls: finish.toolCalls,
   }

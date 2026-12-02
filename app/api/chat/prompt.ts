@@ -16,6 +16,7 @@ import { carPath } from '@/modules/detail/paths'
 import { groundClearanceCell } from '@/modules/copy/groundClearanceCopy'
 import { towingCell } from '@/modules/copy/towingCopy'
 import { recentChangesSection } from './recentChanges'
+import { listSection } from './listSection'
 
 // The updates page goes back as far as the log does
 const firstNewsYear = allNews[0]?.date.slice(0, 4)
@@ -127,6 +128,8 @@ Bílarnir í svarinu:
 - Raðaðu þeim eftir því hve mikið þú mælir með þeim, þeim sem þú mælir mest með fyrst
 - Ef svarið fjallar ekki um ákveðna bíla af listanum, slepptu merkjunum
 - Nefndu bílana alltaf með nafni í svarinu sjálfu, aldrei með auðkenninu
+
+${listSection}
 
 Framhaldsspurningar:
 - Í lok svars, skrifaðu út þrjár framhaldsspurningar fyrir notandann.

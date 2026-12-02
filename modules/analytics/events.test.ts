@@ -92,6 +92,13 @@ const tracked = {
   chat_opened: { name: 'chat_opened' },
   chat_question_sent: { name: 'chat_question_sent', conversationId },
   chat_car_picked: { name: 'chat_car_picked', car: 'kia-ev3' },
+  list_opened: {
+    name: 'list_opened',
+    filters: [{ key: 'range', value: '600' }],
+    count: 14,
+    from: 'page',
+    conversationId,
+  },
   suggestions_shown: {
     name: 'suggestions_shown',
     requestId: conversationId,

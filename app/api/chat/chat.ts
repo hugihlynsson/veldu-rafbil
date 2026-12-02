@@ -19,6 +19,7 @@ import {
   type AnswerMarkers,
 } from '@/modules/chat/answerMarkers'
 import { resolveCarRefs } from '@/modules/chat/cars'
+import { readListMarker } from '@/modules/chat/answerList'
 import {
   createFetchCarDetailsTool,
   upgradeCarDetailsCalls,
@@ -80,6 +81,8 @@ export interface ChatFinish {
   text: string
   followUps: string[]
   cars: string[]
+  /** The list's query the answer offered, as the button opens it */
+  list: string | undefined
   usage: LanguageModelUsage
   toolCalls: Array<{ toolName: string; input: unknown }>
 }
@@ -94,22 +97,31 @@ interface StreamChatOptions {
   onFirstText?: () => void
 }
 
+// The first that reads, as the prompt asks for one. Through the list's own
+// parsers here, so a filter the model was talked into never reaches the
+// browser unread.
+const listOf = (lists: string[]): string | undefined =>
+  lists.map(readListMarker).find((list) => list !== undefined)
+
 const metadataOf = ({
   followUps,
   cars,
+  lists,
 }: AnswerMarkers): ChatMessage['metadata'] => {
   const ids = resolveCarRefs(cars)
-  if (followUps.length === 0 && ids.length === 0) return undefined
+  const list = listOf(lists)
+  if (followUps.length === 0 && ids.length === 0 && !list) return undefined
   return {
     ...(followUps.length > 0 && { followUps }),
     ...(ids.length > 0 && { cars: ids }),
+    ...(list && { list }),
   }
 }
 
 /**
- * The answer as a UI message stream. The follow-up and car markers the prompt
- * asks for are taken out of the text on the way and sent as the message's
- * metadata when it finishes, so the client never has to parse them.
+ * The answer as a UI message stream. The follow-up, car and list markers the
+ * prompt asks for are taken out of the text on the way and sent as the
+ * message's metadata when it finishes, so the client never has to parse them.
  */
 export const streamChat = async ({
   model,
@@ -119,7 +131,7 @@ export const streamChat = async ({
   onError,
   onFirstText,
 }: StreamChatOptions): Promise<Response> => {
-  const markers: AnswerMarkers = { followUps: [], cars: [] }
+  const markers: AnswerMarkers = { followUps: [], cars: [], lists: [] }
   const answerTools = createTools()
   let hasText = false
 
@@ -149,6 +161,7 @@ export const streamChat = async ({
         text,
         followUps: markers.followUps,
         cars: resolveCarRefs(markers.cars),
+        list: listOf(markers.lists),
         usage: totalUsage,
         toolCalls: steps.flatMap((step) =>
           step.toolCalls.map(({ toolName, input }) => ({ toolName, input })),

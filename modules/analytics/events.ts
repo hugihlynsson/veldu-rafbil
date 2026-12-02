@@ -37,6 +37,15 @@ const event = <Name extends string, Shape extends Record<string, z.ZodType>>(
 
 const filterKey = z.enum(filterKeys as [FilterKey, ...FilterKey[]])
 
+// The filters as the list applies them, each as its field would read. A list
+// rather than an object, as Axiom makes a column of every key, and a query
+// naming a filter not yet used fails. Room for every make chosen in the
+// sheet, which joined runs past 200.
+const filterList = z
+  .array(z.strictObject({ key: filterKey, value: z.string().max(600) }))
+  .max(filterKeys.length)
+const carCount = z.int().min(0).max(10_000)
+
 /**
  * Every event a page sends. A field added to one is added here first, and the
  * compile asks every call site for it; one this does not know is dropped by
@@ -68,9 +77,8 @@ export const productEventSchema = z.discriminatedUnion('name', [
     direction: z.enum(['asc', 'desc']),
   }),
   event('view_changed', { view: z.enum(['list', 'grid']) }),
-  // The filters as the list applies them, each as its field would read, and
-  // the cars they leave. A list rather than an object, as Axiom makes a
-  // column of every key, and a query naming a filter not yet used fails.
+  // The filters and the cars they leave. `chat` is an answer's button to the
+  // list, which list_opened tells more of.
   event('filters_changed', {
     source: z.enum([
       'modal',
@@ -79,12 +87,10 @@ export const productEventSchema = z.discriminatedUnion('name', [
       'suggestion',
       'make-row',
       'make-sheet',
+      'chat',
     ]),
-    // Room for every make chosen in the sheet, which joined runs past 200
-    filters: z
-      .array(z.strictObject({ key: filterKey, value: z.string().max(600) }))
-      .max(filterKeys.length),
-    count: z.int().min(0).max(10_000),
+    filters: filterList,
+    count: carCount,
   }),
   // Its place in the list as it was sorted and filtered, from 0
   event('car_opened', { car: slug, position: z.int().min(0).max(10_000) }),
@@ -151,6 +157,15 @@ export const productEventSchema = z.discriminatedUnion('name', [
   // The route logs the question itself, under the same conversation
   event('chat_question_sent', { conversationId }),
   event('chat_car_picked', { car: slug, conversationId }),
+  // An answer's button to the list, with the filters it opens and the cars
+  // they leave. `from` is where the chat was: over the list, over a car in
+  // the sheet, or on any other page, which the envelope names.
+  event('list_opened', {
+    filters: filterList,
+    count: carCount,
+    from: z.enum(['list', 'sheet', 'page']),
+    conversationId,
+  }),
   // Joined by requestId to the route's filter_suggestions event, and to the
   // filter_suggestion_outcome that follows a tap
   event('suggestions_shown', {

@@ -8,6 +8,10 @@ import { MAX_COMPARED } from '@/modules/detail/comparison'
 // stored answer over any bound here would have the next request refused.
 export const MAX_TAGGED_CARS = 10
 
+// The longest list query an answer offers, which the route holds to for the
+// same reason. Room for every make at once.
+export const MAX_LIST_QUERY = 600
+
 // Bounded because it comes back from the browser with every request. Optional
 // as a whole, as most messages carry none: a question, or an answer with no
 // follow-ups and no cars.
@@ -24,6 +28,9 @@ const chatMetadataSchema = z
       .min(1)
       .max(MAX_TAGGED_CARS)
       .optional(),
+    // The list's query for the group of cars an answer describes, read again
+    // by chat/answerList as it is used
+    list: z.string().min(1).max(MAX_LIST_QUERY).optional(),
     // On a question asked on a car's page or a comparison: the slugs of the
     // cars it is about, which the route looks up rather than trusts
     about: z
