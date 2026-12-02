@@ -80,7 +80,8 @@ export const listSection = `Listinn:
 - Sían er skrifuð eins og í vefslóð listans: lykill=gildi, og & á milli lykla, til dæmis [list:draegni=600&drif=AWD]. Lyklarnir eru:
 ${filterLines}
 - Skrifaðu tölur án punkta og bila, og tugabrot með punkti
+- Síurnar taka mörkin með: draegni=600 er 600 km eða meira og verd=8000000 er 8 milljónir eða minna. Skrifaðu því töluna sem spurt er um eins og hún er, líka þegar spurt er um „meira en“, „yfir“ eða „undir“
 - Notaðu aðeins lyklana sem spurningin kallar á, og merktu aðeins einn lista í hverju svari
-- Þegar þú merkir lista, nefndu þrjá eða svo bíla úr hópnum sem skara fram úr og merktu þá eins og aðra bíla í svarinu, og segðu að hina megi sjá í listanum. Teldu aldrei upp alla bílana í hópnum og segðu ekki hve margir þeir eru, hnappurinn segir það
+- Þegar þú merkir lista, nefndu þrjá eða svo bíla úr hópnum sem skara fram úr, aldrei fleiri en fjóra, líka þegar spurt er um fleiri en eitt merki, og merktu þá eins og aðra bíla í svarinu. Segðu að hina megi sjá í listanum. Teldu aldrei upp alla bílana í hópnum og segðu ekki hve margir þeir eru, ekki einu sinni gróflega, hnappurinn segir það
 - Spurning sem miðar við bílinn á síðunni, til dæmis „ódýrari en þessi“ eða „dregur meira en hann“, notar tölur hans úr töflunni hér að ofan
 - Ef aðeins fáeinir bílar eru í hópnum, nefndu þá alla og slepptu listanum. Slepptu honum líka þegar spurt er um einn bíl eða þegar engin sía lýsir því sem spurt er um`
