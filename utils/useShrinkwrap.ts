@@ -40,9 +40,12 @@ const useShrinkwrap = <T extends HTMLElement>(text: string | undefined) => {
           parseFloat(parentStyle.paddingRight)
         // Nothing to fit to until the dialog it sits in is shown
         if (parentWidth <= 0) return
+        // A max-width in pixels stands on its own: the parent can be sized to
+        // the element, as a centred stack is to its widest pill, and would
+        // hold it to the width it has, give or take a rounded pixel
         const maxWidth = style.maxWidth.endsWith('%')
           ? (parentWidth * parseFloat(style.maxWidth)) / 100
-          : Math.min(parentWidth, parseFloat(style.maxWidth) || Infinity)
+          : parseFloat(style.maxWidth) || parentWidth
         const stats = (width: number) =>
           paragraphs.map((paragraph) => measureLineStats(paragraph, width))
         const lineCount = (width: number) =>

@@ -4,8 +4,7 @@ import { Suspense, useState } from 'react'
 import { createPortal } from 'react-dom'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
-import ChatInput from './ChatInput'
-import type { Pill } from '@/components/SuggestionPills'
+import ChatInput, { type ChatInputQuestions } from './ChatInput'
 import type { Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
 import { CHAT_SUGGESTIONS } from '@/modules/chat/suggestions'
@@ -87,7 +86,7 @@ export default function ChatContainer({
   useKeyboardInset()
 
   // One input in two places: showModal() makes everything outside it inert
-  const chatInput = (questions?: Pill[]) => (
+  const chatInput = (questions?: ChatInputQuestions) => (
     <ChatInput
       {...composer.inputProps}
       onIntent={() => {

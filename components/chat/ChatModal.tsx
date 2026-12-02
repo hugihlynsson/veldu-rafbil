@@ -27,7 +27,8 @@ import TypingIndicator from './TypingIndicator'
 import { getConversationId } from '@/utils/chatStorage'
 import { track } from '@/utils/track'
 import useScrollEdges from '@/utils/useScrollEdges'
-import SuggestionPills, { type Pill } from '@/components/SuggestionPills'
+import SuggestionPills from '@/components/SuggestionPills'
+import type { ChatInputQuestions } from './ChatInput'
 import useInView from '@/utils/useInView'
 
 /**
@@ -40,14 +41,7 @@ const QuestionsRoom: React.FunctionComponent<{
   questions: ReadonlyArray<string>
   roomRef: (element: HTMLElement | null) => void
 }> = ({ questions, roomRef }) => (
-  // As wide as the input at rest, so the copy wraps as the questions do: a
-  // focused input is wider, and wraps them to no more lines
-  <div
-    ref={roomRef}
-    aria-hidden
-    inert
-    className="invisible mt-auto pt-4 mx-auto w-80 max-w-[90vw]"
-  >
+  <div ref={roomRef} aria-hidden inert className="invisible mt-auto pt-4">
     <SuggestionPills
       label=""
       pills={questions.map((question) => ({
@@ -90,7 +84,7 @@ interface Props {
   session: ChatSession
   /** Inside the dialog, since showModal() makes the page outside it inert,
    * with the questions to go on with standing on it */
-  composer: (questions: Pill[]) => React.ReactNode
+  composer: (questions: ChatInputQuestions) => React.ReactNode
   /** Focused after open: showModal() would land on the close button */
   composerRef: React.RefObject<HTMLInputElement | null>
   /** The slugs of the cars the page is about, on a car's page or a comparison */
@@ -294,17 +288,10 @@ const ChatModal: React.FunctionComponent<Props> = ({
             </div>
           </section>
 
-          {composer(
-            room.inView
-              ? questions.map((question, index) => ({
-                  key: question,
-                  content: question,
-                  onClick: () => session.send(question),
-                  // Bottom first, rising from the input
-                  enterDelay: (questions.length - 1 - index) * 0.06,
-                }))
-              : [],
-          )}
+          {composer({
+            list: room.inView ? questions : [],
+            onPick: session.send,
+          })}
         </>
       )}
     </Modal>

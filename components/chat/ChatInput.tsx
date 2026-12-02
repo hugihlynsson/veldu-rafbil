@@ -18,7 +18,7 @@ import clsx from 'clsx'
 import dynamic from 'next/dynamic'
 import type { Filters } from '@/modules/list/filters'
 import { agree } from '@/modules/copy/plural'
-import SuggestionPills, { type Pill } from '@/components/SuggestionPills'
+import SuggestionPills from '@/components/SuggestionPills'
 import SearchIcon from '@/components/SearchIcon'
 import SendIcon from '@/components/SendIcon'
 import type { BarAction } from '@/components/filters/FilterSuggestions'
@@ -36,6 +36,11 @@ const noAction: BarAction = { text: '', filter: null }
 // The longest a send waits on the suggestions before it goes to the chat:
 // past the route's own timeout, for a chunk that never arrives
 const READ_WAIT = 2_000
+
+export interface ChatInputQuestions {
+  list: ReadonlyArray<string>
+  onPick: (question: string) => void
+}
 
 interface Props {
   onOpenChat: () => void
@@ -62,7 +67,7 @@ interface Props {
   /** The questions offered to start on; the general ones when left out */
   starters?: ReadonlyArray<string>
   /** The questions to go on with, which an open chat offers in their place */
-  questions?: Pill[]
+  questions?: ChatInputQuestions
   /** Left out where the list is not what the bar can answer with, as
    * inside the chat */
   filterSuggestions?: {
@@ -314,21 +319,23 @@ const ChatInput: React.FunctionComponent<Props> = ({
 
         <SuggestionPills
           label="Tillögur að spurningum"
-          pills={
-            questions
-              ? value
-                ? []
-                : questions
-              : isFocused && !hasMessages && !value
-                ? selectedSuggestions.map((suggestion, index) => ({
-                    key: suggestion,
-                    content: suggestion,
-                    onClick: () => handleSuggestionClick(suggestion),
-                    // Top last, once the input has widened under them
-                    enterDelay: 0.45 - index * 0.1,
-                  }))
-                : []
-          }
+          pills={(questions
+            ? value
+              ? []
+              : questions.list
+            : isFocused && !hasMessages && !value
+              ? selectedSuggestions
+              : []
+          ).map((question, index) => ({
+            key: question,
+            content: question,
+            onClick: () =>
+              questions
+                ? questions.onPick(question)
+                : handleSuggestionClick(question),
+            // Top last, once the input has widened under them
+            enterDelay: 0.45 - index * 0.1,
+          }))}
         />
       </div>
     </aside>
