@@ -996,7 +996,7 @@ const newCars: Array<NewCar> = [
     model: 'EV2',
     subModel: 'Long Range',
     heroImageName: 'kia-ev2-alt',
-    price: 5_690_777,
+    price: 5_390_777,
     sellerUrl: 'https://www.kia.com/is/nyir-bilar/ev2/discover/',
     acceleration: 9.5,
     capacity: 61,

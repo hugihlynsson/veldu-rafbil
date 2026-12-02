@@ -25,25 +25,25 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Audi          | 2026-11-26 | 2026-11-19 | Q4; Q6 11-04; A6 03-18                         |
 | BMW           | 2026-11-23 | 2026-11-23 |                                                |
 | BYD           | 2026-11-03 | 2026-10-30 |                                                |
-| Citroën       | 2026-12-01 | —          | ë-C5 Aircross page, no price; estimated        |
+| Citroën       | 2026-12-02 | —          | ë-C5 Aircross page, no price; estimated        |
 | Fiat          | 2026-11-06 | 2026-01    | 500e unpriced ("Leitið til sölumanna")         |
 | Ford          | 2026-11-10 | 2026-06-22 | Capri; Explorer 06-12, Puma 04-08, Mach-E 2025 |
 | GWM           | 2026-11-06 | 2026-01-20 |                                                |
-| Hongqi        | 2026-11-10 | 2026-10-31 |                                                |
+| Hongqi        | 2026-12-02 | 2026-12-01 |                                                |
 | Hyundai       | 2026-11-20 | 2026-11-19 | STARIA in the main list again                  |
 | JAC           | 2026-11-03 | 2026-10-30 |                                                |
 | Jeep          | 2026-11-06 | —          | Avenger list is the 4xe hybrid only            |
 | KGM           | 2026-11-10 | 2026-10-30 |                                                |
-| Kia           | 2026-11-14 | 2026-11-13 | PV5 11-14; EV9 11-12; EV5 and EV6 11-10        |
+| Kia           | 2026-12-02 | 2026-12-01 | EV2, EV3; PV5 11-14; EV9 11-12; EV5, EV6 11-10 |
 | Leapmotor     | 2026-11-20 | 2026-11-19 | ÍSBAND PDF list; prices are images             |
-| Lexus         | 2026-12-01 | —          | TZ unpriced; estimated from NL prices          |
+| Lexus         | 2026-12-02 | —          | TZ unpriced; estimated from NL prices          |
 | Mazda         | 2026-11-25 | 2026-11-25 | 6e; CX-6e 11-16                                |
 | Mercedes-Benz | 2026-12-01 | 2026-11-30 | GLC; AMG GT 11-23, unpriced; C, GLA, GLB 11-16 |
 | MG            | 2026-11-30 | 2026-11-30 | MG4 Urban adds a 54 kWh Comfort trim           |
 | Mini          | 2026-11-06 | —          | List lacks the Aceman                          |
 | Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only    |
 | Opel          | —          | —          | No price published; see 2026-11-10 note        |
-| Peugeot       | 2026-12-01 | 2026-11-05 | e-308 and SW from their PDF; rest 12-01 pages  |
+| Peugeot       | 2026-12-02 | 2026-11-05 | e-308 and SW from their PDF; rest 12-02 pages  |
 | Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29         |
 | Porsche       | 2026-11-12 | 2026-10-30 |                                                |
 | Range Rover   | 2026-11-06 | 2026-10-14 |                                                |
@@ -52,8 +52,8 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Smart         | 2026-11-10 | 2026-11-02 |                                                |
 | Subaru        | 2026-11-23 | 2026-11-23 |                                                |
 | Suzuki        | 2026-11-10 | 2026-10-30 |                                                |
-| Tesla         | 2026-12-01 | —          | Design pages; no dated list                    |
-| Toyota        | 2026-12-01 | —          |                                                |
+| Tesla         | 2026-12-02 | —          | Design pages; no dated list                    |
+| Toyota        | 2026-12-02 | —          |                                                |
 | Volkswagen    | 2026-11-12 | 2026-11-10 | ID.4 and ID.3 Neo; ID.3, ID.7, Polo 11-04      |
 | Volvo         | 2026-11-21 | 2026-11-18 | EX40 and EC40 MY27.5 11-18; EX90 11-03         |
 | XPENG         | 2026-11-10 | 2026-11-02 |                                                |
@@ -126,15 +126,15 @@ recent upload to its slug without opening the documents.
 | Make          | Entry point                                           | How to read it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | ------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Audi          | https://www.audi.is/is/nyr-audi/verdlistar/           | **Read.** 403 to WebFetch and curl; the built-in browser loads it. Its "Nánar" links are PDFs on `www.hekla.is/static/files/efni/verdlistar/audi/` (`q4-e-tron.pdf`, `q6-e-tron.pdf`, `a6.pdf`), which curl fetches and `pdf text` reads. The e-tron GT and SQ6 are not in Audi's list.                                                                                                                                                                                                                                                         |
-| Lexus         | https://www.lexus.is/new-cars/kynningarefni           | **Read.** The combined list is an iPaper flipbook at `kynningarefni.toyota.is/verdlistilexus`; run `scripts/ipaper-text.py` on it and look for the RZ and ES pages. One unlabelled "VERÐ": the pre-grant price.                                                                                                                                                                                                                                                                                                                                 |
+| Lexus         | 2026-12-02                                            | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | TZ unpriced; estimated from NL prices |
 | Mazda         | https://mazda.is/verdlistar                           | **Read.** Direct PDFs at `skjol.mazda.is/media/19/` (`mazda6e-verd.pdf`, `cx-6e.pdf`). Since the lists of 2026-11-02 `pdf text` reads the price rows, "Verð" before "Verð með" styrk; before that the table was an image, to render with `pdf pages` at scale 5.                                                                                                                                                                                                                                                                                |
 | Mercedes-Benz | https://www.mercedes-benz.is/site/verdlistar/         | **Read.** Links go to Askja's issuu documents, one per model line; the electric GLC is `n_r_glc_ver_listi`, not `glc_verdlisti`. The site menu's "100% rafbílar" list names every EV, priced or not. Vans (EQT, EQV, eVito Tourer) are on `/vans/site/verdlistar/`. A "Sérverð" row is a temporary offer, not the list price.                                                                                                                                                                                                                   |
 | Polestar      | https://brimborg.polestarimporter.com/is/verdlistar   | **Read.** Direct PDFs at `…/static/files/Polestar<N>/`, the filename ending in the list's date (`…_20260910.pdf`); `pdf text` reads the price rows; the first figure is the price, the second "Verð með 500.000 kr. styrk". Polestar 2 Performance is an option package on the base car, not a row.                                                                                                                                                                                                                                             |
 | Porsche       | https://dealer.porsche.com/is/island/is-IS/nyir-bilar | **Read.** The page prints only the entry trim's price ("Verð nú"). Every trim is in one PDF per model on `vefbordar-01.benni.is/pdf/` (`<id>-Macan-vef.pdf`, `-CayenneElectric-`, `-CayenneElectricCoupe-`, `-Taycan-VEF`, `-TaycanCrossTurismo-`; the id prefix changes with each list). The links are `p-link` elements, so find them in the built-in browser by walking shadow roots for "Sækja verðlista"; curl fetches the PDFs and their text layer holds the table. All cars are over the grant ceiling, so the one "Verð" is the price. |
 | Škoda         | https://www.skoda.is/nyr-skoda/verdlistar             | Listing only. PDFs on `www.hekla.is/static/files/efni/verdlistar/skoda/` (`peaq`, `epiq`, `elroq`, `enyaq`); same route as Audi.                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Subaru        | https://www.subaru.is/verdlisti/                      | **Read.** One combined list on BL's issuu, `hallih/docs/subaru_ver__listi_sept2015lr` (the slug's date is not the list's), run through `scripts/issuu-pages.sh`: ten pages, two per model, the electric three first. "Verð kr." is the price; "M. styrk Orkusjóðs" has the grant off.                                                                                                                                                                                                                                                           |
-| Tesla         | https://www.tesla.com/is_is                           | **Partly.** 403 to WebFetch. The built-in browser shows "Verð frá" for Model Y and Model 3, the entry trims only. `/modely/design` gave financing and upgrade amounts rather than trim prices, and needs clicking through. Other trims are unsettled.                                                                                                                                                                                                                                                                                           |
-| Toyota        | https://www.toyota.is/new-cars/kynningarefni          | **Read.** The list is an iPaper flipbook at `kynningarefni.toyota.is/verdlisti`; run `scripts/ipaper-text.py` on it and search for `RAFMAGN`. One unlabelled "VERÐ": the pre-grant price. It also holds the vans, crew cabs and both Hilux pickups, mild-hybrid and electric; none is in the car list, being N1, but the Proace Verso and Proace City Verso are. The built-in browser refuses this domain.                                                                                                                                      |
+| Tesla         | 2026-12-02                                            | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Design pages; no dated list           |
+| Toyota        | 2026-12-02                                            | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                       |
 | Volkswagen    | `hekla.is/static/files/efni/verdlistar/vw/`           | **Read.** Hekla PDFs on `www.hekla.is/static/files/efni/verdlistar/vw/` (`id3`, `neo`, `id4`, `id7`, `id-polo`), each with a `Last-Modified` header; `pdf text` reads them, "Verð" before "Verð m. styrk". No `id5` or `id-buzz` PDF answers there.                                                                                                                                                                                                                                                                                             |
 
 Hekla is the importer behind Audi, Škoda and Volkswagen, and its static PDFs
@@ -583,3 +583,18 @@ was not checked. No newer list than the one last read for Audi, BMW, BYD,
 Fiat, Ford, GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Leapmotor, Mazda, MG, Mini,
 Nissan, Polestar, Porsche, Range Rover, Renault, Smart, Subaru, Suzuki,
 Volkswagen, Volvo and XPENG.
+
+**Read on 2026-12-02**: Askja reissued the Kia EV2 and EV3 lists on
+2026-12-01. The EV2 Long Range now comes in Air trim at 5.390.777, below the
+Earth's 5.690.777, so the entry dropped 300.000 kr. to the new entry trim;
+the EV2 Standard Range and every EV3 price matched, as did every range. The
+EV2 list calls Light a four-seater, but Air and Earth have the 60:40 bench,
+so it stays a 5. BL reissued its Hongqi list the same day, and both prices
+matched. The undated lists (Lexus, Peugeot, Tesla, Toyota) were read and every
+price matched; the Lexus TZ is still unpriced, the ë-C5 Aircross page still
+prints no price, the XPENG G9L still has only its interest list, and
+`vw/id-tiguan.pdf` is still a 404. `kgm.benni.is` answered curl with 403, so
+KGM was not checked. No newer list than the one last read for Audi, BMW, BYD,
+Fiat, Ford, GWM, Hyundai, JAC, Jeep, Leapmotor, Mazda, Mercedes-Benz, MG,
+Mini, Nissan, Polestar, Porsche, Range Rover, Renault, Škoda, Smart, Subaru,
+Suzuki, Volkswagen, Volvo and XPENG.
