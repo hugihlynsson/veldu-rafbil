@@ -14,7 +14,7 @@ import {
   groupIntoTurns,
 } from '@/modules/chat/message'
 import { isAwaitingText, unansweredReason } from '@/modules/chat/progress'
-import { getAnswerComparison } from '@/modules/chat/cars'
+import { getAnswerCars, getAnswerComparison } from '@/modules/chat/cars'
 import { getAnswerList } from '@/modules/chat/answerList'
 import type { Filters } from '@/modules/list/filters'
 import { getRandomSuggestions } from '@/modules/chat/suggestions'
@@ -278,6 +278,10 @@ const ChatModal: React.FunctionComponent<Props> = ({
                         {status !== 'streaming' && answerList && listFrom && (
                           <ListAnswerCars
                             list={answerList}
+                            underCards={
+                              lastMessage !== undefined &&
+                              getAnswerCars(lastMessage).length > 0
+                            }
                             from={listFrom}
                             animate={animateExtras}
                             onOpen={(filters) => {

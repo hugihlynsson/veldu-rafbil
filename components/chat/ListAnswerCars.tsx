@@ -14,6 +14,9 @@ import type { ListFrom } from './ChatModal'
 
 interface Props {
   list: AnswerList
+  /** Drawn up to the answer's cards, as the comparison link is, its tap
+   * area kept; an answer can offer the list with none */
+  underCards: boolean
   from: ListFrom
   animate: boolean
   onOpen: (filters: Filters) => void
@@ -25,11 +28,18 @@ interface Props {
  */
 const ListAnswerCars: React.FunctionComponent<Props> = ({
   list: { filters, count },
+  underCards,
   from,
   animate,
   onOpen,
 }) => (
-  <div className={clsx('px-5 mb-4', animate && 'animate-follow-up-in')}>
+  <div
+    className={clsx(
+      'px-5 mb-4',
+      underCards && '-mt-2',
+      animate && 'animate-follow-up-in',
+    )}
+  >
     <button
       type="button"
       onClick={() => {
