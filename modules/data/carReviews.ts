@@ -836,7 +836,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað dregur 99 kWh rafhlaðan að vetri?',
       'Ræður hann vel við fellihýsi í reynd?',
     ],
-    facts: 'f12b72c74e9c',
+    facts: 'f7b576eaddcd',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'ford-puma-base': {
@@ -1012,7 +1012,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er gott pláss fyrir þrjá í aftursætinu?',
       'Hvernig reynist fjórhjóladrifið í snjó?',
     ],
-    facts: '91c96a1e4458',
+    facts: 'cc451c53c0a9',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'hyundai-ioniq-9-long-range-awd': {
@@ -1343,12 +1343,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Kia EV5 AWD er jepplingur í millistærð með kantað útlit, sniðinn fyrir fjölskyldur sem vilja gott rými og traustan ferðabíl. Fjórhjóladrifið veitir aukið öryggi og gott grip í snjó og hálku á íslenskum vetrarvegum.',
       'Stærsti styrkleiki bílsins er dráttargetan, en hann má draga 1.800 kg sem er meðal þess allra mesta í þessum verðflokki. Farangursrýmið er sömuleiðis mjög rausnarlegt, auk þess sem bíllinn er með hentugu framskotti sem kemur sér vel fyrir hleðslusnúrurnar.',
-      'Helsti ókosturinn er að hann drífur styttra en flestir keppinautar hans og hleður fremur hægt, sem lengir hleðslustoppin á langferðum. Ef dráttargetan skiptir ekki höfuðmáli er Skoda Enyaq 85X hagstæðari kostur sem drífur 55 km lengra og tekur um 15% styttri hleðslustopp, en má á móti draga mun minna.',
-      'Fyrir þá sem þurfa að draga þunga kerru eða hjólhýsi og vilja mikið pláss og fjórhjóladrif er EV5 AWD engu að síður mjög fýsilegur kostur.',
+      'Helsti ókosturinn er að hann drífur styttra en flestir keppinautar hans og hleður fremur hægt, sem lengir hleðslustoppin á langferðum. Skoda Enyaq 85X er 200.000 kr. ódýrari, drífur 55 km lengra, tekur um 15% styttri hleðslustopp og má draga jafn mikið.',
+      'EV5 AWD er fyrir þá sem þurfa að draga þunga kerru eða hjólhýsi og vilja mikið pláss og fjórhjóladrif.',
     ],
     questions: [
       'Af hverju ekki frekar Skoda Enyaq 85X?',
-      'Hvað má Skoda Enyaq 85X draga miklu minna?',
+      'Hvað hefur hann fram yfir Skoda Enyaq 85X?',
       'Er hann betri en Nissan Ariya e-4ORCE?',
       'Er hann rúmbetri en Toyota bZ4X AWD?',
       'Borgar sig að taka frekar framdrifið?',
@@ -1358,7 +1358,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst mikið fyrir í framskottinu?',
       'Finnst manni hann vera kraftlítill?',
     ],
-    facts: 'c147d32a4f36',
+    facts: '4d9b0558d53c',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev6-2025-long-range-awd': {
@@ -2923,7 +2923,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hraðhleðslan og skottið eru hins vegar aðeins í meðallagi. BMW iX3 40 kostar 200.000 kr. meira, drífur 37 km lengra og hleður með um 35% styttri stoppum, en er aðeins afturhjóladrifinn og mun hægari.',
       'Polestar 4 SUV er fyrir þá sem setja akstursánægju, kraft og áberandi hönnun í fyrsta sæti.',
     ],
-    facts: 'fe37eaf30299',
+    facts: 'dce8e3721985',
     model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvernig virkar myndavélaspegillinn í snjó?',
@@ -3500,11 +3500,11 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'skoda-enyaq-85x': {
     paragraphs: [
       'Skoda Enyaq 85X er rúmgóður jepplingur með fjórhjóladrifi, 4,66 m á lengd, sem leggur áherslu á pláss og yfirvegaðan akstur, fyrir fjölskyldur sem vilja traustan ferðabíl allt árið.',
-      'Skottið er stærra en hjá flestum á svipuðu verði, drægnin er í meðallagi og hann nýtir orkuna vel.',
-      'Gallarnir eru að hann er hægari en flestir keppinautar hans og má aðeins draga 1.200 kg. Smart #5 Pulse kostar það sama, drífur álíka langt, hleður með um 40% styttri stoppum, er með 45 l stærra skott og má draga 400 kg meira.',
+      'Skottið er stærra en hjá flestum á svipuðu verði, drægnin er í meðallagi, hann nýtir orkuna vel og má draga 1.800 kg.',
+      'Gallinn er að hann er hægari en flestir keppinautar hans. Smart #5 Pulse kostar það sama, drífur álíka langt, hleður með um 40% styttri stoppum og er með 45 l stærra skott, en má draga 200 kg minna.',
       'Enyaq 85X er traust og skynsamlegt val fyrir þá sem setja pláss og hagnýti í fyrsta sæti.',
     ],
-    facts: '53fca164f58b',
+    facts: 'f104dbfe5e62',
     model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Af hverju hann frekar en Smart #5 Pulse?',
@@ -3522,15 +3522,15 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'skoda-enyaq-rs': {
     paragraphs: [
       'Skoda Enyaq RS er sportlegasta útfærsla Enyaq, rúmgóður jepplingur með fjórhjóladrifi og stífari akstri, sem sameinar hagnýtt innanrými og kraftmeira yfirbragð.',
-      'Skottið er stærra en hjá flestum á svipuðu verði og hann má draga 2.200 kg, 1.000 kg meira en Enyaq 85X og með því mesta í hans verðflokki.',
-      'Á móti kemur að hann er fremur dýr og drægni og hleðsla eru aðeins í meðallagi. Smart #5 Brabus er 200.000 kr. ódýrari, drífur álíka langt, hleður með um 40% styttri stoppum og er mun sneggri, en má draga 600 kg minna. Náskyldur Volkswagen ID.4 GTX er 2.300.000 kr. ódýrari og drífur 22 km styttra.',
+      'Skottið er stærra en hjá flestum á svipuðu verði og hann má draga 1.800 kg, jafn mikið og Enyaq 85X.',
+      'Á móti kemur að hann er fremur dýr og drægni og hleðsla eru aðeins í meðallagi. Smart #5 Brabus er 200.000 kr. ódýrari, drífur álíka langt, hleður með um 40% styttri stoppum og er mun sneggri, en má draga 200 kg minna. Náskyldur Volkswagen ID.4 GTX er 2.300.000 kr. ódýrari og drífur 22 km styttra.',
       'Enyaq RS er fyrir þá sem vilja rúmgóðan jeppling sem dregur hjólhýsi, með sportlegum blæ.',
     ],
-    facts: 'a8408e088ff0',
+    facts: '5a01f4cb2542',
     model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Borga kraftarnir sig miðað við 85X?',
-      'Af hverju dregur hann meira en 85X?',
+      'Er 85X ekki skynsamlegri kaup?',
       'Er hann betri en Volkswagen ID.4 GTX?',
       'Er Smart #5 Brabus betri kaup?',
       'Hvernig er drægnin með hjólhýsi?',
@@ -3696,10 +3696,10 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Smart #5 Pulse er stór og kassalaga jepplingur með fjórhjóladrifi, 4,7 m á lengd, ný stefna hjá merki sem var þekkt fyrir smábíla, með miklu rými og afli.',
       'Hann er meðal þeirra sem hlaða hraðast og þeirra aflmestu á svipuðu verði, drífur lengra en flestir keppinautar hans og skottið er stærra en hjá flestum, með 47 l framskott að auki. Hann má draga 1.600 kg.',
-      'Veikleikarnir eru fáir, helst að merkið á sér styttri sögu í stærri jepplingum en rótgrónari framleiðendur. Skoda Enyaq 85X kostar það sama frá þekktara merki, en hleður með um 60% lengri stoppum og er með minna skott.',
+      'Veikleikarnir eru fáir, helst að merkið á sér styttri sögu í stærri jepplingum en rótgrónari framleiðendur. Skoda Enyaq 85X kostar það sama frá þekktara merki og má draga 200 kg meira, en hleður með um 60% lengri stoppum og er með minna skott.',
       'Smart #5 Pulse gefur mikið fyrir peninginn, fyrir þá sem vilja pláss, afl og hraða hleðslu.',
     ],
-    facts: 'c4b377baa02c',
+    facts: '9dd675856227',
     model: 'gemini-3.8-flash, thinking medium',
     questions: [
       'Hvernig er hann miðað við Skoda Enyaq 85X?',
@@ -3721,7 +3721,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann er fremur dýr og drægnin aðeins í meðallagi. Smart #5 Pulse er 1.300.000 kr. ódýrari með sömu drægni, rými og hleðslu, og gefur aðeins eftir í snerpu.',
       'Smart #5 Brabus er fyrir þá sem vilja allra mest afl, en #5 Pulse gefur meira fyrir peninginn.',
     ],
-    facts: 'b287894eaace',
+    facts: '7bf4a5726be3',
     model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Borgar sig að velja hann fram yfir Pulse?',
@@ -3952,7 +3952,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig nýtist hleðslunet Tesla hér?',
       'Kemst hann milli landshluta í frosti?',
     ],
-    facts: 'a94e1168bfea',
+    facts: '04827bf74488',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'tesla-model-y-long-range-dual-motor': {
@@ -3974,7 +3974,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað má hann draga þunga kerru?',
       'Hvernig er raunveruleg vetrardrægni?',
     ],
-    facts: 'efc8af97d7cd',
+    facts: '939b6eb463ad',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'tesla-model-y-performance': {
@@ -4071,7 +4071,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Gallarnir eru að hann drífur styttra og hleður hægar en flestir þeirra. Smart #5 Brabus er 100.000 kr. ódýrari, drífur 35 km lengra og hleður með um 40% styttri stoppum, með álíka stórt skott.',
       'bZ4X Touring AWD er snöggur og rúmgóður fjölskyldubíll, ef tíðari hleðslustopp á hringveginum henta.',
     ],
-    facts: '7368f8436511',
+    facts: 'dffd217f91c2',
     model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Af hverju hann frekar en Smart #5 Brabus?',
@@ -4476,7 +4476,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin á hringveginum?',
       'Hvernig fer um þrjá í aftursætinu?',
     ],
-    facts: 'b4d3ed81c81b',
+    facts: '1e9a99157fa1',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-7-gtx': {
@@ -4541,7 +4541,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar fjórhjóladrifið í snjó?',
       'Er hann of stífur á ójöfnum vegum?',
     ],
-    facts: '5c598272fbe3',
+    facts: 'c7e8671f27ce',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-es90-twin-motor': {
@@ -4625,7 +4625,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dregur hann 1.800 kg tengivagn?',
       'Hvernig reynist fjórhjóladrifið í snjó?',
     ],
-    facts: '8fc1cc850843',
+    facts: 'b2d5cd0a6311',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-ex30-single-motor-extended-range': {
