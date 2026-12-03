@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import ChatInput, { type ChatInputQuestions } from './ChatInput'
+import type { ListFrom } from './ChatModal'
 import type { Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
 import { CHAT_SUGGESTIONS } from '@/modules/chat/suggestions'
@@ -23,6 +24,9 @@ import { track } from '@/utils/track'
 const importChatModal = () => import('./ChatModal')
 const ChatModal = dynamic(importChatModal)
 
+/** Whether filters came from a pill above the bar or an answer's button */
+export type AskedFrom = 'pill' | 'answer'
+
 interface Props {
   hide: boolean
   /** A sheet's place for the bar while one is over the page, which
@@ -34,9 +38,10 @@ interface Props {
   /** Called once the chat has closed, so the car's card can take the focus */
   onShowCar: (car: Car) => void
   /** The filters the bar suggests changes to as it is typed in: the list's,
-   * or none on a car's page, where applying them goes to the list */
+   * or none on a car's page. Applying them off the list goes to it, as does
+   * an answer's button to it. */
   filters?: Filters
-  onApplyFilters?: (filters: Filters) => void
+  onApplyFilters?: (filters: Filters, from?: AskedFrom) => void
   /** The cars the page it is on is about, which each question carries */
   about?: ReadonlyArray<Car>
   /** The questions offered to start on; the general ones when left out */
@@ -83,6 +88,15 @@ export default function ChatContainer({
     !isChatOpen &&
     (about ? about.length === 1 && !conversation.hasMessages : !container)
 
+  // The sheet is over the list, at the car's address
+  const listFrom: ListFrom | undefined = !onApplyFilters
+    ? undefined
+    : container
+      ? 'sheet'
+      : pathname === '/'
+        ? 'list'
+        : 'page'
+
   // Keeps the input above a phone keyboard rather than behind it
   useKeyboardInset()
 
@@ -98,6 +112,7 @@ export default function ChatContainer({
       }}
       onOpenChat={() => {
         chatModal.load()
+        loadShrinkwrap().catch(() => {})
         if (!wantsChatOpen) track({ name: 'chat_opened' })
         setWantsChatOpen(true)
         setHasMoved(true)
@@ -134,10 +149,13 @@ export default function ChatContainer({
             composerRef={composer.ref}
             about={about?.map(carSlug)}
             starters={starters}
-            onDone={(pickedCar) => {
+            listFrom={listFrom}
+            onDone={(picked) => {
               setWantsChatOpen(false)
-              // A car picked from the answer opens instead
-              if (pickedCar) onShowCar(pickedCar)
+              // A car picked from the answer opens instead, and the list
+              // asked for is shown, as each is what is looked at next
+              if (picked && 'car' in picked) onShowCar(picked.car)
+              else if (picked) onApplyFilters?.(picked.filters, 'answer')
               else composer.focusOnArrival()
             }}
           />

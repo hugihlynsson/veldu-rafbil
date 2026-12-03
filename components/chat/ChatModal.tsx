@@ -14,7 +14,9 @@ import {
   groupIntoTurns,
 } from '@/modules/chat/message'
 import { isAwaitingText, unansweredReason } from '@/modules/chat/progress'
-import { getAnswerComparison } from '@/modules/chat/cars'
+import { getAnswerCars, getAnswerComparison } from '@/modules/chat/cars'
+import { getAnswerList, listHolds } from '@/modules/chat/answerList'
+import type { Filters } from '@/modules/list/filters'
 import { getRandomSuggestions } from '@/modules/chat/suggestions'
 import Modal, { panelMotion } from '@/components/Modal'
 import type { ChatSession } from './ChatEngine'
@@ -23,6 +25,7 @@ import ChatMessage from './ChatMessage'
 import PageMarker from './PageMarker'
 import MentionedCars from './MentionedCars'
 import CompareAnswerCars from './CompareAnswerCars'
+import ListAnswerCars from './ListAnswerCars'
 import TypingIndicator from './TypingIndicator'
 import { getConversationId } from '@/utils/chatStorage'
 import { track } from '@/utils/track'
@@ -78,9 +81,15 @@ const PendingPage: React.FunctionComponent<{
   )
 }
 
+/** Where the chat was when an answer's list was opened from it */
+export type ListFrom = 'list' | 'sheet' | 'page'
+
+/** What was picked from an answer, to be shown once the chat has closed */
+export type Picked = { car: Car } | { filters: Filters }
+
 interface Props {
-  /** Once the chat has closed, with the car picked from an answer if one was */
-  onDone: (pickedCar?: Car) => void
+  /** Once the chat has closed, with what was picked from an answer if any */
+  onDone: (picked?: Picked) => void
   session: ChatSession
   /** Inside the dialog, since showModal() makes the page outside it inert,
    * with the questions to go on with standing on it */
@@ -91,6 +100,8 @@ interface Props {
   about?: string[]
   /** The questions to start on there */
   starters: ReadonlyArray<string>
+  /** Where the chat is, if an answer's list can be opened from here */
+  listFrom?: ListFrom
 }
 
 const ChatModal: React.FunctionComponent<Props> = ({
@@ -100,10 +111,11 @@ const ChatModal: React.FunctionComponent<Props> = ({
   composerRef,
   about,
   starters,
+  listFrom,
 }) => {
   // Held until the dialog has closed: the page behind it is inert until then,
   // and the car's card could not take the focus
-  const pickedCar = useRef<Car | undefined>(undefined)
+  const picked = useRef<Picked | undefined>(undefined)
   const scrollEdges = useScrollEdges()
   const { messages, status, error } = session
   const lastMessage = messages.at(-1)
@@ -129,6 +141,15 @@ const ChatModal: React.FunctionComponent<Props> = ({
   // Nor is a link to the comparison the page already is any use
   const answerComparison =
     about && sameCarSet(answerCars.map(carSlug), about) ? [] : answerCars
+  // Not held back elsewhere, as the comparison is: a filter reads the same
+  // on any page
+  const answerList =
+    lastMessage && listFrom ? getAnswerList(lastMessage) : undefined
+  // One link under an answer, where the list holds the cars the comparison
+  // would; both, where the model picked cars outside it
+  const offersComparison =
+    answerComparison.length > 0 &&
+    !(answerList && listHolds(answerList, answerComparison))
   const [pageStarters] = useState(() =>
     about ? getRandomSuggestions(starters, 3) : [],
   )
@@ -175,7 +196,7 @@ const ChatModal: React.FunctionComponent<Props> = ({
   return (
     <Modal
       labelledBy="chat-modal-title"
-      onDone={() => onDone(pickedCar.current)}
+      onDone={() => onDone(picked.current)}
       initialFocusRef={composerRef}
       className="items-start data-[state=visible]:backdrop:bg-backdrop"
     >
@@ -253,18 +274,32 @@ const ChatModal: React.FunctionComponent<Props> = ({
                                 car: carSlug(car),
                                 conversationId: getConversationId(),
                               })
-                              pickedCar.current = car
+                              picked.current = { car }
                               close()
                             }}
                           />
                         )}
-                        {status !== 'streaming' &&
-                          answerComparison.length > 0 && (
-                            <CompareAnswerCars
-                              cars={answerComparison}
-                              animate={animateExtras}
-                            />
-                          )}
+                        {status !== 'streaming' && answerList && listFrom && (
+                          <ListAnswerCars
+                            list={answerList}
+                            underCards={
+                              lastMessage !== undefined &&
+                              getAnswerCars(lastMessage).length > 0
+                            }
+                            from={listFrom}
+                            animate={animateExtras}
+                            onOpen={(filters) => {
+                              picked.current = { filters }
+                              close()
+                            }}
+                          />
+                        )}
+                        {status !== 'streaming' && offersComparison && (
+                          <CompareAnswerCars
+                            cars={answerComparison}
+                            animate={animateExtras}
+                          />
+                        )}
                         {pendingPage ||
                           (questions.length > 0 && (
                             <QuestionsRoom
@@ -289,8 +324,9 @@ const ChatModal: React.FunctionComponent<Props> = ({
           </section>
 
           {composer({
-            list: room.inView ? questions : [],
+            list: questions,
             onPick: session.send,
+            concealed: !room.inView,
           })}
         </>
       )}

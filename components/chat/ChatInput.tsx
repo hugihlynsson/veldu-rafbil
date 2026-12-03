@@ -40,6 +40,8 @@ const READ_WAIT = 2_000
 export interface ChatInputQuestions {
   list: ReadonlyArray<string>
   onPick: (question: string) => void
+  /** Their room in the chat is out of view, so they would stand over it */
+  concealed: boolean
 }
 
 interface Props {
@@ -252,7 +254,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
           className={clsx(
             'pointer-events-auto flex items-center gap-2 p-2 pl-5 bg-veil/70 backdrop-blur-xl rounded-full shadow-(--shadow-pill) w-80 max-w-[90vw] transition-[width,scale] duration-300 ease-in-out border border-edge',
             showFocusRing && 'outline-2 outline-offset-2 outline-focus',
-            isFocused ? 'w-[400px] scale-100' : 'scale-[0.98] hover:scale-100',
+            isFocused ? 'w-bar scale-100' : 'scale-[0.98] hover:scale-100',
             animateIn && 'animate-bar-in',
           )}
         >
@@ -319,6 +321,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
 
         <SuggestionPills
           label="Tillögur að spurningum"
+          concealed={questions?.concealed}
           pills={(questions
             ? value
               ? []

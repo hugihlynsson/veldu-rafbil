@@ -26,6 +26,7 @@ const finish: ChatFinish = {
   text: 'Leapmotor T03.',
   followUps: ['Hvað fer hann langt?'],
   cars: ['car-leapmotor-t03'],
+  list: 'verd=4000000',
   usage: {
     inputTokens: 10,
     outputTokens: 20,
@@ -45,6 +46,7 @@ describe('chatLogEvent', () => {
       assistantResponse: finish.text,
       followUps: finish.followUps,
       cars: ['leapmotor-t03'],
+      list: 'verd=4000000',
       tokenUsage: finish.usage,
       toolCalls: [],
     })

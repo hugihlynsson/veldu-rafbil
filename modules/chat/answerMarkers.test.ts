@@ -8,6 +8,7 @@ import {
 import {
   createMarkerSplitter,
   markerTransform,
+  MAX_LIST_QUERY,
   splitMarkers,
   type AnswerMarkers,
 } from './answerMarkers'
@@ -20,6 +21,8 @@ const answer = `Já, Toyota bZ4X er fjórhjóladrifinn.
 
 [car:toyota-bz4x-awd]
 [car:toyota-bz4x-touring-awd]
+[list:drif=AWD&merki=Toyota]
+[listi:saeti=7]
 [q:Hvað fer hann langt?]
 [q:Er fjórhjóladrif nauðsynlegt fyrir innanbæjarakstur?]
 [q:Hvaða aðrir sambærilegir bílar eru fjórhjóladrifnir?]
@@ -38,6 +41,8 @@ const markers: AnswerMarkers = {
     'Hvaða aðrir sambærilegir bílar eru fjórhjóladrifnir?',
   ],
   cars: ['toyota-bz4x-awd', 'toyota-bz4x-touring-awd'],
+  // Either spelling, as the model writes both
+  lists: ['drif=AWD&merki=Toyota', 'saeti=7'],
 }
 
 const streamed = (chunks: string[]) => {
@@ -70,7 +75,7 @@ describe('splitting markers out of an answer', () => {
   // Nothing of a marker may flash on screen before it is recognised
   it('never shows part of a marker', () => {
     for (const chunk of streamed([...answer]).shown) {
-      expect(chunk).not.toMatch(/\[|q:|car:/)
+      expect(chunk).not.toMatch(/\[|q:|car:|list:|listi:/)
     }
   })
 
@@ -79,13 +84,14 @@ describe('splitting markers out of an answer', () => {
       text: 'Hann fer 500 km.',
       followUps: [],
       cars: [],
+      lists: [],
     })
   })
 
   it('keeps brackets that are not markers', () => {
-    expect(splitMarkers('Sjá [hlekk](https://x.is), [q] og [car]').text).toBe(
-      'Sjá [hlekk](https://x.is), [q] og [car]',
-    )
+    expect(
+      splitMarkers('Sjá [hlekk](https://x.is), [q], [car] og [listi]').text,
+    ).toBe('Sjá [hlekk](https://x.is), [q], [car] og [listi]')
   })
 
   it('keeps text the model wrote after a marker', () => {
@@ -93,6 +99,7 @@ describe('splitting markers out of an answer', () => {
       text: 'Fyrst  svo meira',
       followUps: ['Spurning?'],
       cars: [],
+      lists: [],
     })
   })
 
@@ -105,6 +112,31 @@ describe('splitting markers out of an answer', () => {
       text: 'Kia EV3  eða .',
       followUps: [],
       cars: ['kia-ev3-long-range', 'byd-seal-base'],
+      lists: [],
+    })
+  })
+
+  // Reading it as filters is chat/answerList's job, not the splitter's
+  it('takes a list marker out wherever it sits, and keeps its query as written', () => {
+    expect(
+      splitMarkers(
+        'Þessir fara lengst [list: draegni=600&drif=AWD ] í listanum.',
+      ),
+    ).toEqual({
+      text: 'Þessir fara lengst  í listanum.',
+      followUps: [],
+      cars: [],
+      lists: ['draegni=600&drif=AWD'],
+    })
+  })
+
+  // Whatever the route would store, the splitter has to take out
+  it('takes out a list marker as long as a stored list may be', () => {
+    const query = `merki=${'Kia,'.repeat(140)}Kia`
+    expect(query.length).toBeLessThanOrEqual(MAX_LIST_QUERY)
+    expect(splitMarkers(`Svar. [list:${query}]`)).toMatchObject({
+      text: 'Svar.',
+      lists: [query],
     })
   })
 
@@ -122,8 +154,10 @@ describe('splitting markers out of an answer', () => {
       text: 'Svarið.',
       followUps: [],
       cars: [],
+      lists: [],
     })
     expect(splitMarkers('Svarið.\n[car:kia-ev').text).toBe('Svarið.')
+    expect(splitMarkers('Svarið.\n[listi:draegni=6').text).toBe('Svarið.')
   })
 
   it('does not let an unclosed [q: swallow the rest of the answer', () => {
@@ -131,19 +165,22 @@ describe('splitting markers out of an answer', () => {
     expect(splitMarkers(long).text).toBe(long)
     const car = `Texti [car: ${'orð '.repeat(30)}endir.`
     expect(splitMarkers(car).text).toBe(car)
+    const list = `Texti [listi: ${'orð '.repeat(200)}endir.`
+    expect(splitMarkers(list).text).toBe(list)
   })
 
   it('ignores an empty marker', () => {
-    expect(splitMarkers('Svar [q: ] [car:]')).toMatchObject({
+    expect(splitMarkers('Svar [q: ] [car:] [listi: ]')).toMatchObject({
       followUps: [],
       cars: [],
+      lists: [],
     })
   })
 })
 
 describe('markerTransform', () => {
   const run = async (parts: TextStreamPart<ToolSet>[]) => {
-    const found: AnswerMarkers = { followUps: [], cars: [] }
+    const found: AnswerMarkers = { followUps: [], cars: [], lists: [] }
     const out = await convertReadableStreamToArray(
       convertArrayToReadableStream(parts).pipeThrough(markerTransform(found)()),
     )
@@ -184,11 +221,11 @@ describe('markerTransform', () => {
     const reasoning: TextStreamPart<ToolSet> = {
       type: 'reasoning-delta',
       id: 'r',
-      text: '[q:not a follow-up] [car:kia-ev3-long-range]',
+      text: '[q:not a follow-up] [car:kia-ev3-long-range] [listi:saeti=7]',
     }
     const { out, found } = await run([reasoning])
 
     expect(out).toEqual([reasoning])
-    expect(found).toEqual({ followUps: [], cars: [] })
+    expect(found).toEqual({ followUps: [], cars: [], lists: [] })
   })
 })

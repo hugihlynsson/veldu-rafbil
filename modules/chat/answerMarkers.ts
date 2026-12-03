@@ -1,30 +1,49 @@
 import type { TextStreamPart, ToolSet } from 'ai'
 
 // The model is asked to end each answer with a [car:<ref>] marker for each car
-// it recommends and a [q:<question>] marker for each follow-up. A question is
-// 8-12 words and a ref under 60 characters: an opening with no `]` further
-// than this after it is the model writing one in prose, and swallowing it
-// would eat the answer.
-const kinds = {
-  followUps: { open: '[q:', longest: 300 },
-  cars: { open: '[car:', longest: 100 },
+// it recommends, a [q:<question>] marker for each follow-up and, for a group
+// of cars a filter describes, a [list:<query>] marker. A question is 8-12
+// words, a ref under 60 characters and a query a few keys: an opening with no
+// `]` further than this after it is the model writing one in prose, and
+// swallowing it would eat the answer.
+// The longest list query an answer offers, which the route holds to as a
+// stored answer over the metadata's bound would have the next request
+// refused. Room for every make at once.
+export const MAX_LIST_QUERY = 600
+
+// A kind can open more than one way: the model writes `[list:`, by the
+// pattern of the others, as readily as the `[listi:` it was once taught, and
+// one it is not caught by shows in the answer
+const kinds: Record<
+  'followUps' | 'cars' | 'lists',
+  { opens: string[]; longest: number }
+> = {
+  followUps: { opens: ['[q:'], longest: 300 },
+  cars: { opens: ['[car:'], longest: 100 },
+  lists: { opens: ['[list:', '[listi:'], longest: MAX_LIST_QUERY },
 }
 const close = ']'
 
 type Kind = keyof typeof kinds
 const kindNames = Object.keys(kinds) as Kind[]
-const longestOpen = Math.max(
-  ...kindNames.map((kind) => kinds[kind].open.length),
-)
+const allOpens = kindNames.flatMap((kind) => kinds[kind].opens)
+const longestOpen = Math.max(...allOpens.map((open) => open.length))
 
-/** What the markers held, in the order written. Car refs are not checked. */
+/**
+ * What the markers held, in the order written. Car refs and list queries are
+ * not checked.
+ */
 export type AnswerMarkers = Record<Kind, string[]>
 
 const nextOpening = (text: string, from: number) => {
-  let next: { kind: Kind; start: number } | undefined
+  let next: { kind: Kind; open: string; start: number } | undefined
   for (const kind of kindNames) {
-    const start = text.indexOf(kinds[kind].open, from)
-    if (start !== -1 && (!next || start < next.start)) next = { kind, start }
+    for (const open of kinds[kind].opens) {
+      const start = text.indexOf(open, from)
+      if (start !== -1 && (!next || start < next.start)) {
+        next = { kind, open, start }
+      }
+    }
   }
   return next
 }
@@ -38,7 +57,7 @@ const heldOpening = (text: string): number => {
     length--
   ) {
     const tail = text.slice(-length)
-    if (kindNames.some((kind) => kinds[kind].open.startsWith(tail))) {
+    if (allOpens.some((open) => open.startsWith(tail))) {
       return length
     }
   }
@@ -52,7 +71,7 @@ const heldOpening = (text: string): number => {
  * and would otherwise leave blank lines at the bottom of every answer.
  */
 export const createMarkerSplitter = () => {
-  const found: AnswerMarkers = { followUps: [], cars: [] }
+  const found: AnswerMarkers = { followUps: [], cars: [], lists: [] }
   let pending = ''
 
   // Only completed markers are cut here. What is held back — an unfinished
@@ -65,7 +84,8 @@ export const createMarkerSplitter = () => {
     for (;;) {
       const next = nextOpening(pending, from)
       if (!next) break
-      const { open, longest } = kinds[next.kind]
+      const { open } = next
+      const { longest } = kinds[next.kind]
 
       const end = pending.indexOf(close, next.start)
       if ((end === -1 ? pending.length : end) - next.start > longest) {
@@ -100,7 +120,7 @@ export const createMarkerSplitter = () => {
     end: (): string => {
       const visible = drain()
       const rest = pending.trimStart()
-      const cutOff = kindNames.some((kind) => rest.startsWith(kinds[kind].open))
+      const cutOff = allOpens.some((open) => rest.startsWith(open))
       const tail = cutOff ? '' : pending.trimEnd()
       pending = ''
       return visible + tail
@@ -108,6 +128,7 @@ export const createMarkerSplitter = () => {
     found: (): AnswerMarkers => ({
       followUps: [...found.followUps],
       cars: [...found.cars],
+      lists: [...found.lists],
     }),
   }
 }
@@ -155,6 +176,7 @@ export const markerTransform =
         const markers = splitter.found()
         found.followUps.push(...markers.followUps)
         found.cars.push(...markers.cars)
+        found.lists.push(...markers.lists)
         splitters.delete(part.id)
         controller.enqueue(part)
       },

@@ -14,6 +14,9 @@ import { groundClearanceCell } from '@/modules/copy/groundClearanceCopy'
 import { realRangeHighFactor, realRangeLowFactor } from '@/modules/data/globals'
 import { allNews } from '@/modules/news/history'
 import { recentChangesSection } from './recentChanges'
+import { listFilterHelp, listSection } from './listSection'
+import { readListMarker } from '@/modules/chat/answerList'
+import { filterKeys, filterUrlKeys } from '@/modules/list/filters'
 import { carSlug } from '@/modules/data/getCarId'
 import { carPath } from '@/modules/detail/paths'
 import { SITE_URL } from '@/modules/siteUrl'
@@ -184,5 +187,41 @@ describe('the assistant system prompt', () => {
   it('gives the seller link whenever it points to the seller', () => {
     expect(systemPrompt).toContain('Hvenær sem þú bendir á seljanda bíls')
     expect(systemPrompt).toContain('sæktu tengil hvers bíls')
+  })
+
+  // A group is offered as the list, never written out in full
+  it('asks for a group of cars as a list marker, named in brief', () => {
+    expect(systemPrompt).toContain(listSection)
+    expect(systemPrompt).toContain('Teldu aldrei upp alla bílana í hópnum')
+    expect(systemPrompt).toContain('nefndu þrjá eða svo bíla úr hópnum')
+  })
+
+  // Generated from the filters, so one added there reaches the advisor
+  it('describes every filter by the key the list reads', () => {
+    for (const key of filterKeys) {
+      expect(listSection, key).toContain(`  - ${filterUrlKeys[key]}: `)
+    }
+  })
+
+  // An example that does not read teaches a marker the route drops
+  it('gives examples the route reads', () => {
+    for (const key of filterKeys) {
+      const { example } = listFilterHelp[key]
+      expect(
+        readListMarker(`${filterUrlKeys[key]}=${example}`),
+        key,
+      ).toBeDefined()
+    }
+    const markers = [...listSection.matchAll(/\[list:([^\]<]+)\]/g)]
+    expect(markers.length).toBeGreaterThan(0)
+    for (const [, query = ''] of markers) {
+      expect(readListMarker(query), query).toBeDefined()
+    }
+  })
+
+  // The list's price is the one the table gives, after the grant
+  it('names the price column the price filter reads', () => {
+    expect(listFilterHelp.price.meaning).toContain('Verð kr')
+    expect(systemPrompt).toContain('\nBíll|Verð kr|')
   })
 })

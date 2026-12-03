@@ -112,6 +112,34 @@ describe('streamChat', () => {
     })
   })
 
+  it('sends the list an answer offers as the list will read it', async () => {
+    const { message } = await read(
+      await streamChat({
+        model: modelSaying([
+          'Þessir fara lengst.\n[list:draeg',
+          'ni=600&drif=AWD]\n[listi:saeti=7]\n',
+        ]),
+        messages: [question],
+      }),
+    )
+
+    expect(message.metadata).toEqual({ list: 'draegni=600&drif=AWD' })
+  })
+
+  // A filter the model was talked into never reaches the browser unread
+  it('sends no list for a marker that does not read', async () => {
+    const { message } = await read(
+      await streamChat({
+        model: modelSaying([
+          'Svar.\n[listi:verd=6.000.000]\n[listi:<script>]\n',
+        ]),
+        messages: [question],
+      }),
+    )
+
+    expect(message.metadata).toBeUndefined()
+  })
+
   it('sends cars without follow-ups, and no more than a message may carry', async () => {
     const { message } = await read(
       await streamChat({
@@ -144,6 +172,7 @@ describe('streamChat', () => {
       text: 'Já, hann er fjórhjóladrifinn.',
       followUps: ['Hvað fer hann langt?', 'Er hann dýr?'],
       cars: [second.id, first.id],
+      list: undefined,
       toolCalls: [],
     })
     expect(finish?.usage.totalTokens).toBe(30)
@@ -403,6 +432,10 @@ describe('parseChatRequest', () => {
     [
       'cars that are not a list',
       { messages: [{ ...answer, metadata: { cars: 'x' } }] },
+    ],
+    [
+      'a list query longer than an answer offers',
+      { messages: [{ ...answer, metadata: { list: 'a'.repeat(601) } }] },
     ],
     [
       'a car-details call with the wrong input',

@@ -249,6 +249,20 @@ export const normalizeFilters = (filters: Filters): Filters =>
   filtersFromValues(valuesFromFilters(filters))
 
 /**
+ * The filters as the list will apply them, each as its field would read, in
+ * the chips' order: how an event names them
+ */
+export const filterFieldList = (
+  filters: Filters,
+): Array<{ key: FilterKey; value: string }> => {
+  const fields = fieldsFromFilters(normalizeFilters(filters))
+  return filterKeys.flatMap((key) => {
+    const value = fields[key]
+    return value === undefined ? [] : [{ key, value }]
+  })
+}
+
+/**
  * The filter modal's fields, as typed. Each is read by its filter's own URL
  * parser, so a field means what the same text in a link would, and a zero or
  * a lone comma typed on the way to something else is no filter.

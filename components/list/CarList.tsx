@@ -33,7 +33,7 @@ import { carAtPath } from '@/modules/detail/slugs'
 import carFilter from '@/modules/list/carFilter'
 import {
   fieldsFromFilters,
-  filterKeys,
+  filterFieldList,
   normalizeFilters,
   type FilterKey,
   type Filters,
@@ -67,6 +67,7 @@ import type { SheetChat } from '@/components/detail/CarSheet'
 import { track } from '@/utils/track'
 import type { TrackedEvent } from '@/modules/analytics/events'
 import useChatSettings from '@/utils/chatSlot'
+import type { AskedFrom } from '@/components/chat/ChatContainer'
 
 // Fetched as a pointer first reaches the cars, where it would open: a mouse
 // passing over, or a tablet's first touch, which is mostly a scroll
@@ -134,10 +135,7 @@ export default function CarList({ latest }: Props) {
     track({
       name: 'filters_changed',
       source,
-      filters: filterKeys.flatMap((key) => {
-        const value = fields[key]
-        return value === undefined ? [] : [{ key, value }]
-      }),
+      filters: filterFieldList(next),
       count: cars.filter(carFilter(next)).length,
     })
   }
@@ -156,8 +154,8 @@ export default function CarList({ latest }: Props) {
   // down the old list means nothing: bring back the sorting and the filters,
   // and the start of the new list, when they have been scrolled past. Focus
   // stays in the chat input.
-  const applySuggestedFilters = (next: Filters) => {
-    changeFilters(next, 'suggestion')
+  const applySuggestedFilters = (next: Filters, from: AskedFrom = 'pill') => {
+    changeFilters(next, from === 'answer' ? 'chat' : 'suggestion')
     const controls = controlsRef.current
     if (controls && controls.getBoundingClientRect().top < 0) {
       controls.scrollIntoView({
@@ -197,11 +195,13 @@ export default function CarList({ latest }: Props) {
   // Filters asked for in a sheet wait for it to close, as set while it is
   // open they would go into the car's address and leave with it. The list
   // they narrow takes the scroll then, rather than the car last shown.
-  const filtersFromSheet = useRef<Filters | null>(null)
+  const filtersFromSheet = useRef<{ filters: Filters; from: AskedFrom } | null>(
+    null,
+  )
   // Once: a second back before the first has landed would leave the list too
-  const applyFiltersFromSheet = (next: Filters) => {
+  const applyFiltersFromSheet = (next: Filters, from: AskedFrom = 'pill') => {
     const closing = filtersFromSheet.current !== null
-    filtersFromSheet.current = next
+    filtersFromSheet.current = { filters: next, from }
     if (!closing) closeCarSheet()
   }
   const applyAskedFilters = useEffectEvent(applySuggestedFilters)
@@ -217,7 +217,7 @@ export default function CarList({ latest }: Props) {
     if (last && asked) {
       const timer = setTimeout(() => {
         filtersFromSheet.current = null
-        applyAskedFilters(asked)
+        applyAskedFilters(asked.filters, asked.from)
       })
       return () => clearTimeout(timer)
     }

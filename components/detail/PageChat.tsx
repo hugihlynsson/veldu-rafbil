@@ -31,7 +31,8 @@ interface Props {
  * layout's, so it stays in place from one page to the next. A car picked from
  * an answer opens its own page, unless it is the car whose page this is,
  * which is scrolled up to. On a car's page, the bar offers to filter the list
- * as it does there, and goes to it to apply them.
+ * as it does there, and goes to it to apply them, as an answer's button to
+ * the list does on any page.
  */
 const PageChat: FunctionComponent<Props> = ({ cars, starters }) => {
   const router = useRouter()
@@ -60,7 +61,7 @@ const PageChat: FunctionComponent<Props> = ({ cars, starters }) => {
     about: cars,
     starters,
     filters: onCarPage ? noFilters : undefined,
-    onApplyFilters: onCarPage ? showList : undefined,
+    onApplyFilters: showList,
   })
 
   return null

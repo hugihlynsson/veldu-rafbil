@@ -1,7 +1,7 @@
 import { safeValidateUIMessages, type UIMessage } from 'ai'
 import { z } from 'zod'
 
-import { splitMarkers } from './answerMarkers'
+import { MAX_LIST_QUERY, splitMarkers } from './answerMarkers'
 import { MAX_COMPARED } from '@/modules/detail/comparison'
 
 // The most cars an answer tags. The route sends no more than this, as a
@@ -24,6 +24,9 @@ const chatMetadataSchema = z
       .min(1)
       .max(MAX_TAGGED_CARS)
       .optional(),
+    // The list's query for the group of cars an answer describes, read again
+    // by chat/answerList as it is used
+    list: z.string().min(1).max(MAX_LIST_QUERY).optional(),
     // On a question asked on a car's page or a comparison: the slugs of the
     // cars it is about, which the route looks up rather than trusts
     about: z
