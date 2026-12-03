@@ -1779,28 +1779,40 @@
     "cargoWithFrunk": 703
   },
   "xpeng-g6-rwd-standard-range": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2181/XPENG-G6-RWD-Standard-Range",
+    "source": "https://ev-database.org/car/3402/XPENG-G6-RWD-Standard-Range",
+    "read": "2026-12-03",
+    "evDatabaseUrl": "https://ev-database.org/car/3402/XPENG-G6-RWD-Standard-Range",
     "body": "SUV",
     "segment": "D - Large",
-    "cargoWithFrunk": 571
+    "length": 4753,
+    "cargo": 571,
+    "cargoMax": 1374,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "xpeng-g6-rwd-long-range": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2182/XPENG-G6-RWD-Long-Range",
+    "source": "https://ev-database.org/car/3275/XPENG-G6-RWD-Long-Range",
+    "read": "2026-12-03",
+    "evDatabaseUrl": "https://ev-database.org/car/3275/XPENG-G6-RWD-Long-Range",
     "body": "SUV",
     "segment": "D - Large",
-    "cargoWithFrunk": 571
+    "length": 4758,
+    "cargo": 571,
+    "cargoMax": 1374,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "xpeng-g6-awd-performance": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2183/XPENG-G6-AWD-Performance",
+    "source": "https://ev-database.org/car/3276/XPENG-G6-AWD-Performance",
+    "read": "2026-12-03",
+    "evDatabaseUrl": "https://ev-database.org/car/3276/XPENG-G6-AWD-Performance",
     "body": "SUV",
     "segment": "D - Large",
-    "cargoWithFrunk": 571
+    "length": 4758,
+    "cargo": 571,
+    "cargoMax": 1374,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "xpeng-g9-awd-performance": {
     "source": "https://ev-database.org/",
