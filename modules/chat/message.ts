@@ -1,16 +1,12 @@
 import { safeValidateUIMessages, type UIMessage } from 'ai'
 import { z } from 'zod'
 
-import { splitMarkers } from './answerMarkers'
+import { MAX_LIST_QUERY, splitMarkers } from './answerMarkers'
 import { MAX_COMPARED } from '@/modules/detail/comparison'
 
 // The most cars an answer tags. The route sends no more than this, as a
 // stored answer over any bound here would have the next request refused.
 export const MAX_TAGGED_CARS = 10
-
-// The longest list query an answer offers, which the route holds to for the
-// same reason. Room for every make at once.
-export const MAX_LIST_QUERY = 600
 
 // Bounded because it comes back from the browser with every request. Optional
 // as a whole, as most messages carry none: a question, or an answer with no

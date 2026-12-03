@@ -53,12 +53,20 @@ describe('readListMarker', () => {
     expect(readListMarker('draegni=600&litur=raudur')).toBeUndefined()
     expect(readListMarker('dráttargeta=1500')).toBeUndefined()
     expect(readListMarker('toString=1')).toBeUndefined()
+    expect(readListMarker('draegni=600&__proto__=x')).toBeUndefined()
     expect(readListMarker('frambod=kannski')).toBeUndefined()
   })
 
   it('drops a marker with no filter in it', () => {
     expect(readListMarker('')).toBeUndefined()
     expect(readListMarker('Allir bílarnir')).toBeUndefined()
+  })
+
+  // As the list lifts it, so the stored list is the one the link opens
+  it('moves a make named as a name to the make filter', () => {
+    expect(readListMarker('nafn=MG')).toBe('merki=MG')
+    expect(readListMarker('nafn=Kia,EV3')).toBe('merki=Kia&nafn=EV3')
+    expect(readListMarker('merki=Ekkert')).toBeUndefined()
   })
 
   it('drops a query longer than a stored answer may carry', () => {
@@ -80,6 +88,13 @@ describe('getAnswerList', () => {
     const filters = { seats: 7 }
     expect(getAnswerList(answer('saeti=7'))?.count).toBe(
       cars.filter(carFilter(filters)).length,
+    )
+  })
+
+  // A list stored before it was lifted, or by a client that did not lift it
+  it('counts a stored list with the makes the list lifts', () => {
+    expect(getAnswerList(answer('nafn=MG'))).toEqual(
+      getAnswerList(answer('merki=MG')),
     )
   })
 

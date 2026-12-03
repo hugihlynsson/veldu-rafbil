@@ -6,6 +6,11 @@ import type { TextStreamPart, ToolSet } from 'ai'
 // words, a ref under 60 characters and a query a few keys: an opening with no
 // `]` further than this after it is the model writing one in prose, and
 // swallowing it would eat the answer.
+// The longest list query an answer offers, which the route holds to as a
+// stored answer over the metadata's bound would have the next request
+// refused. Room for every make at once.
+export const MAX_LIST_QUERY = 600
+
 // A kind can open more than one way: the model writes `[list:`, by the
 // pattern of the others, as readily as the `[listi:` it was once taught, and
 // one it is not caught by shows in the answer
@@ -15,7 +20,7 @@ const kinds: Record<
 > = {
   followUps: { opens: ['[q:'], longest: 300 },
   cars: { opens: ['[car:'], longest: 100 },
-  lists: { opens: ['[list:', '[listi:'], longest: 400 },
+  lists: { opens: ['[list:', '[listi:'], longest: MAX_LIST_QUERY },
 }
 const close = ']'
 

@@ -1,5 +1,6 @@
 import cars, { type Car } from '@/modules/data/cars'
 import carFilter from '@/modules/list/carFilter'
+import { liftMakes } from '@/modules/list/makes'
 import {
   filterUrlKeys,
   type FilterKey,
@@ -11,11 +12,13 @@ import {
   type SearchParams,
 } from '@/modules/list/query'
 import { getAnswerCars } from './cars'
-import { MAX_LIST_QUERY, type ChatMessage } from './message'
+import { MAX_LIST_QUERY } from './answerMarkers'
+import type { ChatMessage } from './message'
 
-// As Next hands a page its query: a key given twice is a list
+// As Next hands a page its query: a key given twice is a list. Without a
+// prototype, so a `__proto__` key is a key like any other
 const queryOf = (text: string): SearchParams => {
-  const query: SearchParams = {}
+  const query: SearchParams = Object.create(null)
   for (const [key, value] of new URLSearchParams(text.trim())) {
     const before = query[key]
     query[key] = before === undefined ? value : [before, value].flat()
@@ -37,13 +40,17 @@ export const readListMarker = (marker: string): string | undefined => {
   )
   const keys = Object.keys(query)
   if (keys.length === 0 || keys.some((key) => !read.has(key))) return undefined
-  const list = serializeFilters(filters).replace(/^\?/, '')
-  return list.length <= MAX_LIST_QUERY ? list : undefined
+  const list = serializeFilters(liftMakes(filters)).replace(/^\?/, '')
+  return list.length > 0 && list.length <= MAX_LIST_QUERY ? list : undefined
 }
 
-/** The filters of a stored list, as the list will apply them */
+/**
+ * The filters of a stored list, as the list will apply them: a make named
+ * where a name goes is lifted to the make filter there, which matches other
+ * cars, so the count and the event would otherwise not be the list's
+ */
 export const readStoredList = (list: string): Filters | undefined => {
-  const filters = getFiltersFromQuery(queryOf(list))
+  const filters = liftMakes(getFiltersFromQuery(queryOf(list)))
   return Object.keys(filters).length > 0 ? filters : undefined
 }
 

@@ -165,8 +165,17 @@ const main = async () => {
 
   const groups = done.filter(({ case: { list } }) => list)
   const singles = done.filter(({ case: { list } }) => list === null)
+  // In any order, as a list of makes opens the same cars however it is written
+  const sorted = (filters: Filters | null | undefined) =>
+    filters &&
+    Object.fromEntries(
+      Object.entries(filters).map(([key, value]) => [
+        key,
+        Array.isArray(value) ? value.toSorted() : value,
+      ]),
+    )
   const right = (result: Result) =>
-    isDeepStrictEqual(result.read, result.case.list)
+    isDeepStrictEqual(sorted(result.read), sorted(result.case.list))
 
   console.log('\nasked for a group')
   console.log(

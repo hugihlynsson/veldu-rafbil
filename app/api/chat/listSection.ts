@@ -1,12 +1,10 @@
-import cars from '@/modules/data/cars'
 import { drives } from '@/modules/data/drives'
 import {
   filterKeys,
   filterUrlKeys,
   type FilterKey,
 } from '@/modules/list/filters'
-
-const makes = [...new Set(cars.map((car) => car.make))].toSorted()
+import { makesInOrder } from '@/modules/list/makes'
 
 /**
  * What each filter means to the advisor, and a value it would write. Mapped
@@ -18,7 +16,7 @@ export const listFilterHelp: Record<
   { meaning: string; example: string }
 > = {
   make: {
-    meaning: `framleiðandi, eins og hann er ritaður fremst í nafni bílsins: ${makes.join(', ')}. Fleiri en einn aðskildir með kommu`,
+    meaning: `framleiðandi, eins og hann er ritaður fremst í nafni bílsins: ${makesInOrder.join(', ')}. Fleiri en einn aðskildir með kommu`,
     example: 'Kia,Hyundai',
   },
   name: {

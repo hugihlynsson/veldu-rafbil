@@ -8,6 +8,7 @@ import {
 import {
   createMarkerSplitter,
   markerTransform,
+  MAX_LIST_QUERY,
   splitMarkers,
   type AnswerMarkers,
 } from './answerMarkers'
@@ -129,6 +130,16 @@ describe('splitting markers out of an answer', () => {
     })
   })
 
+  // Whatever the route would store, the splitter has to take out
+  it('takes out a list marker as long as a stored list may be', () => {
+    const query = `merki=${'Kia,'.repeat(140)}Kia`
+    expect(query.length).toBeLessThanOrEqual(MAX_LIST_QUERY)
+    expect(splitMarkers(`Svar. [list:${query}]`)).toMatchObject({
+      text: 'Svar.',
+      lists: [query],
+    })
+  })
+
   // Checking them against the car list is chat/cars' job, not the splitter's
   it('keeps a car ref it does not know, and one written twice', () => {
     expect(splitMarkers('Svar.\n[car:ekki-til]\n[car:ekki-til]').cars).toEqual([
@@ -154,7 +165,7 @@ describe('splitting markers out of an answer', () => {
     expect(splitMarkers(long).text).toBe(long)
     const car = `Texti [car: ${'orð '.repeat(30)}endir.`
     expect(splitMarkers(car).text).toBe(car)
-    const list = `Texti [listi: ${'orð '.repeat(100)}endir.`
+    const list = `Texti [listi: ${'orð '.repeat(200)}endir.`
     expect(splitMarkers(list).text).toBe(list)
   })
 
