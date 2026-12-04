@@ -1,3 +1,4 @@
+import { isCrawler } from '@/modules/crawler'
 import { MIN_COMPARED } from '@/modules/detail/comparison'
 import { readSegment, resolveCompared } from '@/modules/detail/slugs'
 import { encodeEvent, type VerdictEvent } from '@/modules/detail/verdictEvents'
@@ -43,6 +44,12 @@ export async function GET(
     return new Response(encodeEvent({ type: 'verdict', verdict: written }), {
       headers,
     })
+  }
+
+  // robots.txt keeps crawlers off this endpoint, but not every one reads it,
+  // and a page rendered for one would buy a verdict no one reads
+  if (isCrawler(request.headers.get('user-agent'))) {
+    return Response.json({ error: 'Not written' }, { status: 404 })
   }
 
   // Counted only here, where a verdict is about to be bought
