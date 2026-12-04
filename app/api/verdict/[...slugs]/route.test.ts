@@ -6,6 +6,10 @@ import { decodeEvents, type Verdict } from '@/modules/detail/verdictEvents'
 
 const [a, b, c, d, e] = cars as readonly [Car, Car, Car, Car, Car, ...Car[]]
 const verdict: Verdict = { paragraphs: ['Ólíkir bílar.'] }
+const browser =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1'
+const googlebot =
+  'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/131.0.6778.204 Safari/537.36'
 
 // The cache is Next's and the writing a model's: both stand in here, so what
 // is tested is who gets as far as buying a verdict
@@ -24,10 +28,17 @@ const loadGet = async ({
   }))
   if (slugs) vi.doMock('@/modules/detail/slugs', () => slugs)
   const { GET } = await import('./route')
-  const get = (path: ReadonlyArray<string>, address = '10.3.0.1') =>
+  const get = (
+    path: ReadonlyArray<string>,
+    address = '10.3.0.1',
+    userAgent: string | null = browser,
+  ) =>
     GET(
       new Request(`http://localhost/api/verdict/${path.join('/')}`, {
-        headers: { 'x-forwarded-for': address },
+        headers: {
+          'x-forwarded-for': address,
+          ...(userAgent === null ? {} : { 'user-agent': userAgent }),
+        },
       }),
       { params: Promise.resolve({ slugs: [...path] }) },
     )
@@ -85,6 +96,20 @@ describe('GET /api/verdict', () => {
     })
     expect((await get(pair)).status).toBe(404)
     expect(writeVerdict).not.toHaveBeenCalled()
+  })
+
+  // A crawler that ignores robots.txt still renders the page, which asks
+  it('buys nothing for a crawler, but sends one already written', async () => {
+    const { get, writeVerdict } = await loadGet()
+    for (const userAgent of [googlebot, '', null]) {
+      expect((await get(pair, '10.3.0.1', userAgent)).status).toBe(404)
+    }
+    expect(writeVerdict).not.toHaveBeenCalled()
+
+    const written = await loadGet({ written: verdict })
+    const response = await written.get(pair, '10.3.0.1', googlebot)
+    expect(response.status).toBe(200)
+    expect(await response.text()).toContain('Ólíkir bílar.')
   })
 
   it('sends one already written, however often it is asked for', async () => {
