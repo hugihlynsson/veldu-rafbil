@@ -25,7 +25,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Audi          | 2026-11-26 | 2026-11-19 | Q4; Q6 11-04; A6 03-18                         |
 | BMW           | 2026-12-03 | 2026-12-02 | i7 list only, a car not in the list yet        |
 | BYD           | 2026-11-03 | 2026-10-30 |                                                |
-| Citroën       | 2026-12-02 | —          | ë-C5 Aircross page, no price; estimated        |
+| Citroën       | 2026-12-04 | —          | ë-C5 Aircross page, no price; estimated        |
 | Fiat          | 2026-11-06 | 2026-01    | 500e unpriced ("Leitið til sölumanna")         |
 | Ford          | 2026-11-10 | 2026-06-22 | Capri; Explorer 06-12, Puma 04-08, Mach-E 2025 |
 | GWM           | 2026-11-06 | 2026-01-20 |                                                |
@@ -35,15 +35,15 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Jeep          | 2026-11-06 | —          | Avenger list is the 4xe hybrid only            |
 | KGM           | 2026-11-10 | 2026-10-30 |                                                |
 | Kia           | 2026-12-02 | 2026-12-01 | EV2, EV3; PV5 11-14; EV9 11-12; EV5, EV6 11-10 |
-| Leapmotor     | 2026-11-20 | 2026-11-19 | ÍSBAND PDF list; prices are images             |
-| Lexus         | 2026-12-03 | —          | TZ unpriced; estimated from NL prices          |
+| Leapmotor     | 2026-12-04 | 2026-12-03 | ÍSBAND PDF list; prices are images             |
+| Lexus         | 2026-12-04 | —          | TZ unpriced; estimated from NL prices          |
 | Mazda         | 2026-11-25 | 2026-11-25 | 6e; CX-6e 11-16                                |
 | Mercedes-Benz | 2026-12-01 | 2026-11-30 | GLC; AMG GT 11-23, unpriced; C, GLA, GLB 11-16 |
-| MG            | 2026-11-30 | 2026-11-30 | MG4 Urban adds a 54 kWh Comfort trim           |
+| MG            | 2026-12-04 | 2026-12-03 | MG4 Urban 54 kWh Comfort back to 4.390.000     |
 | Mini          | 2026-11-06 | —          | List lacks the Aceman                          |
 | Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only    |
 | Opel          | —          | —          | No price published; see 2026-11-10 note        |
-| Peugeot       | 2026-12-03 | 2026-11-05 | e-308 and SW from their PDF; rest 12-03 pages  |
+| Peugeot       | 2026-12-04 | 2026-11-05 | e-308 and SW from their PDF; rest 12-04 pages  |
 | Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29         |
 | Porsche       | 2026-11-12 | 2026-10-30 |                                                |
 | Range Rover   | 2026-11-06 | 2026-10-14 |                                                |
@@ -52,8 +52,8 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Smart         | 2026-11-10 | 2026-11-02 |                                                |
 | Subaru        | 2026-11-23 | 2026-11-23 |                                                |
 | Suzuki        | 2026-11-10 | 2026-10-30 |                                                |
-| Tesla         | 2026-12-03 | —          | Design pages; no dated list                    |
-| Toyota        | 2026-12-03 | —          |                                                |
+| Tesla         | 2026-12-04 | —          | Design pages; no dated list                    |
+| Toyota        | 2026-12-04 | —          |                                                |
 | Volkswagen    | 2026-11-12 | 2026-11-10 | ID.4 and ID.3 Neo; ID.3, ID.7, Polo 11-04      |
 | Volvo         | 2026-11-21 | 2026-11-18 | EX40 and EC40 MY27.5 11-18; EX90 11-03         |
 | XPENG         | 2026-12-03 | 2026-12-03 | No G9L in the December list                    |
@@ -617,3 +617,23 @@ with "Last read" cells and were restored. `kgm.benni.is` answered curl with
 BYD, Fiat, Ford, GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Leapmotor, Mazda,
 Mercedes-Benz, MG, Mini, Nissan, Polestar, Porsche, Range Rover, Renault,
 Škoda, Smart, Subaru, Suzuki, Volkswagen and Volvo.
+
+**Read on 2026-12-04**: BL reissued its MG list on 2026-12-03 at 16:46. The
+MG4 Urban 54 kWh Comfort is now 4.390.000 (3.990.000 with the grant), where
+the list of 2026-11-30 had it at 4.190.000, so the Long Range entry went back
+up 200.000 kr.; every other MG price and range matched. ÍSBAND's Leapmotor
+list carries a `Last-Modified` of 2026-12-03 and sells only the T03, B03X
+Life and Design, B05 Design, B10 Design and C10 Design AWD, every price
+matching; its red "Verð" beside each is a 100.000 kr. discount until the new
+year on top of the grant, not the price. The undated lists (Lexus, Peugeot,
+Tesla, Toyota) were read and every price matched; the Lexus TZ is still
+unpriced, the ë-C5 Aircross page still prints no price, the XPENG G9L's
+`/is/model/g9l` is still a 404, and `vw/id-tiguan.pdf` is still a 404.
+Peugeot's model pages have moved again, to `/tegundir/<number>/e-<number>.html`
+for the e-3008 and e-5008 as well; the old URLs redirect. Hekla's
+`vw-atvinnubilar/e-transporter_lshape_2026.pdf` now answers 404 (the van is
+N1 and not in the list). `kgm.benni.is` answered curl with 403, so KGM was
+not checked. No newer list than the one last read for Audi, BMW, BYD, Fiat,
+Ford, GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Mazda, Mercedes-Benz, Mini,
+Nissan, Polestar, Porsche, Range Rover, Renault, Škoda, Smart, Subaru,
+Suzuki, Volkswagen, Volvo and XPENG.
