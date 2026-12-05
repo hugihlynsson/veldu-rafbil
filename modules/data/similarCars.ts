@@ -276,12 +276,12 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'volkswagen-id-cross-base',
   ],
   'kia-ev2-standard-range': [
-    'ford-puma-base',
+    'volkswagen-id-polo-37-kwh',
     'opel-frontera-base',
     'gwm-ora-3-48-kwh',
   ],
   'kia-ev2-long-range': [
-    'volkswagen-id-polo-base',
+    'volkswagen-id-polo-52-kwh',
     'nissan-leaf-standard-range',
     'skoda-epiq-55',
   ],
@@ -613,7 +613,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'nissan-leaf-standard-range': [
     'skoda-epiq-55',
-    'volkswagen-id-polo-base',
+    'volkswagen-id-polo-52-kwh',
     'byd-dolphin-base',
   ],
   'nissan-leaf-extended-range': [
@@ -812,12 +812,12 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'smart-1-pro',
   ],
   'renault-r5-e-tech-base': [
+    'volkswagen-id-polo-37-kwh',
     'gwm-ora-3-48-kwh',
     'hyundai-inster-long-range',
-    'kia-ev2-standard-range',
   ],
   'renault-r5-e-tech-52-kwh': [
-    'volkswagen-id-polo-base',
+    'volkswagen-id-polo-52-kwh',
     'renault-r4-e-tech-base',
     'hyundai-ioniq-3-standard-range',
   ],
@@ -832,7 +832,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'kia-ev4-base',
   ],
   'skoda-epiq-55': [
-    'volkswagen-id-polo-base',
+    'volkswagen-id-polo-52-kwh',
     'kia-ev2-long-range',
     'ford-puma-base',
   ],
@@ -1026,7 +1026,12 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'xpeng-x9-awd-performance',
     'kia-pv5-base',
   ],
-  'volkswagen-id-polo-base': [
+  'volkswagen-id-polo-37-kwh': [
+    'renault-r5-e-tech-base',
+    'kia-ev2-standard-range',
+    'hyundai-ioniq-3-standard-range',
+  ],
+  'volkswagen-id-polo-52-kwh': [
     'skoda-epiq-55',
     'renault-r5-e-tech-52-kwh',
     'byd-dolphin-base',

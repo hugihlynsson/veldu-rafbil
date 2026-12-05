@@ -1194,13 +1194,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Kia EV2 er afar nettur jepplingur, rétt rúmir fjórir metrar á lengd. Hann er fyrst og fremst sniðinn sem lipur borgarbíll í daglegan innanbæjarakstur og styttri ferðir, enda einstaklega þægilegt að leggja honum í þröng stæði.',
       'Þrátt fyrir smæðina nýtist plássið vel. Skottið er í ágætu meðallagi og hann má draga 750 kg kerru, sem er meira en flestir í sínum verðflokki ráða við. Kaupverðið er jafnframt með því allra lægsta sem gerist á nýjum rafbíl á Íslandi.',
-      'Á móti kemur að bíllinn drífur fremur stutt, sérstaklega í íslenskum vetrarkulda, og hleður hægar en flestir keppinautar. Fyrir þá sem vilja ferðast meira á milli landshluta er Ford Puma til dæmis með 59 km meiri drægni, 189 lítrum stærra skott og um 35% styttri hleðslustopp fyrir 400.000 kr. meira. Ef fólk vill halda sig við þennan bíl leysir Kia EV2 Long Range þennan helsta ágalla með 136 km meiri drægni.',
+      'Á móti kemur að bíllinn drífur fremur stutt, sérstaklega í íslenskum vetrarkulda, og hleður hægar en flestir keppinautar. Volkswagen ID. Polo 37 kWh býður um 25% styttri hleðslustopp og 64 lítrum stærra skott fyrir 300.000 kr. meira, en dregur minna. Þeir sem vilja ferðast meira á milli landshluta fá þó mest úr Kia EV2 Long Range, sem leysir helsta ágallann með 136 km meiri drægni.',
       'Fyrir þá sem leita að nýjum, liprum og hagkvæmum rafbíl í daglegt snatt er þetta engu að síður einkar fýsilegur kostur.',
     ],
     questions: [
       'Borgar Long Range-útfærslan sig?',
       'Af hverju er Long Range-útfærslan hægari?',
-      'Er Ford Puma betri í langferðir?',
+      'Er Volkswagen ID. Polo 37 kWh betri kostur?',
       'Er Opel Frontera miklu rúmbetri en hann?',
       'Er GWM Ora 3 betur búinn en hann?',
       'Hvaða áhrif hefur kerra á drægnina?',
@@ -1209,7 +1209,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst barnavagn fyrir í skottinu?',
       'Dugar drægnin í daglegan vetrarakstur?',
     ],
-    facts: 'e778737c8ff5',
+    facts: '0c4001811bc7',
   },
   'kia-ev2-long-range': {
     paragraphs: [
@@ -1221,7 +1221,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju er Standard Range sneggri?',
       'Er auka drægnin 900 þúsund króna virði?',
       'Er skottið miklu stærra í Skoda Epiq 55?',
-      'Er Volkswagen ID. Polo betri kaup?',
+      'Er Volkswagen ID. Polo 52 kWh betri kaup?',
       'Hvernig er hann við Nissan Leaf?',
       'Finnur maður mikið fyrir kraftleysinu?',
       'Hvernig dugar hann í langferðir?',
@@ -1229,7 +1229,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar dráttargetan fyrir fellihýsi?',
       'Rúmast barnavagn í skottinu?',
     ],
-    facts: '65e7503eea25',
+    facts: '685d2608c117',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev3-standard-range': {
@@ -2556,12 +2556,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Nissan Leaf Standard Range er meðalstór fólksbíll með afturhlera sem byggir á langri og þekktri sögu. Hann er hannaður sem lipur og praktískur hversdagsbíll sem hentar vel þeim sem leita að aðgengilegum bíl í daglegan akstur og styttri ferðalög.',
       'Helsti styrkleiki bílsins er hversu mikið fæst fyrir peninginn. Hann er mjög ódýr og drífur lengra en flestir í sínum verðflokki, sem dugar prýðilega í allan almennan akstur og ferðir á milli landshluta. Hann býður einnig upp á notadrjúgt skott og getur dregið kerru, ólíkt sumum minni valkostum.',
-      'Á móti er bíllinn aflminni og hægari en keppinautarnir, auk þess að hlaða fremur hægt á langferðum. Þeir sem vilja styttri hleðslustopp og meiri dráttargetu gætu frekar horft til Volkswagen ID. Polo á sama verði, eða valið Extended Range útfærsluna af Leaf sem bætir verulega við drægnina.',
+      'Á móti er bíllinn aflminni og hægari en keppinautarnir, auk þess að hlaða fremur hægt á langferðum. Þeir sem vilja styttri hleðslustopp og meiri dráttargetu gætu frekar horft til Volkswagen ID. Polo 52 kWh á sama verði, eða valið Extended Range útfærsluna af Leaf sem bætir verulega við drægnina.',
       'Fyrir fólk sem horfir fyrst og fremst í hagkvæmni og vill fá sem flesta kílómetra fyrir hverja krónu er þetta einkar traustur kostur.',
     ],
     questions: [
       'Er Extended Range útfærslan þess virði?',
-      'Borgar sig frekar Volkswagen ID. Polo?',
+      'Er Volkswagen ID. Polo 52 kWh betri kaup?',
       'Hvernig er hann miðað við BYD Dolphin?',
       'Af hverju að velja Skoda Epiq 55 frekar?',
       'Er hann of kraftlítill á þjóðveginum?',
@@ -2571,7 +2571,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað dugar drægnin langt á veturna?',
       'Dugar skottið fyrir fjölskyldu?',
     ],
-    facts: 'beb747aabafa',
+    facts: 'cf63c6809676',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'nissan-leaf-extended-range': {
@@ -3376,14 +3376,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Renault R5 E-Tech er lítill fimm sæta hlaðbakur, aðeins 3,9 m á lengd, með skemmtilegri retro-hönnun sem sækir innblástur í sögu merkisins, sniðinn að innanbæjarakstri.',
       'Hann er mjög ódýr, lipur í þéttbýli og þröngum stæðum, og útlitið gerir hann eftirtektarverðan.',
-      'Á móti kemur að hann er meðal þeirra sem drífa styst og hlaða hægast á svipuðu verði, skottið er eitt það minnsta og hann má aðeins draga 500 kg. Renault R5 E-Tech 52 kWh kostar 500.000 kr. meira og drífur 109 km lengra, og Kia EV2 Standard Range er 500.000 kr. ódýrari og drífur 17 km lengra.',
+      'Á móti kemur að hann er meðal þeirra sem drífa styst og hlaða hægast á svipuðu verði, skottið er eitt það minnsta og hann má aðeins draga 500 kg. Renault R5 E-Tech 52 kWh kostar 500.000 kr. meira og drífur 109 km lengra, og Volkswagen ID. Polo 37 kWh er 200.000 kr. ódýrari, drífur 31 km lengra og er með 115 lítrum stærra skott.',
       'R5 er sjarmerandi bæjarbíll, en flestum borgar sig stærri rafhlaðan.',
     ],
-    facts: 'e58b7bf6cbe2',
+    facts: 'b433b0cd9229',
     model: 'gemini-3.8-flash, thinking medium',
     questions: [
       'Borgar sig að taka 52 kWh útfærsluna?',
-      'Hvernig er hann miðað við Kia EV2?',
+      'Af hverju ekki Volkswagen ID. Polo 37 kWh?',
       'Er Hyundai INSTER betri kostur?',
       'Hvað kemst hann langt að vetrarlagi?',
       'Kemst hann til Akureyrar á einu stoppi?',
@@ -3398,10 +3398,10 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Renault R5 E-Tech er lítill hlaðbakur sem vekur strax athygli fyrir skemmtilega og sérstaka hönnun með skýrri skírskotun í sögu framleiðandans. Hann er lipur í þéttbýli og hentar einkar vel sem sparneytinn borgarbíll fyrir einstaklinga eða pör sem leggja áherslu á stíl og auðvelda umgengni í daglegu lífi frekar en mikið pláss.',
       'Verðið gerir hann að einum ódýrasta nýja rafbílnum á landinu, og þessi útfærsla veitir mun meira notagildi en ódýrari gerðin með minni rafhlöðunni. Hún dugar ágætlega í flestan hversdagsakstur og dregur úr hleðsluálagi innanbæjar, auk þess sem hann fótar sig prýðilega á styttri ferðum milli landshluta yfir sumartímann.',
-      'Hins vegar er skottið með einu af minnstu á svipuðu verði, dráttargetan er aðeins 500 kg og hleðslustopp á lengri leiðum taka meiri tíma en hjá flestum keppinautum. Ef hagnýtt pláss og ferðalög skipta meira máli býður Volkswagen ID. Polo til dæmis upp á 115 lítrum stærra skott, 700 kg meiri dráttargetu og um 30% styttri hleðslustopp á nákvæmlega sama verði. Renault R5 E-Tech kaupir fólk fyrst og fremst með hjartanu fyrir útlit og karakter.',
+      'Hins vegar er skottið með einu af minnstu á svipuðu verði, dráttargetan er aðeins 500 kg og hleðslustopp á lengri leiðum taka meiri tíma en hjá flestum keppinautum. Ef hagnýtt pláss og ferðalög skipta meira máli býður Volkswagen ID. Polo 52 kWh til dæmis upp á 115 lítrum stærra skott, 700 kg meiri dráttargetu og um 30% styttri hleðslustopp á nákvæmlega sama verði. Renault R5 E-Tech kaupir fólk fyrst og fremst með hjartanu fyrir útlit og karakter.',
     ],
     questions: [
-      'Af hverju frekar en Volkswagen ID. Polo?',
+      'Af hverju ekki Volkswagen ID. Polo 52 kWh?',
       'Er Renault R4 E-Tech miklu hagnýtari?',
       'Er hann betri en Hyundai IONIQ 3?',
       'Borgar sig að taka ódýrari útfærsluna?',
@@ -3412,7 +3412,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar 500 kg dráttargeta fyrir hjól?',
       'Hvað tefur hleðslan á lengri ferðum?',
     ],
-    facts: 'ce75bf605fed',
+    facts: '6d0ab390d039',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'renault-scenic-e-tech-ev60': {
@@ -3466,7 +3466,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Helsti gallinn er að bíllinn fæst aðeins framhjóladrifinn, sem getur reynst takmarkandi í mikilli hálku og snjó. Ef markmiðið er að lækka kaupverðið umtalsvert býður Ford Puma upp á enn stærra skott, en gefur töluvert eftir í drægni og dráttargetu. Fyrir þá sem vilja hagnýtan og snaggaralegan smájeppling er Epiq afskaplega vel heppnuð blanda.',
     ],
     questions: [
-      'Er hann rýmri en Volkswagen ID. Polo?',
+      'Er hann rýmri en Volkswagen ID. Polo 52 kWh?',
       'Borga sig 800 þúsund umfram Ford Puma?',
       'Af hverju ekki Kia EV2 Long Range?',
       'Hvernig dugar framhjóladrifið í snjó?',
@@ -3477,7 +3477,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Munar miklu um 155 kW aflið í honum?',
       'Hvað dregur hann langt í frosti?',
     ],
-    facts: '79736ebad74d',
+    facts: 'b50d467be1e6',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'skoda-elroq-85x': {
@@ -4288,9 +4288,30 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     facts: 'f69ed1761f30',
     model: 'gemini-3.8-flash, thinking medium',
   },
-  'volkswagen-id-polo-base': {
+  'volkswagen-id-polo-37-kwh': {
     paragraphs: [
-      'Volkswagen ID. Polo er lipur hlaðbakur í smábílaflokki sem hentar vel til daglegra nota innanbæjar en ræður einnig vel við ferðalög milli landshluta. Hann er sniðinn að þeim sem vilja hagkvæman rafbíl sem nýtir innanrýmið vel án þess að taka mikið pláss í umferðinni.',
+      'Volkswagen ID. Polo 37 kWh er nettur fimm sæta hlaðbakur í smábílaflokki og ódýrasta leiðin inn í ID. Polo. Hann er rafknúinn arftaki eins þekktasta smábíls Evrópu og hentar fólki sem ekur mest innanbæjar en vill traustan bíl frá rótgrónu merki á lágu verði.',
+      'Skottið er stærra en hjá flestum keppinautum hans og rúmar vel innkaup vikunnar eða barnavagn, og með aftursætin niðri verður til drjúgt flutningsrými. Hleðsluhraðinn er í meðallagi í hans verðflokki, sem dugar í stöku ferð út á land.',
+      'Á móti kemur að hann drífur mjög stutt, og í vetrarkulda verður lítið svigrúm eftir á leiðum milli landshluta. Hann er líka hægari og aflminni en flestir á svipuðu verði og má aðeins draga 500 kg. Volkswagen ID. Polo 52 kWh bætir úr flestu þessu, með 122 km meiri drægni, um 25% styttri hleðslustopp og 700 kg meiri dráttargetu fyrir 700.000 kr. meira.',
+      'Sem bæjarbíll eru þetta skynsamleg kaup, en þeir sem fara reglulega út á land fá meira fyrir peninginn með stærri rafhlöðunni.',
+    ],
+    questions: [
+      'Borgar 52 kWh útfærslan sig?',
+      'Munar miklu um aflið í 52 kWh gerðinni?',
+      'Hvort er betra, hann eða Renault R5 E-Tech?',
+      'Af hverju ekki Kia EV2 Standard Range?',
+      'Borgar sig að taka Hyundai IONIQ 3 frekar?',
+      'Dugar hann í ferð út á land að vetri?',
+      'Finnur maður mikið fyrir kraftleysinu?',
+      'Dugar skottið fyrir litla fjölskyldu?',
+      'Hvernig er plássið í aftursætunum?',
+      'Hvað má setja á 500 kg kerru?',
+    ],
+    facts: '3b0d52467aec',
+  },
+  'volkswagen-id-polo-52-kwh': {
+    paragraphs: [
+      'Volkswagen ID. Polo 52 kWh er lipur hlaðbakur í smábílaflokki sem hentar vel til daglegra nota innanbæjar en ræður einnig vel við ferðalög milli landshluta. Hann er sniðinn að þeim sem vilja hagkvæman rafbíl sem nýtir innanrýmið vel án þess að taka mikið pláss í umferðinni.',
       'Þótt drægnin teljist fremur stutt á heildina litið drífur bíllinn lengra en flestir í sínum verðflokki og hleður hraðar en þeir á langferðum. Hann er sneggri upp á hundraðið en flestir keppinautar og dregur 1.200 kg, sem er verulegur kostur miðað við bíl eins og BYD Dolphin sem má alls ekki draga kerru.',
       'Bíllinn hefur fáa veikleika. Helst má nefna að skottið er í meðallagi og þeir sem þurfa meira burðarpláss gætu frekar horft til Skoda Epiq 55, sem býður upp á 59 lítrum stærra skott. Fyrir kaupendur sem leita að nettum og hagkvæmum fólksbíl er ID. Polo engu að síður eitt ákjósanlegasta tilboðið.',
     ],
@@ -4306,7 +4327,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er plássið í aftursætunum?',
       'Hvernig reynist hann í langferðum?',
     ],
-    facts: '551cc9cba0e8',
+    facts: 'd4cb6c0df58e',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-polo-gti': {

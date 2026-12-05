@@ -1841,7 +1841,7 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-08-20","slug":"leapmotor-b03x-design","label":"Leapmotor B03X ProMax","added":true,"price":{"to":4090000},"delivery":{"to":"2026"}},
   {"date":"2026-08-20","slug":"leapmotor-b05-pro","label":"Leapmotor B05 Pro","added":true,"price":{"to":3990000},"delivery":{"to":"2026"}},
   {"date":"2026-08-20","slug":"leapmotor-b05-design","label":"Leapmotor B05 ProMax","added":true,"price":{"to":4490000},"delivery":{"to":"2026"}},
-  {"date":"2026-08-24","slug":"volkswagen-id-polo-base","label":"Volkswagen ID. Polo","added":true,"price":{"to":5490000},"delivery":{"to":"2026"}},
+  {"date":"2026-08-24","slug":"volkswagen-id-polo-52-kwh","label":"Volkswagen ID. Polo","added":true,"price":{"to":5490000},"delivery":{"to":"2026"}},
   {"date":"2026-08-24","slug":"volkswagen-id-cross-base","label":"Volkswagen ID. Cross","renamedFrom":"Volkswagen ID. Cross 155 kW"},
   {"date":"2026-09-19","slug":"opel-grandland-awd","label":"Opel Grandland AWD","added":true,"price":{"to":7990000}},
   {"date":"2026-09-19","slug":"toyota-bz4x-awd","label":"Toyota bZ4X AWD","added":true,"price":{"to":9090000}},
@@ -1906,7 +1906,7 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-10-11","slug":"leapmotor-b03x-design","label":"Leapmotor B03X ProMax","delivery":{"from":"2026","to":"lok 2026"}},
   {"date":"2026-10-11","slug":"leapmotor-b05-pro","label":"Leapmotor B05 Pro","delivery":{"from":"2026","to":"lok 2026"}},
   {"date":"2026-10-11","slug":"leapmotor-b05-design","label":"Leapmotor B05 ProMax","delivery":{"from":"2026","to":"lok 2026"}},
-  {"date":"2026-10-11","slug":"volkswagen-id-polo-base","label":"Volkswagen ID. Polo","delivery":{"from":"2026","to":"lok 2026"}},
+  {"date":"2026-10-11","slug":"volkswagen-id-polo-52-kwh","label":"Volkswagen ID. Polo","delivery":{"from":"2026","to":"lok 2026"}},
   {"date":"2026-10-18","slug":"peugeot-e-rifter-base","label":"Peugeot e-Rifter","removed":true},
   {"date":"2026-10-18","slug":"volvo-ec40-twin-motor","label":"Volvo EC40 Twin Motor","renamedFrom":"Volvo EC40 Recharge Twin"},
   {"date":"2026-10-18","slug":"bmw-ix3-50-xdrive","label":"BMW iX3 50 xDrive","price":{"from":11990000,"to":11790000}},
@@ -2040,6 +2040,8 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-05","slug":"xpeng-g6-rwd-standard-range","label":"XPENG G6 RWD Standard Range","version":{"to":"2026"}},
   {"date":"2026-12-05","slug":"xpeng-g6-rwd-long-range","label":"XPENG G6 RWD Long Range","version":{"to":"2026"}},
   {"date":"2026-12-05","slug":"xpeng-g6-awd-performance","label":"XPENG G6 AWD Performance","version":{"to":"2026"}},
+  {"date":"2026-12-05","slug":"volkswagen-id-polo-37-kwh","label":"Volkswagen ID. Polo 37 kWh","added":true,"price":{"to":4790000},"delivery":{"to":"lok 2026"}},
+  {"date":"2026-12-05","slug":"volkswagen-id-polo-52-kwh","label":"Volkswagen ID. Polo 52 kWh","renamedFrom":"Volkswagen ID. Polo"},
 ]
 
 export default carChanges
