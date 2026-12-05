@@ -370,7 +370,9 @@ make, then model. The fields that are easy to get wrong:
     `jeep.com/no/modeller/jeep-avenger/elektrisk.html`, gives it in mm.
   - Other Norwegian importers' price lists give „Bakkeklaring“ too:
     - Volkswagen: the „tekniske data“ PDFs linked from
-      `volkswagen.no/no/kjope-bil/prisliste.html`. The ID.3 Neo's row reads
+      `volkswagen.no/no/kjope-bil/prisliste.html`. The ID. Polo's gives one
+      figure, 147, for every version but the GTI, 37 kWh and 52 kWh alike,
+      and its towing per battery. The ID.3 Neo's row reads
       „Bakkeklaring, mm 15“, most likely centimetres under a mm label (the
       ID.4's sheet gives „cm 15,6“); the ID.3 GTI is not sold there.
     - Kia: `kia.no/prislister`, PDFs on `media.crystallize.com`. Some rows

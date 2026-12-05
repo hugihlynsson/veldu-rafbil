@@ -3804,7 +3804,7 @@ const newCars: Array<NewCar> = [
     drive: 'FWD',
     seats: 5,
     towing: 500,
-    groundClearance: null,
+    groundClearance: { mm: 147 },
     power: 99,
     timeToCharge10To80: 24,
     expectedDelivery: 'lok 2026',
