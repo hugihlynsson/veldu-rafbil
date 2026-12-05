@@ -7,7 +7,7 @@ import {
   PRODUCT_EVENTS_DATASET,
   readGuardedBody,
 } from '../publicEndpoint'
-import { isCrawler } from './crawler'
+import { isCrawler } from '@/modules/crawler'
 
 // Vercel's, from the address; anything else in the header is not a country
 const countryOf = (request: Request): string | undefined => {

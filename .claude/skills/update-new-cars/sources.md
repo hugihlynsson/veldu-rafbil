@@ -23,7 +23,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Make          | Last read  | List dated | Note                                           |
 | ------------- | ---------- | ---------- | ---------------------------------------------- |
 | Audi          | 2026-11-26 | 2026-11-19 | Q4; Q6 11-04; A6 03-18                         |
-| BMW           | 2026-12-03 | 2026-12-02 | i7 list only, a car not in the list yet        |
+| BMW           | 2026-12-03 | 2026-12-02 | i7 list only; the i7 went in 2026-12-05        |
 | BYD           | 2026-11-03 | 2026-10-30 |                                                |
 | Citroën       | 2026-12-04 | —          | ë-C5 Aircross page, no price; estimated        |
 | Fiat          | 2026-11-06 | 2026-01    | 500e unpriced ("Leitið til sölumanna")         |
@@ -637,3 +637,13 @@ not checked. No newer list than the one last read for Audi, BMW, BYD, Fiat,
 Ford, GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Mazda, Mercedes-Benz, Mini,
 Nissan, Polestar, Porsche, Range Rover, Renault, Škoda, Smart, Subaru,
 Suzuki, Volkswagen, Volvo and XPENG.
+
+**Read on 2026-12-05**: BL uploaded `bmw_-_ver_listar_vinnslu` on 2026-12-02,
+a list for the i7 60 xDrive alone (23.990.000, 726 km), and the car went in.
+Its page on bmw.is is `/is/all-models/bmw-7-series/sedan/bmw-i7-sedan.html`
+(found in `/is/all-models.html`; curl times out on bmw.is, the browser
+does not). BMW's specifications PDF for the 2026 7 Series, attached to
+"The new BMW 7 Series." of 2026-10-20 on `newsroom.bmwgroup.com`, gives
+145 mm unladen, and its long version says the standard air suspension
+raises the body 20 mm, so 165 adjustable. The photo is P90636141 from the
+same release.
