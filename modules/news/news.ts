@@ -2,6 +2,7 @@ import type { CarChange } from '@/modules/data/carChanges'
 
 export type NewsKind =
   | 'added'
+  | 'revised'
   | 'price'
   | 'estimate'
   | 'delivery'
@@ -17,6 +18,7 @@ export interface NewsItem {
   /** The list price, before the grant: the figure the seller changed */
   price?: { from?: number; to: number }
   delivery?: { from?: string; to?: string }
+  version?: { from?: string; to: string }
   renamedFrom?: string
 }
 
@@ -25,6 +27,7 @@ interface CarState {
   onSale: boolean
   price?: number
   delivery?: string
+  version?: string
   label: string
 }
 
@@ -34,6 +37,7 @@ const apply = (state: CarState | undefined, entry: CarChange): CarState => ({
   price: entry.price?.to ?? state?.price,
   delivery:
     entry.added || entry.delivery ? entry.delivery?.to : state?.delivery,
+  version: entry.version?.to ?? state?.version,
   label: entry.label,
 })
 
@@ -69,7 +73,7 @@ export const readNews = (entries: ReadonlyArray<CarChange>): NewsItem[] => {
 
       const item = (kind: NewsKind, extra: Partial<NewsItem> = {}) =>
         items.push({ kind, date, slug, label: after.label, ...extra })
-      const { price, delivery } = after
+      const { price, delivery, version } = after
 
       if (!before?.onSale) {
         if (after.onSale) {
@@ -86,6 +90,14 @@ export const readNews = (entries: ReadonlyArray<CarChange>): NewsItem[] => {
       }
       if (before.label !== after.label) {
         item('renamed', { renamedFrom: before.label })
+      }
+      if (version !== undefined && before.version !== version) {
+        item('revised', {
+          version: {
+            ...(before.version && { from: before.version }),
+            to: version,
+          },
+        })
       }
       if (
         before.price !== undefined &&
@@ -124,6 +136,7 @@ export interface LatestNews {
 /** The kinds a day's news is told in, in the order it is */
 export const dayKinds = [
   'added',
+  'revised',
   'price',
   'estimate',
   'delivery',
@@ -148,6 +161,7 @@ export const newsDays = (
       const of = (kind: DayKind) => ofDay.filter((item) => item.kind === kind)
       const byKind = {
         added: of('added'),
+        revised: of('revised'),
         price: of('price'),
         estimate: of('estimate'),
         delivery: of('delivery'),

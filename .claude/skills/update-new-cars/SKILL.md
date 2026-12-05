@@ -144,6 +144,7 @@ For each electric variant in the list, sort it into one of:
 | Now shipping                  | Delete `expectedDelivery`                                    |
 | Delivery date changed         | Edit `expectedDelivery`                                      |
 | Spec really changed           | Edit — new model year, bigger battery, not a rounding change |
+| A new version on sale         | Edit its figures and set `version` (see below)               |
 | Seat option added or dropped  | Edit `seats` (see below)                                     |
 | Estimated price now listed    | Replace the estimate with the list price                     |
 
@@ -165,6 +166,19 @@ leave it and flag it in the report. Removing a car also means deleting its photo
 which the existing numbers appear to follow (the EV2 entry has 8.5 s and 30 min
 where the brochure says 8.6 s and 29 min). Do not overwrite a spec because the
 brochure differs in the last digit. Change it when the car itself changed.
+
+**A new version of a car is news, and `version` says so.** When the seller
+starts selling a facelift or a new version of a car already in the list — a
+new battery, a new ev-database page that calls the old one its predecessor, a
+list that says "endurhlaðinn" or "ný útgáfa" — keep the entry, its slug and
+its price history, update its figures and photo, and set `version` to its
+model year, as `'2026'`, or change the one it has. The change log then tells
+it as "Ný útgáfa" on `/uppfaerslur` and on the car's page. Set it in the same
+branch as the new figures, and only then: a correction, a range the lower-of-two
+rule moved, or a seat count confirmed is not a new version, and setting
+`version` on a car that has not changed announces one. Never set it on cars to
+fill it in, and never take it off. The XPENG G6 facelift of 2026-12 is the
+first.
 
 **Seats are the field a brochure will mislead you on.** `seats` is the most the
 model can be ordered with in Iceland, paid options included — the AGENTS.md rule
@@ -712,7 +726,8 @@ with a short plain message in the repo's style: `Update Skoda lineup`,
 End with what the user needs to act on, not with the diff:
 
 - **Changed**, grouped by make: old price → new price, old range → new range,
-  old seats → new seats, added, removed.
+  old seats → new seats, added, removed, and each new version, with what
+  about it changed.
 - **Confirmed**: seat counts the list bore out, since they went in unverified.
 - **Not finished**: cars found but held back for want of a photo, with the
   entry ready to paste; cars with no ev-database entry.

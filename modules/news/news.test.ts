@@ -58,6 +58,30 @@ describe('readNews', () => {
     expect(items.map(({ kind }) => kind)).toEqual(['added', 'removed', 'added'])
   })
 
+  it('tells a new version of a car on sale, but not of one added that day', () => {
+    const items = readNews([
+      entry('2026-01-01', { added: true, version: { to: '2025' } }),
+      entry('2026-02-01', { version: { from: '2025', to: '2026' } }),
+      entry('2026-03-01', { added: true }, 'kia-ev4'),
+      entry('2026-04-01', { version: { to: '2026' } }, 'kia-ev4'),
+    ])
+    expect(items.map(({ kind, version }) => [kind, version])).toEqual([
+      ['added', undefined],
+      ['revised', { from: '2025', to: '2026' }],
+      ['added', undefined],
+      ['revised', { to: '2026' }],
+    ])
+  })
+
+  it('tells nothing of a new version of a car no longer sold', () => {
+    const items = readNews([
+      entry('2026-01-01', { added: true }),
+      entry('2026-02-01', { removed: true }),
+      entry('2026-03-01', { version: { to: '2026' } }),
+    ])
+    expect(items.map(({ kind }) => kind)).toEqual(['added', 'removed'])
+  })
+
   it('tells nothing of a car on sale and off in one change', () => {
     expect(
       readNews([entry('2026-01-01', { added: true, removed: true })]),
@@ -139,7 +163,14 @@ describe('pageBefore', () => {
   const log = (n: number): NewsDay[] =>
     Array.from({ length: n }, (_, i) => ({
       date: `2026-01-${String(n - i).padStart(2, '0')}`,
-      items: { added: [], price: [], estimate: [], delivery: [], removed: [] },
+      items: {
+        added: [],
+        revised: [],
+        price: [],
+        estimate: [],
+        delivery: [],
+        removed: [],
+      },
     }))
   const dates = ({ days }: { days: ReadonlyArray<NewsDay> }) =>
     days.map(({ date }) => date.slice(-2))

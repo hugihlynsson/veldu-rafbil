@@ -82,6 +82,24 @@ describe('diffVersions', () => {
     expect(diff([car()], [car({ range: 590 })]).entries).toEqual([])
   })
 
+  it('logs a new version, and nothing for one taken off', () => {
+    expect(diff([car()], [car({ version: '2026' })]).entries).toEqual([
+      expect.objectContaining({ version: { to: '2026' } }),
+    ])
+    expect(
+      diff([car({ version: '2026' })], [car({ version: '2027' })]).entries,
+    ).toEqual([
+      expect.objectContaining({ version: { from: '2026', to: '2027' } }),
+    ])
+    expect(diff([car({ version: '2026' })], [car()]).entries).toEqual([])
+  })
+
+  it('logs the version a new car arrives with', () => {
+    expect(diff([], [car({ version: '2026' })]).entries).toEqual([
+      expect.objectContaining({ added: true, version: { to: '2026' } }),
+    ])
+  })
+
   it('logs a car marked deprecated, and one taken out, as removed', () => {
     const marked = diff([car()], [car({ deprecated: '2026-11-05' })])
     expect(marked.entries).toEqual([expect.objectContaining({ removed: true })])

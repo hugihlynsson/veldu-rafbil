@@ -17,10 +17,12 @@ import {
   priceNote,
 } from '@/modules/news/newsCopy'
 
-// A new car is told by its figures now, under a heading that already says it
-// is new
+// Kinds told as a tile, by the car's photo and its figures now, under a
+// heading that already says what is new about it
+const tiled = (kind: NewsItem['kind']) => kind === 'added' || kind === 'revised'
+
 const detailOf = (item: NewsItem, car: Car | undefined): string => {
-  if (item.kind !== 'added') return itemText(item, 'news')
+  if (!tiled(item.kind)) return itemText(item, 'news')
   if (!car || car.deprecated)
     return itemText({ ...item, kind: 'removed' }, 'news')
   const grant = car.hasGrant ? ' með styrk' : ''
@@ -38,7 +40,7 @@ const frame =
 const carLink =
   'font-semibold text-tint no-underline after:absolute after:inset-0'
 
-// A new car is a tile, its photo over its name: two to a line on a phone,
+// A new car, or a new version of one, is a tile, its photo over its name: two to a line on a phone,
 // three from md, where the photo reaches 4px past the text on either side
 const Tile: FunctionComponent<{ item: NewsItem }> = ({ item }) => {
   const car = carWithSlug(item.slug)
@@ -192,13 +194,13 @@ const NewsDaySections: FunctionComponent<{ day: NewsDay }> = ({ day }) =>
               // A row's own padding is taken back off the list's ends from lg,
               // so the first photo of a day starts where a tile's would, on
               // the line the rail's first rule is drawn at
-              kind === 'added'
+              tiled(kind)
                 ? 'mt-3 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-6 md:gap-y-8 lg:mt-0'
                 : 'mt-1 md:mt-2 md:grid md:grid-cols-2 md:gap-x-8 lg:-my-2.5 @wide:grid-cols-3 @wide:gap-x-6',
             )}
           >
             {day.items[kind].map((item) =>
-              kind === 'added' ? (
+              tiled(kind) ? (
                 <Tile key={item.slug} item={item} />
               ) : (
                 <Row key={`${item.slug}-${item.kind}`} item={item} />

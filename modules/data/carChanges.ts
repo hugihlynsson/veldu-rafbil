@@ -21,6 +21,8 @@ export interface CarChange {
   price?: { from?: number; to: number }
   /** When it is expected; none for a car on sale now */
   delivery?: { from?: string; to?: string }
+  /** A new version of it went on sale, as the data names them: a facelift, say */
+  version?: { from?: string; to: string }
   renamedFrom?: string
   /** Its make and model, once it has left the data and has no page to say */
   name?: string
@@ -2035,6 +2037,9 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-02","slug":"kia-ev2-long-range","label":"Kia EV2 Long Range","price":{"from":5690777,"to":5390777}},
   {"date":"2026-12-04","slug":"mg-mg4-urban-long-range","label":"MG MG4 Urban Long Range","price":{"from":4190000,"to":4390000}},
   {"date":"2026-12-05","slug":"bmw-i7-60-xdrive","label":"BMW i7 60 xDrive","added":true,"price":{"to":23990000}},
+  {"date":"2026-12-05","slug":"xpeng-g6-rwd-standard-range","label":"XPENG G6 RWD Standard Range","version":{"to":"2026"}},
+  {"date":"2026-12-05","slug":"xpeng-g6-rwd-long-range","label":"XPENG G6 RWD Long Range","version":{"to":"2026"}},
+  {"date":"2026-12-05","slug":"xpeng-g6-awd-performance","label":"XPENG G6 AWD Performance","version":{"to":"2026"}},
 ]
 
 export default carChanges

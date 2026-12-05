@@ -16,6 +16,7 @@ const day: NewsDay = {
         label: 'Smart #1 <Brabus> & co',
       },
     ],
+    revised: [],
     price: [],
     estimate: [],
     delivery: [],
