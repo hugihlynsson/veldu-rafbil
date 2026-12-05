@@ -1599,7 +1599,20 @@
     "segment": "N - Passenger Van",
     "cargoWithFrunk": 1340
   },
-  "volkswagen-id-polo-base": {
+  "volkswagen-id-polo-37-kwh": {
+    "source": "https://ev-database.org/car/3675/Volkswagen-ID-Polo-99-kW---37-kWh",
+    "read": "2026-12-05",
+    "evDatabaseUrl": "https://ev-database.org/car/3675/Volkswagen-ID-Polo-99-kW---37-kWh",
+    "body": "Hatchback",
+    "segment": "B - Compact",
+    "length": 4053,
+    "cargo": 441,
+    "cargoMax": 1240,
+    "frunk": 0,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
+  },
+  "volkswagen-id-polo-52-kwh": {
     "source": "https://ev-database.org/",
     "read": "2026-11-14",
     "evDatabaseUrl": "https://ev-database.org/car/3581/Volkswagen-ID-Polo-155-kW---52-kWh",

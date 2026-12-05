@@ -20,43 +20,43 @@ prints). Update a make's row whenever you read its list, whether or not
 anything changed. The dates before 2026-11-10 were pieced together from the
 commits and the notes below, so a "—" means nothing recorded, not never.
 
-| Make          | Last read  | List dated | Note                                           |
-| ------------- | ---------- | ---------- | ---------------------------------------------- |
-| Audi          | 2026-11-26 | 2026-11-19 | Q4; Q6 11-04; A6 03-18                         |
-| BMW           | 2026-12-03 | 2026-12-02 | i7 list only; the i7 went in 2026-12-05        |
-| BYD           | 2026-11-03 | 2026-10-30 |                                                |
-| Citroën       | 2026-12-04 | —          | ë-C5 Aircross page, no price; estimated        |
-| Fiat          | 2026-11-06 | 2026-01    | 500e unpriced ("Leitið til sölumanna")         |
-| Ford          | 2026-11-10 | 2026-06-22 | Capri; Explorer 06-12, Puma 04-08, Mach-E 2025 |
-| GWM           | 2026-11-06 | 2026-01-20 |                                                |
-| Hongqi        | 2026-12-02 | 2026-12-01 |                                                |
-| Hyundai       | 2026-11-20 | 2026-11-19 | STARIA in the main list again                  |
-| JAC           | 2026-11-03 | 2026-10-30 |                                                |
-| Jeep          | 2026-11-06 | —          | Avenger list is the 4xe hybrid only            |
-| KGM           | 2026-11-10 | 2026-10-30 |                                                |
-| Kia           | 2026-12-02 | 2026-12-01 | EV2, EV3; PV5 11-14; EV9 11-12; EV5, EV6 11-10 |
-| Leapmotor     | 2026-12-04 | 2026-12-03 | ÍSBAND PDF list; prices are images             |
-| Lexus         | 2026-12-04 | —          | TZ unpriced; estimated from NL prices          |
-| Mazda         | 2026-11-25 | 2026-11-25 | 6e; CX-6e 11-16                                |
-| Mercedes-Benz | 2026-12-01 | 2026-11-30 | GLC; AMG GT 11-23, unpriced; C, GLA, GLB 11-16 |
-| MG            | 2026-12-04 | 2026-12-03 | MG4 Urban 54 kWh Comfort back to 4.390.000     |
-| Mini          | 2026-11-06 | —          | List lacks the Aceman                          |
-| Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only    |
-| Opel          | —          | —          | No price published; see 2026-11-10 note        |
-| Peugeot       | 2026-12-04 | 2026-11-05 | e-308 and SW from their PDF; rest 12-04 pages  |
-| Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29         |
-| Porsche       | 2026-11-12 | 2026-10-30 |                                                |
-| Range Rover   | 2026-11-06 | 2026-10-14 |                                                |
-| Renault       | 2026-11-30 | 2026-11-30 |                                                |
-| Škoda         | 2026-12-01 | 2026-11-24 | Peaq, Elroq and Enyaq; Epiq 11-09              |
-| Smart         | 2026-11-10 | 2026-11-02 |                                                |
-| Subaru        | 2026-11-23 | 2026-11-23 |                                                |
-| Suzuki        | 2026-11-10 | 2026-10-30 |                                                |
-| Tesla         | 2026-12-04 | —          | Design pages; no dated list                    |
-| Toyota        | 2026-12-04 | —          |                                                |
-| Volkswagen    | 2026-11-12 | 2026-11-10 | ID.4 and ID.3 Neo; ID.3, ID.7, Polo 11-04      |
-| Volvo         | 2026-11-21 | 2026-11-18 | EX40 and EC40 MY27.5 11-18; EX90 11-03         |
-| XPENG         | 2026-12-03 | 2026-12-03 | No G9L in the December list                    |
+| Make          | Last read  | List dated | Note                                             |
+| ------------- | ---------- | ---------- | ------------------------------------------------ |
+| Audi          | 2026-11-26 | 2026-11-19 | Q4; Q6 11-04; A6 03-18                           |
+| BMW           | 2026-12-05 | 2026-12-04 | Main list, the i7 in it too; i7 at 725 km        |
+| BYD           | 2026-11-03 | 2026-10-30 |                                                  |
+| Citroën       | 2026-12-05 | —          | ë-C5 Aircross page, no price; estimated          |
+| Fiat          | 2026-11-06 | 2026-01    | 500e unpriced ("Leitið til sölumanna")           |
+| Ford          | 2026-11-10 | 2026-06-22 | Capri; Explorer 06-12, Puma 04-08, Mach-E 2025   |
+| GWM           | 2026-11-06 | 2026-01-20 |                                                  |
+| Hongqi        | 2026-12-02 | 2026-12-01 |                                                  |
+| Hyundai       | 2026-11-20 | 2026-11-19 | STARIA in the main list again                    |
+| JAC           | 2026-11-03 | 2026-10-30 |                                                  |
+| Jeep          | 2026-11-06 | —          | Avenger list is the 4xe hybrid only              |
+| KGM           | 2026-11-10 | 2026-10-30 |                                                  |
+| Kia           | 2026-12-02 | 2026-12-01 | EV2, EV3; PV5 11-14; EV9 11-12; EV5, EV6 11-10   |
+| Leapmotor     | 2026-12-04 | 2026-12-03 | ÍSBAND PDF list; prices are images               |
+| Lexus         | 2026-12-05 | —          | TZ unpriced; estimated from NL prices            |
+| Mazda         | 2026-11-25 | 2026-11-25 | 6e; CX-6e 11-16                                  |
+| Mercedes-Benz | 2026-12-01 | 2026-11-30 | GLC; AMG GT 11-23, unpriced; C, GLA, GLB 11-16   |
+| MG            | 2026-12-04 | 2026-12-03 | MG4 Urban 54 kWh Comfort back to 4.390.000       |
+| Mini          | 2026-11-06 | —          | List lacks the Aceman                            |
+| Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only      |
+| Opel          | —          | —          | No price published; see 2026-11-10 note          |
+| Peugeot       | 2026-12-05 | 2026-11-05 | e-308 and SW from their PDF; rest 12-05 pages    |
+| Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29           |
+| Porsche       | 2026-11-12 | 2026-10-30 |                                                  |
+| Range Rover   | 2026-11-06 | 2026-10-14 |                                                  |
+| Renault       | 2026-11-30 | 2026-11-30 |                                                  |
+| Škoda         | 2026-12-01 | 2026-11-24 | Peaq, Elroq and Enyaq; Epiq 11-09                |
+| Smart         | 2026-11-10 | 2026-11-02 |                                                  |
+| Subaru        | 2026-11-23 | 2026-11-23 |                                                  |
+| Suzuki        | 2026-11-10 | 2026-10-30 |                                                  |
+| Tesla         | 2026-12-05 | —          | Design pages; no dated list                      |
+| Toyota        | 2026-12-05 | —          |                                                  |
+| Volkswagen    | 2026-12-05 | 2026-12-01 | ID. Polo; ID.4, ID.3 Neo 11-10; ID.3, ID.7 11-04 |
+| Volvo         | 2026-11-21 | 2026-11-18 | EX40 and EC40 MY27.5 11-18; EX90 11-03           |
+| XPENG         | 2026-12-03 | 2026-12-03 | No G9L in the December list                      |
 
 ## Importers with one page for several makes
 
@@ -647,3 +647,23 @@ does not). BMW's specifications PDF for the 2026 7 Series, attached to
 145 mm unladen, and its long version says the standard air suspension
 raises the body 20 mm, so 165 adjustable. The photo is P90636141 from the
 same release.
+
+**Read on 2026-12-05, the daily sweep**: BL re-uploaded its main BMW list
+(`bmw_ver_listi_xdrive_26.02.2019_lr`) on 2026-12-04 at 14:31, now 30 pages
+with the i7 60 xDrive on page 8 beside the others. Every price matched; it
+prints 725 km for the i7, where the i7-only list had 726, so the range went
+to 725. The page images OCR cleanly with macOS Vision
+(`VNRecognizeTextRequest`), which finds every table without reading each
+page. Hekla's `vw/id-polo.pdf` carries a `Last-Modified` of 2026-12-01 and
+adds a 37 kWh Life (99 kW, 331 km) at 4.790.000 below the 52 kWh Life's
+5.490.000, which matched; the 52 kWh now prints 453 km, so its range went
+from 454 to 453. The 37 kWh was held back for want of a photo of its own,
+and went in later the same day once one was found, the old slug
+`volkswagen-id-polo-base` moving to the 52 kWh. The undated lists (Lexus, Peugeot, Tesla, Toyota) were read and every price
+matched; the Lexus TZ is still unpriced, the ë-C5 Aircross and ë-C4 pages
+still print no price, the XPENG G9L's `/is/model/g9l` is still a 404 with no
+word on `bilaumbodiduna.is/frettir`, and `vw/id-tiguan.pdf` is still a 404.
+`kgm.benni.is` answered curl with 403, so KGM was not checked. No newer list
+than the one last read for Audi, BYD, Fiat, Ford, GWM, Hongqi, Hyundai, JAC,
+Jeep, Kia, Leapmotor, Mazda, Mercedes-Benz, MG, Mini, Nissan, Polestar,
+Porsche, Range Rover, Renault, Škoda, Smart, Subaru, Suzuki and Volvo.
