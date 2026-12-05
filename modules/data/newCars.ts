@@ -330,7 +330,7 @@ const newCars: Array<NewCar> = [
       'https://www.bmw.is/is/all-models/bmw-7-series/sedan/bmw-i7-sedan.html',
     acceleration: 4.8,
     capacity: 117,
-    range: 726,
+    range: 725,
     evDatabaseUrl: 'https://ev-database.org/car/3557/BMW-i7-60-xDrive',
     drive: 'AWD',
     seats: 5,
@@ -3797,7 +3797,7 @@ const newCars: Array<NewCar> = [
     sellerUrl: 'https://www.volkswagen.is/is/bilar/id-polo.html',
     acceleration: 7.1,
     capacity: 52,
-    range: 454,
+    range: 453,
     evDatabaseUrl:
       'https://ev-database.org/car/3581/Volkswagen-ID-Polo-155-kW---52-kWh',
     drive: 'FWD',
