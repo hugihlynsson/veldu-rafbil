@@ -105,6 +105,12 @@ const changed = (before: CarVersion, after: CarVersion) => {
       ...(after.expectedDelivery && { to: after.expectedDelivery }),
     }
   }
+  if (after.version !== undefined && before.version !== after.version) {
+    entry.version = {
+      ...(before.version && { from: before.version }),
+      to: after.version,
+    }
+  }
   if (!before.deprecated && after.deprecated) entry.removed = true
   if (before.deprecated && !after.deprecated) {
     entry.added = true
@@ -149,6 +155,7 @@ export const diffVersions = (
         ...(car.expectedDelivery && {
           delivery: { to: car.expectedDelivery },
         }),
+        ...(car.version && { version: { to: car.version } }),
       })
       continue
     }

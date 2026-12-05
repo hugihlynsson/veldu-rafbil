@@ -15,13 +15,15 @@ const replay = (entries: ReadonlyArray<CarChange>) => {
   let onSale = false
   let price: number | undefined
   let delivery: string | undefined
+  let version: string | undefined
   for (const entry of entries) {
     if (entry.added) onSale = true
     if (entry.removed) onSale = false
     if (entry.price) price = entry.price.to
     if (entry.delivery || entry.added) delivery = entry.delivery?.to
+    if (entry.version) version = entry.version.to
   }
-  return { onSale, price, delivery, label: entries.at(-1)?.label }
+  return { onSale, price, delivery, version, label: entries.at(-1)?.label }
 }
 
 // The fix for a failure here is `npx tsx scripts/car-changes.ts`
@@ -33,6 +35,7 @@ describe('the change log', () => {
         onSale: !car.deprecated,
         price: car.price,
         delivery: car.expectedDelivery,
+        version: car.version,
         label: car.label,
       }
       return JSON.stringify(logged) === JSON.stringify(now)
@@ -69,6 +72,7 @@ describe('the change log', () => {
         !entry.removed &&
         !entry.price &&
         !entry.delivery &&
+        !entry.version &&
         !entry.renamedFrom,
     )
     expect(empty).toEqual([])

@@ -13,6 +13,7 @@ const kindLabels: Record<
   string | readonly [singular: string, plural: string]
 > = {
   added: ['Nýr á lista', 'Nýir á lista'],
+  revised: 'Ný útgáfa',
   price: ['Verðbreyting', 'Verðbreytingar'],
   estimate: 'Nýtt áætlað verð',
   delivery: 'Afhending',
@@ -64,11 +65,15 @@ const fell = ({ from = 0, to }: { from?: number; to: number }) => to < from
 
 /** A day's news in a line, told by the biggest of it: a new car first */
 export const dayHeadline = (day: NewsDay, nameOf: NameOf): string => {
-  const { added, price, estimate, delivery, removed } = day.items
+  const { added, revised, price, estimate, delivery, removed } = day.items
 
   if (added.length > 0) {
     const names = namesOf(added, nameOf)
     return `${someNames(names)} ${verb(names, 'bætist', 'bætast')} við`
+  }
+  if (revised.length > 0) {
+    const names = namesOf(revised, nameOf)
+    return `${verb(names, 'Ný útgáfa', 'Nýjar útgáfur')} af ${someNames(names)}`
   }
   if (price.length > 0) {
     const cars = new Set(price.map(({ slug }) => slug)).size
@@ -107,6 +112,11 @@ export const daySummary = ({ items }: NewsDay): string => {
 
   return `${listNames([
     ...count(items.added.length, 'nýr bíll', 'nýir bílar'),
+    ...count(
+      items.revised.length,
+      'bíll í nýrri útgáfu',
+      'bílar í nýrri útgáfu',
+    ),
     ...count(items.price.length, 'verðbreyting', 'verðbreytingar'),
     ...count(
       items.estimate.length,
@@ -156,6 +166,8 @@ export const itemText = (item: NewsItem, told: 'news' | 'history'): string => {
       // gives only when the car is expected now. Its history tells both
       if (!delivery.from || news) return `Væntanlegur ${when(delivery.to)}`
       return `Afhending færðist: ${when(delivery.from)} → ${when(delivery.to)}`
+    case 'revised':
+      return news ? 'Ný útgáfa' : 'Ný útgáfa kom í sölu'
     case 'removed':
       return news ? 'Hættur í sölu' : 'Hætti í sölu'
     case 'renamed':
@@ -186,6 +198,8 @@ const itemSentence = (item: NewsItem, label: string): string => {
       return delivery?.to
         ? `${label} nú væntanlegur ${when(delivery.to)}.`
         : `${label} kominn í sölu.`
+    case 'revised':
+      return `Ný útgáfa af ${label}.`
     case 'removed':
       return `${label} hættir í sölu.`
     case 'renamed':

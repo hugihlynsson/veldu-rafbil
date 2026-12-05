@@ -187,6 +187,8 @@ export interface CarChange {
   price?: { from?: number; to: number }
   /** When it is expected; none for a car on sale now */
   delivery?: { from?: string; to?: string }
+  /** A new version of it went on sale, as the data names them: a facelift, say */
+  version?: { from?: string; to: string }
   renamedFrom?: string
   /** Its make and model, once it has left the data and has no page to say */
   name?: string

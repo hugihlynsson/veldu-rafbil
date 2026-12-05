@@ -4275,6 +4275,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 160 },
     power: 185,
     timeToCharge10To80: 12,
+    version: '2026',
   },
   {
     make: 'XPENG',
@@ -4293,6 +4294,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 160 },
     power: 218,
     timeToCharge10To80: 12,
+    version: '2026',
   },
   {
     make: 'XPENG',
@@ -4311,6 +4313,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 160 },
     power: 358,
     timeToCharge10To80: 12,
+    version: '2026',
   },
   {
     make: 'XPENG',

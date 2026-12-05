@@ -26,6 +26,7 @@ const day = (...items: NewsItem[]): NewsDay => ({
   date: '2026-10-31',
   items: {
     added: items.filter(({ kind }) => kind === 'added'),
+    revised: items.filter(({ kind }) => kind === 'revised'),
     price: items.filter(({ kind }) => kind === 'price'),
     estimate: items.filter(({ kind }) => kind === 'estimate'),
     delivery: items.filter(({ kind }) => kind === 'delivery'),
@@ -138,6 +139,25 @@ describe('dayHeadline', () => {
     ).toBe('Breytt afhending á Volvo ES90')
   })
 
+  it('tells a new version after new cars, a model once', () => {
+    const g6 = (variant: string) =>
+      item('revised', `XPENG G6 ${variant}`, { version: { to: '2026' } })
+    const revised = [g6('RWD'), g6('AWD'), lower('Ford Puma')]
+    expect(dayHeadline(day(...revised), nameOf)).toBe('Ný útgáfa af XPENG G6')
+    expect(
+      dayHeadline(
+        day(
+          ...revised,
+          item('revised', 'Kia EV6 GT', { version: { to: '2026' } }),
+        ),
+        nameOf,
+      ),
+    ).toBe('Nýjar útgáfur af XPENG G6 og Kia EV6')
+    expect(dayHeadline(day(...revised, item('added', 'Kia EV2')), nameOf)).toBe(
+      'Kia EV2 bætist við',
+    )
+  })
+
   it('tells cars leaving last', () => {
     expect(
       dayHeadline(
@@ -158,6 +178,9 @@ describe('daySummary', () => {
     expect(daySummary(day(item('added', 'A'), item('added', 'B')))).toBe(
       '2 nýir bílar.',
     )
+    expect(
+      daySummary(day(item('revised', 'A'), item('revised', 'B'), lower('C'))),
+    ).toBe('2 bílar í nýrri útgáfu og 1 verðbreyting.')
   })
 })
 
@@ -202,6 +225,12 @@ describe('itemText', () => {
     ).toBe('Afhending færðist: lok 2026 → 2027')
   })
 
+  it('tells a new version as news and looking back', () => {
+    const revised = item('revised', 'A', { version: { to: '2026' } })
+    expect(itemText(revised, 'news')).toBe('Ný útgáfa')
+    expect(itemText(revised, 'history')).toBe('Ný útgáfa kom í sölu')
+  })
+
   it('gives a moved delivery as when the car is expected now', () => {
     expect(
       itemText(
@@ -215,6 +244,7 @@ describe('itemText', () => {
 describe('kindLabel', () => {
   const headings: Record<DayKind, [one: string, many: string]> = {
     added: ['Nýr á lista', 'Nýir á lista'],
+    revised: ['Ný útgáfa', 'Ný útgáfa'],
     price: ['Verðbreyting', 'Verðbreytingar'],
     estimate: ['Nýtt áætlað verð', 'Nýtt áætlað verð'],
     delivery: ['Afhending', 'Afhending'],
@@ -257,6 +287,15 @@ describe('dayDescription', () => {
     ).toBe(
       '31. október 2026: Ford Puma Base bætist við, listaverð 4.990.000 kr. Listaverð á Kia EV3 Long Range lækkar í 5.990.000 kr. Audi Q4 40 hættir í sölu.',
     )
+  })
+
+  it('tells a new version by the car it is of', () => {
+    expect(
+      dayDescription(
+        day(item('revised', 'XPENG G6 RWD', { version: { to: '2026' } })),
+        labelOf,
+      ),
+    ).toBe('31. október 2026: Ný útgáfa af XPENG G6 RWD.')
   })
 
   it('tells an expected car by when it comes, and one now in sale as such', () => {
