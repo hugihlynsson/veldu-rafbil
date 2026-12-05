@@ -385,7 +385,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'BMW i7 60 xDrive er risavaxinn lúxusstallbakur í efsta stærðarflokki, tæplega 5,4 metrar á lengd. Hann er smíðaður sem langferðabíll þar sem vönduð smíði, hljóðvist og þægindi í farþegarýminu ganga fyrir, og hentar þeim sem vilja að vel fari um alla um borð.',
       'Bíllinn drífur mjög langt og er meðal þeirra langdrægustu í sínum verðflokki, sem veitir mikið öryggi á milli landshluta yfir vetrarmánuðina. Fjórhjóladrifið tryggir stöðugleika í snjó og hann má draga 2.000 kg kerru, sem er óvenju mikið fyrir fólksbíl.',
-      'Hins vegar er hann hægari fram úr en flestir keppinautar hans og skottið er minna en gengur og gerist í þessum flokki. Sem dæmi býður Mercedes-Benz EQS 580 4MATIC upp á 143 km meiri drægni og 110 lítrum stærra farangursrými, þótt hann kosti meira og megi draga minna.',
+      'Hins vegar er hann ekki jafn snöggur og flestir keppinautar hans, og skottið er minna en gengur og gerist í þessum flokki. Sem dæmi býður Mercedes-Benz EQS 580 4MATIC upp á 143 km meiri drægni og 110 lítrum stærra farangursrými, þótt hann kosti meira og megi draga minna.',
       'Þetta er prýðilegur kostur fyrir kaupendur sem setja lúxus og áhyggjulausa drægni í forgang en vilja samt geta dregið hestakerru eða bát.',
     ],
     questions: [
