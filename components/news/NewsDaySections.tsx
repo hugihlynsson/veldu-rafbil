@@ -138,7 +138,7 @@ const Feature: FunctionComponent<{ item: NewsItem; car: Car }> = ({
         aria-hidden
         className={clsx(
           frame,
-          'group aspect-[3/2] rounded-lg md:w-1/2 md:-ml-1 md:rounded-xl',
+          'group -mx-1 aspect-[3/2] rounded-xl md:mr-0 md:w-1/2 md:rounded-2xl',
         )}
       >
         <Image
