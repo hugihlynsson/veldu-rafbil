@@ -121,6 +121,31 @@ The listing's HTML embeds each document as JSON with its `documentId` (the
 upload timestamp), `title` and `uri`, so one curl of `?ps=100` maps every
 recent upload to its slug without opening the documents.
 
+## Whether an expected car has arrived
+
+A price list says what a car costs, not whether it is in the country. The
+importers' stock showrooms do, per car, and are what to read before taking an
+`expectedDelivery` off. Checked on 2026-12-05, all in the built-in browser:
+
+- **Hekla** (Audi, Volkswagen, Škoda): `hekla.is/is/bilar/nyir-bilar-syningasalur`,
+  nine pages of 20 (`?page=N`, server-rendered, so `fetch` from the page reads
+  them all). Each card says "Til á lager" or "Væntanlegur". The `filter-gerd`
+  links on volkswagen.is return nothing.
+- **BL** (Hyundai, Land Rover and the rest): `bl.is/nyir-bilar/<MAKE>/<MODEL>`.
+  The "Til á lager" badge is per model, not per variant, and the page's first
+  variant may be a van (the STARIA's is the Select Van), so read "Veldu gerð"
+  below it.
+- **Askja** (Mercedes-Benz, Kia, smart): `syningarsalur.askja.is/<make>/<model>`
+  lists stock cars, "Til á lager" per car. A model on presale also has
+  `/forpontun/<model>`, whose order form states the delivery date for a new
+  order ("Áætluð afhending er sumar 2027"); one car in stock does not make
+  that date sooner. XPENG is not there; xpeng.com/is had a teaser only.
+- **Brimborg** (Volvo, Polestar and the rest): `nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2`,
+  each card with "Afhending" (e.g. "Til afgreiðslu strax", "Til afgreiðslu
+  janúar 2027") and "Birgðastaða" ("Á lager", "Í pöntun"). Its names do not
+  follow Volvo's: an EX40 is a "Recharge Plus", so the Twin Motor and the new
+  P8 AWD cannot be told apart from a card.
+
 ## Per make
 
 | Make          | Entry point                                           | How to read it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
