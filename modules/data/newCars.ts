@@ -2302,7 +2302,7 @@ const newCars: Array<NewCar> = [
     evDatabaseUrl:
       'https://ev-database.org/car/2238/Opel-Frontera-Electric-44-kWh',
     drive: 'FWD',
-    seats: 7,
+    seats: 5,
     towing: 350,
     groundClearance: { mm: 163 },
     power: 83,
