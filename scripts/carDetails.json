@@ -135,6 +135,18 @@
     "segment": "E - Executive",
     "cargoWithFrunk": 490
   },
+  "bmw-i7-60-xdrive": {
+    "source": "https://ev-database.org/car/3557/BMW-i7-60-xDrive",
+    "read": "2026-12-05",
+    "evDatabaseUrl": "https://ev-database.org/car/3557/BMW-i7-60-xDrive",
+    "body": "Sedan",
+    "segment": "F - Luxury",
+    "length": 5395,
+    "cargo": 500,
+    "frunk": 0,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
+  },
   "bmw-ix-xdrive-45-sport": {
     "source": "https://ev-database.org/",
     "read": "2026-11-14",
