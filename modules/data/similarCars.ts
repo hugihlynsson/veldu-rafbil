@@ -88,12 +88,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'bmw-i5-m60-xdrive': [
     'porsche-taycan-4s-plus',
     'porsche-cayenne-s-coupe',
-    'bmw-i7-60-xdrive',
-  ],
-  'bmw-i7-60-xdrive': [
-    'mercedes-benz-eqs-580-4matic',
-    'mercedes-benz-amg-gt-53-4matic',
-    'bmw-i5-m60-xdrive',
+    'polestar-5-performance',
   ],
   'bmw-ix-xdrive-45-sport': [
     'porsche-macan-4-electric',
@@ -514,7 +509,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'mercedes-benz-eqs-580-4matic': [
     'mercedes-benz-amg-gt-55-4matic',
     'porsche-taycan-4s-plus',
-    'bmw-i7-60-xdrive',
+    'range-rover-electric-ev450',
   ],
   'mercedes-benz-eqs-suv-580-4matic': [
     'lexus-tz-550e',
