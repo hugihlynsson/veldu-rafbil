@@ -657,8 +657,9 @@ to 725. The page images OCR cleanly with macOS Vision
 page. Hekla's `vw/id-polo.pdf` carries a `Last-Modified` of 2026-12-01 and
 adds a 37 kWh Life (99 kW, 331 km) at 4.790.000 below the 52 kWh Life's
 5.490.000, which matched; the 52 kWh now prints 453 km, so its range went
-from 454 to 453. The 37 kWh was held back for want of a photo of its own.
-The undated lists (Lexus, Peugeot, Tesla, Toyota) were read and every price
+from 454 to 453. The 37 kWh was held back for want of a photo of its own,
+and went in later the same day once one was found, the old slug
+`volkswagen-id-polo-base` moving to the 52 kWh. The undated lists (Lexus, Peugeot, Tesla, Toyota) were read and every price
 matched; the Lexus TZ is still unpriced, the ë-C5 Aircross and ë-C4 pages
 still print no price, the XPENG G9L's `/is/model/g9l` is still a 404 with no
 word on `bilaumbodiduna.is/frettir`, and `vw/id-tiguan.pdf` is still a 404.
