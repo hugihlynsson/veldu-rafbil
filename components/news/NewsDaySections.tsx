@@ -44,7 +44,8 @@ const carLink =
 // column on a phone, the window less 80px from md, 720px beside the rail from
 // lg and 944px once the rail is in the margin from xl
 const tileSizes = {
-  thirds: '(max-width: 767px) 50vw, 307px',
+  thirds:
+    '(max-width: 767px) 50vw, (max-width: 1023px) calc(33.33vw - 35px), (max-width: 1399px) 232px, 307px',
   halves:
     '(max-width: 767px) 50vw, (max-width: 1023px) calc(50vw - 44px), (max-width: 1399px) 356px, 468px',
 }
@@ -144,16 +145,16 @@ const Feature: FunctionComponent<{ item: NewsItem; car: Car }> = ({
         </Link>
       </div>
       {car.subModel && (
-        <div className="mt-1 font-medium text-base text-stone">
+        <div className="mt-1 font-medium text-base text-balance text-stone">
           {car.subModel}
         </div>
       )}
       {car.deprecated ? (
-        <p className="mt-3 mb-0 font-medium text-sm text-stone">
+        <p className="mt-3 mb-0 font-medium text-sm text-pretty text-stone">
           {detailOf(item, car)}
         </p>
       ) : (
-        <p className="mt-3 mb-0 font-medium text-sm text-stone">
+        <p className="mt-3 mb-0 font-medium text-sm text-pretty text-stone">
           <span className="text-lg font-semibold text-tint">
             {addDecimalSeparators(car.priceWithGrant)} kr.
           </span>
@@ -174,9 +175,11 @@ const Feature: FunctionComponent<{ item: NewsItem; car: Car }> = ({
           <dt className={figureLabel}>Rafhlaða</dt>
           <dd className={figureValue}>{car.capacity} kWh</dd>
         </div>
-        <div title="Samkvæmt WLTP prófunum">
+        <div>
           <dt className={figureLabel}>Drægni</dt>
-          <dd className={figureValue}>{car.range} km</dd>
+          <dd className={figureValue}>
+            {car.range} km<span className="sr-only"> samkvæmt WLTP</span>
+          </dd>
         </div>
       </dl>
     </div>
