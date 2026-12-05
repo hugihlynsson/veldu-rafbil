@@ -138,7 +138,7 @@ const Feature: FunctionComponent<{ item: NewsItem; car: Car }> = ({
         aria-hidden
         className={clsx(
           frame,
-          'group aspect-[3/2] rounded-lg md:w-1/2 md:-ml-1 md:rounded-xl',
+          'group -mx-1 aspect-[3/2] rounded-xl md:mr-0 md:w-1/2 md:rounded-2xl',
         )}
       >
         <Image
@@ -150,7 +150,7 @@ const Feature: FunctionComponent<{ item: NewsItem; car: Car }> = ({
           className={clsx('w-full h-full object-cover', photoZoom)}
         />
       </Link>
-      <div className="mt-4 md:mt-0 md:flex-1 md:min-w-0">
+      <div className="mt-3 md:mt-0 md:flex-1 md:min-w-0">
         <div className="font-semibold text-2xl leading-tight text-balance">
           <Link
             href={carPathOf(car)}
@@ -171,7 +171,7 @@ const Feature: FunctionComponent<{ item: NewsItem; car: Car }> = ({
         ) : (
           <PricePill car={car} className="mt-3 -ml-0.5" />
         )}
-        <CarFigures car={car} className="mt-6 mb-4 max-w-[360px]" />
+        <CarFigures car={car} className="mt-4 mb-4 max-w-[360px] md:mt-6" />
         <Link
           href={carPathOf(car)}
           className="inline-block text-sm text-stone no-underline font-medium transition-colors duration-100 hover:underline hover:text-tint"
@@ -279,7 +279,12 @@ const NewsDaySections: FunctionComponent<{ day: NewsDay }> = ({ day }) =>
       items.length > 0 && (
         <section
           key={kind}
-          className="@container mt-6 md:mt-8 lg:mt-10 lg:first-of-type:mt-5"
+          className={clsx(
+            '@container mt-6 md:mt-8 lg:mt-10 lg:first-of-type:mt-5',
+            // Stacked on a phone, a feature's parts are as far apart as the
+            // next heading would be, so its figures read as the next car's
+            feature && 'max-md:[&+section]:mt-12',
+          )}
         >
           <h3 className="m-0 text-sm font-semibold lg:sr-only">
             {kindLabel(kind, day.items[kind].length)}
