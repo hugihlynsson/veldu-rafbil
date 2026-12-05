@@ -227,8 +227,10 @@ describe('itemText', () => {
 
   it('tells a new version as news and looking back', () => {
     const revised = item('revised', 'A', { version: { to: '2026' } })
-    expect(itemText(revised, 'news')).toBe('Ný útgáfa')
-    expect(itemText(revised, 'history')).toBe('Ný útgáfa kom í sölu')
+    expect(itemText(revised, 'news')).toBe('Árgerð 2026')
+    expect(itemText(revised, 'history')).toBe(
+      'Ný útgáfa kom í sölu, árgerð 2026',
+    )
   })
 
   it('gives a moved delivery as when the car is expected now', () => {
@@ -295,7 +297,7 @@ describe('dayDescription', () => {
         day(item('revised', 'XPENG G6 RWD', { version: { to: '2026' } })),
         labelOf,
       ),
-    ).toBe('31. október 2026: Ný útgáfa af XPENG G6 RWD.')
+    ).toBe('31. október 2026: Ný útgáfa af XPENG G6 RWD, árgerð 2026.')
   })
 
   it('tells an expected car by when it comes, and one now in sale as such', () => {

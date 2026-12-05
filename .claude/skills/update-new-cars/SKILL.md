@@ -177,8 +177,10 @@ it as "Ný útgáfa" on `/uppfaerslur` and on the car's page. Set it in the same
 branch as the new figures, and only then: a correction, a range the lower-of-two
 rule moved, or a seat count confirmed is not a new version, and setting
 `version` on a car that has not changed announces one. Never set it on cars to
-fill it in, and never take it off. The XPENG G6 facelift of 2026-12 is the
-first.
+fill it in, and never take it off. A facelift that renames the variant is a
+rename too: point its old slug at the new one in `movedSlugs.ts`, or the log
+tells it as one car taken out and another added rather than a new version.
+The XPENG G6 facelift of 2026-12 is the first.
 
 **Seats are the field a brochure will mislead you on.** `seats` is the most the
 model can be ordered with in Iceland, paid options included — the AGENTS.md rule

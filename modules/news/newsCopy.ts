@@ -166,8 +166,13 @@ export const itemText = (item: NewsItem, told: 'news' | 'history'): string => {
       // gives only when the car is expected now. Its history tells both
       if (!delivery.from || news) return `Væntanlegur ${when(delivery.to)}`
       return `Afhending færðist: ${when(delivery.from)} → ${when(delivery.to)}`
-    case 'revised':
-      return news ? 'Ný útgáfa' : 'Ný útgáfa kom í sölu'
+    case 'revised': {
+      const year = item.version?.to
+      if (news) return year ? `Árgerð ${year}` : 'Ný útgáfa'
+      return year
+        ? `Ný útgáfa kom í sölu, árgerð ${year}`
+        : 'Ný útgáfa kom í sölu'
+    }
     case 'removed':
       return news ? 'Hættur í sölu' : 'Hætti í sölu'
     case 'renamed':
@@ -199,7 +204,9 @@ const itemSentence = (item: NewsItem, label: string): string => {
         ? `${label} nú væntanlegur ${when(delivery.to)}.`
         : `${label} kominn í sölu.`
     case 'revised':
-      return `Ný útgáfa af ${label}.`
+      return item.version
+        ? `Ný útgáfa af ${label}, árgerð ${item.version.to}.`
+        : `Ný útgáfa af ${label}.`
     case 'removed':
       return `${label} hættir í sölu.`
     case 'renamed':

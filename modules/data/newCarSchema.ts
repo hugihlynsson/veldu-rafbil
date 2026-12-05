@@ -54,11 +54,15 @@ export const newCarSchema = z.strictObject({
   // page, so links to it keep working, but leaves the list, the advisor and
   // the published data. Set this rather than taking the car out.
   deprecated: z.iso.date().optional(),
-  // Which version of the car this is, by its model year, as '2026'. Set or
-  // change it only when the seller starts selling a new version — a facelift,
-  // a new battery — as the news tells every car it is set on. So it is never
-  // back-filled, and once set it is changed rather than taken off.
-  version: z.string().trim().min(1).max(20).optional(),
+  // Which version of the car this is, by its model year, as '2026', which the
+  // news and the car's history call its árgerð. Set or change it only when the
+  // seller starts selling a new version — a facelift, a new battery — as the
+  // news tells every car it is set on. So it is never back-filled, and once
+  // set it is changed rather than taken off.
+  version: z
+    .string()
+    .regex(/^20\d{2}$/)
+    .optional(),
 })
 
 export type Drive = z.infer<typeof driveSchema>

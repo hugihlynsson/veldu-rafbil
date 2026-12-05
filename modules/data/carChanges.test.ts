@@ -45,6 +45,16 @@ describe('the change log', () => {
     expect(behind).toEqual([])
   })
 
+  // Running the script cannot mend this one: the version goes back on the car
+  it('has no car with its version taken off', () => {
+    const unversioned = allCars.flatMap((car) =>
+      !car.version && replay(bySlug.get(carSlug(car)) ?? []).version
+        ? [carSlug(car)]
+        : [],
+    )
+    expect(unversioned).toEqual([])
+  })
+
   it('has every car that has left the data last taken out', () => {
     const slugs = new Set(allCars.map(carSlug))
     const astray = [...bySlug].flatMap(([slug, entries]) =>
