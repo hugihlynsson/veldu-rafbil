@@ -128,13 +128,16 @@ importers' stock showrooms do, per car, and are what to read before taking an
 `expectedDelivery` off. Checked on 2026-12-05, all in the built-in browser:
 
 - **Hekla** (Audi, Volkswagen, Škoda): `hekla.is/is/bilar/nyir-bilar-syningasalur`,
-  nine pages of 20 (`?page=N`, server-rendered, so `fetch` from the page reads
-  them all). Each card says "Til á lager" or "Væntanlegur". The `filter-gerd`
-  links on volkswagen.is return nothing.
-- **BL** (Hyundai, Land Rover and the rest): `bl.is/nyir-bilar/<MAKE>/<MODEL>`.
-  The "Til á lager" badge is per model, not per variant, and the page's first
-  variant may be a van (the STARIA's is the Select Van), so read "Veldu gerð"
-  below it.
+  20 cars a page. The pages are server-rendered, so `fetch` `?page=N` from the
+  page until one comes back with no cars. Each card says "Til á lager" or
+  "Væntanlegur", with its configured price. The `filter-gerd` URLs, which
+  worked on 2026-11-06, returned no cars on 2026-12-05.
+- **BL** (Hyundai, Land Rover and the rest): `bl.is/nyir-bilar/<MAKE>/<MODEL>`,
+  which renders only with its script, so in the built-in browser. The "Til á
+  lager" badge is per model, not per variant, and the page's first variant may
+  be a van (the STARIA's is the Select Van), so read "Veldu gerð" below it.
+  Land Rover also lists its stock at
+  `landrover.is/offers-and-finance/cars-in-stock/range-rover?models=<model>&states=new`.
 - **Askja** (Mercedes-Benz, Kia, smart): `syningarsalur.askja.is/<make>/<model>`
   lists stock cars, "Til á lager" per car. A model on presale also has
   `/forpontun/<model>`, whose order form states the delivery date for a new
@@ -258,20 +261,10 @@ November list prices only the IONIQ 3's 61 kWh, though its page still offers
 the 42,2 kWh. Hekla's PDFs carry a `Last-Modified` header worth checking
 before reading them.
 
-**Stock and delivery, read on 2026-11-06**, the place to check an
-`expectedDelivery` against:
-
-- **Hekla** (Škoda, VW, Audi): `hekla.is/is/bilar/nyir-bilar-syningasalur?filter-gerd=skoda&filter-tegund=<model>`
-  (`filter-gerd=volkswagen-folksbilar` for VW) marks each car "Til á lager" or
-  "Væntanlegur" with its configured price. The Epiq was in stock that day.
-- **Land Rover** (BL): `landrover.is/offers-and-finance/cars-in-stock/range-rover?models=<model>&states=new`;
-  no electric Range Rover was in stock that day.
-- **BL's** `bl.is/nyir-bilar/<MAKE>` renders nothing without its script, and
-  hyundai.is says nothing of delivery, so the IONIQ 3 and STARIA could not be checked.
-- **Kia EV9**: the current list is `askja/docs/ev9_verdlisti` (Air, Earth and
-  GT-Line), linked from kia.com's EV9 page; `kia_ev9_gt_verdlisti` is the GT's
-  and was still a placeholder. kia.com's menu "Frá" figures can lag the lists:
-  it said 8.590.777 for the PV5 Passenger, which the list prices at 7.790.777.
+**Kia EV9**, read on 2026-11-06: the current list is `askja/docs/ev9_verdlisti` (Air, Earth and
+GT-Line), linked from kia.com's EV9 page; `kia_ev9_gt_verdlisti` is the GT's
+and was still a placeholder. kia.com's menu "Frá" figures can lag the lists:
+it said 8.590.777 for the PV5 Passenger, which the list prices at 7.790.777.
 
 **Found on 2026-11-06**, for makes that had no list here:
 
