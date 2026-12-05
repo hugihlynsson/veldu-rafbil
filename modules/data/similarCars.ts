@@ -624,7 +624,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'opel-frontera-base': [
     'ford-puma-base',
     'kia-ev2-standard-range',
-    'peugeot-e-5008-base',
+    'mg-mgs5-comfort',
   ],
   'opel-grandland-base': [
     'citroen-e-c5-aircross-long-range',
@@ -679,7 +679,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'peugeot-e-rifter-base': [
     'toyota-proace-city-verso-base',
     'peugeot-e-5008-base',
-    'opel-frontera-base',
+    'mercedes-benz-eqt-200',
   ],
   'peugeot-e-traveller-base': [
     'toyota-proace-verso-base',

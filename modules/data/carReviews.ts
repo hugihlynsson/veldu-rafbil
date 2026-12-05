@@ -1108,7 +1108,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Hyundai STARIA Electric er stór fjölnotabíll, byggður á sendibíl, með sérstætt framtíðarlegt útlit og pláss fyrir allt að níu manns. Hann er sniðinn fyrir stórfjölskyldur eða hópferðir þar sem mikið reynir á rými og sætafjölda.',
       'Helsti styrkur bílsins er hversu gríðarlega mikið hann rúmar og hve vel hann dregur. Skottið er mjög stórt og hann má draga 2.000 kg, sem er óvenju mikið miðað við aðra í hans verðflokki og dugar auðveldlega fyrir hestakerru eða stórt fellihýsi.',
-      'Helstu ókostirnir eru að hann drífur mjög stutt, sérstaklega í vetrarkulda, og framhjóladrifið getur reynst erfitt í snjó og hálku með fullhlaðinn bíl. Ef sjö sæti duga býður Kia PV5 upp á mun lægra verð og enn stærra skott. STARIA er engu að síður sjaldséður valkostur fyrir þá sem þurfa níu sæti og mikla dráttargetu í rafdrifnum bíl.',
+      'Helstu ókostirnir eru að hann drífur mjög stutt, sérstaklega í vetrarkulda, og framhjóladrifið getur reynst erfitt í snjó og hálku með fullhlaðinn bíl. Ef fimm sæti duga býður Kia PV5 upp á mun lægra verð og enn stærra skott. STARIA er engu að síður sjaldséður valkostur fyrir þá sem þurfa níu sæti og mikla dráttargetu í rafdrifnum bíl.',
     ],
     questions: [
       'Af hverju að velja hann frekar en Kia PV5?',
@@ -1122,7 +1122,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er erfitt að leggja svona stórum bíl?',
       'Hversu fljótur er hann að hraðhlaða?',
     ],
-    facts: '6388858ff243',
+    facts: '780c2cf8f17f',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'jac-e30x-base': {
@@ -1209,7 +1209,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst barnavagn fyrir í skottinu?',
       'Dugar drægnin í daglegan vetrarakstur?',
     ],
-    facts: '0c4001811bc7',
+    facts: 'e8fbd041ea60',
   },
   'kia-ev2-long-range': {
     paragraphs: [
@@ -1452,8 +1452,8 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'kia-pv5-base': {
     paragraphs: [
-      'Kia PV5 er stór fjölnotabíll sem byggður er á sendibíl og fæst með allt að sjö sætum. Hann er sérsniðinn fyrir stórar fjölskyldur eða þá sem þurfa fyrst og fremst á gríðarlegu flutningsrými og hagnýtu innanrými að halda í dagsins önn.',
-      'Mesti styrkur bílsins liggur í plássinu, en hann er með stærsta farangursrýmið í sínum verðflokki og tekur ótrúlegt magn af farangri jafnvel þótt margir séu í bílnum. Að auki má hann draga allt að 1.500 kg kerru, sem er kærkomið fyrir þá sem ferðast með tjaldvagn eða annan búnað.',
+      'Kia PV5 er stór fimm sæta fjölnotabíll sem byggður er á sendibíl. Hann er sérsniðinn fyrir þá sem þurfa fyrst og fremst á gríðarlegu flutningsrými og hagnýtu innanrými að halda, hvort sem er fyrir fjölskylduna, áhugamálin eða vinnuna.',
+      'Mesti styrkur bílsins liggur í plássinu, en hann er með stærsta farangursrýmið í sínum verðflokki og tekur ótrúlegt magn af farangri jafnvel með fullan bíl. Að auki má hann draga allt að 1.500 kg kerru, sem er kærkomið fyrir þá sem ferðast með tjaldvagn eða annan búnað.',
       'Á móti kemur að bíllinn drífur fremur stutt og er meðal þeirra sem drífa styst miðað við verð, auk þess sem hraðhleðslustoppin á langferðum verða lengri en hjá flestum keppinautum. Hann er eingöngu framhjóladrifinn og mjög aflítill. Ef fólki dugar aðeins minna en samt rausnarlegt skott býður jepplingurinn Peugeot e-5008 Dual Motor upp á fjórhjóladrif í vetrarfærðina, meira afl og lengri drægni á lægra verði.',
       'Kia PV5 er því fyrst og fremst vinnuhestur þar sem pláss og notagildi eru tekin fram yfir snerpu og langdrægni.',
     ],
@@ -1462,14 +1462,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju hann frekar en Peugeot e-5008?',
       'Er hann betri en Toyota Proace City Verso?',
       'Er hann betri en Mercedes-Benz EQT 200?',
-      'Hvað kemst mikið í skottið með sjö sæti?',
-      'Rúmar aftasta röðin fullorðna?',
+      'Er hann til með þriðju sætaröð?',
+      'Hentar hann sem ferðabíll til að gista í?',
       'Finnur maður mikið fyrir aflleysinu?',
       'Er hann eins og sendibíll í akstri?',
       'Ræður hann vel við 1.500 kg kerru?',
-      'Tefrir hæg hraðhleðsla á ferðalögum?',
+      'Tefur hæg hraðhleðsla á ferðalögum?',
     ],
-    facts: 'e045ef40c4c1',
+    facts: '77707abb537b',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'leapmotor-t03-base': {
@@ -2185,7 +2185,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst hann langt í vetrarkulda?',
       'Er hann þægilegri en vinnusendibíll?',
     ],
-    facts: '04eff4c9b0b2',
+    facts: '42974f035d48',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-eqv-300': {
@@ -2598,24 +2598,23 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'opel-frontera-base': {
     paragraphs: [
-      'Opel Frontera er kassalaga jepplingur sem býður allt að sjö sæti á verði sem er með því lægsta á listanum. Hann hentar stærri fjölskyldum sem vilja hagnýtan bíl í dagleg verkefni fyrir lítið.',
-      'Fáir aðrir sjö sæta bílar komast nálægt verðinu, og skottið er stærra en hjá flestum á svipuðu verði. Kassalaga lagið gefur gott höfuðrými og útsýni.',
-      'Gallarnir eru að í sínum verðflokki er hann meðal þeirra sem drífa styst, hlaða hægast, eru hægastir og draga minnst, svo hann hentar illa til ferða milli landshluta. Peugeot e-5008 tekur líka sjö, drífur 197 km lengra og er með 456 l stærra skott, en kostar 2.800.000 kr. meira.',
-      'Frontera er ódýrasta leiðin að sjö sætum, sniðin að nærumhverfinu frekar en langferðum.',
+      'Opel Frontera er kassalaga jepplingur í minni kantinum og einn sá ódýrasti á listanum. Hann leggur meira upp úr plássi og notagildi en afli, og hentar þeim sem vilja hagkvæman fjölskyldubíl í daglegt snatt innanbæjar.',
+      'Skottið er með þeim stærstu í sínum verðflokki og kassalagið gefur gott höfuðrými og góða yfirsýn. Barnavagn og vikuinnkaupin komast því auðveldlega fyrir.',
+      'Á móti kemur að hann drífur stutt, hleður hægt og er bæði aflítill og seinn, svo hann hentar illa í ferðir milli landshluta, ekki síst að vetri. Krókurinn dugar líka aðeins fyrir létta kerru. Ford Puma kostar 200.000 kr. meira en drífur 71 km lengra, er með um 40% styttri hleðslustopp og 106 l stærra skott. Kia EV2 Standard Range er 200.000 kr. ódýrari og mun sprækari, en með 83 l minna skott.',
+      'Frontera er ódýr og hagnýtur bíll fyrir nærumhverfið, en lítið fyrir langferðir.',
     ],
-    facts: '4047dab9103f',
-    model: 'gemini-3.8-flash, thinking high',
+    facts: 'f812f99e8eb3',
     questions: [
-      'Passar fullorðinn í aftasta bekkinn?',
-      'Hvað kemst í skottið með öll sjö sætin?',
-      'Verður hann mjög latur með fullan bíl?',
-      'Hvernig er hann í framúrakstri á þjóðvegi?',
       'Hvað drífur hann raunverulega á veturna?',
-      'Kemst hann til Akureyrar á einu stoppi?',
-      'Er hraðhleðslan of hæg í langferðum?',
-      'Er Peugeot e-5008 verðmunarins virði?',
-      'Af hverju hann frekar en Ford Puma?',
-      'Má hann draga fellihýsi eða kerru?',
+      'Er hann of seinn í framúrakstur?',
+      'Er hann til með sjö sætum?',
+      'Er Ford Puma verðmunarins virði?',
+      'Af hverju hann frekar en Kia EV2?',
+      'Er MG MGS5 betri kostur fyrir aðeins meira?',
+      'Hvernig fer kassalagið með hann í roki?',
+      'Hentar hann sem eini bíll fjölskyldunnar?',
+      'Er Opel Grandland þess virði að skoða?',
+      'Hvernig reynist Opel í endingu og bilunum?',
     ],
   },
   'opel-grandland-base': {
@@ -2809,7 +2808,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Tefur hleðslutíminn mikið á ferðalögum?',
       'Hvað má hann draga þungan vagn?',
     ],
-    facts: 'cbd6ff98e2df',
+    facts: '2d4d3db4bd71',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'peugeot-e-5008-dual-motor': {
@@ -2831,7 +2830,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er skottið nýtilegt með öll sjö sætin?',
       'Er 73 kWh rafhlaða of lítil í svona bíl?',
     ],
-    facts: '9cff4640ec57',
+    facts: '7a62100fe2a4',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'polestar-2-long-range-dual-motor': {
@@ -4183,7 +4182,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Toyota Proace City Verso er fjölnotabíll byggður á sendibíl sem rúmar allt að sjö manns í sæti. Hann er látlaus og hannaður með praktísk not í fyrirrúmi, sem höfðar sérstaklega til stórra fjölskyldna eða þeirra sem þurfa að flytja marga dags daglega.',
       'Helsti styrkleiki bílsins er plássið, enda er farangursrýmið eitt það stærsta miðað við aðra í hans verðflokki. Það gerir hversdaginn auðveldan þegar koma þarf fyrir barnakerrum, íþróttatöskum eða miklum farangri án þess að þrengja að farþegum.',
-      'Helsti gallinn er að bíllinn drífur mjög stutt, sem reynir á þegar vetrarkuldinn bætist við, auk þess sem hann hleður hægt á ferðalögum milli landshluta. Hann er einnig aflítill og má aðeins draga 750 kg, sem dugir skammt fyrir þá sem vilja ferðast með tjaldvagn eða þyngri kerru. Til samanburðar býður Kia PV5 upp á 67 km meiri drægni, mun meiri dráttargetu og umtalsvert stærra skott.',
+      'Helsti gallinn er að bíllinn drífur mjög stutt, sem reynir á þegar vetrarkuldinn bætist við, auk þess sem hann hleður hægt á ferðalögum milli landshluta. Hann er einnig aflítill og má aðeins draga 750 kg, sem dugir skammt fyrir þá sem vilja ferðast með tjaldvagn eða þyngri kerru. Til samanburðar býður Kia PV5 upp á 67 km meiri drægni, mun meiri dráttargetu og umtalsvert stærra skott, en tekur aðeins fimm.',
       'Proace City Verso er því einkum sniðinn fyrir stórar fjölskyldur sem aka aðallega innanbæjar og leita að miklu sæta- og skottplássi á viðráðanlegu verði.',
     ],
     questions: [
@@ -4198,7 +4197,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst hann langt að vetrarlagi?',
       'Hversu hratt hleður hann á ferðalögum?',
     ],
-    facts: 'd0e67fc47a13',
+    facts: 'c27c7ab5dbdc',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'toyota-proace-verso-base': {
@@ -4285,7 +4284,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar fjórhjóladrifið í snjó?',
       'Hvað skerðist drægnin mikið í kulda?',
     ],
-    facts: 'f69ed1761f30',
+    facts: '592788d13982',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-polo-37-kwh': {
