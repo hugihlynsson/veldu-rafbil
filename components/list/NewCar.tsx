@@ -6,10 +6,8 @@ import Link from 'next/link'
 
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
 import { groundClearanceLine } from '@/modules/copy/groundClearanceCopy'
-import { driveLabels } from '@/modules/data/drives'
-import { toHorsepower } from '@/modules/data/horsepower'
 import type { Car } from '@/modules/data/cars'
-import { formatKmPerMinute } from '@/modules/data/getKmPerMinutesCharged'
+import CarFigures from '@/components/CarFigures'
 import PricePill from '@/components/PricePill'
 import { photoZoom } from '@/components/photoZoom'
 import type { View } from '@/modules/list/view'
@@ -34,12 +32,6 @@ interface Props {
   compareFull: boolean
   onToggleCompare: (car: Car) => void
 }
-
-const statLabel =
-  'uppercase text-eyebrow font-semibold tracking-wider mb-0.75 text-stone'
-const statValue = 'text-2xl font-normal'
-const statValueInGrid = 'md:text-xl'
-const statDetail = 'mt-0.5 text-xs text-stone font-medium'
 
 // Out of view a card skips layout and stands in at this height, so the scroll
 // to a car from the chat is aimed with it and corrects less the closer it is.
@@ -245,53 +237,14 @@ const NewCar: FunctionComponent<Props> = ({
           />
         </div>
 
-        <div
+        <CarFigures
+          car={car}
+          smallFromMd={grid}
           className={clsx(
-            'flex mb-4 mt-6 max-w-[320px] justify-between xs:max-w-[360px]',
+            'mb-4 mt-6 max-w-[320px] xs:max-w-[360px]',
             grid && 'md:mt-4 md:mb-4 md:max-w-none',
           )}
-        >
-          <div className="mr-2 xs:mr-4 basis-1/3">
-            <div className={statLabel}>0-100 km/klst</div>
-            <div className={clsx(statValue, grid && statValueInGrid)}>
-              {car.acceleration.toFixed(1)}s
-            </div>
-            <div
-              className={statDetail}
-              title={`Afl (${toHorsepower(car.power)} hö)`}
-            >
-              {car.power} kW<span className="sr-only"> afl</span>
-            </div>
-          </div>
-
-          <div className="mr-2 xs:mr-4 basis-1/3 shrink-0">
-            <div className={statLabel}>Rafhlaða</div>
-            <div className={clsx(statValue, grid && statValueInGrid)}>
-              {car.capacity} kWh
-            </div>
-            <div
-              className={statDetail}
-              title={`Meðaldrægniaukning á milli 10%-80% á hröðustu hleðslu (${car.timeToCharge10To80} min)`}
-            >
-              {formatKmPerMinute(car.kmPerMinuteCharged)} km/min
-              <span className="sr-only">
-                {' '}
-                meðaldrægniaukning á hröðustu hleðslu
-              </span>
-            </div>
-          </div>
-
-          <div className="mr-0 basis-1/3" title="Samkvæmt WLTP prófunum">
-            <div className={statLabel}>Drægni</div>
-            <div className={clsx(statValue, grid && statValueInGrid)}>
-              {car.range} km<span className="sr-only"> samkvæmt WLTP</span>
-            </div>
-            <div className={statDetail} title={driveLabels[car.drive]}>
-              {car.drive}
-              <span className="sr-only">, {driveLabels[car.drive]}</span>
-            </div>
-          </div>
-        </div>
+        />
 
         <Link
           href={carPathOf(car)}

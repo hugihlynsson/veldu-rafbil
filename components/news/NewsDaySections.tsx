@@ -3,7 +3,9 @@ import clsx from 'clsx'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import CarFigures from '@/components/CarFigures'
 import CarIcon from '@/components/CarIcon'
+import PricePill from '@/components/PricePill'
 import { photoZoom } from '@/components/photoZoom'
 import { carWithSlug, type Car } from '@/modules/data/cars'
 import { carPathOf } from '@/modules/detail/paths'
@@ -40,9 +42,26 @@ const frame =
 const carLink =
   'font-semibold text-tint no-underline after:absolute after:inset-0'
 
-// A new car, or a new version of one, is a tile, its photo over its name: two to a line on a phone,
-// three from md, where the photo reaches 4px past the text on either side
-const Tile: FunctionComponent<{ item: NewsItem }> = ({ item }) => {
+// What a photo resolves to, with a tile's 8px overhang. The section is the
+// column on a phone, the window less 80px from md, 720px beside the rail from
+// lg and 944px once the rail is in the margin from xl
+const tileSizes = {
+  thirds:
+    '(max-width: 767px) 50vw, (max-width: 1023px) calc(33.33vw - 35px), (max-width: 1399px) 232px, 307px',
+  halves:
+    '(max-width: 767px) 50vw, (max-width: 1023px) calc(50vw - 44px), (max-width: 1399px) 356px, 468px',
+}
+const featureSizes =
+  '(max-width: 767px) 100vw, (max-width: 1023px) calc(50vw - 40px), (max-width: 1399px) 360px, 472px'
+
+// A new car, or a new version of one, is a tile, its photo over its name: two
+// to a line on a phone, three from md, where the photo reaches 4px past the
+// text on either side. Two of a kind take half the line each, so neither
+// leaves a gap
+const Tile: FunctionComponent<{
+  item: NewsItem
+  sizes: keyof typeof tileSizes
+}> = ({ item, sizes }) => {
   const car = carWithSlug(item.slug)
 
   return (
@@ -60,11 +79,9 @@ const Tile: FunctionComponent<{ item: NewsItem }> = ({ item }) => {
           <Image
             alt=""
             src={`/images/${car.heroImageName}.jpg`}
-            // Half the column on a phone and a third of the page from md,
-            // 307px at most
-            sizes="(max-width: 767px) 50vw, 307px"
-            width={307}
-            height={205}
+            sizes={tileSizes[sizes]}
+            width={470}
+            height={313}
             className={clsx('w-full h-full object-cover', photoZoom)}
           />
         )}
@@ -91,6 +108,76 @@ const Tile: FunctionComponent<{ item: NewsItem }> = ({ item }) => {
         <div className="mt-0.5 font-medium text-control text-stone md:text-sm">
           {detailOf(item, car).split(' · ').join('\u00a0· ')}
         </div>
+      </div>
+    </li>
+  )
+}
+
+// A kind's one tile is set as a car is on the list instead: its photo over its
+// name on a phone and beside it from md, then its price as a pill to the
+// seller and the list's figures. A tile on its own would sit in a third of the
+// line with the rest of it empty. As on the list, the photo, the name and the
+// link under the figures open the car rather than the whole card, which would
+// lie over the pill and the figures' titles
+const Feature: FunctionComponent<{ item: NewsItem; car: Car }> = ({
+  item,
+  car,
+}) => {
+  const subTitle = [
+    car.subModel,
+    car.expectedDelivery && `Væntanlegur ${car.expectedDelivery.toLowerCase()}`,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+
+  return (
+    <li className="md:flex md:items-center md:gap-8">
+      <Link
+        href={carPathOf(car)}
+        tabIndex={-1}
+        aria-hidden
+        className={clsx(
+          frame,
+          'group aspect-[3/2] rounded-lg md:w-1/2 md:-ml-1 md:rounded-xl',
+        )}
+      >
+        <Image
+          alt=""
+          src={`/images/${car.heroImageName}.jpg`}
+          sizes={featureSizes}
+          width={472}
+          height={315}
+          className={clsx('w-full h-full object-cover', photoZoom)}
+        />
+      </Link>
+      <div className="mt-4 md:mt-0 md:flex-1 md:min-w-0">
+        <div className="font-semibold text-2xl leading-tight text-balance">
+          <Link
+            href={carPathOf(car)}
+            className="text-inherit no-underline decoration-2 underline-offset-4 hover:underline"
+          >
+            {car.make} <span className="font-normal">{car.model}</span>
+          </Link>
+        </div>
+        {subTitle && (
+          <div className="mt-1 font-medium text-base leading-snug text-balance text-stone">
+            {subTitle}
+          </div>
+        )}
+        {car.deprecated ? (
+          <p className="mt-3 mb-0 font-medium text-sm text-pretty text-stone">
+            {detailOf(item, car)}
+          </p>
+        ) : (
+          <PricePill car={car} className="mt-3 -ml-0.5" />
+        )}
+        <CarFigures car={car} className="mt-6 mb-4 max-w-[360px]" />
+        <Link
+          href={carPathOf(car)}
+          className="inline-block text-sm text-stone no-underline font-medium transition-colors duration-100 hover:underline hover:text-tint"
+        >
+          Nánar um bílinn →
+        </Link>
       </div>
     </li>
   )
@@ -169,15 +256,27 @@ const Row: FunctionComponent<{ item: NewsItem }> = ({ item }) => {
   )
 }
 
+// A car gone from the data has no photo, and a large empty frame says less
+// than a small one, so it stays a tile
+const featureOf = (items: ReadonlyArray<NewsItem>) => {
+  const [item] = items
+  const car = items.length === 1 && item && carWithSlug(item.slug)
+  return item && car ? { item, car } : undefined
+}
+
 /**
  * What a day brought, a kind at a time: new cars first. From lg the headings
  * are told in the rail beside the day, so here they are only read out, and
  * the kinds are set apart by the space a heading would have opened
  */
 const NewsDaySections: FunctionComponent<{ day: NewsDay }> = ({ day }) =>
-  dayKinds.map(
-    (kind) =>
-      day.items[kind].length > 0 && (
+  dayKinds.map((kind) => {
+    const items = day.items[kind]
+    const feature = tiled(kind) ? featureOf(items) : undefined
+    const tiles = items.length === 2 ? 'halves' : 'thirds'
+
+    return (
+      items.length > 0 && (
         <section
           key={kind}
           className="@container mt-6 md:mt-8 lg:mt-10 lg:first-of-type:mt-5"
@@ -194,21 +293,32 @@ const NewsDaySections: FunctionComponent<{ day: NewsDay }> = ({ day }) =>
               // A row's own padding is taken back off the list's ends from lg,
               // so the first photo of a day starts where a tile's would, on
               // the line the rail's first rule is drawn at
-              tiled(kind)
-                ? 'mt-3 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-6 md:gap-y-8 lg:mt-0'
-                : 'mt-1 md:mt-2 md:grid md:grid-cols-2 md:gap-x-8 lg:-my-2.5 @wide:grid-cols-3 @wide:gap-x-6',
+              !tiled(kind) &&
+                'mt-1 md:mt-2 md:grid md:grid-cols-2 md:gap-x-8 lg:-my-2.5 @wide:grid-cols-3 @wide:gap-x-6',
+              tiled(kind) && 'mt-3 lg:mt-0',
+              tiled(kind) &&
+                !feature &&
+                'grid grid-cols-2 gap-x-3 gap-y-5 md:gap-x-6 md:gap-y-8',
+              tiled(kind) &&
+                !feature &&
+                (tiles === 'halves' ? 'md:grid-cols-2' : 'md:grid-cols-3'),
             )}
           >
-            {day.items[kind].map((item) =>
-              tiled(kind) ? (
-                <Tile key={item.slug} item={item} />
-              ) : (
-                <Row key={`${item.slug}-${item.kind}`} item={item} />
-              ),
+            {feature ? (
+              <Feature item={feature.item} car={feature.car} />
+            ) : (
+              items.map((item) =>
+                tiled(kind) ? (
+                  <Tile key={item.slug} item={item} sizes={tiles} />
+                ) : (
+                  <Row key={`${item.slug}-${item.kind}`} item={item} />
+                ),
+              )
             )}
           </ul>
         </section>
-      ),
-  )
+      )
+    )
+  })
 
 export default NewsDaySections
