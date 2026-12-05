@@ -1217,7 +1217,7 @@ const newCars: Array<NewCar> = [
     range: 412,
     evDatabaseUrl: 'https://ev-database.org/car/3289/Kia-PV5-Passenger-712-kWh',
     drive: 'FWD',
-    seats: 7,
+    seats: 5,
     towing: 1500,
     groundClearance: { mm: 147 },
     power: 120,
