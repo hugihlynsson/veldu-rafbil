@@ -3,7 +3,9 @@ import clsx from 'clsx'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import CarFigures from '@/components/CarFigures'
 import CarIcon from '@/components/CarIcon'
+import PricePill from '@/components/PricePill'
 import { photoZoom } from '@/components/photoZoom'
 import { carWithSlug, type Car } from '@/modules/data/cars'
 import { carPathOf } from '@/modules/detail/paths'
@@ -111,80 +113,75 @@ const Tile: FunctionComponent<{
   )
 }
 
-const figureLabel =
-  'uppercase text-eyebrow font-semibold tracking-wider mb-0.75 text-stone'
-const figureValue = 'm-0 text-xl font-normal'
-
 // A kind's one tile is set as a car is on the list instead: its photo over its
-// name on a phone, beside it from md, with the figures the list leads with. A
-// tile on its own would sit in a third of the line with the rest of it empty
+// name on a phone and beside it from md, then its price as a pill to the
+// seller and the list's figures. A tile on its own would sit in a third of the
+// line with the rest of it empty. As on the list, the photo, the name and the
+// link under the figures open the car rather than the whole card, which would
+// lie over the pill and the figures' titles
 const Feature: FunctionComponent<{ item: NewsItem; car: Car }> = ({
   item,
   car,
-}) => (
-  <li className="group relative md:flex md:items-center md:gap-8">
-    <div
-      className={clsx(
-        frame,
-        'aspect-[3/2] rounded-lg md:w-1/2 md:-ml-1 md:rounded-xl',
-      )}
-    >
-      <Image
-        alt=""
-        src={`/images/${car.heroImageName}.jpg`}
-        sizes={featureSizes}
-        width={472}
-        height={315}
-        className={clsx('w-full h-full object-cover', photoZoom)}
-      />
-    </div>
-    <div className="mt-3 md:mt-0 md:flex-1 md:min-w-0">
-      <div className="text-xl leading-tight text-balance md:text-2xl">
-        <Link href={carPathOf(car)} className={carLink}>
-          {car.make} <span className="font-normal">{car.model}</span>
+}) => {
+  const subTitle = [
+    car.subModel,
+    car.expectedDelivery && `Væntanlegur ${car.expectedDelivery.toLowerCase()}`,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+
+  return (
+    <li className="md:flex md:items-center md:gap-8">
+      <Link
+        href={carPathOf(car)}
+        tabIndex={-1}
+        aria-hidden
+        className={clsx(
+          frame,
+          'group aspect-[3/2] rounded-lg md:w-1/2 md:-ml-1 md:rounded-xl',
+        )}
+      >
+        <Image
+          alt=""
+          src={`/images/${car.heroImageName}.jpg`}
+          sizes={featureSizes}
+          width={472}
+          height={315}
+          className={clsx('w-full h-full object-cover', photoZoom)}
+        />
+      </Link>
+      <div className="mt-4 md:mt-0 md:flex-1 md:min-w-0">
+        <div className="font-semibold text-2xl leading-tight text-balance">
+          <Link
+            href={carPathOf(car)}
+            className="text-inherit no-underline decoration-2 underline-offset-4 hover:underline"
+          >
+            {car.make} <span className="font-normal">{car.model}</span>
+          </Link>
+        </div>
+        {subTitle && (
+          <div className="mt-1 font-medium text-base leading-snug text-balance text-stone">
+            {subTitle}
+          </div>
+        )}
+        {car.deprecated ? (
+          <p className="mt-3 mb-0 font-medium text-sm text-pretty text-stone">
+            {detailOf(item, car)}
+          </p>
+        ) : (
+          <PricePill car={car} className="mt-3 -ml-0.5" />
+        )}
+        <CarFigures car={car} className="mt-6 mb-4 max-w-[360px]" />
+        <Link
+          href={carPathOf(car)}
+          className="inline-block text-sm text-stone no-underline font-medium transition-colors duration-100 hover:underline hover:text-tint"
+        >
+          Nánar um bílinn →
         </Link>
       </div>
-      {car.subModel && (
-        <div className="mt-1 font-medium text-base text-balance text-stone">
-          {car.subModel}
-        </div>
-      )}
-      {car.deprecated ? (
-        <p className="mt-3 mb-0 font-medium text-sm text-pretty text-stone">
-          {detailOf(item, car)}
-        </p>
-      ) : (
-        <p className="mt-3 mb-0 font-medium text-sm text-pretty text-stone">
-          <span className="text-lg font-semibold text-tint">
-            {addDecimalSeparators(car.priceWithGrant)} kr.
-          </span>
-          {car.hasGrant && ' með styrk'}
-          {car.expectedDelivery && (
-            <span className="block mt-0.5">
-              Væntanlegur {car.expectedDelivery.toLowerCase()}
-            </span>
-          )}
-        </p>
-      )}
-      <dl className="flex gap-6 mt-5 mb-0 whitespace-nowrap">
-        <div>
-          <dt className={figureLabel}>0-100 km/klst</dt>
-          <dd className={figureValue}>{car.acceleration.toFixed(1)}s</dd>
-        </div>
-        <div>
-          <dt className={figureLabel}>Rafhlaða</dt>
-          <dd className={figureValue}>{car.capacity} kWh</dd>
-        </div>
-        <div>
-          <dt className={figureLabel}>Drægni</dt>
-          <dd className={figureValue}>
-            {car.range} km<span className="sr-only"> samkvæmt WLTP</span>
-          </dd>
-        </div>
-      </dl>
-    </div>
-  </li>
-)
+    </li>
+  )
+}
 
 // Every other change is a row, its photo beside two lines, so a day of twenty
 // new prices reads as one list rather than a wall of photos. From md the rows
