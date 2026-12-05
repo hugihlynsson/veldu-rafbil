@@ -130,14 +130,17 @@ importers' stock showrooms do, per car, and are what to read before taking an
 - **Hekla** (Audi, Volkswagen, Škoda): `hekla.is/is/bilar/nyir-bilar-syningasalur`,
   20 cars a page. The pages are server-rendered, so `fetch` `?page=N` from the
   page until one comes back with no cars. Each card says "Til á lager" or
-  "Væntanlegur", with its configured price. The `filter-gerd` URLs, which
-  worked on 2026-11-06, returned no cars on 2026-12-05.
+  "Væntanlegur", with its configured price. A filtered URL narrows it to one
+  model: `?filter-gerd=skoda&filter-tegund=<model>` worked on 2026-11-06, as
+  did `filter-gerd=volkswagen-folksbilar` for VW, but `?filter-gerd=volkswagen`,
+  which volkswagen.is links to, returned no cars on 2026-12-05.
 - **BL** (Hyundai, Land Rover and the rest): `bl.is/nyir-bilar/<MAKE>/<MODEL>`,
   which renders only with its script, so in the built-in browser. The "Til á
   lager" badge is per model, not per variant, and the page's first variant may
   be a van (the STARIA's is the Select Van), so read "Veldu gerð" below it.
   Land Rover also lists its stock at
-  `landrover.is/offers-and-finance/cars-in-stock/range-rover?models=<model>&states=new`.
+  `landrover.is/offers-and-finance/cars-in-stock/range-rover?models=<model>&states=new`,
+  last read on 2026-11-06, when no electric Range Rover was in stock.
 - **Askja** (Mercedes-Benz, Kia, smart): `syningarsalur.askja.is/<make>/<model>`
   lists stock cars, "Til á lager" per car. A model on presale also has
   `/forpontun/<model>`, whose order form states the delivery date for a new
