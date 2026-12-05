@@ -2033,6 +2033,7 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-11-27","slug":"citroen-e-c5-aircross-long-range","label":"Citroën ë-C5 Aircross Long Range","added":true,"price":{"to":7800000},"delivery":{"to":"2027"}},
   {"date":"2026-11-30","slug":"mg-mg4-urban-long-range","label":"MG MG4 Urban Long Range","price":{"from":4390000,"to":4190000}},
   {"date":"2026-12-02","slug":"kia-ev2-long-range","label":"Kia EV2 Long Range","price":{"from":5690777,"to":5390777}},
+  {"date":"2026-12-04","slug":"mg-mg4-urban-long-range","label":"MG MG4 Urban Long Range","price":{"from":4190000,"to":4390000}},
   {"date":"2026-12-05","slug":"bmw-i7-60-xdrive","label":"BMW i7 60 xDrive","added":true,"price":{"to":23990000}},
 ]
 
