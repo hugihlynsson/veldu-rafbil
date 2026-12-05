@@ -2042,6 +2042,10 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-05","slug":"xpeng-g6-awd-performance","label":"XPENG G6 AWD Performance","version":{"to":"2026"}},
   {"date":"2026-12-05","slug":"volkswagen-id-polo-37-kwh","label":"Volkswagen ID. Polo 37 kWh","added":true,"price":{"to":4790000},"delivery":{"to":"lok 2026"}},
   {"date":"2026-12-05","slug":"volkswagen-id-polo-52-kwh","label":"Volkswagen ID. Polo 52 kWh","renamedFrom":"Volkswagen ID. Polo"},
+  {"date":"2026-12-05","slug":"hyundai-ioniq-3-long-range","label":"Hyundai IONIQ 3 Long Range","delivery":{"from":"lok 2026"}},
+  {"date":"2026-12-05","slug":"hyundai-staria-electric-base","label":"Hyundai STARIA Electric","delivery":{"from":"lok 2026"}},
+  {"date":"2026-12-05","slug":"mercedes-benz-vle-300","label":"Mercedes-Benz VLE 300","delivery":{"from":"2027","to":"sumar 2027"}},
+  {"date":"2026-12-05","slug":"mercedes-benz-vle-400-4matic","label":"Mercedes-Benz VLE 400 4MATIC","delivery":{"from":"2027","to":"sumar 2027"}},
 ]
 
 export default carChanges

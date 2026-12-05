@@ -843,7 +843,6 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 146 },
     power: 100,
     timeToCharge10To80: 30,
-    expectedDelivery: 'lok 2026',
   },
   {
     make: 'Hyundai',
@@ -938,7 +937,6 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 186 },
     power: 160,
     timeToCharge10To80: 21,
-    expectedDelivery: 'lok 2026',
   },
   {
     make: 'JAC',
@@ -1967,7 +1965,7 @@ const newCars: Array<NewCar> = [
     groundClearance: null,
     power: 203,
     timeToCharge10To80: 26,
-    expectedDelivery: '2027',
+    expectedDelivery: 'sumar 2027',
   },
   {
     make: 'Mercedes-Benz',
@@ -1987,7 +1985,7 @@ const newCars: Array<NewCar> = [
     groundClearance: null,
     power: 310,
     timeToCharge10To80: 26,
-    expectedDelivery: '2027',
+    expectedDelivery: 'sumar 2027',
   },
   {
     make: 'Mercedes-Benz',
