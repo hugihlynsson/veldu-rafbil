@@ -1965,7 +1965,6 @@ const newCars: Array<NewCar> = [
     groundClearance: null,
     power: 203,
     timeToCharge10To80: 26,
-    expectedDelivery: 'sumar 2027',
   },
   {
     make: 'Mercedes-Benz',

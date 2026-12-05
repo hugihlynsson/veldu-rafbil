@@ -141,8 +141,11 @@ importers' stock showrooms do, per car, and are what to read before taking an
 - **Askja** (Mercedes-Benz, Kia, smart): `syningarsalur.askja.is/<make>/<model>`
   lists stock cars, "Til á lager" per car. A model on presale also has
   `/forpontun/<model>`, whose order form states the delivery date for a new
-  order ("Áætluð afhending er sumar 2027"); one car in stock does not make
-  that date sooner. XPENG is not there; xpeng.com/is had a teaser only.
+  order ("Áætluð afhending er sumar 2027"). That date is for a variant with
+  none in stock: a variant that has a car "Til á lager" is available, and
+  loses its `expectedDelivery`, however far off new orders are (the owner
+  settled this on 2026-12-05, for the VLE 300). XPENG is not there;
+  xpeng.com/is had a teaser only.
 - **Brimborg** (Volvo, Polestar and the rest): `nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2`,
   each card with "Afhending" (e.g. "Til afgreiðslu strax", "Til afgreiðslu
   janúar 2027") and "Birgðastaða" ("Á lager", "Í pöntun"). Its names do not
