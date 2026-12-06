@@ -256,7 +256,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'tesla-model-y-standard-range',
   ],
   'hyundai-staria-electric-base': [
-    'mercedes-benz-evito-tourer',
+    'volkswagen-id-buzz-pro',
     'toyota-proace-verso-base',
     'kia-pv5-base',
   ],
@@ -1008,7 +1008,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'toyota-proace-verso-base': [
     'hyundai-staria-electric-base',
-    'mercedes-benz-evito-tourer',
+    'volkswagen-id-buzz-pro',
     'mercedes-benz-eqv-300',
   ],
   'toyota-urban-cruiser-active-fwd': [
@@ -1020,6 +1020,11 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'suzuki-e-vitara-4x4-allgrip',
     'smart-3-pulse',
     'smart-1-pulse',
+  ],
+  'volkswagen-id-buzz-pro': [
+    'hyundai-staria-electric-base',
+    'toyota-proace-verso-base',
+    'skoda-peaq-90x',
   ],
   'volkswagen-id-buzz-gtx': [
     'hyundai-ioniq-9-long-range-awd',

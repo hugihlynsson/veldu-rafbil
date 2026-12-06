@@ -169,7 +169,7 @@ importers' stock showrooms do, per car, and are what to read before taking an
 | Subaru        | https://www.subaru.is/verdlisti/                      | **Read.** One combined list on BL's issuu, `hallih/docs/subaru_ver__listi_sept2015lr` (the slug's date is not the list's), run through `scripts/issuu-pages.sh`: ten pages, two per model, the electric three first. "Verð kr." is the price; "M. styrk Orkusjóðs" has the grant off.                                                                                                                                                                                                                                                           |
 | Tesla         | https://www.tesla.com/is_is                           | **Read.** 403 to WebFetch. The built-in browser reads every trim's "Staðgreiðsla" on `/is_is/model3/design` and `/is_is/modely/design`; see the notes of 2026-11-03, 11-10 and 11-22 below.                                                                                                                                                                                                                                                                                                                                                     |
 | Toyota        | https://www.toyota.is/new-cars/kynningarefni          | **Read.** The list is an iPaper flipbook at `kynningarefni.toyota.is/verdlisti`; run `scripts/ipaper-text.py` on it and search for `RAFMAGN`. One unlabelled "VERÐ": the pre-grant price. It also holds the vans, crew cabs and both Hilux pickups, mild-hybrid and electric; none is in the car list, being N1, but the Proace Verso and Proace City Verso are. The built-in browser refuses this domain.                                                                                                                                      |
-| Volkswagen    | `hekla.is/static/files/efni/verdlistar/vw/`           | **Read.** Hekla PDFs on `www.hekla.is/static/files/efni/verdlistar/vw/` (`id3`, `neo`, `id4`, `id7`, `id-polo`), each with a `Last-Modified` header; `pdf text` reads them, "Verð" before "Verð m. styrk". No `id5` or `id-buzz` PDF answers there.                                                                                                                                                                                                                                                                                             |
+| Volkswagen    | `hekla.is/static/files/efni/verdlistar/vw/`           | **Read.** Hekla PDFs on `www.hekla.is/static/files/efni/verdlistar/vw/` (`id3`, `neo`, `id4`, `id7`, `id-polo`), each with a `Last-Modified` header; `pdf text` reads them, "Verð" before "Verð m. styrk". No `id5` PDF answers there. The ID. Buzz is with the vans: `vw-atvinnubilar/idbuzz-people.pdf` (the GTX alone, uploaded 2026-11-04).                                                                                                                                                                                                 |
 
 Hekla is the importer behind Audi, Škoda and Volkswagen, and its static PDFs
 have not needed a browser.
@@ -322,6 +322,16 @@ Read that way the same day, every Model 3 and Model Y price was unchanged.
   issuu while news goes on `bilaumbodiduna.is/frettir`. Check all three
   for the G9L each sweep, and replace the link, prices and delivery (a
   guessed `2027`) once they appear. The estimate's working is in PR #1769.
+- **Volkswagen**: the ID. Buzz Pro (long wheelbase) is not on Hekla's Buzz
+  list, which prices only the GTX; volkswagen.is links that list as
+  `vw/idbuzz-people.pdf`, a 404. Hekla's showroom
+  (`filter-gerd=volkswagen-atvinnubilar&filter-tegund=idbuzz-people-1`) had
+  about eight new Pro cars on 2026-12-06, each "Verð áður 9.990.000 kr."
+  and most on offer at 8.490.000. The Pro went in at 9.990.000, taken from
+  that showroom. Each stock car's "Verðlisti" link,
+  `vw/idbuzz_langur.pdf`, was a 404 that day. It may be run-out stock: check
+  the showroom each sweep, and once no Pro is left and no list prices it,
+  mark it `deprecated`.
 - **Volkswagen**: the ID.3 Neo has its own list, `vw/neo.pdf`, linked from
   the verdlistar page and uploaded on 2026-11-10. `vw/id3.pdf` is still the
   ID.3 Pro alone, uploaded on 2026-11-04, so both are on sale. The ID.
