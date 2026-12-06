@@ -78,6 +78,8 @@ const CompareTray: FunctionComponent<Props> = ({ cars, onRemove, onAdd }) => {
             {ready ? (
               <Link
                 href={comparisonPathOf(cars)}
+                // Prefetches nothing a tap could use, as comparisonPath says
+                prefetch={false}
                 ref={compareLink}
                 onClick={() => {
                   rememberListSearch(window.location.search)

@@ -212,6 +212,8 @@ const CarDetails: FunctionComponent<Props> = ({
             </h2>
             <Link
               href={comparisonPathOf([car, ...similar])}
+              // Prefetches nothing a tap could use, as comparisonPath says
+              prefetch={false}
               rel={comparisonLinkRel([car, ...similar])}
               className="text-sm font-semibold text-tint no-underline hover:underline"
             >

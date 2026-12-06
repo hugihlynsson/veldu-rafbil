@@ -109,9 +109,12 @@ const SuggestedCarCard: FunctionComponent<Props> = ({
           </div>
         )}
       </div>
+      {/* Every action opens a comparison, whose prefetch fetches nothing a
+          tap could use, as comparisonPath says */}
       {action.tracked ? (
         <TrackedLink
           href={action.href}
+          prefetch={false}
           rel={action.rel}
           aria-label={action.label}
           className={actionClasses}
@@ -122,6 +125,7 @@ const SuggestedCarCard: FunctionComponent<Props> = ({
       ) : (
         <Link
           href={action.href}
+          prefetch={false}
           rel={action.rel}
           aria-label={action.label}
           className={actionClasses}

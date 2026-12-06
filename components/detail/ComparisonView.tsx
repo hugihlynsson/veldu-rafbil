@@ -169,6 +169,8 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                     aria-label={`Taka ${car.label} úr samanburðinum`}
                     className="absolute top-1 right-1 p-1 no-underline group"
                     replace
+                    // Prefetches nothing a tap could use, as comparisonPath says
+                    prefetch={false}
                   >
                     <span
                       aria-hidden

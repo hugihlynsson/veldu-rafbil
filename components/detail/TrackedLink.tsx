@@ -14,6 +14,7 @@ interface Props {
   fathomEvent: string
   className?: string
   rel?: string
+  prefetch?: boolean
   'aria-label'?: string
   children: ReactNode
 }

@@ -4,6 +4,10 @@ import { carSlug } from '@/modules/data/getCarId'
 export const CAR_PATH = '/bill'
 export const COMPARISON_PATH = '/samanburdur'
 
+// A link to a comparison takes prefetch={false}. The page is rendered for each
+// request and has no loading boundary, so a prefetch fetches its route and
+// none of its content: two function calls for each link that comes into view,
+// and a tap that fetches the whole page anyway
 export const comparisonPath = (slugs: ReadonlyArray<string>): string =>
   [COMPARISON_PATH, ...slugs].join('/')
 

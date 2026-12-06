@@ -50,6 +50,9 @@ const PageMarker: React.FunctionComponent<Props> = ({ slugs, current }) => {
       ) : (
         <Link
           href={pagePath(resolvedSlugs)}
+          // A comparison's prefetches nothing a tap could use, as
+          // comparisonPath says; a car's page is worth one
+          prefetch={resolvedSlugs.length > 1 ? false : undefined}
           className={clsx(
             text,
             'no-underline transition-colors duration-100 hover:text-tint',

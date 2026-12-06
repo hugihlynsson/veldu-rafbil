@@ -30,6 +30,8 @@ const CompareAnswerCars: React.FunctionComponent<Props> = ({
   <div className={clsx('px-5 -mt-2 mb-4', animate && 'animate-follow-up-in')}>
     <Link
       href={comparisonPathOf(cars)}
+      // Prefetches nothing a tap could use, as comparisonPath says
+      prefetch={false}
       // Opening with the words shown, so it can be named by them
       aria-label={`Bera þá saman: ${listNames(cars.map((car) => carName(car, cars)))}`}
       onClick={() => {
