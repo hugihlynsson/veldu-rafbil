@@ -757,4 +757,9 @@ price, and likely a van), the Aiways U5 (a dormant 2024 list), the Citroën
 ë-C3 (a homepage photo only) and the BMW iX4 (in BL's model registry only).
 Askja's EV page prints the smart #5 Pulse from 7.990.000, where the car list
 has the price list's 8.290.000: the 7.990.000 is the list's "sérverð" offer
-row, so the price stays.
+row, so the price stays. The GT SUV's ground clearance is not
+published yet: the press kit's technical data stops at length, width and
+height and says only "commanding ground clearance", ev-database and the
+spec sites leave it blank, and Japan does not sell it. It has three-stage
+air suspension, so look again when its Japanese DI or a launch review
+gives one.
