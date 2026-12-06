@@ -20,6 +20,10 @@ interface Props {
   className?: string
 }
 
+// Kept from a screen reader, which reads it out as an arrow; the description
+// says in words where the link goes
+const arrow = <span aria-hidden> ↗</span>
+
 /** A car's price after the grant, as a link to the seller */
 const PricePill: FunctionComponent<Props> = ({
   car,
@@ -36,8 +40,10 @@ const PricePill: FunctionComponent<Props> = ({
     extra={
       bare
         ? undefined
-        : (car.expectedDelivery && car.hasGrant && 'áætlað verð með styrk ↗') ||
-          (car.expectedDelivery && 'áætlað verð ↗') ||
+        : (car.expectedDelivery && car.hasGrant && (
+            <>áætlað verð með styrk{arrow}</>
+          )) ||
+          (car.expectedDelivery && <>áætlað verð{arrow}</>) ||
           (showValue &&
             `${car.hasGrant ? 'með styrk ' : ''}${addDecimalSeparators(
               Math.round(car.pricePerKm),
@@ -45,6 +51,7 @@ const PricePill: FunctionComponent<Props> = ({
           (car.hasGrant && 'með styrk') ||
           undefined
     }
+    description="(á vef seljanda, opnast í nýjum flipa)"
     title={
       car.hasGrant
         ? `Fullt verð án styrks: ${addDecimalSeparators(car.price)} kr.`
@@ -55,8 +62,12 @@ const PricePill: FunctionComponent<Props> = ({
       track({ name: 'seller_clicked', car: carSlug(car) })
     }}
   >
-    {addDecimalSeparators(car.priceWithGrant)} kr.
-    {!car.expectedDelivery && ' ↗'}
+    {/* One flex item with its arrow, which on its own would lose the space
+        before it and could wrap away from the price */}
+    <span>
+      {addDecimalSeparators(car.priceWithGrant)} kr.
+      {(bare || !car.expectedDelivery) && arrow}
+    </span>
   </LinkPill>
 )
 
