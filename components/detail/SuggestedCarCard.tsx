@@ -10,9 +10,12 @@ import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
 import { photoZoomFromMd } from '@/components/photoZoom'
 import TrackedLink from './TrackedLink'
 
-/** The list the cards go in: rows on a phone, three across from md */
+/**
+ * The list the cards go in: rows on a phone, three across from md. Its
+ * section is a container, so text too large for three goes two across.
+ */
 export const suggestedCarList =
-  'mt-3 -mx-0.5 mb-0 p-0 list-none grid gap-3 md:mx-0 md:grid-cols-3'
+  '@container mt-3 -mx-0.5 mb-0 p-0 list-none grid gap-3 md:mx-0 md:grid-cols-3 md:@max-tiles:grid-cols-2'
 
 interface Props {
   car: Car
@@ -35,8 +38,11 @@ interface Props {
   }
 }
 
+// A list too narrow for rows, from large text or zoom, stacks each card on a
+// phone: the photo on top, the text under it, and the action under that with
+// its words, as it has them from md
 const actionClassName =
-  'relative z-1 shrink-0 self-center mr-3 inline-flex items-center justify-center w-8 h-8 text-sm font-semibold rounded-full border border-line-chip bg-lab text-tint no-underline transition duration-100 hover:bg-cloud active:scale-93 active:duration-75 md:self-start md:w-auto md:h-auto md:mx-1 md:py-1'
+  'relative z-1 shrink-0 self-center mr-3 inline-flex items-center justify-center w-8 h-8 text-sm font-semibold rounded-full border border-line-chip bg-lab text-tint no-underline transition duration-100 hover:bg-cloud active:scale-93 active:duration-75 @max-card-row:self-start @max-card-row:w-auto @max-card-row:h-auto @max-card-row:ml-3 @max-card-row:mb-3 @max-card-row:py-1 md:self-start md:w-auto md:h-auto md:mx-1 md:mb-0 md:py-1'
 
 /**
  * A car offered beside the ones on the page.
@@ -52,28 +58,37 @@ const SuggestedCarCard: FunctionComponent<Props> = ({
   const actionClasses = clsx(
     actionClassName,
     // The icon's side a touch tighter, as its box is emptier than a letter's
-    action.iconWithText ? 'md:gap-1.5 md:pl-2.5 md:pr-3' : 'md:px-3',
+    action.iconWithText
+      ? '@max-card-row:gap-1.5 @max-card-row:pl-2.5 @max-card-row:pr-3 md:gap-1.5 md:pl-2.5 md:pr-3'
+      : '@max-card-row:px-3 md:px-3',
   )
   const actionContent = (
     <>
-      <span className={clsx('flex', !action.iconWithText && 'md:hidden')}>
+      <span
+        className={clsx(
+          'flex',
+          !action.iconWithText && '@max-card-row:hidden md:hidden',
+        )}
+      >
         {action.icon}
       </span>
-      <span className="hidden md:inline">{action.text}</span>
+      <span className="hidden @max-card-row:inline md:inline">
+        {action.text}
+      </span>
     </>
   )
 
   return (
     <li
       className={clsx(
-        'group relative flex items-center gap-3 rounded-card overflow-hidden transition-colors duration-200 hover:bg-shade md:flex-col md:items-stretch md:overflow-visible md:hover:bg-transparent',
+        'group relative flex items-center gap-3 rounded-card overflow-hidden transition-colors duration-200 hover:bg-shade @max-card-row:flex-wrap md:flex-col md:items-stretch md:overflow-visible md:hover:bg-transparent',
         className,
       )}
     >
       {/* Beside the name, flush to the card with its border drawn over it.
           Above the name it needs no border, and the card's larger corner
           would clip the photo's own */}
-      <div className="w-[128px] aspect-[3/2] shrink-0 self-stretch overflow-hidden md:w-full md:rounded-lg">
+      <div className="w-[128px] aspect-[3/2] shrink-0 self-stretch overflow-hidden @max-card-row:w-full md:w-full md:rounded-lg">
         <Image
           alt=""
           sizes={sizes}
@@ -88,7 +103,7 @@ const SuggestedCarCard: FunctionComponent<Props> = ({
           )}
         />
       </div>
-      <div className="flex-1 min-w-0 py-2 text-balance md:p-0 md:px-1">
+      <div className="flex-1 min-w-0 py-2 text-balance @max-card-row:basis-full @max-card-row:px-3 @max-card-row:py-0 md:p-0 md:px-1">
         <Link
           href={carPathOf(car)}
           className="text-base font-semibold leading-tight text-tint no-underline after:absolute after:inset-0 after:rounded-card after:border after:border-line md:after:border-0"

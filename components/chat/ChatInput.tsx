@@ -267,8 +267,10 @@ const ChatInput: React.FunctionComponent<Props> = ({
             onFocus={handleFocus}
             onClick={handleClick}
             placeholder="Spurðu Veldu Rafbíl"
-            // The ring lives on the form, so it wraps the whole pill
-            className="flex-1 border-0 bg-transparent py-2 text-base font-normal text-tint outline-none placeholder:text-stone disabled:opacity-60"
+            // The ring lives on the form, so it wraps the whole pill. Free to
+            // shrink, as a field's own width of some 20 characters would push
+            // the button out of a pill that larger text has filled
+            className="flex-1 min-w-0 border-0 bg-transparent py-2 text-base font-normal text-tint outline-none placeholder:text-stone disabled:opacity-60"
           />
           <button
             onFocus={handleFocusRing}

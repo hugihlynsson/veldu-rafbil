@@ -29,7 +29,7 @@ const LatestNews: FunctionComponent<Props> = ({
   <Link
     href={latest.path}
     className={clsx(
-      'group max-w-[33em] flex items-center gap-4 text-tint no-underline md:gap-5 lg:w-[25.5rem] lg:max-w-full lg:shrink-0',
+      'group max-w-[33em] flex flex-wrap items-center gap-4 text-tint no-underline md:gap-5 lg:w-[25.5rem] lg:max-w-full lg:shrink-0',
       className,
     )}
   >
@@ -46,7 +46,8 @@ const LatestNews: FunctionComponent<Props> = ({
         />
       </div>
     )}
-    <div className="min-w-0">
+    {/* Under the photo once a zoomed-in page leaves it less than 8rem beside it */}
+    <div className="grow basis-32 min-w-0">
       <div className="uppercase text-eyebrow font-bold tracking-wider text-stone">
         Nýtt
       </div>
