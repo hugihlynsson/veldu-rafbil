@@ -1108,12 +1108,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Hyundai STARIA Electric er stór fjölnotabíll, byggður á sendibíl, með sérstætt framtíðarlegt útlit og pláss fyrir allt að níu manns. Hann er sniðinn fyrir stórfjölskyldur eða hópferðir þar sem mikið reynir á rými og sætafjölda.',
       'Helsti styrkur bílsins er hversu gríðarlega mikið hann rúmar og hve vel hann dregur. Skottið er mjög stórt og hann má draga 2.000 kg, sem er óvenju mikið miðað við aðra í hans verðflokki og dugar auðveldlega fyrir hestakerru eða stórt fellihýsi.',
-      'Helstu ókostirnir eru að hann drífur mjög stutt, sérstaklega í vetrarkulda, og framhjóladrifið getur reynst erfitt í snjó og hálku með fullhlaðinn bíl. Ef fimm sæti duga býður Kia PV5 upp á mun lægra verð og enn stærra skott. STARIA er engu að síður sjaldséður valkostur fyrir þá sem þurfa níu sæti og mikla dráttargetu í rafdrifnum bíl.',
+      'Helstu ókostirnir eru að hann drífur mjög stutt, sérstaklega í vetrarkulda, og framhjóladrifið getur reynst erfitt í snjó og hálku með fullhlaðinn bíl. Volkswagen ID. Buzz Pro er 500.000 kr. ódýrari, drífur 100 km lengra og er með 485 l stærra skott, en tekur sjö í stað níu og má draga 1.000 kg minna. Ef fimm sæti duga býður Kia PV5 upp á mun lægra verð og enn stærra skott. STARIA er engu að síður sjaldséður valkostur fyrir þá sem þurfa níu sæti og mikla dráttargetu í rafdrifnum bíl.',
     ],
     questions: [
       'Af hverju að velja hann frekar en Kia PV5?',
       'Er hann betri en Toyota Proace Verso?',
-      'Af hverju er Mercedes-Benz eVito dýrari?',
+      'Er Volkswagen ID. Buzz Pro betri kostur?',
       'Hvernig er framhjóladrifið í miklum snjó?',
       'Hvernig hefur dráttur áhrif á drægnina?',
       'Er pláss fyrir farangur með öll 9 sætin?',
@@ -1122,8 +1122,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er erfitt að leggja svona stórum bíl?',
       'Hversu fljótur er hann að hraðhlaða?',
     ],
-    facts: '780c2cf8f17f',
-    model: 'gemini-3.8-flash, thinking medium',
+    facts: 'e273dfe7b2dd',
   },
   'jac-e30x-base': {
     paragraphs: [
@@ -4203,13 +4202,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'toyota-proace-verso-base': {
     paragraphs: [
       'Toyota Proace Verso er stór, níu sæta fjölnotabíll byggður á sendibíl sem hentar einkum stórum fjölskyldum, hópferðum eða fyrirtækjum sem þurfa að flytja marga farþega í senn. Hér snýst allt um hagnýti og hámarks rými fyrir fólk.',
-      'Helsti kostur bílsins er plássið, enda er skottið stærra en hjá flestum í þessum verðflokki þrátt fyrir öll sætin, auk þess sem hann má draga eitt tonn á króknum. Þá nýtur hann góðs af sterku þjónustuneti Toyota sem margir treysta vel.',
-      'Á móti kemur að hann drífur mjög stutt og hleður sérlega hægt, sem gerir vetrarferðir milli landshluta að mikilli þolinmæðisæfingu, auk þess sem hann er fremur aflítill. Hyundai STARIA Electric kostar aðeins 600.000 kr. meira en býður upp á um 50% styttri hleðslustopp, 252 l stærra skott og 1.000 kg meiri dráttargetu.',
+      'Helsti kostur bílsins er sætafjöldinn, enda tekur hann níu manns, og skottið er fremur stórt þrátt fyrir öll sætin. Þá nýtur hann góðs af sterku þjónustuneti Toyota sem margir treysta vel.',
+      'Á móti kemur að hann drífur mjög stutt og hleður sérlega hægt, sem gerir vetrarferðir milli landshluta að mikilli þolinmæðisæfingu, auk þess sem hann er fremur aflítill. Volkswagen ID. Buzz Pro kostar aðeins 100.000 kr. meira en drífur 148 km lengra og er með 737 l stærra skott, þótt hann taki sjö í stað níu. Hyundai STARIA Electric heldur níu sætunum og má draga 1.000 kg meira.',
       'Toyota Proace Verso getur hentað ágætlega sem rúmgóður skutlubíll í innanbæjarakstur, en gefur of mikið eftir í rafhlöðutækninni til að vera heppilegur á langferðum.',
     ],
     questions: [
       'Er Hyundai STARIA Electric betri kostur?',
-      'Er Mercedes-Benz eVito Tourer betri?',
+      'Er Volkswagen ID. Buzz Pro betri kostur?',
       'Borgar sig að fara í Mercedes-Benz EQV?',
       'Er hann of máttlaus fullhlaðinn fólki?',
       'Dugar hann í ferðir milli landshluta?',
@@ -4219,8 +4218,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar framhjóladrifið í hálku?',
       'Hvernig ræður hann við að draga vagn?',
     ],
-    facts: '181ca88fc63b',
-    model: 'gemini-3.8-flash, thinking medium',
+    facts: '6e73f8723abb',
   },
   'toyota-urban-cruiser-active-fwd': {
     paragraphs: [
@@ -4266,17 +4264,38 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hentar hann sem aðalbíll fjölskyldunnar?',
     ],
   },
+  'volkswagen-id-buzz-pro': {
+    paragraphs: [
+      'Volkswagen ID. Buzz Pro er stór fjölnotabíll byggður á sendibíl, í lengri gerðinni, með útlit sem sækir beint í gamla rúgbrauðið. Hann tekur allt að sjö manns og er með eitt stærsta skottið á markaðnum, svo hann hentar stórum fjölskyldum og fólki sem ferðast með mikinn farangur, hjól eða útivistarbúnað.',
+      'Miðað við aðra fjölnotabíla byggða á sendibíl drífur hann langt og er bæði snarpari og aflmeiri, þótt jeppar í sama verðflokki komist lengra á hleðslunni. Skottið stækkar líka verulega þegar aftursætin eru lögð niður, svo hann nýtist sem hálfgerður sendibíll þegar á þarf að halda.',
+      'Það sem hann gefur helst eftir er krókurinn, sem dregur með því minnsta sem gerist á þessu verði, og afturhjóladrifið, sem gefur ekki sama grip í snjó og hálku og fjórhjóladrif. Hyundai STARIA Electric má draga 1.000 kg meira og tekur níu manns, en drífur 100 km styttra og er með 485 l minna skott. GTX-útfærslan bætir við fjórhjóladrifi og 600 kg meiri dráttargetu, en kostar 1.800.000 kr. meira.',
+      'ID. Buzz Pro er rökréttasta leiðin inn í ID. Buzz fyrir þá sem þurfa pláss frekar en krók eða fjórhjóladrif.',
+    ],
+    questions: [
+      'Borgar sig að borga meira fyrir GTX?',
+      'Er Hyundai STARIA Electric betri kostur?',
+      'Hvað fær hann umfram Toyota Proace Verso?',
+      'Hvernig dugar afturhjóladrifið í snjó?',
+      'Rúmar aftasta sætaröðin fullorðna?',
+      'Hve mikið skott er eftir með sjö sætum?',
+      'Dugar 1.000 kg krókur fyrir tjaldvagn?',
+      'Er hann þægilegur í akstri á langferðum?',
+      'Er Skoda Peaq betri sjö sæta kostur?',
+      'Er erfitt að leggja svona löngum bíl?',
+    ],
+    facts: '34f807bbac55',
+  },
   'volkswagen-id-buzz-gtx': {
     paragraphs: [
       'Volkswagen ID. Buzz GTX er stór fjölnotabíll byggður á sendibíl, með hið kunnuglega og skemmtilega „rúgbrauðsútlit“. Hann rúmar allt að sjö manns og hentar sérstaklega vel fyrir stórar fjölskyldur eða fólk sem þarf mikið rými fyrir búnað og útivist.',
-      'Helsti styrkur bílsins er óviðjafnanlegt pláss, enda er hann með stærsta skott allra rafbíla á markaðnum. Fjórhjóladrifið gefur honum öruggt grip í snjó og vetrarfærð, auk þess sem GTX útfærslan færir honum mun meira afl og snarpari viðbrögð en grunnútgáfurnar bjóða.',
-      'Aftur á móti drífur hann fremur stutt og er meðal þeirra sem drífa styst í sínum verðflokki, auk þess sem hann hleður hægar en keppinautarnir. Ef drægni á langferðum skiptir sköpum gæti Hyundai IONIQ 9 Long Range AWD hentað betur, en hann bíður upp á 132 km meiri drægni, 900 kg meiri dráttargetu og um 30% styttri hleðslustopp. ID. Buzz GTX er bíll sem fólk velur fyrst og fremst fyrir persónuleikann og hið mikla innanrými.',
+      'Helsti styrkur bílsins er plássið, enda er hann með eitt stærsta skott rafbíla á markaðnum. Fjórhjóladrifið gefur honum öruggt grip í snjó og vetrarfærð, auk þess sem GTX-útfærslan færir honum meira afl, snarpari viðbrögð og 600 kg meiri dráttargetu en Pro-útfærslan.',
+      'Aftur á móti drífur hann fremur stutt og er meðal þeirra sem drífa styst í sínum verðflokki, auk þess sem hann hleður hægar en keppinautarnir. Ef drægni á langferðum skiptir sköpum gæti Hyundai IONIQ 9 Long Range AWD hentað betur, en hann býður upp á 132 km meiri drægni, 900 kg meiri dráttargetu og um 30% styttri hleðslustopp. ID. Buzz GTX er bíll sem fólk velur fyrst og fremst fyrir persónuleikann og hið mikla innanrými.',
     ],
     questions: [
       'Af hverju hann frekar en Hyundai IONIQ 9?',
       'Hvernig er plássið miðað við XPENG X9?',
+      'Er GTX þess virði miðað við Pro-útfærsluna?',
       'Borgar sig að spara og taka Kia PV5?',
-      'Er GTX þess virði miðað við venjulegan?',
       'Hvernig nýtist skottið með öll 7 sætin?',
       'Rúmar aftasta sætaröðin fullorðna?',
       'Er hæg hleðsla truflandi á ferðalögum?',
@@ -4285,7 +4304,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað skerðist drægnin mikið í kulda?',
     ],
     facts: '592788d13982',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-polo-37-kwh': {
     paragraphs: [
