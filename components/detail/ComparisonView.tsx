@@ -279,7 +279,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                       <span
                         aria-hidden
                         className={clsx(
-                          'absolute top-1/2 -translate-y-1/2 size-1.25 rounded-full bg-marker md:-left-3.75 md:size-1.75',
+                          'absolute top-1/2 -translate-y-1/2 size-1.25 rounded-full bg-sky md:-left-3.75 md:size-1.75',
                           row.key === 'price' ? '-left-3.25' : '-left-2.5',
                           index === 0 &&
                             (row.key === 'price'
@@ -370,7 +370,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
               'mt-3 mb-0 flex items-center gap-2 text-xs font-medium text-stone',
             )}
           >
-            <span className="shrink-0 size-1.25 rounded-full bg-marker md:size-1.75" />
+            <span className="shrink-0 size-1.25 rounded-full bg-sky md:size-1.75" />
             <span className="text-pretty">Fremstur í sinni línu</span>
           </p>
         )}
