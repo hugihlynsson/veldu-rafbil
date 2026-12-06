@@ -48,7 +48,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Porsche       | 2026-11-12 | 2026-10-30 |                                                  |
 | Range Rover   | 2026-11-06 | 2026-10-14 |                                                  |
 | Renault       | 2026-11-30 | 2026-11-30 |                                                  |
-| Škoda         | 2026-12-01 | 2026-11-24 | Peaq, Elroq and Enyaq; Epiq 11-09                |
+| Škoda         | 2026-12-06 | 2026-11-24 | Elroq; Peaq and Enyaq 12-01; Epiq 11-09          |
 | Smart         | 2026-11-10 | 2026-11-02 |                                                  |
 | Subaru        | 2026-11-23 | 2026-11-23 |                                                  |
 | Suzuki        | 2026-11-10 | 2026-10-30 |                                                  |
@@ -772,3 +772,15 @@ height and says only "commanding ground clearance", ev-database and the
 spec sites leave it blank, and Japan does not sell it. It has three-stage
 air suspension, so look again when its Japanese DI or a launch review
 gives one.
+
+**Read on 2026-12-06, the Elroq**: Hekla's `skoda/elroq.pdf` (2026-11-24)
+sells the 85x (Selection 7.190.000, Sportline 7.890.000) and the RS
+(8.490.000), and no longer the rear-wheel-drive 85, which the list already
+had `deprecated`. The 85x was still the 2025 car on ev-database page 3372
+(210 kW, 6,6 s); it took the April 2026 version, page 3567, with `version`
+'2026': 220 kW, 6,2 s, 82 kWh nominal, 30 min 10–80% and 573 km, Hekla's
+figure under the page's 576. The RS was already on its current page, 3568,
+but kept the older RS's 79 kWh and 29 min; it now has the page's 82 kWh and
+30 min, and Hekla's 551 km under the page's 561. Hekla prints 29 min "í 80%"
+for both. The photos are unchanged, as the 2026 update did not change the
+car's looks.
