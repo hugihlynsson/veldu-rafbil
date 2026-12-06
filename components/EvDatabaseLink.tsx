@@ -17,7 +17,7 @@ interface Props {
 const EvDatabaseLink: FunctionComponent<Props> = ({ car, href, className }) => (
   <a
     className={clsx(
-      'inline-block text-sm text-stone no-underline font-medium transition-colors duration-100 hover:underline hover:text-tint',
+      'relative inline-block text-sm text-stone no-underline font-medium transition-colors duration-100 hover:underline hover:text-tint',
       className,
     )}
     target="_blank"
@@ -28,7 +28,8 @@ const EvDatabaseLink: FunctionComponent<Props> = ({ car, href, className }) => (
       track({ name: 'ev_database_clicked', car: carSlug(car) })
     }}
   >
-    Nánar á ev-database.org<span aria-hidden> ↗</span>
+    Nánar <span className="sr-only">um {car.label} </span>á ev-database.org
+    <span aria-hidden> ↗</span>
     <span className="sr-only"> (opnast í nýjum flipa)</span>
   </a>
 )

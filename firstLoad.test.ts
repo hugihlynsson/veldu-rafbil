@@ -152,3 +152,28 @@ describe('the similar cars', () => {
     expect(importGraph(suggestions).files).toContain(similarCars)
   })
 })
+
+// Every car, and what each works out at load: the list needs them, but a
+// comparison, often a shared link and a visitor's first page, has its few
+// from the server
+describe('the car list', () => {
+  const cars = path.join(root, 'modules/data/cars.ts')
+  const page = path.join(root, 'app/samanburdur/[...bilar]/page.tsx')
+  const clientFiles = [...importGraph(page).files].filter((file) =>
+    /^\s*['"]use client['"]/.test(readFileSync(file, 'utf8')),
+  )
+
+  it("is what the comparison's server render reads", () => {
+    expect(importGraph(page).files).toContain(cars)
+  })
+
+  it("stays out of the comparison's client components", () => {
+    expect(clientFiles).toContain(
+      path.join(root, 'components/detail/CompareMoreLink.tsx'),
+    )
+    const pulling = clientFiles.filter((file) =>
+      importGraph(file).files.has(cars),
+    )
+    expect(pulling).toEqual([])
+  })
+})

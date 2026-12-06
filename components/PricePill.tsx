@@ -18,6 +18,8 @@ interface Props {
   /** Without the badge, for a column too narrow to hold it beside the price */
   bare?: boolean
   className?: string
+  /** The car's name, read before the price where nothing in the link says whose it is */
+  label?: string
 }
 
 // Kept from a screen reader, which reads it out as an arrow; the description
@@ -31,6 +33,7 @@ const PricePill: FunctionComponent<Props> = ({
   compact,
   bare,
   className,
+  label,
 }) => (
   <LinkPill
     className={className}
@@ -65,6 +68,7 @@ const PricePill: FunctionComponent<Props> = ({
     {/* One flex item with its arrow, which on its own would lose the space
         before it and could wrap away from the price */}
     <span>
+      {label && <span className="sr-only">{label}: </span>}
       {addDecimalSeparators(car.priceWithGrant)} kr.
       {(bare || !car.expectedDelivery) && arrow}
     </span>

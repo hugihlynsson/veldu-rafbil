@@ -24,11 +24,14 @@
      the one thing on the page that should not shift. Only the hover moves,
      since a darker blue on a dark page reads as nothing happening. `focus` is
      a separate token because a 2px ring of #201be3 on a dark page is a ring
-     nobody can see; it is the brand lightened until it clears 3:1 */
+     nobody can see; it is the brand lightened until it clears 3:1. `marker`,
+     a dot that says something on its own, needs the same 3:1 and takes the
+     same value */
   --color-sky: #201be3;
   --color-sky-hover: #1a15b7;
   --color-on-sky: #fff;
   --color-focus: #201be3;
+  --color-marker: #201be3;
 
   /* Text, strongest first */
   --color-tint: #111;
@@ -346,6 +349,7 @@
     /* `sky` and `on-sky` are absent: the brand does not change theme */
     --color-sky-hover: #4039ef;
     --color-focus: #8f9bff;
+    --color-marker: #8f9bff;
 
     --color-tint: #f4f4f4;
     --color-stone: #b9b9b9;

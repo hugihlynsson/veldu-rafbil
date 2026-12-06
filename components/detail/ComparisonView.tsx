@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import type { Car } from '@/modules/data/cars'
-import { carSlug } from '@/modules/data/getCarId'
+import { carName, carSlug } from '@/modules/data/getCarId'
 import { carPathOf, comparisonPath } from '@/modules/detail/paths'
 import {
   comparisonTitle,
@@ -12,7 +12,7 @@ import {
   MIN_COMPARED,
 } from '@/modules/detail/comparison'
 import { closestToSelection } from '@/modules/detail/similar'
-import { specRows } from '@/modules/detail/specs'
+import { specRows, type SpecRow } from '@/modules/detail/specs'
 import { deprecatedNotice } from '@/modules/detail/subtitle'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
 import { agree } from '@/modules/copy/plural'
@@ -88,6 +88,15 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
   )
   // The width the columns share: the page less its edges, or the grid's
   const pageWidth = wide ? 1200 : 944
+  const rows = specRows(cars)
+  // A car no longer sold shows a notice in place of its price, with no mark
+  const marked = (row: SpecRow, index: number) => {
+    const car = cars[index]
+    return Boolean(
+      row.cells[index]?.best &&
+      !(row.key === 'price' && car && deprecatedNotice(car)),
+    )
+  }
   // One a column, so from md they stand in the table's own columns
   const suggested =
     cars.length < MAX_COMPARED ? closestToSelection(cars, cars.length) : []
@@ -199,7 +208,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                   >
                     <span>{car.make}</span>{' '}
                     <span className="font-normal">{car.model}</span>
-                  </Link>
+                  </Link>{' '}
                   {(car.subModel || car.expectedDelivery) && (
                     <span className="block mt-0.5 text-xs font-medium text-stone md:mt-1 md:text-base">
                       {car.subModel}
@@ -244,7 +253,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
 
         <Lane scrolls={wide} className={clsx(lane, 'mt-2')}>
           <dl className={clsx(laneContent, 'm-0')}>
-            {specRows(cars).map((row) => (
+            {rows.map((row) => (
               <div key={row.key} className="py-3.5 border-b border-line/50">
                 {/* Kept in view as the figures scroll under it */}
                 <dt
@@ -263,11 +272,11 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                     // the columns stay aligned. Clear of the price's pill,
                     // which starts before them. The first column's is pulled
                     // in where the gutter is too narrow for it, as dark's is
-                    const bestDot = cell.best && (
+                    const bestDot = marked(row, index) && (
                       <span
                         aria-hidden
                         className={clsx(
-                          'absolute top-1/2 -translate-y-1/2 size-1.25 rounded-full bg-sky md:-left-3.75 md:size-1.75',
+                          'absolute top-1/2 -translate-y-1/2 size-1.25 rounded-full bg-marker md:-left-3.75 md:size-1.75',
                           row.key === 'price' ? '-left-3.25' : '-left-2.5',
                           index === 0 &&
                             (row.key === 'price'
@@ -283,6 +292,14 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                         key={car?.id ?? index}
                         className="relative min-w-0 snap-start"
                       >
+                        {/* A row reads as one run of figures, which says
+                            nothing of whose each one is. The price's link
+                            says it within, for a list of the page's links */}
+                        {car && (notice || row.key !== 'price') && (
+                          <span className="sr-only">
+                            {carName(car, cars)}:{' '}
+                          </span>
+                        )}
                         {notice && car && row.key === 'price' ? (
                           // In place of the price, which links to a seller no
                           // longer selling it, as on the car's own page
@@ -302,6 +319,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                               {bestDot}
                               <PricePill
                                 car={car}
+                                label={carName(car, cars)}
                                 compact={crowded}
                                 bare
                                 // A margin would leave the wrapper sized
@@ -321,7 +339,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                             <div className="text-2xl">{cell.text}</div>
                           </div>
                         )}
-                        {cell.best && (
+                        {marked(row, index) && (
                           <span className="sr-only">, fremstur</span>
                         )}
                         {cell.detail && row.key !== 'price' && (
@@ -337,6 +355,22 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
             ))}
           </dl>
         </Lane>
+
+        {rows.some((row) =>
+          row.cells.some((_, index) => marked(row, index)),
+        ) && (
+          // Each figure ahead says so itself to a screen reader
+          <p
+            aria-hidden
+            className={clsx(
+              body,
+              'mt-3 mb-0 flex items-center gap-2 text-xs font-medium text-stone',
+            )}
+          >
+            <span className="shrink-0 size-1.25 rounded-full bg-marker md:size-1.75" />
+            <span className="text-pretty">Fremstur í sinni línu</span>
+          </p>
+        )}
 
         {cars.some((car) => car.evDatabaseUrl) && (
           <Lane scrolls={wide} className={clsx(lane, 'mt-4')}>
