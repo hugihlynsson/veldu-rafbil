@@ -750,7 +750,7 @@ ev-database 2014) where the list prints the facelift. It took the new
 version, `version` '2026': 220 kW, 6,2 s and 543 km from the list (its
 ev-database page, 3589, says 558), renamed "quattro", as the facelift
 drops the 45 (the old slug is in `movedSlugs`), with a new photo from Audi's
-press set for the facelift, A260696 (Plasma blue, by a house). BL's Mini list (uploaded 2026-11-06) has a "MINI COOPER E" row
+press set for the facelift, A260689 (Plasma blue, by the sea). BL's Mini list (uploaded 2026-11-06) has a "MINI COOPER E" row
 at 52,4 kWh, 160 kW and 6.490.000: that is the car the list calls the
 Cooper SE, so no Cooper E went in. Seen and not added: the Kia PV7 (no
 price, and likely a van), the Aiways U5 (a dormant 2024 list), the Citroën
