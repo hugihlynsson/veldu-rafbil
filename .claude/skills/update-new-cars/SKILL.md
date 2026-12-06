@@ -133,6 +133,17 @@ equipment rows are where its figure lives. See "Seats" under Compare.
 
 ### 3. Compare
 
+Read a list for what it sells now, not only for the entries it confirms. A
+list newer than the last read may describe cars the entries no longer quite
+match: a facelift with new figures, or a body style, battery or trim that
+was not sold before. A sweep that sets out to tick off each entry will match
+a row to the nearest one and move on. So hold the matching loosely. Where a
+row's name, trims or figures don't sit quite right against the entry, or a
+price on the list belongs to no entry (the Q4 Sportback was a second column
+beside the SUV's for weeks), weigh a new version or a new variant before
+calling it a match or a rounding. Say in the report what you weighed, even
+when the answer was no.
+
 For each electric variant in the list, sort it into one of:
 
 | Finding                       | Action                                                       |
@@ -179,6 +190,17 @@ rule moved, or a seat count confirmed is not a new version, and setting
 `version` on a car that has not changed announces one. Never set it on cars to
 fill it in, and never take it off. The XPENG G6 facelift of 2026-12 is the
 first.
+
+**A list that beats the car is a lead, not rounding.** Where a list prints
+more range or more power than the entry has, look for a newer ev-database
+page for the car before putting it down to the lower-of-two rule under
+"Range" below.
+`node --import ./scripts/resolve.ts scripts/ev-database-list.ts "<make> <model>"`
+lists every page with the dates it was sold. That rule holds only against the page for
+the same version. Set against the old car's page, a facelift's figures look
+like a brochure rounding high. The Q4 kept the pre-facelift 210 kW and
+488 km until 2026-12-06, though Hekla's list of 2026-11-19 printed 220 kW
+and 543 km, because the sweep of 2026-11-26 read the gap as the rule.
 
 **Seats are the field a brochure will mislead you on.** `seats` is the most the
 model can be ordered with in Iceland, paid options included — the AGENTS.md rule
