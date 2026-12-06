@@ -109,8 +109,8 @@ const SuggestedCarCard: FunctionComponent<Props> = ({
           </div>
         )}
       </div>
-      {/* A comparison is rendered for each request, so one prefetched on sight
-          is a server render for every card seen, and few are tapped */}
+      {/* Every action opens a comparison, whose prefetch fetches nothing a
+          tap could use, as comparisonPath says */}
       {action.tracked ? (
         <TrackedLink
           href={action.href}
