@@ -140,8 +140,8 @@ const newCars: Array<NewCar> = [
   {
     make: 'Audi',
     model: 'Q4 e-tron',
-    subModel: '45 quattro',
-    heroImageName: 'audi-q4-alt2',
+    subModel: 'quattro',
+    heroImageName: 'audi-q4-suv',
     price: 9_490_000,
     sellerUrl:
       'https://www.audi.is/is/models/q-4-e-tron-fl/q4-e-tron/q4-suv-e-tron/',

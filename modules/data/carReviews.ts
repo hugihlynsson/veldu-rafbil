@@ -98,7 +98,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin í vetrarkulda?',
       'Hvað tekur hleðslustopp á ferðalögum?',
     ],
-    facts: '98c2de5c874e',
+    facts: 'c871ee12faab',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'audi-a6-e-tron-sportback-quattro': {
@@ -167,9 +167,9 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     facts: 'd467ea0157e4',
     model: 'gemini-3.8-flash, thinking medium',
   },
-  'audi-q4-e-tron-45-quattro': {
+  'audi-q4-e-tron-quattro': {
     paragraphs: [
-      'Audi Q4 e-tron 45 quattro er jepplingur í millistærð með fjórhjóladrifi, nú í endurbættri útgáfu með meira afli og lengri drægni. Hann er fyrir fólk sem vill þægilegan akstur og vandað yfirbragð frá þýskum úrvalsframleiðanda.',
+      'Audi Q4 e-tron quattro er jepplingur í millistærð með fjórhjóladrifi, nú í endurbættri útgáfu með meira afli og lengri drægni. Hann er fyrir fólk sem vill þægilegan akstur og vandað yfirbragð frá þýskum úrvalsframleiðanda.',
       'Drægni og hleðsla eru í meðallagi, sem dugar í flestar ferðir milli landshluta að sumri, og fjórhjóladrifið gefur gott grip í vetrarfærð. 515 l skottið rúmar farangur fjölskyldunnar vel.',
       'Á móti kemur að hann er fremur dýr, hægari og aflminni en flestir á svipuðu verði og má aðeins draga 1.200 kg, sem takmarkar hann fyrir þá sem vilja draga hjólhýsi. Mercedes-Benz GLA 350 4MATIC kostar það sama en drífur 100 km lengra, hleður með um 45% styttri stoppum og má draga 800 kg meira.',
       'Q4 hentar þeim sem meta merkið og fágaðan akstur meira en tölurnar á blaði.',
@@ -186,7 +186,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað drífur hann í raun í vetrarkulda?',
       'Fyrir hverja er hann besti kosturinn?',
     ],
-    facts: 'b3946f20a2f2',
+    facts: 'd0d0271c86bf',
   },
   'audi-q4-e-tron-sportback-quattro': {
     paragraphs: [
@@ -2053,7 +2053,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar fjórhjóladrifið í snjó?',
       'Er mikill lúxusbragur á innanrýminu?',
     ],
-    facts: 'bdba42057ab4',
+    facts: 'c1a48c0955e1',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-gla-350-4matic': {
@@ -4610,7 +4610,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Volvo EC40 Twin Motor er meðalstór jepplingur með sportlegu, hallandi þaki sem sameinar þægindi, öryggi og mikil afköst. Hann hentar vel þeim sem vilja vandaðan og sérlega kraftmikinn bíl sem er sneggri og skemmtilegri í akstri en flestir hefðbundnir fjölskyldubílar.',
       'Helsti styrkur bílsins liggur í aflinu og dráttargetunni. Hann er sneggri en flestir aðrir í sínum verðflokki og fjórhjóladrifið veitir mikið öryggi í vetrarfærð. Dráttargetan upp á 1.800 kg sker sig einnig verulega úr, enda má hann draga mun þyngri kerrur eða vagna en flestir sambærilegir bílar. Drægnin og hleðsluhraðinn eru hins vegar í meðallagi og duga vel til daglegra nota og hefðbundinna langferða.',
-      'Helsti gallinn er farangursrýmið, en vegna hönnunarinnar er skottið með þeim allra minnstu miðað við samkeppnina. Þeir sem þurfa meira pláss fyrir mikinn farangur gætu fremur horft til Audi Q4 e-tron 45 quattro, sem býður upp á 80 lítrum stærra skott en gefur á móti töluvert eftir í hröðun og drætti.',
+      'Helsti gallinn er farangursrýmið, en vegna hönnunarinnar er skottið með þeim allra minnstu miðað við samkeppnina. Þeir sem þurfa meira pláss fyrir mikinn farangur gætu fremur horft til Audi Q4 e-tron quattro, sem býður upp á 80 lítrum stærra skott en gefur á móti töluvert eftir í hröðun og drætti.',
       'Bíllinn er því einkar laglegur og öflugur kostur fyrir þá sem vilja mikla dráttargetu og snörp viðbrögð, svo lengi sem skottið dugar fyrir þörfum heimilisins.',
     ],
     questions: [
@@ -4625,7 +4625,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann of stífur vegna mikils afls?',
       'Hver er raundrægnin á þjóðveginum?',
     ],
-    facts: '187d73e52144',
+    facts: '438800d14bf4',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-ec40-p8-awd': {
@@ -4646,7 +4646,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar fjórhjóladrifið í snjó?',
       'Er hann of stífur á ójöfnum vegum?',
     ],
-    facts: '78962f4e4256',
+    facts: '4d5e6095fd08',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-es90-twin-motor': {
@@ -4710,7 +4710,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er raunverulegur hleðsluhraði?',
       'Hve mikið dregur kuldinn úr drægninni?',
     ],
-    facts: '0961729f1fa6',
+    facts: 'e097abdf3f97',
   },
   'volvo-ex40-p8-awd': {
     paragraphs: [
@@ -4730,7 +4730,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dregur hann 1.800 kg tengivagn?',
       'Hvernig reynist fjórhjóladrifið í snjó?',
     ],
-    facts: 'b6df232cb8de',
+    facts: '90c9916c40df',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-ex30-single-motor-extended-range': {

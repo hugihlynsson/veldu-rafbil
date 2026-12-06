@@ -21,7 +21,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'ford-capri-base',
   ],
   'audi-a2-e-tron-240-kw': [
-    'audi-q4-e-tron-45-quattro',
+    'audi-q4-e-tron-quattro',
     'mercedes-benz-gla-350-4matic',
     'volkswagen-id-3-gti',
   ],
@@ -40,7 +40,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'bmw-i5-m60-xdrive',
     'mercedes-benz-cla-amg-45-4matic',
   ],
-  'audi-q4-e-tron-45-quattro': [
+  'audi-q4-e-tron-quattro': [
     'volvo-ex40-recharge-twin',
     'audi-a2-e-tron-240-kw',
     'mercedes-benz-gla-350-4matic',
@@ -433,7 +433,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'lexus-ux-300e': [
     'volvo-ex40-recharge-twin',
-    'audi-q4-e-tron-45-quattro',
+    'audi-q4-e-tron-quattro',
     'mercedes-benz-eqa-suv-300-4matic',
   ],
   'mazda-6e-long-range': [
@@ -494,7 +494,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'mercedes-benz-eqa-suv-300-4matic': [
     'bmw-ix1-xdrive-30',
     'mini-countryman-se-4x4',
-    'audi-q4-e-tron-45-quattro',
+    'audi-q4-e-tron-quattro',
   ],
   'mercedes-benz-gla-350-4matic': [
     'polestar-4-suv-long-range-dual-motor',
@@ -1103,12 +1103,12 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'volvo-ec40-twin-motor': [
     'bmw-ix1-xdrive-30',
-    'audi-q4-e-tron-45-quattro',
+    'audi-q4-e-tron-quattro',
     'volvo-ex40-p8-awd',
   ],
   'volvo-ec40-p8-awd': [
     'volvo-ex40-p8-awd',
-    'audi-q4-e-tron-45-quattro',
+    'audi-q4-e-tron-quattro',
     'skoda-enyaq-rs',
   ],
   'volvo-es90-twin-motor': [
@@ -1122,13 +1122,13 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'lexus-es-500e',
   ],
   'volvo-ex40-recharge-twin': [
-    'audi-q4-e-tron-45-quattro',
+    'audi-q4-e-tron-quattro',
     'bmw-ix1-xdrive-30',
     'volvo-ec40-twin-motor',
   ],
   'volvo-ex40-p8-awd': [
     'volvo-ec40-p8-awd',
-    'audi-q4-e-tron-45-quattro',
+    'audi-q4-e-tron-quattro',
     'skoda-enyaq-rs',
   ],
   'volvo-ex30-single-motor': [
