@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { fixedText, precisionText } from './decimalText'
+import { fixedText, numberText, precisionText } from './decimalText'
 
 describe('fixedText', () => {
   it.each([
@@ -21,5 +21,15 @@ describe('precisionText', () => {
     [120, '120'],
   ])('writes %s as %s', (value, text) => {
     expect(precisionText(value, 3)).toBe(text)
+  })
+})
+
+describe('numberText', () => {
+  it.each([
+    [94.9, '94,9'],
+    [77, '77'],
+    [12.25, '12,25'],
+  ])('writes %s as %s', (value, text) => {
+    expect(numberText(value)).toBe(text)
   })
 })

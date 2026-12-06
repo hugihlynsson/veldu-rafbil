@@ -62,8 +62,12 @@ const PricePill: FunctionComponent<Props> = ({
       track({ name: 'seller_clicked', car: carSlug(car) })
     }}
   >
-    {addDecimalSeparators(car.priceWithGrant)} kr.
-    {!car.expectedDelivery && arrow}
+    {/* One flex item with its arrow, which on its own would lose the space
+        before it and could wrap away from the price */}
+    <span>
+      {addDecimalSeparators(car.priceWithGrant)} kr.
+      {(bare || !car.expectedDelivery) && arrow}
+    </span>
   </LinkPill>
 )
 

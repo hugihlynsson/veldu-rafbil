@@ -8,7 +8,7 @@ import {
 import { towingFigure } from '@/modules/copy/towingCopy'
 import { driveLabels } from '@/modules/data/drives'
 import { formatKmPerMinute } from '@/modules/data/getKmPerMinutesCharged'
-import { fixedText } from '@/modules/copy/decimalText'
+import { fixedText, numberText } from '@/modules/copy/decimalText'
 import { toHorsepower } from '@/modules/data/horsepower'
 
 interface Spec {
@@ -53,7 +53,7 @@ const specs = {
     label: 'Rafhlaða',
     better: 'higher',
     value: (car) => car.capacity,
-    text: (car) => `${car.capacity} kWh`,
+    text: (car) => `${numberText(car.capacity)} kWh`,
   },
   charging: {
     label: 'Hraðhleðsla',

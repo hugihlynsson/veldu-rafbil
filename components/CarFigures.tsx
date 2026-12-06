@@ -3,7 +3,7 @@ import clsx from 'clsx'
 
 import { driveLabels } from '@/modules/data/drives'
 import { formatKmPerMinute } from '@/modules/data/getKmPerMinutesCharged'
-import { fixedText } from '@/modules/copy/decimalText'
+import { fixedText, numberText } from '@/modules/copy/decimalText'
 import { toHorsepower } from '@/modules/data/horsepower'
 import type { Car } from '@/modules/data/cars'
 
@@ -39,7 +39,7 @@ const CarFigures: FunctionComponent<Props> = ({
 
       <div className="mr-2 xs:mr-4 basis-1/3 shrink-0">
         <div className={label}>Rafhlaða</div>
-        <div className={value}>{car.capacity} kWh</div>
+        <div className={value}>{numberText(car.capacity)} kWh</div>
         <div
           className={detail}
           title={`Meðaldrægniaukning á milli 10%-80% á hröðustu hleðslu (${car.timeToCharge10To80} min)`}

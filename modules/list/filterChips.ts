@@ -1,5 +1,5 @@
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
-import { fixedText } from '@/modules/copy/decimalText'
+import { fixedText, numberText } from '@/modules/copy/decimalText'
 import {
   filterKeys,
   type FilterKey,
@@ -87,11 +87,14 @@ const chipText: {
       removeLabel: `Fjarlægja síu á verði á km: hámark ${value} kr.`,
     }
   },
-  fastcharge: (min) => ({
-    label: 'Hraðhleðsla:',
-    value: `↑${min} km/min`,
-    removeLabel: `Fjarlægja hraðhleðslusíu: lágmark ${min} km á mínútu`,
-  }),
+  fastcharge: (min) => {
+    const kmPerMinute = numberText(min)
+    return {
+      label: 'Hraðhleðsla:',
+      value: `↑${kmPerMinute} km/min`,
+      removeLabel: `Fjarlægja hraðhleðslusíu: lágmark ${kmPerMinute} km á mínútu`,
+    }
+  },
   availability: (availability) => {
     const isAvailable = availability === 'available'
     return {

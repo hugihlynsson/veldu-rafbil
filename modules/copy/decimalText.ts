@@ -10,3 +10,6 @@ export const fixedText = (value: number, fractionDigits: number): string =>
 /** A figure to the significant figures given, trailing zeroes and all */
 export const precisionText = (value: number, digits: number): string =>
   decimalText(value.toPrecision(digits))
+
+/** A figure as written in the data, a fraction or not */
+export const numberText = (value: number): string => decimalText(String(value))
