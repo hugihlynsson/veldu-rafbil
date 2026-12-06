@@ -98,7 +98,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin í vetrarkulda?',
       'Hvað tekur hleðslustopp á ferðalögum?',
     ],
-    facts: '5dc4af42d969',
+    facts: 'c871ee12faab',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'audi-a6-e-tron-sportback-quattro': {
@@ -167,26 +167,47 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     facts: 'd467ea0157e4',
     model: 'gemini-3.8-flash, thinking medium',
   },
-  'audi-q4-e-tron-45-quattro': {
+  'audi-q4-e-tron-quattro': {
     paragraphs: [
-      'Audi Q4 e-tron 45 quattro er jepplingur í millistærð með fjórhjóladrifi sem höfðar til þeirra sem leita eftir þægilegum akstri og vönduðu yfirbragði frá þýskum úrvalsframleiðanda. Hann hentar vel í daglegar ferðir innanbæjar og styttri ferðalög, en mætir harðri samkeppni þegar tölurnar eru skoðaðar.',
-      'Fjórhjóladrifið veitir öryggi og gott grip í íslenskri vetrarfærð, og 520 l skottið dugar fjölskyldunni, þótt það sé minna en hjá flestum á svipuðu verði.',
-      'Bíllinn drífur hins vegar fremur stutt og hleður hægar en flestir á svipuðu verði, sem þýðir lengri bið við hraðhleðslustöðvar á langferðum. Dráttargetan er aðeins 1.200 kg, sem takmarkar notagildi fyrir þá sem vilja draga stærri kerru eða ferðavagn. Á sama verði býður Mercedes-Benz GLA 350 4MATIC til dæmis upp á 155 km meiri drægni, um 50% styttri hleðslustopp og 800 kg meiri dráttargetu.',
-      'Þetta er lipur og þægilegur lúxusjepplingur, en tæknilega stendur hann helstu keppinautum nokkuð að baki.',
+      'Audi Q4 e-tron quattro er jepplingur í millistærð með fjórhjóladrifi, nú í endurbættri útgáfu með meira afli og lengri drægni. Hann er fyrir fólk sem vill þægilegan akstur og vandað yfirbragð frá þýskum úrvalsframleiðanda.',
+      'Drægni og hleðsla eru í meðallagi, sem dugar í flestar ferðir milli landshluta að sumri, og fjórhjóladrifið gefur gott grip í vetrarfærð. 515 l skottið rúmar farangur fjölskyldunnar vel.',
+      'Á móti kemur að hann er fremur dýr, hægari og aflminni en flestir á svipuðu verði og má aðeins draga 1.200 kg, sem takmarkar hann fyrir þá sem vilja draga hjólhýsi. Mercedes-Benz GLA 350 4MATIC kostar það sama en drífur 100 km lengra, hleður með um 45% styttri stoppum og má draga 800 kg meira.',
+      'Q4 hentar þeim sem meta merkið og fágaðan akstur meira en tölurnar á blaði.',
     ],
     questions: [
       'Af hverju frekar en Mercedes-Benz GLA?',
       'Er Volvo EX40 skynsamlegri kostur?',
       'Hvernig er hann miðað við Audi A2 e-tron?',
-      'Dugar 1.200 kg dráttargetan fyrir mig?',
-      'Er hleðslutíminn mikið vandamál?',
+      'Borgar sig að taka Sportback-útgáfuna?',
+      'Dugar 1.200 kg krókur fyrir tjaldvagn?',
       'Er hann hljóðlátari en keppinautarnir?',
       'Hvernig reynist quattro-drifið í snjó?',
       'Hvernig rúmar hann barnabílstóla?',
+      'Hvað drífur hann í raun í vetrarkulda?',
       'Fyrir hverja er hann besti kosturinn?',
     ],
-    facts: '54c7c17b62e6',
-    model: 'gemini-3.8-flash, thinking medium',
+    facts: 'd0d0271c86bf',
+  },
+  'audi-q4-e-tron-sportback-quattro': {
+    paragraphs: [
+      'Audi Q4 e-tron Sportback quattro er meðalstór jepplingur með fjórhjóladrifi og aflíðandi afturenda í coupé-stíl. Hann er fyrir fólk sem vill vandaða smíð og fágaða innréttingu Audi í meðfærilegri stærð, með sportlegri línum en kassalaga jepplingur býður.',
+      'Styrkleikar hans liggja fremur í merkinu en í tölunum, og þeir eru fáir. Audi er þekkt fyrir trausta smíð, hljóðlátan akstur og vandaða innréttingu, og hann fer vel á þjóðveginum. Drægnin er í meðallagi og dugar til flestra ferða milli landshluta að sumri, en á lengri leiðum að vetri þarf að gera ráð fyrir hleðslustoppi.',
+      'Miðað við aðra í sínum verðflokki er hann aflminni og hægari en flestir, skottið er minna og hann má draga fremur lítið, sem háir þeim sem vilja kippa með hjólhýsi. Skoda Enyaq RS er byggður á sama grunni, kostar það sama og drífur jafn langt, en er 0,8 s sneggri, með 79 l stærra skott og 600 kg meiri dráttargetu.',
+      'Sportback hentar þeim sem meta útlitið og Audi-merkið meira en pláss og dráttargetu.',
+    ],
+    questions: [
+      'Er hann þess virði umfram Q4 SUV?',
+      'Er Skoda Enyaq RS ekki betri kaup?',
+      'Hvað tapast mikið pláss við hallandi þakið?',
+      'Er höfuðrýmið nóg í aftursætunum?',
+      'Dugar 1.200 kg krókur fyrir fellihýsi?',
+      'Er Polestar 4 betri kostur á þessu verði?',
+      'Af hverju hann frekar en Toyota bZ4X?',
+      'Hvernig er hljóðvistin á þjóðveginum?',
+      'Hvað drífur hann í raun í vetrarkulda?',
+      'Er hann hægur miðað við keppinautana?',
+    ],
+    facts: '509eaeabcc95',
   },
   'audi-q6-e-tron-base': {
     paragraphs: [
@@ -1819,6 +1840,27 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     facts: '6e06694ff1a7',
     model: 'gemini-3.8-flash, thinking medium',
   },
+  'mercedes-benz-amg-gt-suv-53-4matic': {
+    paragraphs: [
+      'Mercedes-AMG GT SUV 53 4MATIC+ er stór og sportlegur lúxusjeppi, fyrsti jeppinn sem AMG hefur þróað frá grunni. Hann er fyrir fólk sem vill aksturseiginleika og afl AMG í bíl sem rúmar fjölskylduna og farangurinn hennar.',
+      'Þar sem hann sker sig helst úr er á langferðum. Hann drífur lengra en flestir í sínum verðflokki, sem dugar milli landshluta jafnvel í vetrarkulda, og hleðslustoppin eru þau stystu sem bjóðast á þessu verði. Skottið er stærra en hjá flestum keppinautum, með aukarými undir vélarhlífinni, og hann má draga þungt hjólhýsi.',
+      'Á móti kemur að hann verður mjög dýr, og þótt hann sé snöggur er hann aflminni en flestir jafn dýrir keppinautar. Porsche Cayenne S verður líklega nokkrum milljónum ódýrari og er 0,4 s sneggri, með 186 l stærra skott og 790 kg meiri dráttargetu, þótt hleðslustoppin séu um 35% lengri.',
+      'AMG GT SUV hentar þeim sem ferðast mikið um landið og vilja sportjeppa sem hleður hratt og drífur langt.',
+    ],
+    questions: [
+      'Er Porsche Cayenne S ekki betri kaup?',
+      'Er Mercedes-AMG GT 4-dyra betri kostur?',
+      'Hvernig er hann miðað við Range Rover Sport?',
+      'Er hann sportbíll eða fjölskyldubíll?',
+      'Hversu stíf er fjöðrunin í daglegum akstri?',
+      'Til hvers nýtist framskottið?',
+      'Hvað drífur hann í raun um hávetur?',
+      'Hvernig er hann í snjó og á malarvegum?',
+      'Er hann of stór í bílastæðahúsum?',
+      'Hvernig er plássið í aftursætunum?',
+    ],
+    facts: '56ad79a6f81d',
+  },
   'mercedes-benz-c-400-4matic': {
     paragraphs: [
       'Mercedes-Benz C 400 4MATIC er rennilegur fólksbíll með skottloki og fjórhjóladrifi, þar sem áherslan er á fágaðan lúxus, akstursánægju og þægindi. Hann hentar þeim sem vilja hefðbundinn lúxusfólksbíl frekar en jeppling.',
@@ -2011,7 +2053,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar fjórhjóladrifið í snjó?',
       'Er mikill lúxusbragur á innanrýminu?',
     ],
-    facts: '42f92a95500a',
+    facts: 'c1a48c0955e1',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-gla-350-4matic': {
@@ -3195,13 +3237,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað tapast mikið pláss í Coupé?',
       'Hleður hann mun hraðar en BMW iX?',
       'Hvernig er hann miðað við Porsche Taycan?',
-      'Er hann betri en Range Rover Electric?',
+      'Er hann betri en Mercedes-AMG GT SUV?',
       'Hversu miklu má hann draga?',
       'Af hverju hleður hann svona hratt?',
       'Hvernig er raundrægnin í vetrarfærð?',
       'Er hann lipur þrátt fyrir stærðina?',
     ],
-    facts: 'c392d8046b11',
+    facts: '1b4b02a0273c',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'porsche-cayenne-s-coupe': {
@@ -3333,12 +3375,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Range Rover Sport Electric EV550 er aflmeiri útgáfa rafmagnaða Sportsins, stór lúxusjeppi sem er lægri og sportlegri en stóri Range Roverinn. Hann hentar þeim sem vilja virðulegan jeppa sem á líka nóg inni þegar stigið er á gjöfina.',
       'Skottið er stærra og krókurinn ber meira en hjá flestum á svipuðu verði, svo kerran eða hjólhýsið fylgir með. Hann er fremur snöggur, þótt flestir keppinautar hans séu enn sneggri.',
-      'Gallarnir eru að hann drífur styttra og hleður hægar en flestir þeirra. Porsche Cayenne Turbo kostar 3.100.000 kr. meira en er 2 s sneggri í 0-100 km/klst, með um 30% styttri hleðslustopp og 210 l stærra skott. Og ef snerpan skiptir ekki öllu sparar Range Rover Sport Electric EV450 3.000.000 kr. með sömu drægni og sama skotti.',
+      'Gallarnir eru að hann drífur styttra og hleður hægar en flestir þeirra. Væntanlegur Mercedes-AMG GT SUV verður líklega aðeins dýrari, en drífur 68 km lengra og hleðslustoppin eru um 50% styttri, sem munar miklu á langferðum, þótt hann dragi 290 kg minna. Og ef snerpan skiptir ekki öllu sparar Range Rover Sport Electric EV450 3.000.000 kr. með sömu drægni og sama skotti.',
       'EV550 er fyrir þann sem vill Range Rover með aukakrafti, en EV450 gefur flestum það sem skiptir máli.',
     ],
     questions: [
       'Munar miklu á honum og EV450?',
-      'Af hverju hann frekar en Cayenne Turbo?',
+      'Hleður Mercedes-AMG GT SUV miklu hraðar?',
       'Er Mercedes-Benz EQS SUV betri ferðabíll?',
       'Hver er munurinn á honum og Range Rover?',
       'Hvernig dugar hann í torfærum?',
@@ -3346,7 +3388,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er raundrægnin á veturna?',
       'Hvað tekur hraðhleðsla langan tíma?',
     ],
-    facts: '3d31e7bee299',
+    facts: 'ad57f93de151',
   },
   'renault-r4-e-tech-base': {
     paragraphs: [
@@ -3551,7 +3593,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann er fremur dýr og drægni og hleðsla eru aðeins í meðallagi. Smart #5 Brabus er 200.000 kr. ódýrari, drífur álíka langt, hleður með um 40% styttri stoppum og er mun sneggri, en má draga 200 kg minna. Náskyldur Volkswagen ID.4 GTX er 2.300.000 kr. ódýrari og drífur 22 km styttra.',
       'Enyaq RS er fyrir þá sem vilja rúmgóðan jeppling sem dregur hjólhýsi, með sportlegum blæ.',
     ],
-    facts: '5a01f4cb2542',
+    facts: '81e9a7f27373',
     model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Borga kraftarnir sig miðað við 85X?',
@@ -4568,7 +4610,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Volvo EC40 Twin Motor er meðalstór jepplingur með sportlegu, hallandi þaki sem sameinar þægindi, öryggi og mikil afköst. Hann hentar vel þeim sem vilja vandaðan og sérlega kraftmikinn bíl sem er sneggri og skemmtilegri í akstri en flestir hefðbundnir fjölskyldubílar.',
       'Helsti styrkur bílsins liggur í aflinu og dráttargetunni. Hann er sneggri en flestir aðrir í sínum verðflokki og fjórhjóladrifið veitir mikið öryggi í vetrarfærð. Dráttargetan upp á 1.800 kg sker sig einnig verulega úr, enda má hann draga mun þyngri kerrur eða vagna en flestir sambærilegir bílar. Drægnin og hleðsluhraðinn eru hins vegar í meðallagi og duga vel til daglegra nota og hefðbundinna langferða.',
-      'Helsti gallinn er farangursrýmið, en vegna hönnunarinnar er skottið með þeim allra minnstu miðað við samkeppnina. Þeir sem þurfa meira pláss fyrir mikinn farangur gætu fremur horft til Audi Q4 e-tron 45 quattro, sem býður upp á 85 lítrum stærra skott en gefur á móti töluvert eftir í hröðun og drætti.',
+      'Helsti gallinn er farangursrýmið, en vegna hönnunarinnar er skottið með þeim allra minnstu miðað við samkeppnina. Þeir sem þurfa meira pláss fyrir mikinn farangur gætu fremur horft til Audi Q4 e-tron quattro, sem býður upp á 80 lítrum stærra skott en gefur á móti töluvert eftir í hröðun og drætti.',
       'Bíllinn er því einkar laglegur og öflugur kostur fyrir þá sem vilja mikla dráttargetu og snörp viðbrögð, svo lengi sem skottið dugar fyrir þörfum heimilisins.',
     ],
     questions: [
@@ -4583,7 +4625,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann of stífur vegna mikils afls?',
       'Hver er raundrægnin á þjóðveginum?',
     ],
-    facts: 'cea5a60ecd92',
+    facts: '438800d14bf4',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-ec40-p8-awd': {
@@ -4604,7 +4646,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar fjórhjóladrifið í snjó?',
       'Er hann of stífur á ójöfnum vegum?',
     ],
-    facts: 'c7e8671f27ce',
+    facts: '4d5e6095fd08',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-es90-twin-motor': {
@@ -4668,7 +4710,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er raunverulegur hleðsluhraði?',
       'Hve mikið dregur kuldinn úr drægninni?',
     ],
-    facts: '429a6dcf00c8',
+    facts: 'e097abdf3f97',
   },
   'volvo-ex40-p8-awd': {
     paragraphs: [
@@ -4688,7 +4730,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dregur hann 1.800 kg tengivagn?',
       'Hvernig reynist fjórhjóladrifið í snjó?',
     ],
-    facts: 'b2d5cd0a6311',
+    facts: '90c9916c40df',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-ex30-single-motor-extended-range': {

@@ -55,13 +55,31 @@
     "segment": "F - Luxury",
     "cargoWithFrunk": 490
   },
-  "audi-q4-e-tron-45-quattro": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2014/Audi-Q4-e-tron-45-quattro",
+  "audi-q4-e-tron-quattro": {
+    "source": "https://ev-database.org/car/3589/Audi-Q4-e-tron-quattro",
+    "read": "2026-12-06",
+    "evDatabaseUrl": "https://ev-database.org/car/3589/Audi-Q4-e-tron-quattro",
     "body": "SUV",
     "segment": "C - Medium",
-    "cargoWithFrunk": 520
+    "length": 4603,
+    "cargo": 515,
+    "cargoMax": 1487,
+    "frunk": 0,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
+  },
+  "audi-q4-e-tron-sportback-quattro": {
+    "source": "https://ev-database.org/car/3593/Audi-Q4-Sportback-e-tron-quattro",
+    "read": "2026-12-06",
+    "evDatabaseUrl": "https://ev-database.org/car/3593/Audi-Q4-Sportback-e-tron-quattro",
+    "body": "SUV",
+    "segment": "C - Medium",
+    "length": 4603,
+    "cargo": 527,
+    "cargoMax": 1460,
+    "frunk": 0,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "audi-q6-e-tron-base": {
     "source": "https://ev-database.org/",
@@ -739,6 +757,17 @@
     "body": "Liftback Sedan",
     "segment": "F - Luxury",
     "cargoWithFrunk": 456
+  },
+  "mercedes-benz-amg-gt-suv-53-4matic": {
+    "source": "https://ev-database.org/car/3852/Mercedes-Benz-AMG-GT-SUV-53-4MATICplus",
+    "read": "2026-12-06",
+    "evDatabaseUrl": "https://ev-database.org/car/3852/Mercedes-Benz-AMG-GT-SUV-53-4MATICplus",
+    "body": "SUV",
+    "segment": "F - Luxury",
+    "length": 5080,
+    "cargo": 607,
+    "cargoMax": 1740,
+    "frunk": 78
   },
   "mercedes-benz-eqa-suv-300-4matic": {
     "source": "https://ev-database.org/",

@@ -22,7 +22,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 
 | Make          | Last read  | List dated | Note                                             |
 | ------------- | ---------- | ---------- | ------------------------------------------------ |
-| Audi          | 2026-11-26 | 2026-11-19 | Q4; Q6 11-04; A6 03-18                           |
+| Audi          | 2026-12-06 | 2026-11-19 | Q4 and Q4 Sportback; Q6 11-04; A6 03-18          |
 | BMW           | 2026-12-05 | 2026-12-04 | Main list, the i7 in it too; i7 at 725 km        |
 | BYD           | 2026-11-03 | 2026-10-30 |                                                  |
 | Citroën       | 2026-12-05 | —          | ë-C5 Aircross page, no price; estimated          |
@@ -154,6 +154,34 @@ importers' stock showrooms do, per car, and are what to read before taking an
   janúar 2027") and "Birgðastaða" ("Á lager", "Í pöntun"). Its names do not
   follow Volvo's: an EX40 is a "Recharge Plus", so the Twin Motor and the new
   P8 AWD cannot be told apart from a card.
+
+## Whether the list has every model
+
+A sweep that reads price lists finds the models that have one. It misses a
+body style printed as a second column of a list already read (the Q4
+Sportback sat beside the Q4 in Hekla's list for weeks), and a model on sale
+or on order before its list is published (the AMG GT SUV). So now and then,
+read the importers' own model menus against the car list. Every page below
+was read on 2026-12-06, in the built-in browser unless it says curl:
+
+- **Askja**: `askja.is/rafdrifnir-bilar` lists every electric Mercedes-Benz,
+  smart and Kia on one page, each with "Verð frá". mercedes-benz.is also
+  has a "100% rafbílar" menu that names each EV, priced or not.
+- **Audi**: the grid at `audi.is/is/models/` prints "N tegundir" under each
+  model, the number of body styles; a model with more than the car list has
+  is the one to open. The Q4's pages moved to `/is/models/q-4-e-tron-fl/…`
+  with the 2026 facelift.
+- **BL**: `bl.overcast.is/api/cars/?limit=500`, a GET that curl reads as
+  plain JSON, holds every trim BL has in stock or on order, with its price.
+  It is stock, not a list, so a missing model is not proof. The `groups`,
+  `models` and `makes` endpoints beside it are GETs too.
+- **Kia**: `kia.com/is/nyir-bilar/vorulina/`, the lineup with "Frá" prices.
+- **Hyundai** `hyundai.is/bilarnir/`, **BYD** `byd.is/typur`; **Citroën** and
+  **Opel** publish `/sitemap.xml`, which answers only from inside the site.
+- `kgm.benni.is` showed a Cloudflare challenge, so KGM was not checked.
+
+A model the menus offer and the list lacks is a car to add, unpriced if need
+be, at an estimate under "Estimating a price" in SKILL.md.
 
 ## Per make
 
@@ -701,3 +729,42 @@ word on `bilaumbodiduna.is/frettir`, and `vw/id-tiguan.pdf` is still a 404.
 than the one last read for Audi, BYD, Fiat, Ford, GWM, Hongqi, Hyundai, JAC,
 Jeep, Kia, Leapmotor, Mazda, Mercedes-Benz, MG, Mini, Nissan, Polestar,
 Porsche, Range Rover, Renault, Škoda, Smart, Subaru, Suzuki and Volvo.
+
+**Read on 2026-12-06, the coverage check**: the importers' model menus,
+under "Whether the list has every model", read against the car list. Two
+cars went in. The Audi Q4 Sportback e-tron quattro is the second price
+column of Hekla's `q4-e-tron.pdf` (2026-11-19): 9.790.000 beside the SUV's
+9.490.000, 220 kW and "Allt að 543 km", the facelift's figures. The
+Mercedes-AMG GT SUV 53 4MATIC+ has a page at
+`mercedes-benz.is/new-models/amg-gt-suv/` and no price; Europe took orders
+from 2026-10-20 at €113,050, with the 55 and 63 to follow in spring 2027.
+It went in at an estimated 22.500.000, from the AMG GT 53 4-door's ratio of
+195 kr./€ (Askja prices the AMG GT line above the rest of Mercedes, where
+the ratios run 161–208), with `expectedDelivery` 2027. Its photo is from the
+press kit "High-tech SUV with sports car DNA" on `media.mercedes-benz.com`,
+whose "Show all" reveals 71 photos; `api.media.mercedes-benz.com/jsonapi/image/deliver/<id>/1920`
+serves each at 1800 × 1200, the largest it has. The Q4 SUV's own `sellerUrl`
+was a 404 and moved to `/is/models/q-4-e-tron-fl/q4-e-tron/q4-suv-e-tron/`,
+and the entry was still the pre-facelift 45 quattro (210 kW, 488 km,
+ev-database 2014) where the list prints the facelift. It took the new
+version, `version` '2026': 220 kW, 6,2 s and 543 km from the list (its
+ev-database page, 3589, says 558), renamed "quattro", as the facelift
+drops the 45 (the old slug is in `movedSlugs`), with a new photo from Audi's
+press set for the facelift, A260689 (Plasma blue, by the sea).
+
+BL's Mini list (uploaded 2026-11-06) has a "MINI COOPER E" row
+at 52,4 kWh, 160 kW and 6.490.000: that is the car the list calls the
+Cooper SE, so no Cooper E went in. Seen and not added: the Kia PV7 (no
+price, and likely a van), the Aiways U5 (a dormant 2024 list), the Citroën
+ë-C3 (a homepage photo only) and the BMW iX4 (in BL's model registry only).
+
+Askja's EV page prints the smart #5 Pulse from 7.990.000, where the car list
+has the price list's 8.290.000: the 7.990.000 is the list's "sérverð" offer
+row, so the price stays.
+
+The GT SUV's ground clearance is not
+published yet: the press kit's technical data stops at length, width and
+height and says only "commanding ground clearance", ev-database and the
+spec sites leave it blank, and Japan does not sell it. It has three-stage
+air suspension, so look again when its Japanese DI or a launch review
+gives one.
