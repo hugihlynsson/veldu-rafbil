@@ -133,6 +133,17 @@ equipment rows are where its figure lives. See "Seats" under Compare.
 
 ### 3. Compare
 
+Read a list for what it sells now, not only for the entries it confirms. A
+list newer than the last read may describe cars the entries no longer quite
+match: a facelift with new figures, or a body style, battery or trim that
+was not sold before. A sweep that sets out to tick off each entry will match
+a row to the nearest one and move on. So hold the matching loosely. Where a
+row's name, trims or figures don't sit quite right against the entry, or a
+price on the list belongs to no entry (the Q4 Sportback was a second column
+beside the SUV's for weeks), weigh a new version or a new variant before
+calling it a match or a rounding. Say in the report what you weighed, even
+when the answer was no.
+
 For each electric variant in the list, sort it into one of:
 
 | Finding                       | Action                                                       |
@@ -165,7 +176,9 @@ leave it and flag it in the report. Removing a car also means deleting its photo
 **Specs on existing cars.** The brochures round differently from ev-database,
 which the existing numbers appear to follow (the EV2 entry has 8.5 s and 30 min
 where the brochure says 8.6 s and 29 min). Do not overwrite a spec because the
-brochure differs in the last digit. Change it when the car itself changed.
+brochure differs in the last digit. Change it when the car itself changed,
+and where the list is ahead of the entry, see "A list that beats the car"
+below before calling it rounding.
 
 **A new version of a car is news, and `version` says so.** When the seller
 starts selling a facelift or a new version of a car already in the list — a
@@ -179,6 +192,20 @@ rule moved, or a seat count confirmed is not a new version, and setting
 `version` on a car that has not changed announces one. Never set it on cars to
 fill it in, and never take it off. The XPENG G6 facelift of 2026-12 is the
 first.
+
+**A list that beats the car is a lead, not rounding.** Where a list prints
+more range or more power than the entry has, look for a newer ev-database
+page for the car before putting it down to the lower-of-two rule under
+"Range" below, or to a brochure rounding differently.
+`node --import ./scripts/resolve.ts scripts/ev-database-list.ts "<make> <model>"`
+prints each page on ev-database's front page with the dates it was sold,
+though not its power or range, so read those on the page itself. The front
+page can lag a car just on sale, so where it shows only the old page, search
+too, as under "Specs come from ev-database" below. The lower-of-two rule holds
+only against the page for the same version. Set against the old car's page, a facelift's figures look
+like a brochure rounding high. The Q4 kept the pre-facelift 210 kW and
+488 km until 2026-12-06, though Hekla's list of 2026-11-19 printed 220 kW
+and 543 km, because the sweep of 2026-11-26 read the gap as the rule.
 
 **Seats are the field a brochure will mislead you on.** `seats` is the most the
 model can be ordered with in Iceland, paid options included — the AGENTS.md rule
@@ -584,7 +611,8 @@ And, for a car that is genuinely new to the list:
   `ev-database.org` (`"ev-database Kia EV2 61 kWh"`). Every `evDatabaseUrl`
   must be unique to one entry; a test fails otherwise. `acceleration`, `power` and `timeToCharge10To80` come from that
   page, cross-checked against the brochure's spec page, and `range` is the lower
-  of the two, as under "Specs on existing cars". `capacity`
+  of the two, as under "Range" above, taken from the page for the version
+  the list sells. `capacity`
   is the nominal figure, as the existing entries have it (EV2: 42.2 in the list,
   where ev-database's usable figure is 41.0). Where the two disagree on any
   other spec by more than rounding, say so in the report instead of choosing
@@ -731,6 +759,8 @@ End with what the user needs to act on, not with the diff:
   old seats → new seats, added, removed, and each new version, with what
   about it changed.
 - **Confirmed**: seat counts the list bore out, since they went in unverified.
+- **Weighed**: rows you considered as a new version or variant and did not
+  take, and why, so the owner can see what the list was checked for.
 - **Not finished**: cars found but held back for want of a photo, with the
   entry ready to paste; cars with no ev-database entry.
 - **Doubtful**: cars missing from a list but not confirmed gone, a price whose
