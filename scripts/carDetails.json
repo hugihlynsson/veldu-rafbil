@@ -1331,12 +1331,17 @@
     "cargoWithFrunk": 500
   },
   "skoda-elroq-85x": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3372/Skoda-Elroq-85x",
+    "source": "https://ev-database.org/car/3567/Skoda-Elroq-85x",
+    "read": "2026-12-06",
+    "evDatabaseUrl": "https://ev-database.org/car/3567/Skoda-Elroq-85x",
     "body": "SUV",
     "segment": "C - Medium",
-    "cargoWithFrunk": 470
+    "length": 4488,
+    "cargo": 470,
+    "cargoMax": 1580,
+    "frunk": 21,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "skoda-elroq-rs": {
     "source": "https://ev-database.org/",

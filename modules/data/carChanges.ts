@@ -2051,6 +2051,7 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-06","slug":"audi-q4-e-tron-quattro","label":"Audi Q4 e-tron quattro","version":{"to":"2026"},"renamedFrom":"Audi Q4 e-tron 45 quattro"},
   {"date":"2026-12-06","slug":"audi-q4-e-tron-sportback-quattro","label":"Audi Q4 e-tron Sportback quattro","added":true,"price":{"to":9790000}},
   {"date":"2026-12-06","slug":"mercedes-benz-amg-gt-suv-53-4matic","label":"Mercedes-Benz AMG GT SUV 53 4MATIC+","added":true,"price":{"to":22500000},"delivery":{"to":"2027"}},
+  {"date":"2026-12-06","slug":"skoda-elroq-85x","label":"Skoda Elroq 85x","version":{"to":"2026"}},
 ]
 
 export default carChanges
