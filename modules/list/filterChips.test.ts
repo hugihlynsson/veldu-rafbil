@@ -46,6 +46,6 @@ describe('filterChipText', () => {
   })
 
   it('writes an acceleration to one decimal', () => {
-    expect(filterChipText('acceleration', 7).value).toBe('↓7.0s')
+    expect(filterChipText('acceleration', 7).value).toBe('↓7,0s')
   })
 })

@@ -3,6 +3,7 @@ import clsx from 'clsx'
 
 import { driveLabels } from '@/modules/data/drives'
 import { formatKmPerMinute } from '@/modules/data/getKmPerMinutesCharged'
+import { fixedText } from '@/modules/copy/decimalText'
 import { toHorsepower } from '@/modules/data/horsepower'
 import type { Car } from '@/modules/data/cars'
 
@@ -30,7 +31,7 @@ const CarFigures: FunctionComponent<Props> = ({
     <div className={clsx('flex justify-between', className)}>
       <div className="mr-2 xs:mr-4 basis-1/3">
         <div className={label}>0-100 km/klst</div>
-        <div className={value}>{car.acceleration.toFixed(1)}s</div>
+        <div className={value}>{fixedText(car.acceleration, 1)}s</div>
         <div className={detail} title={`Afl (${toHorsepower(car.power)} hö)`}>
           {car.power} kW<span className="sr-only"> afl</span>
         </div>

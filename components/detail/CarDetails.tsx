@@ -138,27 +138,34 @@ const CarDetails: FunctionComponent<Props> = ({
             )}
           </div>
 
-          {/* Narrower than the text until four to a row need its width */}
-          <dl className="m-0 mt-10 md:mt-14 grid grid-cols-2 gap-x-6 gap-y-5 md:max-w-column md:grid-cols-3 lg:max-w-none lg:grid-cols-4">
-            {figures.map((row) => (
-              <div key={row.key}>
-                <dt className={eyebrow}>{row.label}</dt>
-                <dd className="m-0 mt-1">
-                  <div
-                    className="text-2xl font-normal"
-                    title={row.cells[0]?.title}
-                  >
-                    {row.cells[0]?.text}
-                  </div>
-                  {row.cells[0]?.detail && (
-                    <div className="mt-0.5 text-xs font-medium text-stone">
-                      {row.cells[0]?.detail}
+          <section aria-labelledby="specs" className="mt-10 md:mt-14">
+            {/* For moving by heading, which would otherwise go from the name
+                straight past the figures to the review */}
+            <h2 id="specs" className="sr-only">
+              Tæknilýsing
+            </h2>
+            {/* Narrower than the text until four to a row need its width */}
+            <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-5 md:max-w-column md:grid-cols-3 lg:max-w-none lg:grid-cols-4">
+              {figures.map((row) => (
+                <div key={row.key}>
+                  <dt className={eyebrow}>{row.label}</dt>
+                  <dd className="m-0 mt-1">
+                    <div
+                      className="text-2xl font-normal"
+                      title={row.cells[0]?.title}
+                    >
+                      {row.cells[0]?.text}
                     </div>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
+                    {row.cells[0]?.detail && (
+                      <div className="mt-0.5 text-xs font-medium text-stone">
+                        {row.cells[0]?.detail}
+                      </div>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         </div>
 
         {review && (

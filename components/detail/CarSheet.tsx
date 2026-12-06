@@ -39,8 +39,8 @@ import {
   useCarHistory,
   useCarReview,
 } from '@/utils/carFiles'
-import CarView from './CarView'
-import { SHEET_TITLE_ID } from './SheetDetails'
+import SheetDetails, { SHEET_TITLE_ID } from './SheetDetails'
+import SheetHero from './SheetHero'
 import { heroImageProps } from './heroImage'
 
 /** The chat bar's place in the sheet, and what it offers to ask there */
@@ -269,8 +269,10 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
             {canStep && stepButtonTo('previous')}
             {/* The car page's photo width, which is the list's content, less
                 room at either side for a step button and its gap, kept when
-                there are none so the sheet is one width. CarView's sheet
-                `sizes` is worked out from it. */}
+                there are none so the sheet is one width. The sheet's photo
+                `sizes` in heroImage.ts is worked out from it. */}
+            {/* Scroll padding for the chat bar raised over it, which a link
+                tabbed to would otherwise scroll in behind */}
             {/* Only links are clicked here, and Enter on one clicks it too */}
             {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
             <div
@@ -279,7 +281,7 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
               onClickCapture={openLinkedCar}
               style={{ background: overscrollFill(car) }}
               className={clsx(
-                'relative w-[min(960px,calc(100vw-11.5rem))] max-h-[calc(100dvh-4rem)] overflow-x-hidden overflow-y-auto overscroll-contain outline-none rounded-modal shadow-(--shadow-modal)',
+                'relative w-[min(960px,calc(100vw-11.5rem))] max-h-[calc(100dvh-4rem)] overflow-x-hidden overflow-y-auto overscroll-contain scroll-pb-24 outline-none rounded-modal shadow-(--shadow-modal)',
                 panelMotion,
               )}
             >
@@ -319,16 +321,18 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
               </div>
 
               {/* Solid, as the panel's own background is the photo's edge */}
-              <div className="bg-surface">
-                <CarView
+              {/* The list behind is the page, with its own landmark and logo.
+                  Its end scrolls clear of the chat bar raised over it. */}
+              <article className="bg-surface pb-24">
+                <SheetHero car={car} />
+                <SheetDetails
                   car={car}
                   similar={similarTo(car)}
                   review={review ?? undefined}
                   history={history}
-                  sheet
                   step={arrival}
                 />
-              </div>
+              </article>
             </div>
             {canStep && stepButtonTo('next')}
           </div>

@@ -3,6 +3,7 @@ import Image from 'next/image'
 
 import type { Car } from '@/modules/data/cars'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
+import { fixedText } from '@/modules/copy/decimalText'
 
 interface Props {
   car: Car
@@ -47,7 +48,7 @@ const MiniCar: FunctionComponent<Props> = ({ car, onSelect }) => {
           )}
         </div>
         <div className="text-fine text-stone font-medium">
-          {car.range} km • {car.acceleration.toFixed(1)}s • {car.drive}
+          {car.range} km • {fixedText(car.acceleration, 1)}s • {car.drive}
         </div>
       </div>
     </button>

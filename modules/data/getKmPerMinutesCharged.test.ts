@@ -21,11 +21,11 @@ describe('getKmPerMinutesCharged', () => {
 
 describe('formatKmPerMinute', () => {
   it('writes the same figure the list UI shows', () => {
-    expect(formatKmPerMinute(getKmPerMinutesCharged(21, 712))).toBe('23.7')
+    expect(formatKmPerMinute(getKmPerMinutesCharged(21, 712))).toBe('23,7')
   })
 
   // A number would render this as "20", and the column would jump about
   it('keeps a trailing zero the number form loses', () => {
-    expect(formatKmPerMinute(getKmPerMinutesCharged(10.5, 300))).toBe('20.0')
+    expect(formatKmPerMinute(getKmPerMinutesCharged(10.5, 300))).toBe('20,0')
   })
 })

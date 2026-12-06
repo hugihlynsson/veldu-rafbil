@@ -8,6 +8,7 @@ import {
 import { towingFigure } from '@/modules/copy/towingCopy'
 import { driveLabels } from '@/modules/data/drives'
 import { formatKmPerMinute } from '@/modules/data/getKmPerMinutesCharged'
+import { fixedText } from '@/modules/copy/decimalText'
 import { toHorsepower } from '@/modules/data/horsepower'
 
 interface Spec {
@@ -65,7 +66,7 @@ const specs = {
     label: 'Hröðun',
     better: 'lower',
     value: (car) => car.acceleration,
-    text: (car) => `${car.acceleration.toFixed(1)}s`,
+    text: (car) => `${fixedText(car.acceleration, 1)}s`,
     detail: () => '0-100 km/klst',
   },
   power: {

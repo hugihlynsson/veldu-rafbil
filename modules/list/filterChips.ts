@@ -1,4 +1,5 @@
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
+import { fixedText } from '@/modules/copy/decimalText'
 import {
   filterKeys,
   type FilterKey,
@@ -70,7 +71,7 @@ const chipText: {
     removeLabel: `Fjarlægja drifsíu: ${drives.join(', ')}`,
   }),
   acceleration: (max) => {
-    const seconds = max.toFixed(1)
+    const seconds = fixedText(max, 1)
     return {
       // The only one without a colon, as it has always read
       label: 'Hröðun',
