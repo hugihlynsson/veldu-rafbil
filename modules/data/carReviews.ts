@@ -3375,7 +3375,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Range Rover Sport Electric EV550 er aflmeiri útgáfa rafmagnaða Sportsins, stór lúxusjeppi sem er lægri og sportlegri en stóri Range Roverinn. Hann hentar þeim sem vilja virðulegan jeppa sem á líka nóg inni þegar stigið er á gjöfina.',
       'Skottið er stærra og krókurinn ber meira en hjá flestum á svipuðu verði, svo kerran eða hjólhýsið fylgir með. Hann er fremur snöggur, þótt flestir keppinautar hans séu enn sneggri.',
-      'Gallarnir eru að hann drífur styttra og hleður hægar en flestir þeirra. Væntanlegur Mercedes-AMG GT SUV verður líklega aðeins dýrari, en drífur 68 km lengra og hleðslustoppin eru um 45% styttri, sem munar miklu á langferðum, þótt hann dragi 290 kg minna. Og ef snerpan skiptir ekki öllu sparar Range Rover Sport Electric EV450 3.000.000 kr. með sömu drægni og sama skotti.',
+      'Gallarnir eru að hann drífur styttra og hleður hægar en flestir þeirra. Væntanlegur Mercedes-AMG GT SUV verður líklega aðeins dýrari, en drífur 68 km lengra og hleðslustoppin eru um 50% styttri, sem munar miklu á langferðum, þótt hann dragi 290 kg minna. Og ef snerpan skiptir ekki öllu sparar Range Rover Sport Electric EV450 3.000.000 kr. með sömu drægni og sama skotti.',
       'EV550 er fyrir þann sem vill Range Rover með aukakrafti, en EV450 gefur flestum það sem skiptir máli.',
     ],
     questions: [

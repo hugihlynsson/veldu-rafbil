@@ -750,14 +750,19 @@ ev-database 2014) where the list prints the facelift. It took the new
 version, `version` '2026': 220 kW, 6,2 s and 543 km from the list (its
 ev-database page, 3589, says 558), renamed "quattro", as the facelift
 drops the 45 (the old slug is in `movedSlugs`), with a new photo from Audi's
-press set for the facelift, A260689 (Plasma blue, by the sea). BL's Mini list (uploaded 2026-11-06) has a "MINI COOPER E" row
+press set for the facelift, A260689 (Plasma blue, by the sea).
+
+BL's Mini list (uploaded 2026-11-06) has a "MINI COOPER E" row
 at 52,4 kWh, 160 kW and 6.490.000: that is the car the list calls the
 Cooper SE, so no Cooper E went in. Seen and not added: the Kia PV7 (no
 price, and likely a van), the Aiways U5 (a dormant 2024 list), the Citroën
 ë-C3 (a homepage photo only) and the BMW iX4 (in BL's model registry only).
+
 Askja's EV page prints the smart #5 Pulse from 7.990.000, where the car list
 has the price list's 8.290.000: the 7.990.000 is the list's "sérverð" offer
-row, so the price stays. The GT SUV's ground clearance is not
+row, so the price stays.
+
+The GT SUV's ground clearance is not
 published yet: the press kit's technical data stops at length, width and
 height and says only "commanding ground clearance", ev-database and the
 spec sites leave it blank, and Japan does not sell it. It has three-stage
