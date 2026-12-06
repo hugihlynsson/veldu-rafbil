@@ -426,10 +426,13 @@
       'calt' 1; /* fix for Chrome */
   }
 
-  /* The gutter stays while a modal fixes the body, so the page doesn't shift */
+  /* The gutter stays while a modal fixes the body, so the page doesn't shift.
+     The padding is the chat bar fixed over the foot of the page, with room to
+     spare, so a link tabbed to scrolls up clear of it rather than behind it. */
   html {
     min-height: 100vh;
     scrollbar-gutter: stable;
+    scroll-padding-bottom: 6rem;
   }
 
   body {

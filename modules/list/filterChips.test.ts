@@ -46,6 +46,10 @@ describe('filterChipText', () => {
   })
 
   it('writes an acceleration to one decimal', () => {
-    expect(filterChipText('acceleration', 7).value).toBe('↓7.0s')
+    expect(filterChipText('acceleration', 7).value).toBe('↓7,0s')
+  })
+
+  it('writes a fast charge with a decimal comma', () => {
+    expect(filterChipText('fastcharge', 12.5).value).toBe('↑12,5 km/min')
   })
 })
