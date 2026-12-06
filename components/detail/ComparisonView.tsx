@@ -20,6 +20,7 @@ import PricePill from '@/components/PricePill'
 import EvDatabaseLink from '@/components/EvDatabaseLink'
 import CompareMoreLink from './CompareMoreLink'
 import ComparisonSuggestions from './ComparisonSuggestions'
+import { stackedPhotoSizes } from './SuggestedCarCard'
 import PageTop from './PageTop'
 import { Lane, ScrollLanes } from './ScrollLanes'
 import ShareButton from '@/components/ShareButton'
@@ -421,7 +422,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
           suggested={suggested}
           className={clsx(lane, 'mt-10 md:mt-12')}
           contentClassName={clsx(gutter, wide && 'lg:px-0')}
-          imageSizes={`(max-width: 767px) 128px, (max-width: ${pageWidth - 1}px) ${Math.ceil(100 / cars.length)}vw, ${Math.ceil(pageWidth / cars.length)}px`}
+          imageSizes={`${stackedPhotoSizes}, (max-width: 767px) 128px, (max-width: ${pageWidth - 1}px) ${Math.ceil(100 / cars.length)}vw, ${Math.ceil(pageWidth / cars.length)}px`}
         />
       )}
     </main>
