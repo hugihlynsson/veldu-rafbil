@@ -109,9 +109,12 @@ const SuggestedCarCard: FunctionComponent<Props> = ({
           </div>
         )}
       </div>
+      {/* A comparison is rendered for each request, so one prefetched on sight
+          is a server render for every card seen, and few are tapped */}
       {action.tracked ? (
         <TrackedLink
           href={action.href}
+          prefetch={false}
           rel={action.rel}
           aria-label={action.label}
           className={actionClasses}
@@ -122,6 +125,7 @@ const SuggestedCarCard: FunctionComponent<Props> = ({
       ) : (
         <Link
           href={action.href}
+          prefetch={false}
           rel={action.rel}
           aria-label={action.label}
           className={actionClasses}
