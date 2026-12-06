@@ -169,7 +169,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'audi-q4-e-tron-quattro': {
     paragraphs: [
-      'Audi Q4 e-tron quattro er jepplingur í millistærð með fjórhjóladrifi, nú í endurbættri útgáfu með meira afli og lengri drægni. Hann er fyrir fólk sem vill þægilegan akstur og vandað yfirbragð frá þýskum úrvalsframleiðanda.',
+      'Audi Q4 e-tron quattro er jepplingur í millistærð með fjórhjóladrifi og vönduðu yfirbragði frá þýskum úrvalsframleiðanda. Hann er fyrir fólk sem vill þægilegan og hljóðlátan akstur í meðfærilegri stærð.',
       'Drægni og hleðsla eru í meðallagi, sem dugar í flestar ferðir milli landshluta að sumri, og fjórhjóladrifið gefur gott grip í vetrarfærð. 515 l skottið rúmar farangur fjölskyldunnar vel.',
       'Á móti kemur að hann er fremur dýr, hægari og aflminni en flestir á svipuðu verði og má aðeins draga 1.200 kg, sem takmarkar hann fyrir þá sem vilja draga hjólhýsi. Mercedes-Benz GLA 350 4MATIC kostar það sama en drífur 100 km lengra, hleður með um 45% styttri stoppum og má draga 800 kg meira.',
       'Q4 hentar þeim sem meta merkið og fágaðan akstur meira en tölurnar á blaði.',
@@ -842,7 +842,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'ford-explorer-er-awd': {
     paragraphs: [
       'Ford Explorer ER AWD er meðalstór jepplingur sem sameinar þægilega stærð í innanbæjarakstri og öflugan fjórhjóladrifinn búnað fyrir íslenskar aðstæður. Hann er snarpur og lipur í umferðinni en hentar jafnframt breiðum hópi sem fjölskyldubíll.',
-      'Hann skarar fram úr í sínum verðflokki með mikilli drægni sem dugar vel í vetrarkulda milli landshluta, ásamt því að hlaða hraðar en flestir. Þótt bíllinn sé fremur stuttur er skottið stærra en hjá flestum keppinautum, og aflið og fjórhjóladrifið tryggja frábært grip og lipurð í snjó og hálku.',
+      'Hann skarar fram úr í sínum verðflokki með mikilli drægni sem dugar vel í vetrarkulda milli landshluta, ásamt því að hlaða hraðar en flestir. Skottið er í meðallagi miðað við keppinautana, og aflið og fjórhjóladrifið tryggja frábært grip og lipurð í snjó og hálku.',
       'Helsti gallinn er dráttargetan, en 1.200 kg duga skammt fyrir stærri kerrur eða tjaldvagna. Þar stendur Skoda Elroq 85x mun betur að vígi og má draga 600 kg meira á töluvert lægra verði. Þeir sem leggja mikla áherslu á hraðhleðslu ættu einnig að líta á Hyundai IONIQ 5 Long Range AWD, sem tekur um 35% styttri hleðslustopp og dregur einnig meira.',
       'Fyrir þá sem þurfa ekki mikla dráttargetu er Explorer hins vegar kraftmikill og hagkvæmur kostur sem gefur mikið pláss og örugga drægni fyrir peninginn.',
     ],
@@ -1298,7 +1298,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'kia-ev3-long-range-awd': {
     paragraphs: [
       'Kia EV3 Long Range AWD er nettur jepplingur sem hentar sérlega vel þeim sem vilja öryggi fjórhjóladrifsins í íslenskri vetrarfærð en kjósa lipran bíl í daglegan bæjarakstur.',
-      'Drægnin er með því besta sem gerist miðað við verð og dugar hæglega á milli landshluta, jafnvel í vetrarkulda. Þá stoppar hann skemur í hraðhleðslu á langferðum en flestir keppinautar hans. Fyrir bíl af þessari stærð kemur dráttargetan einnig á óvart og ræður vel við hefðbundið tjaldvagnastúss eða léttara hjólhýsi.',
+      'Drægnin er meiri en hjá flestum á svipuðu verði og dugar hæglega á milli landshluta, jafnvel í vetrarkulda. Þá stoppar hann skemur í hraðhleðslu á langferðum en flestir keppinautar hans. Fyrir bíl af þessari stærð kemur dráttargetan einnig á óvart og ræður vel við hefðbundið tjaldvagnastúss eða léttara hjólhýsi.',
       'Helsti ókosturinn er að skottið er minna en hjá flestum á svipuðu verði, enda er bíllinn sjálfur tiltölulega stuttur. Ef farangurspláss er í fyrirrúmi býður Skoda Elroq 85x upp á meira rými og enn meiri dráttargetu. Þeir sem þurfa ekki fjórhjóladrifið gætu líka skoðað framhjóladrifna útfærsluna, Kia EV3 Long Range, sem fær stærra skott og sparar umtalsverðan pening.',
       'Fyrir þá sem vilja traustan, nettan og langdrægan vetrarbíl er þetta engu að síður eitt áhugaverðasta val á markaðnum.',
     ],
@@ -3522,9 +3522,9 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'skoda-elroq-85x': {
     paragraphs: [
-      'Skoda Elroq 85x er meðalstór jepplingur með fjórhjóladrifi, hagnýtu innanrými og hárri setstöðu, nú í nýrri útgáfu með meira afli. Hann er fyrir fjölskyldur sem vilja traustan bíl í vetrarfærð og á ferðalögum.',
+      'Skoda Elroq 85x er meðalstór jepplingur með fjórhjóladrifi, hagnýtu innanrými og hárri setstöðu. Hann er fyrir fjölskyldur sem vilja traustan bíl í vetrarfærð og á ferðalögum.',
       'Hann drífur lengra, hleður hraðar og er sneggri en flestir á svipuðu verði, og má draga 1.800 kg, meira en flestir þeirra. Fáir bjóða jafn marga km drægni fyrir hverja krónu.',
-      'Veikleikarnir eru fáir, en skottið er aðeins í meðallagi. Peugeot e-3008 Dual Motor kostar 300.000 kr. meira og er með 97 l stærra skott, en drífur 73 km styttra og hleður með um 40% lengri stoppum. Kia EV3 Long Range AWD drífur jafn langt en er minni og má draga 300 kg minna.',
+      'Veikleikarnir eru fáir, en skottið er aðeins í meðallagi. Peugeot e-3008 Dual Motor kostar 300.000 kr. meira og er með 97 l stærra skott, en drífur 73 km styttra og hleður með um 40% lengri stoppum. Volkswagen ID.4 Pro 4MOTION er 200.000 kr. ódýrari með 52 l stærra skott, en drífur 37 km styttra og má draga 600 kg minna.',
       'Elroq 85x er einn heildstæðasti fjórhjóladrifni bíllinn á sínu verði.',
     ],
     questions: [
@@ -3543,10 +3543,10 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'skoda-elroq-rs': {
     paragraphs: [
-      'Skoda Elroq RS er sportlegur, meðalstór jepplingur með fjórhjóladrifi sem hentar þeim sem leita að liprum en snörpum bíl. Hann fer vel með fólk í þéttbýli en býr jafnframt yfir miklu afli og öflugu veggripi fyrir krefjandi vetraraðstæður.',
+      'Skoda Elroq RS er sportlegur, meðalstór jepplingur með fjórhjóladrifi sem hentar þeim sem leita að liprum en snörpum bíl. Hann fer vel með fólk í þéttbýli og fjórhjóladrifið gefur gott veggrip í krefjandi vetraraðstæðum.',
       'Drægnin er virkilega traust og bíllinn kemst lengra en flestir í sínum verðflokki, sem dugar prýðilega á milli landshluta allan ársins hring. Hann sker sig einnig úr með dráttargetunni, en fáir keppinautar ráða við jafn þungan eftirvagn eða fellihýsi.',
       'Farangursrýmið er hins vegar aðeins í meðallagi. Ef flutningsgeta er aðalatriðið býður Tesla Model Y Long Range Dual Motor upp á mun stærra skott. Stærsta spurningin snýr þó að verðinu, því systurgerðin Skoda Elroq 85x er 1.700.000 kr. ódýrari, með sama fjórhjóladrif og örlítið meiri drægni, þótt hún gefi aðeins eftir í hröðun.',
-      'RS útfærslan er heillandi fyrir þá sem vilja hámarkskraft og sportlegra yfirbragð, en fyrir venjulegan hversdagsakstur fæst nánast sama nytsemi talsvert ódýrari.',
+      'RS útfærslan er heillandi fyrir þá sem vilja meiri snerpu og sportlegra yfirbragð, en fyrir venjulegan hversdagsakstur fæst nánast sama nytsemi talsvert ódýrari.',
     ],
     questions: [
       'Af hverju að velja hann fram yfir 85x?',
