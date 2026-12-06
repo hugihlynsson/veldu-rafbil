@@ -550,7 +550,11 @@ page text is the run of long JSON strings in the flipbook's HTML.
 both newer than the sweeps since had recorded; every price in them matched
 (Q4 45 quattro 9.490.000, Elroq 85x 7.190.000, RS 8.490.000), and both print
 higher WLTP figures than the car list, which keeps the lower. Check each Hekla
-PDF's header, not only the make's row. The undated lists (Lexus, Peugeot,
+PDF's header, not only the make's row. That reading was wrong, as
+SKILL.md's "A list that beats the car" says: the Q4 was a facelift, and as of
+2026-12-06 the Elroq 85 and 85x still point at ev-database pages it marks
+discontinued since April 2026 (3033, 3372), where newer ones exist (3566,
+3567). The undated lists (Lexus, Peugeot,
 Tesla, Toyota) were read and every price matched; the Lexus TZ is still
 unpriced, the XPENG G9L's page on xpeng.com/is is still a 404, and
 `vw/id-tiguan.pdf` is still a 404. Peugeot's e-308 page still prints no price,

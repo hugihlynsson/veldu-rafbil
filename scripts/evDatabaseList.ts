@@ -136,21 +136,28 @@ export const readList = (html: string): Map<string, ListRow> =>
       }),
   )
 
+// ev-database writes names in ASCII ("Citroen e-C5"), where the car list
+// keeps the accents ("Citroën ë-C5")
+const folded = (text: string): string =>
+  text
+    .normalize('NFKD')
+    .replace(/\p{Mark}/gu, '')
+    .toLowerCase()
+
 /**
  * The cars a search names: those whose name has every word of it, whatever
- * the case, after the one whose id it is. A number is both, as "500" is a
+ * the case or accents, after the one whose id it is. A number is both, as "500" is a
  * Fiat as well as an id
  */
 export const findInList = (
   list: ReadonlyMap<string, ListRow>,
   query: string,
 ): ListRow[] => {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  const words = folded(query).split(/\s+/).filter(Boolean)
   const byId = list.get(query.trim())
   const byName = [...list.values()].filter(
     (row) =>
-      row !== byId &&
-      words.every((word) => row.name.toLowerCase().includes(word)),
+      row !== byId && words.every((word) => folded(row.name).includes(word)),
   )
   return byId ? [byId, ...byName] : byName
 }

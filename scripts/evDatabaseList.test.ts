@@ -97,6 +97,8 @@ describe('the front page list', () => {
     expect(names('125')).toEqual(['Audi A2 e-tron 125 kW - 50 kWh'])
     expect(names('3725')).toEqual(['Audi A2 e-tron 125 kW - 50 kWh'])
     expect(names('Kia')).toEqual([])
+    // Named as the car list spells it, with ev-database's ASCII on the page
+    expect(names('Audi E-TRÖN GT')).toEqual(['Audi e-tron GT'])
   })
 
   it('finds a page by the id in its URL', () => {
