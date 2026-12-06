@@ -40,7 +40,7 @@ const ComparisonSuggestions: FunctionComponent<Props> = ({
 }) => (
   <section aria-labelledby="add-to-comparison" className={className}>
     <div className={contentClassName}>
-      <div className="flex items-baseline justify-between gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2
           id="add-to-comparison"
           className="m-0 text-sm font-semibold text-balance"
@@ -57,7 +57,7 @@ const ComparisonSuggestions: FunctionComponent<Props> = ({
       {/* The photos' gaps, as their row above has them */}
       <ul
         className={clsx(
-          'mt-3 -mx-0.5 mb-0 p-0 list-none grid gap-3 md:mx-0 md:gap-x-8',
+          '@container mt-3 -mx-0.5 mb-0 p-0 list-none grid gap-3 md:mx-0 md:gap-x-8',
           columns[suggested.length],
         )}
       >

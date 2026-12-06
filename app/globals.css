@@ -123,6 +123,13 @@
   --container-lead: 30em;
   /* The chat bar, widened as it is typed in, and the most its questions take */
   --container-bar: 400px;
+  /* The narrowest a list of suggested cars keeps each as a row: the photo's
+     128px, and room in rem beside it for the name, the price and the action.
+     Larger text, or a page zoomed in, puts the photo on top instead */
+  --container-card-row: calc(128px + 9.5rem);
+  /* The narrowest the car page's suggestions stay three across from md, each
+     column wide enough in rem for a price; under it they go two across */
+  --container-tiles: 25.5rem;
 
   /* Radii, written at their round-corner size. A continuous corner of the
      same radius hugs the corner more tightly, so `--corner` grows them where

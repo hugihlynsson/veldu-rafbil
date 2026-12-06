@@ -205,8 +205,11 @@ const CarDetails: FunctionComponent<Props> = ({
           </div>
         )}
 
-        <section aria-labelledby="similar" className="mt-13 md:mt-16">
-          <div className="flex items-baseline justify-between gap-4">
+        <section
+          aria-labelledby="similar"
+          className="@container mt-13 md:mt-16"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2 id="similar" className={sectionLabel}>
               Þú gætir líka haft áhuga á:
             </h2>
@@ -238,7 +241,7 @@ const CarDetails: FunctionComponent<Props> = ({
 
         {history.length > 0 && (
           <section aria-labelledby="history" className="mt-13 md:mt-16">
-            <div className="flex items-baseline justify-between gap-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h2 id="history" className={sectionLabel}>
                 Saga:
               </h2>
