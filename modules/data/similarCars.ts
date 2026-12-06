@@ -45,6 +45,11 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'audi-a2-e-tron-240-kw',
     'mercedes-benz-gla-350-4matic',
   ],
+  'audi-q4-e-tron-sportback-quattro': [
+    'skoda-enyaq-rs',
+    'polestar-4-long-range-dual-motor',
+    'toyota-bz4x-touring-awd',
+  ],
   'audi-q6-e-tron-base': [
     'volvo-ex60-p10',
     'mercedes-benz-glc-300-4matic',
@@ -481,6 +486,11 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'porsche-cayenne-turbo',
     'polestar-5-performance',
   ],
+  'mercedes-benz-amg-gt-suv-53-4matic': [
+    'range-rover-sport-electric-ev550',
+    'porsche-cayenne-s',
+    'mercedes-benz-amg-gt-53-4matic',
+  ],
   'mercedes-benz-eqa-suv-300-4matic': [
     'bmw-ix1-xdrive-30',
     'mini-countryman-se-4x4',
@@ -769,7 +779,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'porsche-cayenne-s': [
     'bmw-ix-xdrive-60-sport',
     'range-rover-sport-electric-ev450',
-    'range-rover-electric-ev450',
+    'mercedes-benz-amg-gt-suv-53-4matic',
   ],
   'porsche-cayenne-s-coupe': [
     'bmw-ix-xdrive-60-sport',
@@ -802,7 +812,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'range-rover-electric-ev450',
   ],
   'range-rover-sport-electric-ev550': [
-    'porsche-cayenne-turbo',
+    'mercedes-benz-amg-gt-suv-53-4matic',
     'mercedes-benz-eqs-suv-580-4matic',
     'range-rover-electric-ev550',
   ],
@@ -859,7 +869,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'skoda-enyaq-rs': [
     'volkswagen-id-4-gtx',
     'smart-5-brabus',
-    'audi-q4-e-tron-45-quattro',
+    'audi-q4-e-tron-sportback-quattro',
   ],
   'skoda-peaq-90x': [
     'peugeot-e-5008-dual-motor',

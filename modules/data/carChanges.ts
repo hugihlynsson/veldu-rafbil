@@ -2048,6 +2048,9 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-05","slug":"mercedes-benz-vle-400-4matic","label":"Mercedes-Benz VLE 400 4MATIC","delivery":{"from":"2027","to":"sumar 2027"}},
   {"date":"2026-12-05","slug":"mercedes-benz-vle-300","label":"Mercedes-Benz VLE 300","delivery":{"from":"sumar 2027"}},
   {"date":"2026-12-06","slug":"volkswagen-id-buzz-pro","label":"Volkswagen ID. Buzz Pro","added":true,"price":{"to":9990000}},
+  {"date":"2026-12-06","slug":"audi-q4-e-tron-45-quattro","label":"Audi Q4 e-tron 45 quattro","version":{"to":"2026"}},
+  {"date":"2026-12-06","slug":"audi-q4-e-tron-sportback-quattro","label":"Audi Q4 e-tron Sportback quattro","added":true,"price":{"to":9790000}},
+  {"date":"2026-12-06","slug":"mercedes-benz-amg-gt-suv-53-4matic","label":"Mercedes-Benz AMG GT SUV 53 4MATIC+","added":true,"price":{"to":22500000},"delivery":{"to":"2027"}},
 ]
 
 export default carChanges
