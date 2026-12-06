@@ -36,8 +36,12 @@ const PricePill: FunctionComponent<Props> = ({
     extra={
       bare
         ? undefined
-        : (car.expectedDelivery && car.hasGrant && 'áætlað verð með styrk ↗') ||
-          (car.expectedDelivery && 'áætlað verð ↗') ||
+        : (car.expectedDelivery && (
+            <>
+              {car.hasGrant ? 'áætlað verð með styrk' : 'áætlað verð'}{' '}
+              <span aria-hidden>↗</span>
+            </>
+          )) ||
           (showValue &&
             `${car.hasGrant ? 'með styrk ' : ''}${addDecimalSeparators(
               Math.round(car.pricePerKm),
@@ -55,8 +59,16 @@ const PricePill: FunctionComponent<Props> = ({
       track({ name: 'seller_clicked', car: carSlug(car) })
     }}
   >
-    {addDecimalSeparators(car.priceWithGrant)} kr.
-    {!car.expectedDelivery && ' ↗'}
+    {/* One flex item, or the pill would drop the space before the arrow */}
+    <span>
+      {addDecimalSeparators(car.priceWithGrant)} kr.
+      {!car.expectedDelivery && (
+        <>
+          {' '}
+          <span aria-hidden>↗</span>
+        </>
+      )}
+    </span>
   </LinkPill>
 )
 

@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import type { Car } from '@/modules/data/cars'
-import { carSlug } from '@/modules/data/getCarId'
+import { carName, carSlug } from '@/modules/data/getCarId'
 import { carPathOf, comparisonPath } from '@/modules/detail/paths'
 import {
   comparisonTitle,
@@ -89,6 +89,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
   // The width the columns share: the page less its edges, or the grid's
   const pageWidth = wide ? 1200 : 944
   // One a column, so from md they stand in the table's own columns
+  const rows = specRows(cars)
   const suggested =
     cars.length < MAX_COMPARED ? closestToSelection(cars, cars.length) : []
 
@@ -199,7 +200,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                   >
                     <span>{car.make}</span>{' '}
                     <span className="font-normal">{car.model}</span>
-                  </Link>
+                  </Link>{' '}
                   {(car.subModel || car.expectedDelivery) && (
                     <span className="block mt-0.5 text-xs font-medium text-stone md:mt-1 md:text-base">
                       {car.subModel}
@@ -244,7 +245,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
 
         <Lane scrolls={wide} className={clsx(lane, 'mt-2')}>
           <dl className={clsx(laneContent, 'm-0')}>
-            {specRows(cars).map((row) => (
+            {rows.map((row) => (
               <div key={row.key} className="py-3.5 border-b border-line/50">
                 {/* Kept in view as the figures scroll under it */}
                 <dt
@@ -267,7 +268,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                       <span
                         aria-hidden
                         className={clsx(
-                          'absolute top-1/2 -translate-y-1/2 size-1.25 rounded-full bg-sky md:-left-3.75 md:size-1.75',
+                          'absolute top-1/2 -translate-y-1/2 size-1.25 rounded-full bg-marker md:-left-3.75 md:size-1.75',
                           row.key === 'price' ? '-left-3.25' : '-left-2.5',
                           index === 0 &&
                             (row.key === 'price'
@@ -283,6 +284,13 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                         key={car?.id ?? index}
                         className="relative min-w-0 snap-start"
                       >
+                        {/* A row reads as one run of figures, which says
+                            nothing of whose each one is */}
+                        {car && (
+                          <span className="sr-only">
+                            {carName(car, cars)}:{' '}
+                          </span>
+                        )}
                         {notice && car && row.key === 'price' ? (
                           // In place of the price, which links to a seller no
                           // longer selling it, as on the car's own page
@@ -337,6 +345,20 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
             ))}
           </dl>
         </Lane>
+
+        {rows.some((row) => row.cells.some((cell) => cell.best)) && (
+          // Each figure ahead says so itself to a screen reader
+          <p
+            aria-hidden
+            className={clsx(
+              body,
+              'mt-3 mb-0 flex items-center gap-2 text-xs font-medium text-stone',
+            )}
+          >
+            <span className="size-1.25 rounded-full bg-marker md:size-1.75" />
+            Fremstur í sinni línu
+          </p>
+        )}
 
         {cars.some((car) => car.evDatabaseUrl) && (
           <Lane scrolls={wide} className={clsx(lane, 'mt-4')}>

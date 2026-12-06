@@ -7,7 +7,7 @@ interface Props {
   /** Where it sits: the pill sets none of its own margins */
   className?: string
   external?: boolean
-  extra?: string
+  extra?: ReactNode
   /** A size down, for a column a quarter of a phone wide */
   compact?: boolean
   href: React.ComponentProps<typeof Link>['href']
@@ -28,7 +28,7 @@ const LinkPill: FunctionComponent<Props> = ({
 }) => (
   <Link
     className={clsx(
-      'group inline-flex flex-wrap max-w-full self-start items-center shrink-0 text-inherit font-semibold rounded-full no-underline bg-cloud transition duration-100 hover:bg-smoke active:scale-96 active:duration-75',
+      'group relative inline-flex flex-wrap max-w-full self-start items-center shrink-0 text-inherit font-semibold rounded-full no-underline bg-cloud transition duration-100 hover:bg-smoke active:scale-96 active:duration-75',
       compact ? 'py-1 px-2 text-xs md:px-3 md:text-sm' : 'py-1 px-3 text-sm',
       className,
     )}
@@ -44,6 +44,7 @@ const LinkPill: FunctionComponent<Props> = ({
         {extra}
       </span>
     )}
+    {external && <span className="sr-only"> (opnast í nýjum flipa)</span>}
   </Link>
 )
 
