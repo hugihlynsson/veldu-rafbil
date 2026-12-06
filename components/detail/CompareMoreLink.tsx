@@ -7,7 +7,7 @@ import { trackEvent } from 'fathom-client'
 import type { Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
 import { useListHref } from '@/utils/listReturn'
-import { setComparedCars } from '@/utils/useComparison'
+import { setComparedCars } from '@/utils/comparisonStore'
 import { track } from '@/utils/track'
 
 interface Props {
