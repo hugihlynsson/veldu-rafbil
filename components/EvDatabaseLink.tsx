@@ -28,7 +28,8 @@ const EvDatabaseLink: FunctionComponent<Props> = ({ car, href, className }) => (
       track({ name: 'ev_database_clicked', car: carSlug(car) })
     }}
   >
-    Nánar á ev-database.org <span aria-hidden>↗</span>
+    Nánar <span className="sr-only">um {car.label} </span>á ev-database.org{' '}
+    <span aria-hidden>↗</span>
     <span className="sr-only"> (opnast í nýjum flipa)</span>
   </a>
 )

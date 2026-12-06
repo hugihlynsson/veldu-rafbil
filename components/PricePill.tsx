@@ -18,6 +18,8 @@ interface Props {
   /** Without the badge, for a column too narrow to hold it beside the price */
   bare?: boolean
   className?: string
+  /** The car's name, read before the price where nothing in the link says whose it is */
+  label?: string
 }
 
 /** A car's price after the grant, as a link to the seller */
@@ -27,6 +29,7 @@ const PricePill: FunctionComponent<Props> = ({
   compact,
   bare,
   className,
+  label,
 }) => (
   <LinkPill
     className={className}
@@ -61,6 +64,7 @@ const PricePill: FunctionComponent<Props> = ({
   >
     {/* One flex item, or the pill would drop the space before the arrow */}
     <span>
+      {label && <span className="sr-only">{label}: </span>}
       {addDecimalSeparators(car.priceWithGrant)} kr.
       {!car.expectedDelivery && (
         <>

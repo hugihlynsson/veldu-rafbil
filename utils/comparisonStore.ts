@@ -8,16 +8,19 @@ const STORAGE_KEY = 'veldu-rafbil-comparison'
 
 const listeners = new Set<() => void>()
 
-// Where the selection lasts until the page is left, when storage refuses it
-let unstored: string | null = null
+// Where the selection lasts until the page is left, once storage has refused
+// a write: what it still holds is older, so it is not read again until a
+// write succeeds
+let unstored: { raw: string | null } | undefined
 
 /** The picked cars' ids as a JSON array, as stored, or null for none */
 export const readStoredIds = (): string | null => {
+  if (unstored) return unstored.raw
   try {
-    return localStorage.getItem(STORAGE_KEY) ?? unstored
+    return localStorage.getItem(STORAGE_KEY)
   } catch {
     // Private mode can make even reading throw
-    return unstored
+    return null
   }
 }
 
@@ -26,9 +29,9 @@ export const writeStoredIds = (ids: ReadonlyArray<string>) => {
   try {
     if (raw === null) localStorage.removeItem(STORAGE_KEY)
     else localStorage.setItem(STORAGE_KEY, raw)
-    unstored = null
+    unstored = undefined
   } catch {
-    unstored = raw
+    unstored = { raw }
   }
   for (const listener of listeners) listener()
 }

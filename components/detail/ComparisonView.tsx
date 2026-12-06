@@ -12,7 +12,7 @@ import {
   MIN_COMPARED,
 } from '@/modules/detail/comparison'
 import { closestToSelection } from '@/modules/detail/similar'
-import { specRows } from '@/modules/detail/specs'
+import { specRows, type SpecRow } from '@/modules/detail/specs'
 import { deprecatedNotice } from '@/modules/detail/subtitle'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
 import { agree } from '@/modules/copy/plural'
@@ -88,8 +88,16 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
   )
   // The width the columns share: the page less its edges, or the grid's
   const pageWidth = wide ? 1200 : 944
-  // One a column, so from md they stand in the table's own columns
   const rows = specRows(cars)
+  // A car no longer sold shows a notice in place of its price, with no mark
+  const marked = (row: SpecRow, index: number) => {
+    const car = cars[index]
+    return Boolean(
+      row.cells[index]?.best &&
+      !(row.key === 'price' && car && deprecatedNotice(car)),
+    )
+  }
+  // One a column, so from md they stand in the table's own columns
   const suggested =
     cars.length < MAX_COMPARED ? closestToSelection(cars, cars.length) : []
 
@@ -264,7 +272,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                     // the columns stay aligned. Clear of the price's pill,
                     // which starts before them. The first column's is pulled
                     // in where the gutter is too narrow for it, as dark's is
-                    const bestDot = cell.best && (
+                    const bestDot = marked(row, index) && (
                       <span
                         aria-hidden
                         className={clsx(
@@ -285,8 +293,9 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                         className="relative min-w-0 snap-start"
                       >
                         {/* A row reads as one run of figures, which says
-                            nothing of whose each one is */}
-                        {car && (
+                            nothing of whose each one is. The price's link
+                            says it within, for a list of the page's links */}
+                        {car && (notice || row.key !== 'price') && (
                           <span className="sr-only">
                             {carName(car, cars)}:{' '}
                           </span>
@@ -310,6 +319,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                               {bestDot}
                               <PricePill
                                 car={car}
+                                label={carName(car, cars)}
                                 compact={crowded}
                                 bare
                                 // A margin would leave the wrapper sized
@@ -329,7 +339,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                             <div className="text-2xl">{cell.text}</div>
                           </div>
                         )}
-                        {cell.best && (
+                        {marked(row, index) && (
                           <span className="sr-only">, fremstur</span>
                         )}
                         {cell.detail && row.key !== 'price' && (
@@ -346,7 +356,9 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
           </dl>
         </Lane>
 
-        {rows.some((row) => row.cells.some((cell) => cell.best)) && (
+        {rows.some((row) =>
+          row.cells.some((_, index) => marked(row, index)),
+        ) && (
           // Each figure ahead says so itself to a screen reader
           <p
             aria-hidden
@@ -355,8 +367,8 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
               'mt-3 mb-0 flex items-center gap-2 text-xs font-medium text-stone',
             )}
           >
-            <span className="size-1.25 rounded-full bg-marker md:size-1.75" />
-            Fremstur í sinni línu
+            <span className="shrink-0 size-1.25 rounded-full bg-marker md:size-1.75" />
+            <span className="text-pretty">Fremstur í sinni línu</span>
           </p>
         )}
 
