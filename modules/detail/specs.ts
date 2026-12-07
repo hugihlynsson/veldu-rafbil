@@ -59,15 +59,15 @@ const specs = {
     label: 'Hraðhleðsla',
     better: 'higher',
     value: (car) => car.kmPerMinuteCharged,
-    text: (car) => `${formatKmPerMinute(car.kmPerMinuteCharged)} km/min`,
+    text: (car) => `${formatKmPerMinute(car.kmPerMinuteCharged)} km/mín`,
     detail: (car) => `10–80% á ${car.timeToCharge10To80} mín`,
   },
   acceleration: {
     label: 'Hröðun',
     better: 'lower',
     value: (car) => car.acceleration,
-    text: (car) => `${fixedText(car.acceleration, 1)}s`,
-    detail: () => '0-100 km/klst',
+    text: (car) => `${fixedText(car.acceleration, 1)} s`,
+    detail: () => '0–100 km/klst',
   },
   power: {
     label: 'Afl',

@@ -48,7 +48,7 @@ export const carColumns: Array<{
     cell: (car) => String(car.timeToCharge10To80),
   },
   { heading: 'km/mín', cell: (car) => String(car.kmPerMinuteCharged) },
-  { heading: 'Hröðun 0-100 s', cell: (car) => String(car.acceleration) },
+  { heading: 'Hröðun 0–100 s', cell: (car) => String(car.acceleration) },
   { heading: 'Drif', cell: (car) => car.drive },
   { heading: 'Sæti', cell: (car) => String(car.seats) },
   { heading: 'Dráttargeta kg', cell: (car) => towingCell(car.towing) },

@@ -40,7 +40,7 @@ export const listFilterHelp: Record<
     example: 'AWD',
   },
   acceleration: {
-    meaning: 'lengsti tími í hröðun 0-100 km/klst, í sekúndum',
+    meaning: 'lengsti tími í hröðun 0–100 km/klst, í sekúndum',
     example: '6.5',
   },
   value: {

@@ -30,8 +30,8 @@ const CarFigures: FunctionComponent<Props> = ({
   return (
     <div className={clsx('flex justify-between', className)}>
       <div className="mr-2 xs:mr-4 basis-1/3">
-        <div className={label}>0-100 km/klst</div>
-        <div className={value}>{fixedText(car.acceleration, 1)}s</div>
+        <div className={label}>0–100 km/klst</div>
+        <div className={value}>{fixedText(car.acceleration, 1)} s</div>
         <div className={detail} title={`Afl (${toHorsepower(car.power)} hö)`}>
           {car.power} kW<span className="sr-only"> afl</span>
         </div>
@@ -42,9 +42,9 @@ const CarFigures: FunctionComponent<Props> = ({
         <div className={value}>{numberText(car.capacity)} kWh</div>
         <div
           className={detail}
-          title={`Meðaldrægniaukning á milli 10%-80% á hröðustu hleðslu (${car.timeToCharge10To80} min)`}
+          title={`Meðaldrægniaukning á milli 10–80% á hröðustu hleðslu (${car.timeToCharge10To80} mín)`}
         >
-          {formatKmPerMinute(car.kmPerMinuteCharged)} km/min
+          {formatKmPerMinute(car.kmPerMinuteCharged)} km/mín
           <span className="sr-only">
             {' '}
             meðaldrægniaukning á hröðustu hleðslu

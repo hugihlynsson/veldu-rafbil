@@ -48,7 +48,7 @@ const MiniCar: FunctionComponent<Props> = ({ car, onSelect }) => {
           )}
         </div>
         <div className="text-fine text-stone font-medium">
-          {car.range} km • {fixedText(car.acceleration, 1)}s • {car.drive}
+          {car.range} km • {fixedText(car.acceleration, 1)} s • {car.drive}
         </div>
       </div>
     </button>

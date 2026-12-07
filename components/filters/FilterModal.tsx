@@ -102,7 +102,7 @@ const fields: { [Key in Exclude<FilterKey, 'make'>]-?: Field } = {
   acceleration: {
     kind: 'input',
     label: 'Hröðun',
-    hint: 'Hámark, sec',
+    hint: 'Hámark, sekúndur',
     type: 'number',
     placeholder: '8.0',
   },
@@ -116,7 +116,7 @@ const fields: { [Key in Exclude<FilterKey, 'make'>]-?: Field } = {
   fastcharge: {
     kind: 'input',
     label: 'Hraðhleðsla',
-    hint: 'Lágmark, km/min',
+    hint: 'Lágmark, km/mín',
     type: 'number',
     placeholder: '3.1',
   },
