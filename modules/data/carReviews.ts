@@ -98,7 +98,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin í vetrarkulda?',
       'Hvað tekur hleðslustopp á ferðalögum?',
     ],
-    facts: 'c871ee12faab',
+    facts: '6811582b9784',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'audi-a6-e-tron-sportback-quattro': {
@@ -170,8 +170,8 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'audi-q4-e-tron-quattro': {
     paragraphs: [
       'Audi Q4 e-tron quattro er jepplingur í millistærð með fjórhjóladrifi og vönduðu yfirbragði frá þýskum úrvalsframleiðanda. Hann er fyrir fólk sem vill þægilegan og hljóðlátan akstur í meðfærilegri stærð.',
-      'Drægni og hleðsla eru í meðallagi, sem dugar í flestar ferðir milli landshluta að sumri, og fjórhjóladrifið gefur gott grip í vetrarfærð. 515 l skottið rúmar farangur fjölskyldunnar vel.',
-      'Á móti kemur að hann er fremur dýr, hægari og aflminni en flestir á svipuðu verði og má aðeins draga 1.200 kg, sem takmarkar hann fyrir þá sem vilja draga hjólhýsi. Mercedes-Benz GLA 350 4MATIC kostar það sama en drífur 100 km lengra, hleður með um 45% styttri stoppum og má draga 800 kg meira.',
+      'Hann má draga meira en flestir á svipuðu verði, svo hjólhýsi eða stór kerra er lítið mál. Drægni og hleðsla eru í meðallagi, sem dugar í flestar ferðir milli landshluta að sumri, og fjórhjóladrifið gefur gott grip í vetrarfærð. 515 l skottið rúmar farangur fjölskyldunnar vel.',
+      'Á móti kemur að hann er fremur dýr og bæði hægari og aflminni en flestir keppinautar hans. Mercedes-Benz GLA 350 4MATIC kostar það sama en drífur 100 km lengra og hleður með um 45% styttri stoppum.',
       'Q4 hentar þeim sem meta merkið og fágaðan akstur meira en tölurnar á blaði.',
     ],
     questions: [
@@ -179,35 +179,35 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er Volvo EX40 skynsamlegri kostur?',
       'Hvernig er hann miðað við Audi A2 e-tron?',
       'Borgar sig að taka Sportback-útgáfuna?',
-      'Dugar 1.200 kg krókur fyrir tjaldvagn?',
+      'Hvernig er að draga hjólhýsi með honum?',
       'Er hann hljóðlátari en keppinautarnir?',
       'Hvernig reynist quattro-drifið í snjó?',
       'Hvernig rúmar hann barnabílstóla?',
       'Hvað drífur hann í raun í vetrarkulda?',
       'Fyrir hverja er hann besti kosturinn?',
     ],
-    facts: 'd0d0271c86bf',
+    facts: '564cdeb3ffb3',
   },
   'audi-q4-e-tron-sportback-quattro': {
     paragraphs: [
       'Audi Q4 e-tron Sportback quattro er meðalstór jepplingur með fjórhjóladrifi og aflíðandi afturenda í coupé-stíl. Hann er fyrir fólk sem vill vandaða smíð og fágaða innréttingu Audi í meðfærilegri stærð, með sportlegri línum en kassalaga jepplingur býður.',
-      'Styrkleikar hans liggja fremur í merkinu en í tölunum, og þeir eru fáir. Audi er þekkt fyrir trausta smíð, hljóðlátan akstur og vandaða innréttingu, og hann fer vel á þjóðveginum. Drægnin er í meðallagi og dugar til flestra ferða milli landshluta að sumri, en á lengri leiðum að vetri þarf að gera ráð fyrir hleðslustoppi.',
-      'Miðað við aðra í sínum verðflokki er hann aflminni og hægari en flestir, skottið er minna og hann má draga fremur lítið, sem háir þeim sem vilja kippa með hjólhýsi. Skoda Enyaq RS er byggður á sama grunni, kostar það sama og drífur jafn langt, en er 0,8 s sneggri, með 79 l stærra skott og 600 kg meiri dráttargetu.',
-      'Sportback hentar þeim sem meta útlitið og Audi-merkið meira en pláss og dráttargetu.',
+      'Styrkleikar hans liggja fremur í merkinu en í tölunum, að króknum undanskildum: hann má draga meira en flestir á svipuðu verði, svo hjólhýsi er lítið mál. Audi er þekkt fyrir trausta smíð, hljóðlátan akstur og vandaða innréttingu, og hann fer vel á þjóðveginum. Drægnin er í meðallagi og dugar til flestra ferða milli landshluta að sumri, en á lengri leiðum að vetri þarf að gera ráð fyrir hleðslustoppi.',
+      'Á móti kemur að hann er aflminni og hægari en flestir keppinautar hans og skottið er minna. Skoda Enyaq RS er byggður á sama grunni, kostar það sama, drífur jafn langt og dregur jafn mikið, en er 0,8 s sneggri og með 79 l stærra skott.',
+      'Sportback hentar þeim sem meta útlitið og Audi-merkið meira en pláss og snerpu.',
     ],
     questions: [
       'Er hann þess virði umfram Q4 SUV?',
       'Er Skoda Enyaq RS ekki betri kaup?',
       'Hvað tapast mikið pláss við hallandi þakið?',
       'Er höfuðrýmið nóg í aftursætunum?',
-      'Dugar 1.200 kg krókur fyrir fellihýsi?',
+      'Hvernig er drægnin með hjólhýsi?',
       'Er Polestar 4 betri kostur á þessu verði?',
       'Af hverju hann frekar en Toyota bZ4X?',
       'Hvernig er hljóðvistin á þjóðveginum?',
       'Hvað drífur hann í raun í vetrarkulda?',
       'Er hann hægur miðað við keppinautana?',
     ],
-    facts: '509eaeabcc95',
+    facts: '7e5ffb267851',
   },
   'audi-q6-e-tron-base': {
     paragraphs: [
@@ -2053,7 +2053,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar fjórhjóladrifið í snjó?',
       'Er mikill lúxusbragur á innanrýminu?',
     ],
-    facts: 'c1a48c0955e1',
+    facts: '8f66269c994b',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-gla-350-4matic': {
@@ -3592,7 +3592,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann er fremur dýr og drægni og hleðsla eru aðeins í meðallagi. Smart #5 Brabus er 200.000 kr. ódýrari, drífur álíka langt, hleður með um 40% styttri stoppum og er mun sneggri, en má draga 200 kg minna. Náskyldur Volkswagen ID.4 GTX er 2.300.000 kr. ódýrari og drífur 22 km styttra.',
       'Enyaq RS er fyrir þá sem vilja rúmgóðan jeppling sem dregur hjólhýsi, með sportlegum blæ.',
     ],
-    facts: '81e9a7f27373',
+    facts: 'edbc2a3134f7',
     model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Borga kraftarnir sig miðað við 85X?',
@@ -4609,7 +4609,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Volvo EC40 Twin Motor er meðalstór jepplingur með sportlegu, hallandi þaki sem sameinar þægindi, öryggi og mikil afköst. Hann hentar vel þeim sem vilja vandaðan og sérlega kraftmikinn bíl sem er sneggri og skemmtilegri í akstri en flestir hefðbundnir fjölskyldubílar.',
       'Helsti styrkur bílsins liggur í aflinu og dráttargetunni. Hann er sneggri en flestir aðrir í sínum verðflokki og fjórhjóladrifið veitir mikið öryggi í vetrarfærð. Dráttargetan upp á 1.800 kg sker sig einnig verulega úr, enda má hann draga mun þyngri kerrur eða vagna en flestir sambærilegir bílar. Drægnin og hleðsluhraðinn eru hins vegar í meðallagi og duga vel til daglegra nota og hefðbundinna langferða.',
-      'Helsti gallinn er farangursrýmið, en vegna hönnunarinnar er skottið með þeim allra minnstu miðað við samkeppnina. Þeir sem þurfa meira pláss fyrir mikinn farangur gætu fremur horft til Audi Q4 e-tron quattro, sem býður upp á 80 lítrum stærra skott en gefur á móti töluvert eftir í hröðun og drætti.',
+      'Helsti gallinn er farangursrýmið, en vegna hönnunarinnar er skottið með þeim allra minnstu miðað við samkeppnina. Þeir sem þurfa meira pláss fyrir mikinn farangur gætu fremur horft til Audi Q4 e-tron quattro, sem býður upp á 80 lítrum stærra skott en gefur á móti töluvert eftir í hröðun.',
       'Bíllinn er því einkar laglegur og öflugur kostur fyrir þá sem vilja mikla dráttargetu og snörp viðbrögð, svo lengi sem skottið dugar fyrir þörfum heimilisins.',
     ],
     questions: [
@@ -4624,7 +4624,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann of stífur vegna mikils afls?',
       'Hver er raundrægnin á þjóðveginum?',
     ],
-    facts: '438800d14bf4',
+    facts: 'd5c0d6db302b',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-ec40-p8-awd': {
@@ -4645,7 +4645,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar fjórhjóladrifið í snjó?',
       'Er hann of stífur á ójöfnum vegum?',
     ],
-    facts: '4d5e6095fd08',
+    facts: '2e9d5103b989',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-es90-twin-motor': {
@@ -4709,7 +4709,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er raunverulegur hleðsluhraði?',
       'Hve mikið dregur kuldinn úr drægninni?',
     ],
-    facts: 'e097abdf3f97',
+    facts: '2d33964324fc',
   },
   'volvo-ex40-p8-awd': {
     paragraphs: [
@@ -4729,7 +4729,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dregur hann 1.800 kg tengivagn?',
       'Hvernig reynist fjórhjóladrifið í snjó?',
     ],
-    facts: '90c9916c40df',
+    facts: 'c8da8825889a',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-ex30-single-motor-extended-range': {
