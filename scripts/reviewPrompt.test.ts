@@ -64,7 +64,7 @@ describe('carFacts', () => {
     expect(facts).toContain(
       '- Tesla Model Y: afturhjóladrif, 240.000 kr. dýrari, 100 km minni drægni',
     )
-    expect(facts).toContain('0,5 s sneggri í 0-100 km/klst')
+    expect(facts).toContain('0,5 s sneggri í 0–100 km/klst')
   })
 
   it('says charging as the stops it makes, never as a speed', () => {

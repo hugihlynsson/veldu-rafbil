@@ -320,13 +320,13 @@ const metrics: Metric[] = [
     },
   },
   {
-    label: 'Hröðun 0-100 km/klst',
+    label: 'Hröðun 0–100 km/klst',
     better: 'lower',
     value: (car) => car.acceleration,
     difference: {
       format: (gap) => `${oneDecimal(gap)} s`,
-      more: (gap) => `${gap} hægari í 0-100 km/klst`,
-      less: (gap) => `${gap} sneggri í 0-100 km/klst`,
+      more: (gap) => `${gap} hægari í 0–100 km/klst`,
+      less: (gap) => `${gap} sneggri í 0–100 km/klst`,
     },
     standing: {
       first: 'sneggstur',
@@ -527,7 +527,7 @@ const describeCar = (car: Car, details: DetailsOf): string =>
     `${addDecimalSeparators(car.priceWithGrant)} kr.`,
     `${car.range} km drægni (WLTP)`,
     `${decimal(car.capacity)} kWh rafhlaða`,
-    `0-100 km/klst á ${decimal(car.acceleration)} s`,
+    `0–100 km/klst á ${decimal(car.acceleration)} s`,
     `${car.power} kW`,
     driveLabels[car.drive].toLowerCase(),
     `allt að ${car.seats} sæti`,

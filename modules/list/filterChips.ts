@@ -75,7 +75,7 @@ const chipText: {
     return {
       // The only one without a colon, as it has always read
       label: 'Hröðun',
-      value: `↓${seconds}s`,
+      value: `↓${seconds} s`,
       removeLabel: `Fjarlægja hröðunarsíu: hámark ${seconds} sekúndur`,
     }
   },
@@ -91,7 +91,7 @@ const chipText: {
     const kmPerMinute = numberText(min)
     return {
       label: 'Hraðhleðsla:',
-      value: `↑${kmPerMinute} km/min`,
+      value: `↑${kmPerMinute} km/mín`,
       removeLabel: `Fjarlægja hraðhleðslusíu: lágmark ${kmPerMinute} km á mínútu`,
     }
   },

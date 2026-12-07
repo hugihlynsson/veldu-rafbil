@@ -342,7 +342,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'BMW i4 M60 xDrive er stór fólksbíll með afturhlera, sportlegur í útliti og með M-merkið aftan á. Hann er fyrir fólk sem vill kraftmikinn bíl sem er samt nógu praktískur fyrir hversdaginn.',
       'Aflið og hröðunin eru aðalatriðið: hann er meðal þeirra sneggstu og aflmestu á svipuðu verði. Afturhlerinn gerir skottið aðgengilegra en í stallbak, og hann má draga léttan vagn.',
-      'Á móti kemur að drægnin er bara í meðallagi og styttri en hjá flestum keppinautum hans, hann hleður hægar og skottið er með þeim minnstu. Volvo ES90 Twin Motor Performance er 1.200.000 kr. ódýrari, drífur 128 km lengra og hleðslustoppin eru um 35% styttri, þótt hann sé 0,3 s hægari í 0-100 km/klst. Og ef aflið má vera minna fæst BMW i4 40 xDrive fyrir 2.000.000 kr. minna með nánast sömu drægni.',
+      'Á móti kemur að drægnin er bara í meðallagi og styttri en hjá flestum keppinautum hans, hann hleður hægar og skottið er með þeim minnstu. Volvo ES90 Twin Motor Performance er 1.200.000 kr. ódýrari, drífur 128 km lengra og hleðslustoppin eru um 35% styttri, þótt hann sé 0,3 s hægari í 0–100 km/klst. Og ef aflið má vera minna fæst BMW i4 40 xDrive fyrir 2.000.000 kr. minna með nánast sömu drægni.',
       'i4 M60 er bíllinn fyrir þá sem vilja kraftinn fyrst og praktíkina svo.',
     ],
     questions: [
@@ -1646,7 +1646,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'lexus-es-500e': {
     paragraphs: [
       'Lexus ES 500e er stór og fágaður fólksbíll með skottloki og fjórhjóladrifi, ætlaður þeim sem setja hljóðvist, þægindi og vandaðan frágang ofar öllu. Fjórhjóladrifið gerir hann öruggari í vetrarfærð en framhjóladrifnu útgáfuna.',
-      'Hann er líka 2,5 s sneggri í 0-100 km/klst en sú útgáfa, en aksturinn snýst fyrst og fremst um mýkt og ró frekar en kraft.',
+      'Hann er líka 2,5 s sneggri í 0–100 km/klst en sú útgáfa, en aksturinn snýst fyrst og fremst um mýkt og ró frekar en kraft.',
       'Á móti kemur að hann drífur styttra og hleður hægar en flestir á svipuðu verði, skottið er minna og hann má ekki draga kerru, sem er talsverður ókostur hérlendis. Volvo ES90 Twin Motor Performance er 1.800.000 kr. ódýrari, drífur 150 km lengra, hleðslustoppin eru um 45% styttri og hann má draga allt að 2.000 kg. Lexus ES 350e sparar 1.000.000 kr. og drífur 51 km lengra.',
       'ES 500e er fyrir þá sem heillast af rólegum lúxus Lexus og vilja fjórhjóladrif, en tölurnar tala sínu máli.',
     ],
@@ -3314,7 +3314,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Range Rover Electric EV450 er stór lúxusjeppi sem færir hefðbundna fágun merkisins yfir í rafmagnið. Hann hentar þeim sem leita að rólegri og þægilegri akstursupplifun og traustri nærveru á veginum frekar en ærandi afli.',
       'Stærsti styrkleiki hans í daglegu lífi er plássið, en skottið er stærra en hjá flestum keppinautum. Hann má draga 2.500 kg, og þótt drægnin sé styttri en hjá flestum á svipuðu verði drífur hann fremur langt og dugar vel í langferðir milli landshluta.',
-      'Helsti galli bílsins er að hann er meðal þeirra hægustu og aflminnstu í sínum verðflokki. Range Rover Sport Electric EV550 er 3.700.000 kr. ódýrari og 1,1 s sneggri í 0-100 km/klst, þótt skottið sé 106 l minna, og Porsche Cayenne Turbo er 3,1 s sneggri og með 104 l stærra skott.',
+      'Helsti galli bílsins er að hann er meðal þeirra hægustu og aflminnstu í sínum verðflokki. Range Rover Sport Electric EV550 er 3.700.000 kr. ódýrari og 1,1 s sneggri í 0–100 km/klst, þótt skottið sé 106 l minna, og Porsche Cayenne Turbo er 3,1 s sneggri og með 104 l stærra skott.',
       'Þetta er virðulegur lúxusferðabíll sem leggur áherslu á rólegheit, rými og þægindi fram yfir hraða.',
     ],
     questions: [
@@ -3356,7 +3356,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Range Rover Sport Electric EV450 er stór lúxusjeppi, lægri og sportlegri en stóri bróðirinn og fyrsti Sportinn sem gengur eingöngu fyrir rafmagni. Hann hentar þeim sem vilja yfirvegaðan og virðulegan jeppa sem kemst líka út fyrir malbikið.',
       'Plássið og krókurinn eru hans sterkustu hliðar: skottið er stærra og hann dregur meira en flestir á svipuðu verði, svo hjólhýsið eða hestakerran fylgir með án vandræða. Og Range Rover-nafnið stendur enn fyrir sitt þegar vegurinn breytist í slóða.',
-      'Á móti kemur að hann er meðal þeirra hægustu og drífur styttra og hleður hægar en flestir keppinautar hans. Porsche Cayenne S kostar aðeins 60.000 kr. meira, drífur 53 km lengra, er 1,8 s sneggri í 0-100 km/klst, hleðslustoppin eru um 35% styttri og skottið 244 l stærra. Það er erfitt að horfa fram hjá því.',
+      'Á móti kemur að hann er meðal þeirra hægustu og drífur styttra og hleður hægar en flestir keppinautar hans. Porsche Cayenne S kostar aðeins 60.000 kr. meira, drífur 53 km lengra, er 1,8 s sneggri í 0–100 km/klst, hleðslustoppin eru um 35% styttri og skottið 244 l stærra. Það er erfitt að horfa fram hjá því.',
       'Sport Electric EV450 er fyrir þann sem vill Range Rover og er tilbúinn að borga fyrir merkið.',
     ],
     questions: [
@@ -4673,7 +4673,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Volvo ES90 Twin Motor Performance er stór lúxusfólksbíll með afturhlera og fjórhjóladrifi, fimm metrar á lengd, aflmeiri útgáfa ES90 sem sameinar langferðaþægindi og mikla snerpu.',
       'Hann drífur lengra og hleður hraðar en flestir á svipuðu verði og er meðal þeirra sneggstu og aflmestu. Hann má draga 2.000 kg.',
-      'Helsti ókosturinn er að skottið er eitt það minnsta. Volvo ES90 Twin Motor er 1.000.000 kr. ódýrari með sömu drægni og álíka löng hleðslustopp, og er 1,4 s hægari í 0-100 km/klst.',
+      'Helsti ókosturinn er að skottið er eitt það minnsta. Volvo ES90 Twin Motor er 1.000.000 kr. ódýrari með sömu drægni og álíka löng hleðslustopp, og er 1,4 s hægari í 0–100 km/klst.',
       'ES90 Twin Motor Performance er fyrir þá sem vilja langdrægan lúxusfólksbíl með miklu afli, en flestum dugar ódýrari útfærslan.',
     ],
     questions: [
@@ -4736,7 +4736,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Volvo EX30 Single Motor Extended Range er lítill og nettur jepplingur með vandaðri skandinavískri hönnun, fyrir þá sem vilja gæðatilfinningu í lipurri stærð frekar en stóran fjölskyldubíl.',
       'Hann er sneggri og hleður hraðar en flestir á svipuðu verði, og þrátt fyrir smæðina má hann draga 1.600 kg, meira en flestir þeirra.',
-      'Hins vegar er skottið eitt það minnsta, aftursætin eru þröng og hann er aðeins afturhjóladrifinn. Toyota C-HR+ kostar 800.000 kr. meira og er með 91 l stærra skott, en hann er 3 s hægari í 0-100 km/klst og má aðeins draga 750 kg.',
+      'Hins vegar er skottið eitt það minnsta, aftursætin eru þröng og hann er aðeins afturhjóladrifinn. Toyota C-HR+ kostar 800.000 kr. meira og er með 91 l stærra skott, en hann er 3 s hægari í 0–100 km/klst og má aðeins draga 750 kg.',
       'EX30 er snarpur og vandaður smábíll sem getur dregið kerru, en síðri kostur fyrir fjölskyldur sem þurfa pláss.',
     ],
     questions: [

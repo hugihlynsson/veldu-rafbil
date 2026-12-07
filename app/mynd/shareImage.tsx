@@ -247,7 +247,7 @@ const carImage = async (origin: string, car: Car) => {
           <PriceTag car={car} badge={priceBadge} />
           <div style={{ display: 'flex', gap: 32, marginTop: 32 }}>
             <Stat
-              label="0-100 km/klst"
+              label="0–100 km/klst"
               value={text('acceleration')}
               detail={text('power')}
             />

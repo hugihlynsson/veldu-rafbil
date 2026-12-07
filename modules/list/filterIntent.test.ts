@@ -64,6 +64,8 @@ describe('parseFilterIntent', () => {
       range: 500,
       value: 12_000,
     })
+    // As the site writes it, accent and all
+    expect(read('15 km/mín')).toEqual({ fastcharge: 15 })
   })
 
   it('reads a range with no unit after the word for it', () => {
@@ -342,6 +344,9 @@ describe('parseFilterIntent', () => {
   })
 
   it('reads 0-100 as the sprint, not as two numbers', () => {
+    expect(parseFilterIntent('0–100 á 5 sek').filters).toEqual(
+      parseFilterIntent('0-100 á 5 sek').filters,
+    )
     expect(parseFilterIntent('0-100 á 5 sek')).toEqual({
       filters: { acceleration: 5 },
       unread: [],
