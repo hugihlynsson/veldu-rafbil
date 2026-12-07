@@ -806,3 +806,10 @@ last read for Audi, BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai, JAC, Jeep,
 Kia, Leapmotor, Mazda, Mercedes-Benz, MG, Mini, Nissan, Polestar, Porsche,
 Range Rover, Renault (cars), Škoda, Smart, Subaru, Suzuki, Volkswagen, Volvo
 and XPENG.
+
+**Audi Q4 towing, checked on 2026-12-07**: 1.800 kg for the Q4 and Q4
+Sportback quattro, from the "Dráttargeta m. hemlum" row of Hekla's
+`q4-e-tron.pdf` (the spec page dated November 2026); GoingElectric lists both
+at 1.800 too. Audi's own sheets of May 2026 say 1.400 at 8% and 1.200 at 12%,
+and ADAC still shows 1.200: Audi raised the figure around October 2026, so
+those are older, not a correction.
