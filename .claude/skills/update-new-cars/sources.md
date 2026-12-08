@@ -25,7 +25,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Audi          | 2026-12-06 | 2026-11-19 | Q4 and Q4 Sportback; Q6 11-04; A6 03-18          |
 | BMW           | 2026-12-05 | 2026-12-04 | Main list, the i7 in it too; i7 at 725 km        |
 | BYD           | 2026-11-03 | 2026-10-30 |                                                  |
-| Citroën       | 2026-12-07 | —          | ë-C5 Aircross page, no price; estimated          |
+| Citroën       | 2026-12-08 | —          | ë-C5 Aircross page, no price; estimated          |
 | Fiat          | 2026-11-06 | 2026-01    | 500e unpriced ("Leitið til sölumanna")           |
 | Ford          | 2026-11-10 | 2026-06-22 | Capri; Explorer 06-12, Puma 04-08, Mach-E 2025   |
 | GWM           | 2026-11-06 | 2026-01-20 |                                                  |
@@ -36,24 +36,24 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | KGM           | 2026-11-10 | 2026-10-30 |                                                  |
 | Kia           | 2026-12-02 | 2026-12-01 | EV2, EV3; PV5 11-14; EV9 11-12; EV5, EV6 11-10   |
 | Leapmotor     | 2026-12-04 | 2026-12-03 | ÍSBAND PDF list; prices are images               |
-| Lexus         | 2026-12-07 | —          | TZ unpriced; estimated from NL prices            |
+| Lexus         | 2026-12-08 | —          | TZ unpriced; estimated from NL prices            |
 | Mazda         | 2026-11-25 | 2026-11-25 | 6e; CX-6e 11-16                                  |
 | Mercedes-Benz | 2026-12-01 | 2026-11-30 | GLC; AMG GT 11-23, unpriced; C, GLA, GLB 11-16   |
 | MG            | 2026-12-04 | 2026-12-03 | MG4 Urban 54 kWh Comfort back to 4.390.000       |
 | Mini          | 2026-11-06 | —          | List lacks the Aceman                            |
 | Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only      |
 | Opel          | —          | —          | No price published; see 2026-11-10 note          |
-| Peugeot       | 2026-12-07 | 2026-11-05 | e-308 and SW from their PDF; rest 12-05 pages    |
+| Peugeot       | 2026-12-08 | 2026-11-05 | e-308 and SW from their PDF; rest 12-08 pages    |
 | Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29           |
 | Porsche       | 2026-11-12 | 2026-10-30 |                                                  |
 | Range Rover   | 2026-11-06 | 2026-10-14 |                                                  |
-| Renault       | 2026-11-30 | 2026-11-30 |                                                  |
+| Renault       | 2026-12-08 | 2026-12-08 | R5, R4 and Scenic                                |
 | Škoda         | 2026-12-06 | 2026-11-24 | Elroq; Peaq and Enyaq 12-01; Epiq 11-09          |
 | Smart         | 2026-11-10 | 2026-11-02 |                                                  |
 | Subaru        | 2026-11-23 | 2026-11-23 |                                                  |
 | Suzuki        | 2026-11-10 | 2026-10-30 |                                                  |
-| Tesla         | 2026-12-07 | —          | Design pages; no dated list                      |
-| Toyota        | 2026-12-07 | —          |                                                  |
+| Tesla         | 2026-12-08 | —          | Design pages; no dated list                      |
+| Toyota        | 2026-12-08 | 2026-11-30 | Dated on its accessory pages                     |
 | Volkswagen    | 2026-12-05 | 2026-12-01 | ID. Polo; ID.4, ID.3 Neo 11-10; ID.3, ID.7 11-04 |
 | Volvo         | 2026-11-21 | 2026-11-18 | EX40 and EC40 MY27.5 11-18; EX90 11-03           |
 | XPENG         | 2026-12-03 | 2026-12-03 | No G9L in the December list                      |
@@ -813,3 +813,20 @@ Sportback quattro, from the "Dráttargeta m. hemlum" row of Hekla's
 at 1.800 too. Audi's own sheets of May 2026 say 1.400 at 8% and 1.200 at 12%,
 and ADAC still shows 1.200: Audi raised the figure around October 2026, so
 those are older, not a correction.
+
+**Read on 2026-12-08**: BL reissued its Renault list
+(`renault_ver__listi___g__st_2015lr`) that morning at 10:34, ten pages, the
+R5 on page 2, the R4 on 4 and the Scenic on 8. Every price matched (R5 40 kWh
+4.990.000, 52 kWh 5.490.000; R4 5.590.000; Scenic 60 kWh 6.490.000, 87 kWh
+7.390.000), and every range was at or above the car list's. The page images
+OCR cleanly with macOS Vision. The undated lists (Lexus, Peugeot, Tesla,
+Toyota) were read and every price matched; Toyota's still prints 30.11.2026 on
+its accessory pages. The Lexus TZ is still unpriced, the ë-C5 Aircross and
+ë-C4 pages still print no price, the XPENG G9L's `/is/model/g9l` is still a
+404, and `vw/id-tiguan.pdf` and `vw/idbuzz_langur.pdf` are still 404s.
+Hekla's showroom still has eight ID. Buzz Pro Langur at 9.990.000.
+`kgm.benni.is` showed the built-in browser a Cloudflare challenge and curl a
+403, so KGM was not checked. No newer list than the one last read for Audi,
+BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Leapmotor, Mazda,
+Mercedes-Benz, MG, Mini, Nissan, Polestar, Porsche, Range Rover, Škoda,
+Smart, Subaru, Suzuki, Volkswagen, Volvo and XPENG.
