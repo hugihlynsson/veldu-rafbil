@@ -304,7 +304,7 @@ make, then model. The fields that are easy to get wrong:
     and the PDFs it links. Search the text for "veghæð", "hæð frá jörðu" and
     "hæð undir lægsta punkt" as well as "ground clearance". Some put it in a
     spec table (byd.is, "Veghæð (mm)"), some in prose ("21 cm" on
-    subaru.is, "18,1 cm" on renault.is, "16 cm" on peugeotisland.is), and
+    subaru.is, "18,1 cm" on renault.is, "16 cm" on peugeot.is), and
     toyota.is in its brochure PDF ("Lágmarkshæð frá jörðu"). Take any of
     these as the maker's figure. The price sheets and brochures byd.is links
     on `cdn.sanity.io` and `vatt.is` give no clearance for the cars without
@@ -383,7 +383,7 @@ make, then model. The fields that are easy to get wrong:
     rear; take the lower.
   - renault.co.uk's specifications pages have a "Ground clearance" row, but
     its Scenic page gives the wrong length, so check a row against renault.is.
-  - Peugeot's price list PDF on peugeotisland.is gives „Veghæð“; the
+  - Peugeot's price list PDF on peugeot.is gives „Veghæð“; the
     citroen.is and opelisland.is pages link none.
     For the e-Traveller, Peugeot Norway's price list does („Bakkeklaring“),
     linked from `peugeot.no/nyttige-lenker/last-ned-prislister.html`.
@@ -572,7 +572,10 @@ make, then model. The fields that are easy to get wrong:
   advisor and `/api/cars`, but keeps its page, which says it is no longer
   sold and offers the similar cars that are. Then run the similar-cars and
   review scripts below: its review is dropped, and other cars that offered it
-  as similar get another.
+  as similar get another. Its page shows no seller link, but the weekly link
+  check still reads `sellerUrl`, so when the seller takes its page down,
+  point it at the page's latest copy on the Wayback Machine
+  (`archive.org/wayback/available?url=<url>`) rather than at another car.
 - **Each car's page offers similar cars from `modules/data/similarCars.ts`,
   picked by hand.** After adding, renaming or dropping a car, run
   `node --import ./scripts/resolve.ts scripts/similar-cars.ts`: it fills in an entry for each new car from
