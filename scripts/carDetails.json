@@ -320,12 +320,12 @@
     "cargoWithFrunk": 360
   },
   "ford-capri-base": {
-    "source": "https://ev-database.org/car/3649/Ford-Capri-Extended-Range-AWD",
+    "source": "https://ev-database.org/car/3453/Ford-Capri-Extended-Range-AWD",
     "read": "2026-12-09",
-    "evDatabaseUrl": "https://ev-database.org/car/3649/Ford-Capri-Extended-Range-AWD",
+    "evDatabaseUrl": "https://ev-database.org/car/3453/Ford-Capri-Extended-Range-AWD",
     "body": "Liftback Sedan",
     "segment": "D - Large",
-    "length": 4643,
+    "length": 4634,
     "cargo": 572,
     "cargoMax": 1510,
     "frunk": 0,
@@ -333,9 +333,9 @@
     "warrantyKm": 160000
   },
   "ford-explorer-lr-awd": {
-    "source": "https://ev-database.org/car/3646/Ford-Explorer-Extended-Range-AWD",
+    "source": "https://ev-database.org/car/3455/Ford-Explorer-Extended-Range-AWD",
     "read": "2026-12-09",
-    "evDatabaseUrl": "https://ev-database.org/car/3646/Ford-Explorer-Extended-Range-AWD",
+    "evDatabaseUrl": "https://ev-database.org/car/3455/Ford-Explorer-Extended-Range-AWD",
     "body": "SUV",
     "segment": "C - Medium",
     "length": 4468,

@@ -833,12 +833,19 @@ Smart, Subaru, Suzuki, Volkswagen, Volvo and XPENG.
 
 **Read on 2026-12-09**: Brimborg re-uploaded Ford's Capri, Explorer and Puma
 PDFs that morning (10:45). Prices are unchanged (Capri 8.090.000, Explorer
-7.890.000, Puma 4.890.000), but the Capri and Explorer rows now read "LR AWD
-Rafmagn/77 kWh", 1.800 kg towing and 27 min 10–80%: the 82 kWh (nominal)
-version ev-database has as MY27 (`/car/3649/…Capri…`, `/car/3646/…Explorer…`),
-where the entries still pointed at the MY25 pages, discontinued in April 2026.
-Both entries took the new figures and `version: '2026'`: ev-database calls the current car MY27, but Brimborg's 1.800 kg towing matches its MY26 pages (the MY27 ones say 2.200), so the owner chose 2026. The battery is a new pack, 96s3p where it was 96s2p, and slightly smaller: 82/77 kWh nominal/usable where the MY25 page gives 84/79, so the entries' old 79 was the usable figure. The Explorer was renamed from ER AWD to LR AWD, Brimborg's name, with the old slug in `movedSlugs.ts`. Towing is Brimborg's
-1.800, not ev-database's 2.200. ÍSBAND re-uploaded the Leapmotor list on
+7.890.000, Puma 4.890.000). The Capri and Explorer rows read "LR AWD
+Rafmagn/77 kWh", 1.800 kg towing, 577 and 553 km and 27 min 10–80%: the car
+ev-database has as MY26 (`/car/3453/…Capri…`, `/car/3455/…Explorer…`), whose
+figures match the list exactly, including the Capri's 4.634 mm length. The
+entries still pointed at the MY25 pages (84/79 kWh, 1.200 kg), so they took
+the MY26 figures and links. No `version` was set: Wayback's copies of the
+April Capri list (`skjol.ford.is/media/21/capri.pdf?v=1775664937`) and the
+June Explorer list (`assets.mango.is/media/21/out_If_explorerr.pdf?v=1781275465`)
+print the same figures, so Brimborg has sold this car since the spring and
+the entries were stale, not news. Only the grant column changed. The
+Explorer was renamed from ER AWD to LR AWD, Brimborg's name, with the old
+slug in `movedSlugs.ts`. Ford's model menu on ford.is still shows the old
+79 kWh and 1.200 kg on its cards. ÍSBAND re-uploaded the Leapmotor list on
 2026-12-08 at 16:24; every price matched. `vw-atvinnubilar/idbuzz_langur.pdf`
 (not `vw/idbuzz_langur.pdf`, still a 404) answers, a list of October 2026
 pricing the ID. Buzz Pro langur at 9.990.000 and 476 km, so the Pro's range

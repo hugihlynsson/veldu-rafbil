@@ -77,8 +77,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve mikið minnkar drægnin í frosti?',
       'Hvernig hentar hann til að draga kerru?',
     ],
-    facts: '2bb27102ef18',
-    model: 'gemini-3.8-flash, thinking medium',
+    facts: '158203c61c98',
   },
   'audi-a2-e-tron-240-kw': {
     paragraphs: [
@@ -820,7 +819,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'ford-capri-base': {
     paragraphs: [
       'Ford Capri er stór fólksbíll með afturhlera sem sameinar straumlínulagað form og gott rými. Hann hentar þeim sem leita að rúmgóðum fjölskyldubíl með sportlegu yfirbragði en vilja ekki hefðbundinn kassalaga jeppling.',
-      'Drægnin dugar vel í ferðalög milli landshluta og fjórhjóladrifið veitir nauðsynlegt öryggi í vetrarfærð. Skottið er stærra en hjá flestum sambærilegum bílum og dráttargetan er sérstakur styrkleiki, en bíllinn má draga allt að 1.800 kg sem er með því mesta sem gerist í þessum flokki. Þá hleður hann hraðar en flestir bílar á svipuðu verði.',
+      'Drægnin dugar vel í ferðalög milli landshluta og fjórhjóladrifið veitir nauðsynlegt öryggi í vetrarfærð. Skottið er stærra en hjá flestum sambærilegum bílum, og á króknum er hann sérlega sterkur: hann má draga allt að 1.800 kg, sem er með því mesta sem gerist í þessum flokki. Þá hleður hann hraðar en flestir bílar á svipuðu verði.',
       'Helsti ókosturinn er verðmiðinn, en Capri kostar meira en helstu keppinautar. Systurbíllinn Ford Explorer LR AWD býður til að mynda upp á nánast sömu tækni og sömu dráttargetu á 600.000 kr. lægra verði, þótt skottið sé örlítið minna. Þá býður Tesla Model 3 Long Range Fjórhjóladrif upp á 83 km meiri drægni og styttri hleðslustopp fyrir talsvert minni pening, en má draga 800 kg minna.',
       'Fyrir þá sem vilja mikið pláss, mikla dráttargetu og öruggt grip í sérstæðum búningi er Capri engu að síður afar fær ferðabíll.',
     ],
@@ -836,14 +835,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist fjórhjóladrifið í snjó?',
       'Hversu hratt hleður hann í kulda?',
     ],
-    facts: '4877610ac297',
-    model: 'gemini-3.8-flash, thinking medium',
+    facts: '7ad8589529bd',
   },
   'ford-explorer-lr-awd': {
     paragraphs: [
       'Ford Explorer LR AWD er meðalstór jepplingur með fjórhjóladrifi sem sameinar lipra stærð í innanbæjarakstri og mikla getu til ferðalaga um landið. Hann hentar vel þeim sem leita að traustum heilsársbíl með góðu veggripi í snjó og hálku.',
-      'Bíllinn stendur framar flestum í sínum verðflokki hvað varðar afl og snerpu, auk þess sem hann drífur lengra en flestir keppinautar. Dráttargetan er 1.800 kg, sem er með því allra mesta sem gerist í þessum stærðarflokki og dugar auðveldlega fyrir stærri kerrur, hestakerrur eða hjólhýsi. Hraðhleðslan er einnig sneggri en gerist hjá flestum sambærilegum bílum.',
-      'Fyrir þá sem horfa stíft í verðmiðann má nefna að Skoda Elroq 85x býður upp á sömu dráttargetu og örlítið meiri drægni fyrir 700.000 kr. minna. Þeir sem leggja mikla áherslu á sem allra styst hleðsluhlé gætu einnig skoðað Hyundai IONIQ 5 Long Range AWD, en hann tekur um 40% styttri hleðslustopp á langferðum.',
+      'Bíllinn stendur framar flestum í sínum verðflokki hvað varðar afl og snerpu, auk þess sem hann drífur lengra en flestir keppinautar. Hann má draga 1.800 kg, sem er með því allra mesta sem gerist í þessum stærðarflokki og dugar fyrir hestakerru eða meðalstórt hjólhýsi. Hraðhleðslan er einnig sneggri en gerist hjá flestum sambærilegum bílum.',
+      'Skottið er hins vegar ekki nema í meðallagi. Fyrir þá sem horfa stíft í verðmiðann má nefna að Skoda Elroq 85x býður upp á sömu dráttargetu og örlítið meiri drægni fyrir 700.000 kr. minna. Þeir sem leggja mikla áherslu á sem allra styst hleðsluhlé gætu einnig skoðað Hyundai IONIQ 5 Long Range AWD, en hann tekur um 40% styttri hleðslustopp á langferðum.',
       'Explorer er heilsteyptur og kraftmikill kostur sem svarar kröfum íslenskra aðstæðna einstaklega vel.',
     ],
     questions: [
@@ -858,8 +856,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin í frosti á Íslandi?',
       'Hvernig reynist fjórhjóladrifið í hálku?',
     ],
-    facts: '782da2bc075a',
-    model: 'gemini-3.8-flash, thinking medium',
+    facts: '66848ced452b',
   },
   'ford-mustang-mach-e-lr-awd': {
     paragraphs: [
@@ -2894,8 +2891,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er fjöðrunin of stíf í daglegum akstri?',
       'Hvernig reynist hann sem dráttarbíll?',
     ],
-    facts: '040fa91c840f',
-    model: 'gemini-3.8-flash, thinking medium',
+    facts: '9e2904ad4c2d',
   },
   'polestar-2-long-range-performance': {
     paragraphs: [
@@ -4562,8 +4558,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Rúmar skottið stóran barnavagn?',
       'Hversu mikið dregur úr drægni í frosti?',
     ],
-    facts: '206c732e0a9e',
-    model: 'gemini-3.8-flash, thinking medium',
+    facts: '0df257dbb9ea',
   },
   'volkswagen-id-tiguan-pro-4motion': {
     paragraphs: [

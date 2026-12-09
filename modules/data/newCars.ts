@@ -695,14 +695,13 @@ const newCars: Array<NewCar> = [
     capacity: 82,
     range: 577,
     evDatabaseUrl:
-      'https://ev-database.org/car/3649/Ford-Capri-Extended-Range-AWD',
+      'https://ev-database.org/car/3453/Ford-Capri-Extended-Range-AWD',
     drive: 'AWD',
     seats: 5,
     towing: 1800,
     groundClearance: { mm: 190 },
     timeToCharge10To80: 28,
     power: 250,
-    version: '2026',
   },
   {
     make: 'Ford',
@@ -715,14 +714,13 @@ const newCars: Array<NewCar> = [
     capacity: 82,
     range: 553,
     evDatabaseUrl:
-      'https://ev-database.org/car/3646/Ford-Explorer-Extended-Range-AWD',
+      'https://ev-database.org/car/3455/Ford-Explorer-Extended-Range-AWD',
     drive: 'AWD',
     seats: 5,
     towing: 1800,
     groundClearance: { mm: 202 },
     timeToCharge10To80: 28,
     power: 250,
-    version: '2026',
   },
   {
     make: 'Ford',
