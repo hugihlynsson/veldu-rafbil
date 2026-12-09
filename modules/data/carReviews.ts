@@ -74,7 +74,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er afturhjóladrifið í hálku?',
       'Kemst barnavagn fyrir í skottinu?',
       'Er hann of kraftlítill í framúrakstur?',
-      'Hvað dregur hann mikið í frosti?',
+      'Hve mikið minnkar drægnin í frosti?',
       'Hvernig hentar hann til að draga kerru?',
     ],
     facts: '2bb27102ef18',

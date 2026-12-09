@@ -842,9 +842,10 @@ Both entries took the new figures and `version: '2027'`. The battery is a new pa
 2026-12-08 at 16:24; every price matched. `vw-atvinnubilar/idbuzz_langur.pdf`
 (not `vw/idbuzz_langur.pdf`, still a 404) answers, a list of October 2026
 pricing the ID. Buzz Pro langur at 9.990.000 and 476 km, so the Pro's range
-went from ev-database's 499 to 476; it prints no seat count. Leapmotor's page
-images do not OCR with macOS Vision from a compiled script (it returns
-nothing); read them as images, cropping the middle of a scale-8 render. The
+went from ev-database's 499 to 476; it prints no seat count. A quickly written
+Vision script returned no text for Leapmotor's page images this time, though
+the runs of 12-05 and 12-08 OCR'd them cleanly; the prices were read from
+the images instead, from the middle of a scale-8 render. The
 undated lists (Lexus, Peugeot, Tesla, Toyota) were read and every price
 matched; Toyota's still prints 30.11.2026. The Lexus TZ is still unpriced, the
 ë-C5 Aircross and ë-C4 pages still print no price, the XPENG G9L's
