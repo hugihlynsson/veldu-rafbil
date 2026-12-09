@@ -193,9 +193,9 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'ford-capri-base': [
     'polestar-2-long-range-dual-motor',
     'tesla-model-3-long-range-fjorhjoladrif',
-    'ford-explorer-er-awd',
+    'ford-explorer-lr-awd',
   ],
-  'ford-explorer-er-awd': [
+  'ford-explorer-lr-awd': [
     'volkswagen-id-4-pro-4motion',
     'skoda-elroq-85x',
     'hyundai-ioniq-5-long-range-awd',
@@ -1088,7 +1088,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'volkswagen-id-4-pro-4motion': [
     'volkswagen-id-tiguan-pro-4motion',
-    'ford-explorer-er-awd',
+    'ford-explorer-lr-awd',
     'xpeng-g6-awd-performance',
   ],
   'volkswagen-id-tiguan-pro-4motion': [

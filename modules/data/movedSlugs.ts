@@ -20,4 +20,5 @@ export const movedSlugs: Readonly<Record<string, string>> = {
     'mercedes-benz-amg-gt-63-4matic',
   'volkswagen-id-polo-base': 'volkswagen-id-polo-52-kwh',
   'audi-q4-e-tron-45-quattro': 'audi-q4-e-tron-quattro',
+  'ford-explorer-er-awd': 'ford-explorer-lr-awd',
 }
