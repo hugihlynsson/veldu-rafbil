@@ -702,7 +702,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 190 },
     timeToCharge10To80: 28,
     power: 250,
-    version: '2027',
+    version: '2026',
   },
   {
     make: 'Ford',
@@ -722,7 +722,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 202 },
     timeToCharge10To80: 28,
     power: 250,
-    version: '2027',
+    version: '2026',
   },
   {
     make: 'Ford',
