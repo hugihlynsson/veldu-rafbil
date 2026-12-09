@@ -707,7 +707,7 @@ const newCars: Array<NewCar> = [
   {
     make: 'Ford',
     model: 'Explorer',
-    subModel: 'ER AWD',
+    subModel: 'LR AWD',
     heroImageName: 'ford-explorer',
     price: 7_890_000,
     sellerUrl: 'https://ford.is/bill/explorer',

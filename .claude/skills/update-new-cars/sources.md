@@ -837,7 +837,7 @@ PDFs that morning (10:45). Prices are unchanged (Capri 8.090.000, Explorer
 Rafmagn/77 kWh", 1.800 kg towing and 27 min 10–80%: the 82 kWh (nominal)
 version ev-database has as MY27 (`/car/3649/…Capri…`, `/car/3646/…Explorer…`),
 where the entries still pointed at the MY25 pages, discontinued in April 2026.
-Both entries took the new figures and `version: '2027'`. Towing is Brimborg's
+Both entries took the new figures and `version: '2027'`. The battery is a new pack, 96s3p where it was 96s2p, and slightly smaller: 82/77 kWh nominal/usable where the MY25 page gives 84/79, so the entries' old 79 was the usable figure. The Explorer was renamed from ER AWD to LR AWD, Brimborg's name, with the old slug in `movedSlugs.ts`. Towing is Brimborg's
 1.800, not ev-database's 2.200. ÍSBAND re-uploaded the Leapmotor list on
 2026-12-08 at 16:24; every price matched. `vw-atvinnubilar/idbuzz_langur.pdf`
 (not `vw/idbuzz_langur.pdf`, still a 404) answers, a list of October 2026
