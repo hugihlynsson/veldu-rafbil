@@ -570,7 +570,9 @@ make, then model. The fields that are easy to get wrong:
 - **A car no longer sold new is marked, not taken out.** Set `deprecated` to
   the day it stopped being sold (`'2026-10-11'`). It leaves the list, the
   advisor and `/api/cars`, but keeps its page, which says it is no longer
-  sold and offers the similar cars that are. Then run the similar-cars and
+  sold and offers the similar cars that are. A car that was only ever
+  expected is taken out instead, photo and all, since its page would say it
+  had been sold here; the ë-C5 Aircross went that way. Then run the similar-cars and
   review scripts below: its review is dropped, and other cars that offered it
   as similar get another. Its page shows no seller link, but the weekly link
   check still reads `sellerUrl`, so when the seller takes its page down,

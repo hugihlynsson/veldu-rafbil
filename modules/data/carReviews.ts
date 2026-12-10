@@ -487,6 +487,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst stór barnavagn fyrir í skottinu?',
     ],
     facts: '8468b06e9080',
+    model: 'gemini-3.8-flash, thinking medium',
   },
   'bmw-ix1-xdrive-30': {
     paragraphs: [
@@ -661,6 +662,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað rúmar skottið miðað við aðra?',
     ],
     facts: '165d8758cae8',
+    model: 'gemini-3.8-flash, thinking medium',
   },
   'byd-sealion-7-base': {
     paragraphs: [
@@ -748,6 +750,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er hljóðvist og fjöðrun?',
     ],
     facts: '6040e267fa8e',
+    model: 'gemini-3.8-flash, thinking medium',
   },
   'ford-capri-base': {
     paragraphs: [
@@ -2683,6 +2686,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'e-3008 Dual Motor er álitlegur kostur fyrir þá sem meta afl, rými og franska hönnun ofar drægni og hraðri hleðslu.',
     ],
     facts: 'd501652f43e8',
+    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvernig er hann við Skoda Elroq 85x?',
       'Dugar framhjóladrifna útfærslan?',
@@ -4285,6 +4289,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'ID. Cross hentar þeim sem vilja snarpan og hagnýtan smájeppling í daglegt amstur og meta hraða hleðslu ofar mikilli drægni.',
     ],
     facts: '28692a9d0ef8',
+    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvað dregur hann í vetrarkulda?',
       'Kemst hann til Akureyrar á einu stoppi?',
