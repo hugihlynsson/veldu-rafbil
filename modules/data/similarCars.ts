@@ -112,7 +112,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'bmw-ix1-edrive-20': [
     'mini-countryman-e',
-    'opel-grandland-base',
+    'peugeot-e-3008-base',
     'byd-seal-u-base',
   ],
   'bmw-ix1-xdrive-30': [
@@ -151,7 +151,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'mercedes-benz-cla-200',
   ],
   'byd-seal-u-base': [
-    'opel-grandland-base',
+    'peugeot-e-3008-base',
     'byd-atto-3-evo-base',
     'mazda-cx-6e-78-kwh',
   ],
@@ -170,23 +170,13 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'peugeot-e-308-base',
     'renault-scenic-e-tech-ev60',
   ],
-  'citroen-e-c5-aircross-comfort-range': [
-    'peugeot-e-3008-base',
-    'opel-grandland-base',
-    'tesla-model-y-standard-range',
-  ],
-  'citroen-e-c5-aircross-long-range': [
-    'renault-scenic-e-tech-ev87',
-    'kia-ev5-base',
-    'peugeot-e-3008-base',
-  ],
   'fiat-500e-base': [
     'mini-aceman-e',
     'mini-cooper-se',
     'renault-r5-e-tech-52-kwh',
   ],
   'fiat-600e-base': [
-    'citroen-e-c4-base',
+    'peugeot-e-2008-54-kwh',
     'volkswagen-id-cross-base',
     'jeep-avenger-base',
   ],
@@ -282,7 +272,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'kia-ev2-standard-range': [
     'volkswagen-id-polo-37-kwh',
-    'opel-frontera-base',
+    'hyundai-inster-base',
     'gwm-ora-3-48-kwh',
   ],
   'kia-ev2-long-range': [
@@ -368,7 +358,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'leapmotor-b10-base': [
     'kia-ev2-standard-range',
-    'opel-frontera-base',
+    'jac-e30x-base',
     'mg-mg4-urban-long-range',
   ],
   'leapmotor-b10-design': [
@@ -637,7 +627,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'mg-mgs5-comfort',
   ],
   'opel-grandland-base': [
-    'citroen-e-c5-aircross-long-range',
+    'renault-scenic-e-tech-ev87',
     'peugeot-e-3008-base',
     'bmw-ix1-edrive-20',
   ],
@@ -658,7 +648,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'peugeot-e-308-base': [
     'volkswagen-id-3-neo-58-kwh',
-    'citroen-e-c4-base',
+    'kia-ev3-standard-range',
     'kia-ev4-fastback',
   ],
   'peugeot-e-308-sw-base': [
@@ -667,12 +657,12 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'kia-ev3-long-range',
   ],
   'peugeot-e-3008-base': [
-    'citroen-e-c5-aircross-comfort-range',
+    'xpeng-g6-rwd-long-range',
     'skoda-elroq-85x',
     'renault-scenic-e-tech-ev87',
   ],
   'peugeot-e-3008-dual-motor': [
-    'opel-grandland-awd',
+    'subaru-uncharted-base',
     'skoda-elroq-85x',
     'volkswagen-id-4-pro-4motion',
   ],
@@ -1057,7 +1047,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'volkswagen-id-3-gti',
   ],
   'volkswagen-id-cross-base': [
-    'citroen-e-c4-base',
+    'peugeot-e-2008-54-kwh',
     'fiat-600e-base',
     'renault-scenic-e-tech-ev60',
   ],
