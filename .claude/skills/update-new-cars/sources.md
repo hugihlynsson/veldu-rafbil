@@ -25,7 +25,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Audi          | 2026-12-06 | 2026-11-19 | Q4 and Q4 Sportback; Q6 11-04; A6 03-18          |
 | BMW           | 2026-12-05 | 2026-12-04 | Main list, the i7 in it too; i7 at 725 km        |
 | BYD           | 2026-11-03 | 2026-10-30 |                                                  |
-| Citroën       | 2026-12-10 | —          | ë-C5 Aircross page, no price; estimated          |
+| Citroën       | 2026-12-09 | —          | No longer sold new; see 2026-12-10 note          |
 | Fiat          | 2026-11-06 | 2026-01    | 500e unpriced ("Leitið til sölumanna")           |
 | Ford          | 2026-12-09 | 2026-12-09 | Capri, Explorer, Puma; Mach-E 2025               |
 | GWM           | 2026-11-06 | 2026-01-20 |                                                  |
@@ -42,7 +42,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | MG            | 2026-12-04 | 2026-12-03 | MG4 Urban 54 kWh Comfort back to 4.390.000       |
 | Mini          | 2026-11-06 | —          | List lacks the Aceman                            |
 | Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only      |
-| Opel          | —          | —          | No price published; see 2026-11-10 note          |
+| Opel          | —          | —          | No longer sold new; see 2026-12-10 note          |
 | Peugeot       | 2026-12-10 | 2026-11-05 | e-308 and SW from their PDF; rest 12-10 pages    |
 | Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29           |
 | Porsche       | 2026-11-12 | 2026-10-30 |                                                  |
@@ -176,8 +176,7 @@ was read on 2026-12-06, in the built-in browser unless it says curl:
   It is stock, not a list, so a missing model is not proof. The `groups`,
   `models` and `makes` endpoints beside it are GETs too.
 - **Kia**: `kia.com/is/nyir-bilar/vorulina/`, the lineup with "Frá" prices.
-- **Hyundai** `hyundai.is/bilarnir/`, **BYD** `byd.is/typur`; **Citroën** and
-  **Opel** publish `/sitemap.xml`, which answers only from inside the site.
+- **Hyundai** `hyundai.is/bilarnir/`, **BYD** `byd.is/typur`.
 - `kgm.benni.is` showed a Cloudflare challenge, so KGM was not checked.
 
 A model the menus offer and the list lacks is a car to add, unpriced if need
@@ -204,8 +203,8 @@ have not needed a browser.
 
 ## Makes with no page from the owner
 
-BYD, Citroën, Fiat, Ford, GWM, JAC, Jeep, KGM, Leapmotor, Maxus, Opel, Peugeot,
-Range Rover, Suzuki, Volvo. Some may be on the BL or Askja issuu pages; check
+BYD, Fiat, Ford, GWM, JAC, Jeep, KGM, Leapmotor, Maxus, Peugeot, Range Rover,
+Suzuki, Volvo. Citroën and Opel are no longer sold; see the 2026-12-10 note. Some may be on the BL or Askja issuu pages; check
 those listings first. Otherwise, the importer's site as linked from the existing
 entries.
 
@@ -876,3 +875,9 @@ than the one last read for Audi, BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai,
 JAC, Jeep, Kia, Leapmotor, Mercedes-Benz, MG, Mini, Nissan, Polestar,
 Porsche, Range Rover, Renault, Škoda, Smart, Subaru, Suzuki, Volkswagen,
 Volvo and XPENG.
+
+**Brimborg stopped selling Citroën and Opel** (its email of 2026-12-10):
+it no longer sells either make, which is why no price list was ever found,
+and keeps servicing them. The ë-C4, Frontera and both Grandlands are marked
+`deprecated` from that day; the two ë-C5 Aircross, only ever expected, were
+taken out. Skip both makes in a sweep unless another importer takes them on.

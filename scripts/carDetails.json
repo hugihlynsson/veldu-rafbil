@@ -269,40 +269,6 @@
     "segment": "E - Executive",
     "cargoWithFrunk": 940
   },
-  "citroen-e-c4-base": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3048/Citroen-e-C4-54-kWh",
-    "body": "Hatchback",
-    "segment": "C - Medium",
-    "cargoWithFrunk": 380
-  },
-  "citroen-e-c5-aircross-comfort-range": {
-    "source": "https://ev-database.org/car/3230/Citroen-C5-Aircross-Comfort-Range",
-    "read": "2026-11-27",
-    "evDatabaseUrl": "https://ev-database.org/car/3230/Citroen-C5-Aircross-Comfort-Range",
-    "body": "SUV",
-    "segment": "C - Medium",
-    "length": 4652,
-    "cargo": 565,
-    "cargoMax": 1668,
-    "frunk": 0,
-    "warrantyYears": 8,
-    "warrantyKm": 160000
-  },
-  "citroen-e-c5-aircross-long-range": {
-    "source": "https://ev-database.org/car/3231/Citroen-C5-Aircross-Long-Range",
-    "read": "2026-11-27",
-    "evDatabaseUrl": "https://ev-database.org/car/3231/Citroen-C5-Aircross-Long-Range",
-    "body": "SUV",
-    "segment": "C - Medium",
-    "length": 4652,
-    "cargo": 565,
-    "cargoMax": 1668,
-    "frunk": 0,
-    "warrantyYears": 8,
-    "warrantyKm": 160000
-  },
   "fiat-500e-base": {
     "source": "https://ev-database.org/",
     "read": "2026-11-14",
@@ -1002,30 +968,6 @@
     "body": "Liftback Sedan",
     "segment": "C - Medium",
     "cargoWithFrunk": 437
-  },
-  "opel-frontera-base": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2238/Opel-Frontera-Electric-44-kWh",
-    "body": "SUV",
-    "segment": "B - Compact",
-    "cargoWithFrunk": 460
-  },
-  "opel-grandland-base": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3037/Opel-Grandland-Electric-73-kWh",
-    "body": "SUV",
-    "segment": "C - Medium",
-    "cargoWithFrunk": 550
-  },
-  "opel-grandland-awd": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3201/Opel-Grandland-Electric-73-kWh-AWD",
-    "body": "SUV",
-    "segment": "C - Medium",
-    "cargoWithFrunk": 485
   },
   "gwm-ora-3-48-kwh": {
     "source": "https://ev-database.org/",

@@ -470,14 +470,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'bmw-ix1-edrive-20': {
     paragraphs: [
       'BMW iX1 eDrive 20 er meðalstór jepplingur sem opnar aðgang að vönduðum heimi BMW á fremur hagstæðu verði. Hann höfðar einkum til þeirra sem kunna að meta fágaða aksturseiginleika, þægindi og gott innanrými í daglegu lífi frekar en að hámarka plássið fyrir peninginn.',
-      'Bíllinn er afar lipur í innanbæjarakstri og farangursrýmið dugar vel fyrir hefðbundinn fjölskyldupakkning.',
-      'Helstu gallarnir snúa að notagildi hans á langferðum og í vetrarfærð. Hann drífur styttra en flestir í sínum verðflokki, er aðeins framhjóladrifinn og er meðal þeirra bíla sem mega draga minnst, sem útilokar stærri kerrur og tjaldvagna. Ef meiri drægni, stærra skott og dráttargeta skipta sköpum fæst meira notagildi í Opel Grandland. Fyrir þá sem vilja fjórhjóladrif og meiri kraft er BMW iX1 xDrive 30 mun snarpari kostur, þótt hann kosti meira.',
+      'Bíllinn er afar lipur í innanbæjarakstri og farangursrýmið dugar vel fyrir hefðbundinn fjölskyldufarangur.',
+      'Helstu gallarnir snúa að notagildi hans á langferðum og í vetrarfærð. Hann drífur styttra en flestir í sínum verðflokki, er aðeins framhjóladrifinn og er meðal þeirra bíla sem mega draga minnst, sem útilokar stærri kerrur og tjaldvagna. Ef meiri drægni, stærra skott og dráttargeta skipta sköpum fæst meira notagildi í Peugeot e-3008, sem drífur 50 km lengra, hefur 98 l stærra skott og má draga 500 kg meira, auk þess að vera 500.000 kr. ódýrari. Fyrir þá sem vilja fjórhjóladrif og meiri kraft er BMW iX1 xDrive 30 mun snarpari kostur, þótt hann kosti meira.',
       'Þetta er ljómandi kostur fyrir þá sem vilja gæðatilfinningu þýska lúxusmerkisins í nettum pakka, en síðri fyrir þá sem þurfa að draga þungt eða takast á við þungan vetrarsnjó.',
     ],
     questions: [
       'Borgar xDrive 30 útfærslan sig frekar?',
       'Er xDrive 30 útfærslan miklu sneggri?',
-      'Er Opel Grandland betri á langferðum?',
+      'Er Peugeot e-3008 betri á langferðum?',
       'Er betra að velja Mini Countryman E?',
       'Hleður hann mikið hraðar en BYD Seal U?',
       'Hvað má hann draga mikinn þunga?',
@@ -486,7 +486,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin á þjóðveginum?',
       'Kemst stór barnavagn fyrir í skottinu?',
     ],
-    facts: '19988f652a97',
+    facts: '8468b06e9080',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'bmw-ix1-xdrive-30': {
@@ -644,7 +644,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'byd-seal-u-base': {
     paragraphs: [
-      'BYD Seal U er stór og þægilegur fjölskyldujepplingur sem býður upp á mikinn bíl fyrir peninginn. Hann hentar sérstaklega vel fjölskyldum sem leggja áherslu á ríflegt rými, mýkt og rólegan akstur frekar en mikla snerpu.',
+      'BYD Seal U er stór og þægilegur fjölskyldujepplingur. Hann hentar sérstaklega vel fjölskyldum sem leggja áherslu á ríflegt rými, mýkt og rólegan akstur frekar en mikla snerpu.',
       'Helsti styrkur hans liggur í stærðinni, enda er farangursrýmið stærra en hjá flestum keppinautum. Drægnin dugar prýðilega í daglegan akstur og hefðbundnar ferðir milli landshluta, auk þess sem ábyrgðin á rafhlöðunni nær yfir óvenju mikinn akstur, eða allt að 250.000 km.',
       'Á móti kemur að hann er aflminni og hægari en flestir á svipuðu verði, auk þess sem framhjóladrifið gefur eftir í erfiðri vetrarfærð. Stærsti ókosturinn er þó hraðhleðslan, en hann er meðal þeirra sem hlaða allra hægast. Mazda CX-6e 78 kWh er með nær jafn stórt skott, kostar 600.000 kr. minna og hleður með um 45% styttri stoppum, en er afturhjóladrifinn. BYD Atto 3 Evo er með fjórhjóladrif og um 40% styttri hleðslustopp, fyrir 200.000 kr. meira.',
       'Seal U hentar þeim sem setja rými og þægindi í fyrsta sæti, svo lengi sem fólk hefur þolinmæði í hleðslustopp á langferðum.',
@@ -652,7 +652,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     questions: [
       'Af hverju hann frekar en Mazda CX-6e?',
       'Borgar sig að velja BYD Atto 3 Evo?',
-      'Er Opel Grandland betri á ferðalögum?',
+      'Er Peugeot e-3008 betri á ferðalögum?',
       'Hvernig er hann miðað við Mazda CX-6e?',
       'Hvað er hann lengi að hlaða í 80%?',
       'Er hann of latur í framúrakstri?',
@@ -661,7 +661,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar framhjóladrifið í snjó?',
       'Hvað rúmar skottið miðað við aðra?',
     ],
-    facts: '2b08e77957d9',
+    facts: 'e89a4ce0b226',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'byd-sealion-7-base': {
@@ -708,70 +708,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     facts: '7d8d242a568f',
     model: 'gemini-3.8-flash, thinking medium',
   },
-  'citroen-e-c4-base': {
-    paragraphs: [
-      'Citroën ë-C4 er millistór hlaðbakur sem höfðar einkum til þeirra sem leita að þægilegum og afslöppuðum fólksbíl til daglegra nota. Hann skarar ekki fram úr í tölulegum samanburði en býður upp á hefðbundin þægindi merkisins, með mjúkri fjöðrun og lágstemmdum karakter sem fer vel með mann í rólegum akstri.',
-      'Bíllinn er fremur ódýr og drægnin dugar prýðilega innanbæjar og í styttri ferðir, þótt gera verði ráð fyrir að hún dragist saman í íslenskum vetrarkulda. Á langferðum þarf hins vegar að sýna þolinmæði, þar sem hann hleður hægar en flestir í sínum verðflokki.',
-      'Stærsti gallinn er að bíllinn má alls ekki draga kerru, farangursrýmið er takmarkað og hröðunin með því slakasta sem gerist. Peugeot e-308 er 100.000 kr. ódýrari og drífur 34 km lengra, en Renault Scenic E-Tech EV60 kostar 200.000 kr. meira og bætir úr helstu göllunum, með 165 l stærra skott og leyfi til að draga 1.100 kg.',
-      'Þetta er prýðilegur kostur fyrir þá sem meta mýkt og einfaldleika mest, en þeir sem þurfa meira hagnýtt gildi fá talsvert meira fyrir peninginn hjá helstu keppinautum.',
-    ],
-    questions: [
-      'Er fjöðrunin virkilega svona mjúk?',
-      'Hvernig er hann miðað við Peugeot e-308?',
-      'Hvernig er hann miðað við Fiat 600e?',
-      'Er Renault Scenic E-Tech EV60 betri?',
-      'Dugar aflið vel í framúrakstur?',
-      'Hvernig eru sætin í lengri ferðum?',
-      'Má setja hjólagrind á hann?',
-      'Hvað tekur hleðslan langan tíma?',
-      'Hvað kemst mikið í skottið?',
-      'Hvernig er plássið í aftursætinu?',
-    ],
-    facts: 'e85716546390',
-    model: 'gemini-3.8-flash, thinking medium',
-  },
-  'citroen-e-c5-aircross-comfort-range': {
-    paragraphs: [
-      'Citroën ë-C5 Aircross er fimm sæta jepplingur í millistærð, 4,65 m á lengd, þar sem þægindi og rými ganga fyrir. Hann hentar fjölskyldum sem vilja afslappaðan og rúmgóðan bíl til daglegra nota og ferðalaga frekar en sportlegan akstur.',
-      'Í sínum verðflokki drífur hann lengra en flestir og er ódýrari á hvern kílómetra drægni. Skottið er líka stærra en hjá flestum, 565 l og 1.668 l með aftursætin niðri, og hann má draga 1.250 kg.',
-      'Á móti kemur að hann er hægari en flestir á svipuðu verði og hleður hægar. Systurbíllinn Peugeot e-3008 kostar 290.000 kr. meira, drífur álíka langt og er 1,9 s sneggri í hundraðið. Tesla Model Y Standard Range er 170.000 kr. ódýrari, drífur álíka langt, hleður með um 20% styttri stoppum og hefur mun meira farangursrými. Long Range útgáfan drífur 160 km lengra fyrir 1.100.000 kr. meira.',
-      'ë-C5 Aircross Comfort Range er góður kostur fyrir fólk sem vill rúmgóðan og þægilegan fjölskyldubíl á hagstæðu verði og setur snerpu og hraða hleðslu ekki í forgang.',
-    ],
-    questions: [
-      'Borgar sig að taka Long Range?',
-      'Af hverju hann frekar en Peugeot e-3008?',
-      'Hvernig er hann miðað við Tesla Model Y?',
-      'Er hann betri kostur en Opel Grandland?',
-      'Hversu mikill galli er hæga hleðslan?',
-      'Er hann of latur við framúrakstur?',
-      'Dugar framhjóladrifið í vetrarfærð?',
-      'Hver er raundrægnin í vetrarkulda?',
-      'Kemst barnavagn í skottið?',
-      'Hvenær kemur hann til landsins?',
-    ],
-    facts: '26739874f482',
-  },
-  'citroen-e-c5-aircross-long-range': {
-    paragraphs: [
-      'Citroën ë-C5 Aircross Long Range er langdræga útgáfan af þægindajepplingi Citroën, fimm sæta og 4,65 m á lengd, með 97 kWh rafhlöðu. Hann er hugsaður fyrir fjölskyldur sem aka mikið milli landshluta og vilja stoppa sem sjaldnast.',
-      'Drægnin er helsti kosturinn: 680 km samkvæmt WLTP, meðal þess mesta á svipuðu verði, og hann er meðal þeirra ódýrustu á hvern kílómetra drægni. Hann hleður líka hraðar en flestir í sínum verðflokki og skottið er stærra en hjá flestum, 565 l.',
-      'Gallinn er að hann er meðal þeirra hægustu á svipuðu verði og má draga minna en flestir, 1.200 kg. Renault Scenic E-Tech EV87 er 410.000 kr. ódýrari og 0,9 s sneggri í hundraðið, en drífur 57 km styttra og hleður með um 35% lengri stoppum. Peugeot e-3008 er 810.000 kr. ódýrari og mun sneggri, en drífur 155 km styttra. Comfort Range útgáfan sparar 1.100.000 kr. fyrir 160 km minni drægni.',
-      'ë-C5 Aircross Long Range hentar fólki sem metur drægni og þægindi á langferðum ofar snerpu, og fær óvenju mikla drægni fyrir peninginn.',
-    ],
-    questions: [
-      'Dugar Comfort Range útgáfan?',
-      'Hvernig er hann miðað við Renault Scenic?',
-      'Af hverju hann frekar en Kia EV5?',
-      'Er Peugeot e-3008 ekki betri kaup?',
-      'Kemst hann til Akureyrar að vetri?',
-      'Hvað tekur venjulegt hraðhleðslustopp?',
-      'Er hann of latur við framúrakstur?',
-      'Dugar framhjóladrifið í vetrarfærð?',
-      'Hvernig ræður hann við að draga kerru?',
-      'Hvernig er plássið fyrir fjölskyldu?',
-    ],
-    facts: '6cc0a6623773',
-  },
   'fiat-500e-base': {
     paragraphs: [
       'Fiat 500e er örsmár hlaðbakur sem er sérsniðinn fyrir þéttbýli og þröngar götur. Með sinni sígildu hönnun og mikla persónuleika heillar hann fyrst og fremst þá sem vilja stílhreinan og lipran borgarbíl. Hann er með þeim allra stystu á götunni og því sérlega þægilegur þegar kemur að því að leggja í þröng stæði.',
@@ -798,13 +734,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Fiat 600e er nettur jepplingur sem vekur fyrst og fremst athygli fyrir ítalskan stíl og leikandi útlit. Hann er stuttur og lipur í borgarumferð og hentar einkar vel sem þægilegur innanbæjarbíll þar sem auðvelt er að smeygja honum í þröng bílastæði.',
       'Bíllinn er fremur ódýr og hraðhleðslan er í meðallagi miðað við aðra í sínum verðflokki. Hann drífur hins vegar fremur stutt og er meðal þeirra sem drífa styst á þessu verðbili. Það þýðir að í vetrarkulda þarf að gera ráð fyrir tíðari hleðslustoppum á lengri leiðum milli landshluta.',
-      'Mest gefur bíllinn eftir í plássi og notagildi. Skottið er minna en hjá flestum keppinautum og stór galli fyrir marga er að hann má alls ekki draga kerru. Þar stendur Volkswagen ID. Cross honum miklu framar, en sá er 100.000 kr. ódýrari, með 115 l stærra skott og má draga allt að 1.200 kg.',
+      'Mest gefur bíllinn eftir í plássi og notagildi. Skottið er minna en hjá flestum keppinautum og stór galli fyrir marga er að hann má alls ekki draga kerru. Þar stendur Volkswagen ID. Cross honum miklu framar, en sá er 100.000 kr. ódýrari, með 140 l stærra skott og má draga allt að 1.200 kg. Peugeot e-2008 54 kWh, smíðaður á sama grunni, drífur álíka langt og hefur 74 l stærra skott fyrir 1.000.000 kr. minna.',
       'Fiat 600e höfðar því fremur til þeirra sem heillast af hönnuninni og vilja smágerðan borgarbíl en þeirra sem leita að hefðbundnum og hagnýtum fjölskyldujepplingi.',
     ],
     questions: [
       'Er Volkswagen ID. Cross betri kostur?',
       'Er hann betri kaup en Jeep Avenger?',
-      'Er hann þægilegri en Citroën ë-C4?',
+      'Af hverju hann frekar en Peugeot e-2008?',
       'Má setja hjólafestingu á hann?',
       'Kemst barnavagn fyrir í skottinu?',
       'Finnst manni hann vera kraftlaus?',
@@ -813,7 +749,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist hann í snjó?',
       'Hvernig er hljóðvist og fjöðrun?',
     ],
-    facts: '301043ccbaf7',
+    facts: '6040e267fa8e',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'ford-capri-base': {
@@ -1212,14 +1148,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Kia EV2 er afar nettur jepplingur, rétt rúmir fjórir metrar á lengd. Hann er fyrst og fremst sniðinn sem lipur borgarbíll í daglegan innanbæjarakstur og styttri ferðir, enda einstaklega þægilegt að leggja honum í þröng stæði.',
       'Þrátt fyrir smæðina nýtist plássið vel. Skottið er í ágætu meðallagi og hann má draga 750 kg kerru, sem er meira en flestir í sínum verðflokki ráða við. Kaupverðið er jafnframt með því allra lægsta sem gerist á nýjum rafbíl á Íslandi.',
-      'Á móti kemur að bíllinn drífur fremur stutt, sérstaklega í íslenskum vetrarkulda, og hleður hægar en flestir keppinautar. Volkswagen ID. Polo 37 kWh býður um 25% styttri hleðslustopp og 64 lítrum stærra skott fyrir 300.000 kr. meira, en dregur minna. Þeir sem vilja ferðast meira á milli landshluta fá þó mest úr Kia EV2 Long Range, sem leysir helsta ágallann með 136 km meiri drægni.',
+      'Á móti kemur að bíllinn drífur fremur stutt, sérstaklega í íslenskum vetrarkulda, og hleður hægar en flestir keppinautar. Volkswagen ID. Polo 37 kWh býður um 25% styttri hleðslustopp og 64 lítrum stærra skott fyrir 300.000 kr. meira, en dregur minna. Hyundai INSTER er 200.000 kr. ódýrari og drífur álíka langt, en skottið er 97 l minna og hann má ekki draga kerru. Þeir sem vilja ferðast meira á milli landshluta fá þó mest úr Kia EV2 Long Range, sem leysir helsta ágallann með 136 km meiri drægni.',
       'Fyrir þá sem leita að nýjum, liprum og hagkvæmum rafbíl í daglegt snatt er þetta engu að síður einkar fýsilegur kostur.',
     ],
     questions: [
       'Borgar Long Range-útfærslan sig?',
       'Af hverju er Long Range-útfærslan hægari?',
       'Er Volkswagen ID. Polo 37 kWh betri kostur?',
-      'Er Opel Frontera miklu rúmbetri en hann?',
+      'Hvernig er hann miðað við Hyundai INSTER?',
       'Er GWM Ora 3 betur búinn en hann?',
       'Hvaða áhrif hefur kerra á drægnina?',
       'Hve lengi er hann að hlaða á ferðalögum?',
@@ -1227,7 +1163,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst barnavagn fyrir í skottinu?',
       'Dugar drægnin í daglegan vetrarakstur?',
     ],
-    facts: 'e8fbd041ea60',
+    facts: '75b10e784b02',
   },
   'kia-ev2-long-range': {
     paragraphs: [
@@ -2635,70 +2571,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     facts: '744f9c1ba2ae',
     model: 'gemini-3.8-flash, thinking medium',
   },
-  'opel-frontera-base': {
-    paragraphs: [
-      'Opel Frontera er kassalaga jepplingur í minni kantinum og einn sá ódýrasti á listanum. Hann leggur meira upp úr plássi og notagildi en afli, og hentar þeim sem vilja hagkvæman fjölskyldubíl í daglegt snatt innanbæjar.',
-      'Skottið er með þeim stærstu í sínum verðflokki og kassalagið gefur gott höfuðrými og góða yfirsýn. Barnavagn og vikuinnkaupin komast því auðveldlega fyrir.',
-      'Á móti kemur að hann drífur stutt, hleður hægt og er bæði aflítill og seinn, svo hann hentar illa í ferðir milli landshluta, ekki síst að vetri. Krókurinn dugar líka aðeins fyrir létta kerru. Ford Puma kostar 200.000 kr. meira en drífur 71 km lengra, er með um 40% styttri hleðslustopp og 106 l stærra skott. Kia EV2 Standard Range er 200.000 kr. ódýrari og mun sprækari, en með 83 l minna skott.',
-      'Frontera er ódýr og hagnýtur bíll fyrir nærumhverfið, en lítið fyrir langferðir.',
-    ],
-    facts: 'f812f99e8eb3',
-    questions: [
-      'Hvað drífur hann raunverulega á veturna?',
-      'Er hann of seinn í framúrakstur?',
-      'Er hann til með sjö sætum?',
-      'Er Ford Puma verðmunarins virði?',
-      'Af hverju hann frekar en Kia EV2?',
-      'Er MG MGS5 betri kostur fyrir aðeins meira?',
-      'Hvernig fer kassalagið með hann í roki?',
-      'Hentar hann sem eini bíll fjölskyldunnar?',
-      'Er Opel Grandland þess virði að skoða?',
-      'Hvernig reynist Opel í endingu og bilunum?',
-    ],
-  },
-  'opel-grandland-base': {
-    paragraphs: [
-      'Opel Grandland er fimm sæta jepplingur sem hentar vel þeim sem vilja látlausan og hagnýtan fjölskyldubíl. Hann leggur áherslu á hefðbundið notagildi og þægindi frekar en óþarfa prjál.',
-      'Skottið er stærra en hjá flestum í sínum verðflokki og drægnin, 521 km samkvæmt WLTP, er í meðallagi. Hún dugar prýðilega milli landshluta yfir sumartímann, þótt reikna megi með að hún dragist saman í vetrarkulda eins og ávallt á Íslandi.',
-      'Helsti gallinn er hversu aflítill og seinn bíllinn er, meðal þeirra hægustu á svipuðu verði, auk þess sem hann er aðeins framhjóladrifinn. Opel Grandland AWD bætir úr hvoru tveggja fyrir 400.000 kr. til viðbótar. Systurbíllinn Peugeot e-3008 er 600.000 kr. ódýrari með svipaða drægni og 2 s sneggri í hundraðið, og væntanlegur Citroën ë-C5 Aircross Long Range kostar aðeins 210.000 kr. meira en drífur 159 km lengra.',
-      'Grandland er fyllilega gildur fjölskyldubíll, en systurbílarnir frá Peugeot og Citroën gefa báðir meira fyrir peninginn.',
-    ],
-    questions: [
-      'Borgar AWD-útfærslan sig?',
-      'Af hverju hann frekar en Peugeot e-3008?',
-      'Er Citroën ë-C5 Long Range betri kaup?',
-      'Er hann betri kostur en BMW iX1?',
-      'Er hann of latur við framúrakstur?',
-      'Mun ég sakna fjórhjóladrifsins?',
-      'Af hverju er Peugeot e-3008 ódýrari?',
-      'Hvernig ræður hann við vetrarfærð?',
-      'Dugar drægnin í hringferð á sumrin?',
-      'Hvernig er plássið fyrir fjölskyldu?',
-    ],
-    facts: 'c5112d36a156',
-  },
-  'opel-grandland-awd': {
-    paragraphs: [
-      'Opel Grandland AWD er meðalstór jepplingur með fjórhjóladrifi, 4,65 m á lengd, sem leggur áherslu á notagildi og þægindi.',
-      'Hann er snöggur, skottið er í meðallagi á þessu verði og hann má draga 1.350 kg.',
-      'Gallinn er að drægni og hleðsla eru aðeins í meðallagi á þessu verði. Systurbíllinn Peugeot e-3008 Dual Motor er 500.000 kr. ódýrari, drífur álíka langt og er með 103 l stærra skott, og Subaru Solterra kostar það sama, drífur 17 km lengra og er mun sneggri. Framhjóladrifni Opel Grandland er 400.000 kr. ódýrari og drífur 29 km lengra.',
-      'Grandland AWD er prýðilegur fyrir fjölskylduakstur í vetrarfærð, en systurbíllinn frá Peugeot gefur meira fyrir minna.',
-    ],
-    facts: 'c00b9e83ab15',
-    model: 'gemini-3.8-flash, thinking high',
-    questions: [
-      'Af hverju hann frekar en Peugeot e-3008?',
-      'Hleður hann hraðar en Peugeot e-3008?',
-      'Er fjórhjóladrifið 400 þúsundanna virði?',
-      'Er Subaru Solterra betri í vetrarfærð?',
-      'Hvernig kemst hann til Akureyrar að vetri?',
-      'Dugar skottið fyrir stóran barnavagn?',
-      'Hvernig ræður hann við að draga kerru?',
-      'Hvað tekur venjulegt hraðhleðslustopp?',
-      'Dugar framhjóladrifið í íslenskum vetri?',
-      'Hvernig er ábyrgð og þjónusta hjá Opel?',
-    ],
-  },
   'gwm-ora-3-48-kwh': {
     paragraphs: [
       'GWM Ora 3 er sérstæður smábíll með skemmtilegt retro-útlit sem sker sig vel úr í umferðinni. Hann er fyrst og fremst hannaður sem borgarbíll eða laglegur annar bíll heimilisins, lipur í þröngum bílastæðum og þægilegur í allt daglegt skutl innanbæjar.',
@@ -2747,12 +2619,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Peugeot e-308 er meðalstór hlaðbakur, lægri og sportlegri en jepplingarnir sem ráða ríkjum í þessum verðflokki. Hönnunin er áberandi, með upplýstu grilli, og innanrýmið byggir á i-Cockpit Peugeot, þar sem lítið stýri situr lágt og mælaborðið ofan við það. Hann hentar þeim sem vilja laglegan og vel búinn bíl til daglegra nota.',
       'Í tölunum hefur hann fáa styrkleika. Hann er fremur ódýr og drægnin er í meðallagi miðað við aðra á svipuðu verði, sem dugar vel innanbæjar en kallar á stopp á lengri leiðum í vetrarkulda. Það sem hann færir helst er vönduð innrétting og ríkulegur búnaður, enda er hann aðeins seldur hér í GT-útfærslu.',
-      'Á móti kemur að hann hleður hægar en flestir keppinautar hans, er lengi að ná upp hraða, skottið er lítið og hann má ekki draga kerru. Volkswagen ID.3 Neo 58 kWh kostar það sama en drífur 42 km lengra, hleður með um 30% styttri stoppum og er sneggri. Kia EV4 Fastback kostar 600.000 kr. meira en drífur 162 km lengra og má draga 1.000 kg.',
+      'Á móti kemur að hann hleður hægar en flestir keppinautar hans, er lengi að ná upp hraða, skottið er lítið og hann má ekki draga kerru. Volkswagen ID.3 Neo 58 kWh kostar það sama en drífur 42 km lengra, hleður með um 30% styttri stoppum og er sneggri. Kia EV3 Standard Range er 500.000 kr. ódýrari, með 124 l stærra skott og má draga 500 kg, þótt hann drífi 20 km styttra. Kia EV4 Fastback kostar 600.000 kr. meira en drífur 162 km lengra og má draga 1.000 kg.',
       'e-308 er fyrir þá sem velja bíl eftir útliti og tilfinningu frekar en tölunum.',
     ],
     questions: [
       'Hvernig er hann miðað við Volkswagen ID.3?',
-      'Hvað fær maður umfram Citroën ë-C4?',
+      'Borgar sig frekar að taka Kia EV3?',
       'Borgar sig að borga meira fyrir Kia EV4?',
       'Hentar i-Cockpit hávöxnum ökumönnum?',
       'Hvað munar á honum og e-308 SW?',
@@ -2762,7 +2634,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst barnavagn í lítið skottið?',
       'Hvernig hafa rafbílar Peugeot reynst?',
     ],
-    facts: '6bd9d199aac4',
+    facts: 'a5482f2751cc',
   },
   'peugeot-e-308-sw-base': {
     paragraphs: [
@@ -2789,12 +2661,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Peugeot e-3008 er jepplingur sem sker sig úr fyrir djarfa hönnun og vandað innanrými. Hann hentar vel fólki sem leitar að stílhreinum fjölskyldubíl til daglegra nota og ferðalaga.',
       'Helsti styrkleiki bílsins er að hann drífur lengra en flestir í sínum verðflokki og er ódýrari á hvern kílómetra drægni en keppinautarnir. Skottið er eitt það stærsta á svipuðu verði, og drægnin gefur gott öryggi þegar ekið er á milli landshluta, jafnvel þótt dregið geti úr henni í vetrarkulda.',
-      'Á móti kemur að bíllinn hleður hægar en flestir og er aðeins framhjóladrifinn. Ef fjórhjóladrif í snjó og hálku skiptir máli leysir Peugeot e-3008 Dual Motor það fyrir 500.000 kr. viðbót. Systurbíllinn Citroën ë-C5 Aircross Comfort Range er væntanlegur á um 290.000 kr. lægra verði með álíka drægni, en hann er 1,9 s hægari í hundraðið. Renault Scenic E-Tech EV87 drífur 98 km lengra fyrir 400.000 kr. meira.',
+      'Á móti kemur að bíllinn hleður hægar en flestir og er aðeins framhjóladrifinn. Ef fjórhjóladrif í snjó og hálku skiptir máli leysir Peugeot e-3008 Dual Motor það fyrir 500.000 kr. viðbót. XPENG G6 RWD Long Range drífur álíka langt fyrir 300.000 kr. meira, en hleður með um 65% styttri stoppum og má draga 250 kg meira. Renault Scenic E-Tech EV87 drífur 98 km lengra fyrir 400.000 kr. meira.',
       'Peugeot e-3008 er því áhugaverður kostur fyrir þá sem vilja mikla drægni og fágað yfirbragð, svo lengi sem lengri hleðslustopp á þjóðveginum eru ekki að þvælast fyrir.',
     ],
     questions: [
       'Borgar sig að taka Dual Motor útgáfuna?',
-      'Af hverju hann frekar en Citroën ë-C5?',
+      'Hvernig er hann miðað við XPENG G6?',
       'Er hann betri en Renault Scenic E-Tech?',
       'Hvernig er hann miðað við Skoda Elroq 85x?',
       'Hversu mikill galli er hæga hleðslan?',
@@ -2804,16 +2676,16 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er fótaplássið í aftursætunum?',
       'Er skottið nógu stórt fyrir barnavagn?',
     ],
-    facts: '9f8bbd560079',
+    facts: '74fa533975fb',
   },
   'peugeot-e-3008-dual-motor': {
     paragraphs: [
       'Peugeot e-3008 Dual Motor er meðalstór jepplingur með fjórhjóladrifi og djörfu útliti, með sérstæðu ökumannsrými, litlu stýri og bogadregnum skjá. Hann höfðar til þeirra sem vilja þægilegan og hljóðlátan fjölskyldubíl sem sker sig úr.',
       'Í sínum verðflokki er hann aflmeiri en flestir og skottið er stærra en hjá flestum, en drægnin er aðeins í meðallagi.',
-      'Gallinn er að hann hleður hægar en flestir keppinautar hans. Skoda Elroq 85x er 300.000 kr. ódýrari, drífur 73 km lengra, hleður með um 25% styttri stoppum og má draga 450 kg meira, en skottið er 97 l minna. Þurfi ekki fjórhjóladrif fæst framhjóladrifinn Peugeot e-3008 fyrir 500.000 kr. minna, og hann drífur 25 km lengra.',
+      'Gallinn er að hann hleður hægar en flestir keppinautar hans. Skoda Elroq 85x er 300.000 kr. ódýrari, drífur 73 km lengra, hleður með um 25% styttri stoppum og má draga 450 kg meira, en skottið er 97 l minna. Subaru Uncharted kostar það sama og hleður með um 20% styttri stoppum, en skottið er 185 l minna. Þurfi ekki fjórhjóladrif fæst framhjóladrifinn Peugeot e-3008 fyrir 500.000 kr. minna, og hann drífur 25 km lengra.',
       'e-3008 Dual Motor er álitlegur kostur fyrir þá sem meta afl, rými og franska hönnun ofar drægni og hraðri hleðslu.',
     ],
-    facts: '0f47cade9fe8',
+    facts: 'd501652f43e8',
     model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvernig er hann við Skoda Elroq 85x?',
@@ -4412,11 +4284,11 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'volkswagen-id-cross-base': {
     paragraphs: [
       'Volkswagen ID. Cross er lítill jepplingur með framhjóladrifi, aðeins hærri en hefðbundinn smábíll, sem auðveldar umgengni og útsýni en heldur þægilegri stærð í þröngum stæðum og götum.',
-      'Hann er sneggri og hleður hraðar en flestir á svipuðu verði, og skottið er stærra en hjá flestum þeirra, með lítið framskott að auki. Hann má líka draga 1.200 kg, sem Citroën ë-C4 og Fiat 600e mega ekki.',
-      'Helsti gallinn er að hann drífur styttra en flestir keppinautar hans, sem finnst fljótt í vetrarkulda. Renault Scenic E-Tech EV60 er stærri bíll með 70 l stærra skott fyrir 300.000 kr. meira, en drífur álíka langt og hleður hægar.',
+      'Hann er sneggri og hleður hraðar en flestir á svipuðu verði, og skottið er stærra en hjá flestum þeirra, með lítið framskott að auki. Hann má líka draga 1.200 kg, sem Peugeot e-2008 og Fiat 600e mega ekki.',
+      'Helsti gallinn er að hann drífur styttra en flestir keppinautar hans, sem finnst fljótt í vetrarkulda. Renault Scenic E-Tech EV60 er stærri bíll með 45 l stærra skott fyrir 300.000 kr. meira, en drífur álíka langt og hleður hægar.',
       'ID. Cross hentar þeim sem vilja snarpan og hagnýtan smájeppling í daglegt amstur og meta hraða hleðslu ofar mikilli drægni.',
     ],
-    facts: '40b049a149de',
+    facts: '28692a9d0ef8',
     model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvað dregur hann í vetrarkulda?',

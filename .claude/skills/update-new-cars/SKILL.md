@@ -312,8 +312,8 @@ make, then model. The fields that are easy to get wrong:
     does, as "Ground Clearance Unladen (mm)", on
     `reverautomotive.com/en/model/<model>/tech-spec`. Its Atto 3 is the
     older front-wheel-drive car, not the Evo.
-  - The importers' pages for Mercedes-Benz, Lexus, Hyundai, Nissan, Opel,
-    Citroën, Mini, Land Rover, Fiat, GWM and Suzuki gave no figure.
+  - The importers' pages for Mercedes-Benz, Lexus, Hyundai, Nissan, Mini,
+    Land Rover, Fiat, GWM and Suzuki gave no figure.
   - Volkswagen: Hekla's price lists, `hekla.is/static/files/efni/verdlistar/vw/<model>.pdf`,
     give „Veghæð (mm)“ for the ID.3 only. Of the press kits on
     `volkswagen-newsroom.com` (the „Publikationen“, under `/download`),
@@ -349,10 +349,6 @@ make, then model. The fields that are easy to get wrong:
     `xiaopeng.com/<model>/configuration.html` in China, or the dimension
     tables of the European and Hong Kong owner's manuals. See below for
     where the L03, X9 and G9L have one.
-  - Opel: the Swedish price lists, `dokument.opel.se/prislistor/personbilar/<model>.pdf`,
-    give „Markfrigångshöjd tjänstevikt/max. last“ for the Grandland. The
-    Frontera's row is there but empty. Vauxhall's and opel.de's PDFs refuse
-    automated requests.
   - Tesla, Volvo, BMW, Porsche and Audi refuse automated requests, so they
     need a person or a real browser. Do not work around that. In a browser:
     - Tesla: the spec table on `tesla.com/is_is/modely` and `/model3`
@@ -383,8 +379,7 @@ make, then model. The fields that are easy to get wrong:
     rear; take the lower.
   - renault.co.uk's specifications pages have a "Ground clearance" row, but
     its Scenic page gives the wrong length, so check a row against renault.is.
-  - Peugeot's price list PDF on peugeot.is gives „Veghæð“; the
-    citroen.is and opelisland.is pages link none.
+  - Peugeot's price list PDF on peugeot.is gives „Veghæð“.
     For the e-Traveller, Peugeot Norway's price list does („Bakkeklaring“),
     linked from `peugeot.no/nyttige-lenker/last-ned-prislister.html`.
     peugeot.no refuses curl, so fetch it from a page there in a browser.
@@ -459,7 +454,7 @@ make, then model. The fields that are easy to get wrong:
     used for the R4 and R5. Its Scenic gives 121 with the right length,
     4,470 mm, unlike renault.co.uk's.
   - Danish Stellantis price lists give „Bakkeklaring mm“ (the Fiat 600e's
-    „Kundeprisliste“), but none was found for the 500e, Frontera or
+    „Kundeprisliste“), but none was found for the 500e or the
     e-Rifter. Fiat's UK price and specification guide gives none.
   - Toyota UK's media site has Word spec sheets on `cdn.uc.assets.prezly.com`
     ("Specification Sheet_Proace_TP_DPL"). The Proace and Verso's gives
@@ -488,7 +483,7 @@ make, then model. The fields that are easy to get wrong:
     200). Replace it once `lexus.jp` or `media.lexus.co.uk` publishes one.
   - Estimates stand in, as exceptions, where no maker figure was found by
     November 2026: evkx.net's 114 for the Fiat 500e, 155 for the Hongqi
-    EHS5, 163 for the Opel Frontera and 255 adjustable for the EHS7 Premium
+    EHS5 and 255 adjustable for the EHS7 Premium
     (its air suspension's highest; 168 on coil springs). Replace each with
     the maker's once found.
   - Japanese spec tables always have „最低地上高“ (minimum ground clearance),
@@ -570,7 +565,9 @@ make, then model. The fields that are easy to get wrong:
 - **A car no longer sold new is marked, not taken out.** Set `deprecated` to
   the day it stopped being sold (`'2026-10-11'`). It leaves the list, the
   advisor and `/api/cars`, but keeps its page, which says it is no longer
-  sold and offers the similar cars that are. Then run the similar-cars and
+  sold and offers the similar cars that are. A car that was only ever
+  expected is taken out instead, photo and all, since its page would say it
+  had been sold here; the ë-C5 Aircross went that way. Then run the similar-cars and
   review scripts below: its review is dropped, and other cars that offered it
   as similar get another. Its page shows no seller link, but the weekly link
   check still reads `sellerUrl`, so when the seller takes its page down,
