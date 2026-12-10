@@ -213,27 +213,35 @@ const CarDetails: FunctionComponent<Props> = ({
             <h2 id="similar" className={sectionLabel}>
               Þú gætir líka haft áhuga á:
             </h2>
-            <Link
-              href={comparisonPathOf([car, ...similar])}
-              // Prefetches nothing a tap could use, as comparisonPath says
-              prefetch={false}
-              rel={comparisonLinkRel([car, ...similar])}
-              className="text-sm font-semibold text-tint no-underline hover:underline"
-            >
-              Bera alla saman <span aria-hidden>→</span>
-            </Link>
+            {/* A car no longer sold is no choice to weigh: its page sends
+                people on to a similar car, and they compare from there */}
+            {!notice && (
+              <Link
+                href={comparisonPathOf([car, ...similar])}
+                // Prefetches nothing a tap could use, as comparisonPath says
+                prefetch={false}
+                rel={comparisonLinkRel([car, ...similar])}
+                className="text-sm font-semibold text-tint no-underline hover:underline"
+              >
+                Bera alla saman <span aria-hidden>→</span>
+              </Link>
+            )}
           </div>
           <ul className={suggestedCarList}>
             {similar.map((other) => (
               <SuggestedCarCard
                 key={other.id}
                 car={other}
-                action={{
-                  href: comparisonPathOf([car, other]),
-                  label: `Bera saman við ${carName(other, [car, ...similar])}`,
-                  text: 'Bera saman',
-                  icon: <CompareIcon size={14} />,
-                }}
+                action={
+                  notice
+                    ? undefined
+                    : {
+                        href: comparisonPathOf([car, other]),
+                        label: `Bera saman við ${carName(other, [car, ...similar])}`,
+                        text: 'Bera saman',
+                        icon: <CompareIcon size={14} />,
+                      }
+                }
               />
             ))}
           </ul>
