@@ -117,6 +117,16 @@ pages embed every photo as a `content.presspage.com` URL. Each one has `500_`
 and `800_` variants for picking, and the bare name is the full-resolution
 original.
 
+Mazda's European press photos are on `uk.mazda-press.com`, and curl reads
+them. A gallery's page embeds its first page of assets. A POST with a JSON
+body (`{"pageIndex":N,"tab":"Image"}`, sent with `Content-Type:
+application/json`) to the `/api/assets/filter/?galleryRef=<id>` path that
+page names returns the next page. Each asset has a `cardsized` thumbnail for
+picking and an `_Original` download at full resolution. Search results for
+Mazda show Chinese-market renders (the CX-6e's twin, the EZ-60, has camera
+mirrors and an "EZ-60" plate). Take the European location shoots instead,
+such as the CX-6e press kit's `01-germany-slp` folder.
+
 The listing's HTML embeds each document as JSON with its `documentId` (the
 upload timestamp), `title` and `uri`, so one curl of `?ps=100` maps every
 recent upload to its slug without opening the documents.
