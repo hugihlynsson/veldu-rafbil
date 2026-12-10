@@ -644,13 +644,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'byd-seal-u-base': {
     paragraphs: [
-      'BYD Seal U er stór og þægilegur fjölskyldujepplingur sem býður upp á mikinn bíl fyrir peninginn. Hann hentar sérstaklega vel fjölskyldum sem leggja áherslu á ríflegt rými, mýkt og rólegan akstur frekar en mikla snerpu.',
-      'Helsti styrkur hans liggur í stærðinni, enda er farangursrýmið stærra en hjá flestum keppinautum og bíllinn með þeim lengstu í sínum verðflokki. Drægnin dugar prýðilega í daglegan akstur og hefðbundnar ferðir milli landshluta, auk þess sem ábyrgðin á rafhlöðunni nær yfir óvenju mikinn akstur, eða allt að 250.000 km.',
-      'Á móti kemur að hann er aflminni og hægari en flestir aðrir á svipuðu verði, auk þess sem framhjóladrifið gefur eftir í erfiðri vetrarfærð. Stærsti ókosturinn er þó hraðhleðslan, en hann er meðal þeirra sem hlaða allra hægast. Ef fjórhjóladrif og hraðari ferðalög skipta máli býður BYD Atto 3 Evo upp á fjórhjóladrif og um 40% styttri hleðslustopp, þótt hann sé töluvert minni.',
-      'Seal U er einkar hagkvæmur kostur fyrir þá sem setja rými og þægindi í fyrsta sæti, svo lengi sem fólk hefur þolinmæði í hleðslustopp á langferðum.',
+      'BYD Seal U er stór og þægilegur fjölskyldujepplingur. Hann hentar sérstaklega vel fjölskyldum sem leggja áherslu á ríflegt rými, mýkt og rólegan akstur frekar en mikla snerpu.',
+      'Helsti styrkur hans liggur í stærðinni, enda er farangursrýmið stærra en hjá flestum keppinautum. Drægnin dugar prýðilega í daglegan akstur og hefðbundnar ferðir milli landshluta, auk þess sem ábyrgðin á rafhlöðunni nær yfir óvenju mikinn akstur, eða allt að 250.000 km.',
+      'Á móti kemur að hann er aflminni og hægari en flestir á svipuðu verði, auk þess sem framhjóladrifið gefur eftir í erfiðri vetrarfærð. Stærsti ókosturinn er þó hraðhleðslan, en hann er meðal þeirra sem hlaða allra hægast. Mazda CX-6e 78 kWh er með nær jafn stórt skott, kostar 600.000 kr. minna og hleður með um 45% styttri stoppum, en er afturhjóladrifinn. BYD Atto 3 Evo er með fjórhjóladrif og um 40% styttri hleðslustopp, fyrir 200.000 kr. meira.',
+      'Seal U hentar þeim sem setja rými og þægindi í fyrsta sæti, svo lengi sem fólk hefur þolinmæði í hleðslustopp á langferðum.',
     ],
     questions: [
-      'Er BYD Atto 3 Evo miklu minni?',
+      'Af hverju hann frekar en Mazda CX-6e?',
       'Borgar sig að velja BYD Atto 3 Evo?',
       'Er Peugeot e-3008 betri á ferðalögum?',
       'Hvernig er hann miðað við Mazda CX-6e?',
@@ -661,7 +661,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar framhjóladrifið í snjó?',
       'Hvað rúmar skottið miðað við aðra?',
     ],
-    facts: '165d8758cae8',
+    facts: 'e89a4ce0b226',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'byd-sealion-7-base': {
@@ -857,7 +857,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Eyðir hann miklu með svona mikið afl?',
       'Er hann þægilegur eða of sportlegur?',
     ],
-    facts: '4611657acf64',
+    facts: 'ee6131cf5ea9',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'hongqi-ehs7-premium': {
@@ -1756,7 +1756,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Mazda CX-6e er stór jepplingur sem býður upp á vönduð vinnubrögð og látleysi sem einkenna japanska merkið. Hann hentar einkum fjölskyldum sem leita að rúmgóðum og hagnýtum bíl til daglegra nota og hefðbundinna ferðalaga.',
       'Í sínum verðflokki hleður hann hraðar en flestir, sem styttir stopp á hleðslustöðvum í lengri ferðum um landið. Farangursrýmið er rausnarlegt og tekur vel við öllum viðbótarfarangri, auk þess sem dráttargetan er meiri en gengur og gerist svo auðvelt er að ferðast með hefðbundna kerru eða tjaldvagn.',
-      'Á móti kemur að bíllinn er afturhjóladrifinn, sem krefst meiri aðgæslu í snjó og vetrarhálku, og hröðunin er nokkuð löt miðað við aðra sambærilega bíla. Drægnin er jafnframt aðeins í meðallagi. Þeir sem horfa sérstaklega til langferða gætu litið til XPENG G6 RWD Long Range, sem býður upp á 41 km meiri drægni og um 55% styttri hleðslustopp.',
+      'Á móti kemur að bíllinn er afturhjóladrifinn, sem krefst meiri aðgæslu í snjó og vetrarhálku, og hröðunin er nokkuð löt miðað við aðra sambærilega bíla. Drægnin er jafnframt aðeins í meðallagi. Þeir sem horfa sérstaklega til langferða gætu litið til XPENG G6 RWD Long Range, sem drífur 41 km lengra og hleður með um 55% styttri stoppum, en kostar 600.000 kr. meira.',
       'Fyrir þá sem vilja rúmgóðan og þægilegan fjölskyldubíl með góðan hleðsluhraða á sanngjörnu verði er CX-6e engu að síður fýsilegur kostur.',
     ],
     questions: [
@@ -1771,7 +1771,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve hratt hleður hann á ferðalögum?',
       'Er farangursrýmið nógu stórt í fríið?',
     ],
-    facts: '6e06694ff1a7',
+    facts: '9ba381325aa3',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-c-400-4matic': {
@@ -3624,7 +3624,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar 1.600 kg dráttargeta í hjólhýsi?',
       'Er Brabus-útfærslan þess virði?',
     ],
-    facts: 'c339075a19b2',
+    facts: '769a5a3f7a98',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'smart-5-pulse': {

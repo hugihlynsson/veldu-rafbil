@@ -2059,6 +2059,7 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-10","slug":"opel-grandland-awd","label":"Opel Grandland AWD","removed":true},
   {"date":"2026-12-10","slug":"citroen-e-c5-aircross-comfort-range","label":"Citroën ë-C5 Aircross Comfort Range","name":"Citroën ë-C5 Aircross","removed":true},
   {"date":"2026-12-10","slug":"citroen-e-c5-aircross-long-range","label":"Citroën ë-C5 Aircross Long Range","name":"Citroën ë-C5 Aircross","removed":true},
+  {"date":"2026-12-10","slug":"mazda-cx-6e-78-kwh","label":"Mazda CX-6e 78 kWh","price":{"from":6890000,"to":6690000}},
 ]
 
 export default carChanges
