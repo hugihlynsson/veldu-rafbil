@@ -646,8 +646,8 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'BYD Seal U er stór og þægilegur fjölskyldujepplingur sem býður upp á mikinn bíl fyrir peninginn. Hann hentar sérstaklega vel fjölskyldum sem leggja áherslu á ríflegt rými, mýkt og rólegan akstur frekar en mikla snerpu.',
       'Helsti styrkur hans liggur í stærðinni, enda er farangursrýmið stærra en hjá flestum keppinautum og bíllinn með þeim lengstu í sínum verðflokki. Drægnin dugar prýðilega í daglegan akstur og hefðbundnar ferðir milli landshluta, auk þess sem ábyrgðin á rafhlöðunni nær yfir óvenju mikinn akstur, eða allt að 250.000 km.',
-      'Á móti kemur að hann er aflminni og sneggri en flestir aðrir á svipuðu verði, auk þess sem framhjóladrifið gefur eftir í erfiðri vetrarfærð. Stærsti ókosturinn er þó hraðhleðslan, en hann er meðal þeirra sem hlaða allra hægast. Ef fjórhjóladrif og hraðari ferðalög skipta máli býður BYD Atto 3 Evo upp á fjórhjóladrif og um 40% styttri hleðslustopp, þótt hann sé töluvert minni.',
-      'Seal U er einkar hagkvæmur kostur fyrir þá sem setja rými og þægindi í fyrsta sæti, svo lengi sem fólk hefur þolinmæði í hleðslustopp á langferðum.',
+      'Á móti kemur að hann er aflminni og hægari en flestir á svipuðu verði, auk þess sem framhjóladrifið gefur eftir í erfiðri vetrarfærð. Stærsti ókosturinn er þó hraðhleðslan, en hann er meðal þeirra sem hlaða allra hægast. Mazda CX-6e 78 kWh er með nær jafn stórt skott, kostar 600.000 kr. minna og hleður með um 45% styttri stoppum, en er afturhjóladrifinn. BYD Atto 3 Evo er með fjórhjóladrif og um 40% styttri hleðslustopp, fyrir 200.000 kr. meira.',
+      'Seal U hentar þeim sem setja rými og þægindi í fyrsta sæti, svo lengi sem fólk hefur þolinmæði í hleðslustopp á langferðum.',
     ],
     questions: [
       'Er BYD Atto 3 Evo miklu minni?',
@@ -1820,7 +1820,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Mazda CX-6e er stór jepplingur sem býður upp á vönduð vinnubrögð og látleysi sem einkenna japanska merkið. Hann hentar einkum fjölskyldum sem leita að rúmgóðum og hagnýtum bíl til daglegra nota og hefðbundinna ferðalaga.',
       'Í sínum verðflokki hleður hann hraðar en flestir, sem styttir stopp á hleðslustöðvum í lengri ferðum um landið. Farangursrýmið er rausnarlegt og tekur vel við öllum viðbótarfarangri, auk þess sem dráttargetan er meiri en gengur og gerist svo auðvelt er að ferðast með hefðbundna kerru eða tjaldvagn.',
-      'Á móti kemur að bíllinn er afturhjóladrifinn, sem krefst meiri aðgæslu í snjó og vetrarhálku, og hröðunin er nokkuð löt miðað við aðra sambærilega bíla. Drægnin er jafnframt aðeins í meðallagi. Þeir sem horfa sérstaklega til langferða gætu litið til XPENG G6 RWD Long Range, sem býður upp á 41 km meiri drægni og um 55% styttri hleðslustopp.',
+      'Á móti kemur að bíllinn er afturhjóladrifinn, sem krefst meiri aðgæslu í snjó og vetrarhálku, og hröðunin er nokkuð löt miðað við aðra sambærilega bíla. Drægnin er jafnframt aðeins í meðallagi. Þeir sem horfa sérstaklega til langferða gætu litið til XPENG G6 RWD Long Range, sem drífur 41 km lengra og hleður með um 55% styttri stoppum, en kostar 600.000 kr. meira.',
       'Fyrir þá sem vilja rúmgóðan og þægilegan fjölskyldubíl með góðan hleðsluhraða á sanngjörnu verði er CX-6e engu að síður fýsilegur kostur.',
     ],
     questions: [
