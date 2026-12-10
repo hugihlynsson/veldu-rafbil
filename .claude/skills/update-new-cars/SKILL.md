@@ -735,6 +735,12 @@ other one there.
 4. **Look at the result** with the Read tool and compare it with a neighbour
    (`audi-q6.jpg` is a good reference for framing). Check the dimensions with
    `sips -g pixelWidth -g pixelHeight`, and that nothing is cut off or blurry.
+   Check the brightness too: a moody press shot looks fine on its own and
+   dark in the list. The photos' mean grey sits around 95–135 of 255, and
+   `(await sharp(f).greyscale().stats()).channels[0].mean` reads it. The
+   Mazda CX-6e came in at 83, a stop under. Lift a dark photo in linear light
+   (multiply by 2^EV, with a soft roll-off near white) rather than with
+   sharp's `modulate`, which flattens the sky.
 
 Work in the scratchpad and only the final JPEG goes into `public/images/`.
 
