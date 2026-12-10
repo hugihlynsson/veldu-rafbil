@@ -645,12 +645,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'byd-seal-u-base': {
     paragraphs: [
       'BYD Seal U er stór og þægilegur fjölskyldujepplingur sem býður upp á mikinn bíl fyrir peninginn. Hann hentar sérstaklega vel fjölskyldum sem leggja áherslu á ríflegt rými, mýkt og rólegan akstur frekar en mikla snerpu.',
-      'Helsti styrkur hans liggur í stærðinni, enda er farangursrýmið stærra en hjá flestum keppinautum og bíllinn með þeim lengstu í sínum verðflokki. Drægnin dugar prýðilega í daglegan akstur og hefðbundnar ferðir milli landshluta, auk þess sem ábyrgðin á rafhlöðunni nær yfir óvenju mikinn akstur, eða allt að 250.000 km.',
+      'Helsti styrkur hans liggur í stærðinni, enda er farangursrýmið stærra en hjá flestum keppinautum. Drægnin dugar prýðilega í daglegan akstur og hefðbundnar ferðir milli landshluta, auk þess sem ábyrgðin á rafhlöðunni nær yfir óvenju mikinn akstur, eða allt að 250.000 km.',
       'Á móti kemur að hann er aflminni og hægari en flestir á svipuðu verði, auk þess sem framhjóladrifið gefur eftir í erfiðri vetrarfærð. Stærsti ókosturinn er þó hraðhleðslan, en hann er meðal þeirra sem hlaða allra hægast. Mazda CX-6e 78 kWh er með nær jafn stórt skott, kostar 600.000 kr. minna og hleður með um 45% styttri stoppum, en er afturhjóladrifinn. BYD Atto 3 Evo er með fjórhjóladrif og um 40% styttri hleðslustopp, fyrir 200.000 kr. meira.',
       'Seal U hentar þeim sem setja rými og þægindi í fyrsta sæti, svo lengi sem fólk hefur þolinmæði í hleðslustopp á langferðum.',
     ],
     questions: [
-      'Er BYD Atto 3 Evo miklu minni?',
+      'Af hverju hann frekar en Mazda CX-6e?',
       'Borgar sig að velja BYD Atto 3 Evo?',
       'Er Opel Grandland betri á ferðalögum?',
       'Hvernig er hann miðað við Mazda CX-6e?',

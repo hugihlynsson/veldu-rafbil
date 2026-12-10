@@ -25,7 +25,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Audi          | 2026-12-06 | 2026-11-19 | Q4 and Q4 Sportback; Q6 11-04; A6 03-18          |
 | BMW           | 2026-12-05 | 2026-12-04 | Main list, the i7 in it too; i7 at 725 km        |
 | BYD           | 2026-11-03 | 2026-10-30 |                                                  |
-| Citroën       | 2026-12-09 | —          | ë-C5 Aircross page, no price; estimated          |
+| Citroën       | 2026-12-10 | —          | ë-C5 Aircross page, no price; estimated          |
 | Fiat          | 2026-11-06 | 2026-01    | 500e unpriced ("Leitið til sölumanna")           |
 | Ford          | 2026-12-09 | 2026-12-09 | Capri, Explorer, Puma; Mach-E 2025               |
 | GWM           | 2026-11-06 | 2026-01-20 |                                                  |
