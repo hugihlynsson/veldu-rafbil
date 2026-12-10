@@ -2053,6 +2053,7 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-06","slug":"mercedes-benz-amg-gt-suv-53-4matic","label":"Mercedes-Benz AMG GT SUV 53 4MATIC+","added":true,"price":{"to":22500000},"delivery":{"to":"2027"}},
   {"date":"2026-12-06","slug":"skoda-elroq-85x","label":"Skoda Elroq 85x","version":{"to":"2026"}},
   {"date":"2026-12-09","slug":"ford-explorer-lr-awd","label":"Ford Explorer LR AWD","renamedFrom":"Ford Explorer ER AWD"},
+  {"date":"2026-12-10","slug":"mazda-cx-6e-78-kwh","label":"Mazda CX-6e 78 kWh","price":{"from":6890000,"to":6690000}},
 ]
 
 export default carChanges

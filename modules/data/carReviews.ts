@@ -661,7 +661,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar framhjóladrifið í snjó?',
       'Hvað rúmar skottið miðað við aðra?',
     ],
-    facts: '0be24c6d957a',
+    facts: '2b08e77957d9',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'byd-sealion-7-base': {
@@ -921,7 +921,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Eyðir hann miklu með svona mikið afl?',
       'Er hann þægilegur eða of sportlegur?',
     ],
-    facts: '4611657acf64',
+    facts: 'ee6131cf5ea9',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'hongqi-ehs7-premium': {
@@ -1835,7 +1835,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve hratt hleður hann á ferðalögum?',
       'Er farangursrýmið nógu stórt í fríið?',
     ],
-    facts: '6e06694ff1a7',
+    facts: '9ba381325aa3',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-c-400-4matic': {
@@ -3752,7 +3752,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar 1.600 kg dráttargeta í hjólhýsi?',
       'Er Brabus-útfærslan þess virði?',
     ],
-    facts: 'c339075a19b2',
+    facts: '769a5a3f7a98',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'smart-5-pulse': {

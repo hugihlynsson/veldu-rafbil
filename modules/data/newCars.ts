@@ -1616,7 +1616,7 @@ const newCars: Array<NewCar> = [
     model: 'CX-6e',
     subModel: '78 kWh',
     heroImageName: 'mazda-cx-6e',
-    price: 6_890_000,
+    price: 6_690_000,
     sellerUrl: 'https://www.mazda.is/bill/cx-6e',
     acceleration: 7.9,
     capacity: 78,

@@ -36,14 +36,14 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | KGM           | 2026-11-10 | 2026-10-30 |                                                  |
 | Kia           | 2026-12-02 | 2026-12-01 | EV2, EV3; PV5 11-14; EV9 11-12; EV5, EV6 11-10   |
 | Leapmotor     | 2026-12-09 | 2026-12-08 | ÍSBAND PDF list; prices are images               |
-| Lexus         | 2026-12-09 | —          | TZ unpriced; estimated from NL prices            |
-| Mazda         | 2026-11-25 | 2026-11-25 | 6e; CX-6e 11-16                                  |
+| Lexus         | 2026-12-10 | —          | TZ unpriced; estimated from NL prices            |
+| Mazda         | 2026-12-10 | 2026-12-10 | CX-6e; 6e 11-25                                  |
 | Mercedes-Benz | 2026-12-01 | 2026-11-30 | GLC; AMG GT 11-23, unpriced; C, GLA, GLB 11-16   |
 | MG            | 2026-12-04 | 2026-12-03 | MG4 Urban 54 kWh Comfort back to 4.390.000       |
 | Mini          | 2026-11-06 | —          | List lacks the Aceman                            |
 | Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only      |
 | Opel          | —          | —          | No price published; see 2026-11-10 note          |
-| Peugeot       | 2026-12-09 | 2026-11-05 | e-308 and SW from their PDF; rest 12-09 pages    |
+| Peugeot       | 2026-12-10 | 2026-11-05 | e-308 and SW from their PDF; rest 12-10 pages    |
 | Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29           |
 | Porsche       | 2026-11-12 | 2026-10-30 |                                                  |
 | Range Rover   | 2026-11-06 | 2026-10-14 |                                                  |
@@ -52,8 +52,8 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Smart         | 2026-11-10 | 2026-11-02 |                                                  |
 | Subaru        | 2026-11-23 | 2026-11-23 |                                                  |
 | Suzuki        | 2026-11-10 | 2026-10-30 |                                                  |
-| Tesla         | 2026-12-09 | —          | Design pages; no dated list                      |
-| Toyota        | 2026-12-09 | 2026-11-30 | Dated on its accessory pages                     |
+| Tesla         | 2026-12-10 | —          | Design pages; no dated list                      |
+| Toyota        | 2026-12-10 | 2026-11-30 | Dated on its accessory pages                     |
 | Volkswagen    | 2026-12-09 | 2026-12-01 | ID. Polo; Buzz Pro langur 10-29; ID.4, Neo 11-10 |
 | Volvo         | 2026-11-21 | 2026-11-18 | EX40 and EC40 MY27.5 11-18; EX90 11-03           |
 | XPENG         | 2026-12-03 | 2026-12-03 | No G9L in the December list                      |
@@ -860,3 +860,19 @@ matched; Toyota's still prints 30.11.2026. The Lexus TZ is still unpriced, the
 list than the one last read for Audi, BMW, BYD, Fiat, GWM, Hongqi, Hyundai,
 JAC, Jeep, Kia, Mazda, Mercedes-Benz, MG, Mini, Nissan, Polestar, Porsche,
 Range Rover, Renault, Škoda, Smart, Subaru, Suzuki, Volvo and XPENG.
+
+**Read on 2026-12-10**: Brimborg re-uploaded the Mazda CX-6e list that
+morning (09:17). It now prints one row, Takumi, 78 kWh, 189 kW, 484 km, at
+6.690.000 (6.290.000 with the grant), so the entry dropped 200.000 kr. from
+6.890.000; the range matched, and the 60:40 rear bench confirms 5 seats. The
+undated lists (Lexus, Peugeot, Tesla, Toyota) were read and every price
+matched; Toyota's still prints 30.11.2026. The Lexus TZ is still unpriced,
+the ë-C5 Aircross page still prints no price and links no PDF, the XPENG
+G9L's `/is/model/g9l` still redirects to `/is/404` with no word on
+`bilaumbodiduna.is/frettir`, and `vw/id-tiguan.pdf` is still a 404. Askja
+uploaded a GLE list that morning, plug-in hybrids and AMG only.
+`kgm.benni.is` answered curl with 403, so KGM was not checked. No newer list
+than the one last read for Audi, BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai,
+JAC, Jeep, Kia, Leapmotor, Mercedes-Benz, MG, Mini, Nissan, Polestar,
+Porsche, Range Rover, Renault, Škoda, Smart, Subaru, Suzuki, Volkswagen,
+Volvo and XPENG.
