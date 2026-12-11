@@ -3464,14 +3464,13 @@ const newCars: Array<NewCar> = [
     acceleration: 5.2,
     capacity: 78.1,
     range: 750,
-    evDatabaseUrl:
-      'https://ev-database.org/car/3330/Tesla-Model-3-Long-Range-RWD',
+    evDatabaseUrl: 'https://ev-database.org/car/3404/Tesla-Model-3-Premium-RWD',
     drive: 'RWD',
     seats: 5,
     towing: 1000,
     groundClearance: { mm: 138 },
     power: 235,
-    timeToCharge10To80: 29,
+    timeToCharge10To80: 28,
   },
   {
     make: 'Tesla',

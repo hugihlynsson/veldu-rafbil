@@ -1184,7 +1184,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist framhjóladrifið í snjó?',
       'Hve hratt hleður hann á ferðalögum?',
     ],
-    facts: 'd5703e8c41eb',
+    facts: '2c4a7ce3a63f',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev4-fastback': {
@@ -1206,7 +1206,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er skottið með hefðbundið lok eða lúgu?',
       'Hve miklu munar um hleðsluhraðann?',
     ],
-    facts: 'bdd5e1e8f1a6',
+    facts: '5df98bb15320',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev5-awd': {
@@ -3671,7 +3671,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst mikið í framskottið?',
       'Er skottlokið óþjált fyrir barnavagn?',
     ],
-    facts: '2f11269e3203',
+    facts: '163ff085a59d',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'tesla-model-3-long-range-fjorhjoladrif': {
