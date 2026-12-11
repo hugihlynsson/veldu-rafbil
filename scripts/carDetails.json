@@ -393,14 +393,6 @@
     "segment": "B - Compact",
     "cargoWithFrunk": 310
   },
-  "jeep-avenger-base": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/1816/Jeep-Avenger-Electric",
-    "body": "SUV",
-    "segment": "B - Compact",
-    "cargoWithFrunk": 355
-  },
   "kgm-torres-evx": {
     "source": "https://ev-database.org/",
     "read": "2026-11-14",

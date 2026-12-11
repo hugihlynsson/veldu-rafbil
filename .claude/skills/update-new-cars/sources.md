@@ -32,7 +32,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Hongqi        | 2026-12-02 | 2026-12-01 |                                                  |
 | Hyundai       | 2026-11-20 | 2026-11-19 | STARIA in the main list again                    |
 | JAC           | 2026-11-03 | 2026-10-30 |                                                  |
-| Jeep          | 2026-11-06 | —          | Avenger list is the 4xe hybrid only              |
+| Jeep          | 2026-12-11 | 2026-10-30 | 4xe hybrid only; electric Avenger marked gone    |
 | KGM           | 2026-11-10 | 2026-10-30 |                                                  |
 | Kia           | 2026-12-02 | 2026-12-01 | EV2, EV3; PV5 11-14; EV9 11-12; EV5, EV6 11-10   |
 | Leapmotor     | 2026-12-09 | 2026-12-08 | ÍSBAND PDF list; prices are images               |

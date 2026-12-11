@@ -2069,6 +2069,7 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-11","slug":"tesla-model-3-long-range-fjorhjoladrif","label":"Tesla Model 3 Long Range Fjórhjóladrif","version":{"to":"2027"}},
   {"date":"2026-12-11","slug":"tesla-model-3-performance","label":"Tesla Model 3 Performance","version":{"to":"2027"}},
   {"date":"2026-12-11","slug":"tesla-model-y-long-range-dual-motor","label":"Tesla Model Y Long Range Dual Motor","version":{"to":"2027"}},
+  {"date":"2026-12-11","slug":"jeep-avenger-base","label":"Jeep Avenger","removed":true},
 ]
 
 export default carChanges
