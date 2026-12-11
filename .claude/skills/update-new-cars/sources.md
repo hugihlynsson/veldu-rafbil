@@ -192,6 +192,64 @@ was read on 2026-12-06, in the built-in browser unless it says curl:
 A model the menus offer and the list lacks is a car to add, unpriced if need
 be, at an estimate under "Estimating a price" in SKILL.md.
 
+## Watch list
+
+Electric cars of makes already sold here that are on sale abroad, or shown
+with a date for Europe, but that no importer here offers yet: the ones most
+likely to arrive soon. A car that is only announced or shown as a concept
+waits until it has a production car and a date. When a make is swept, look
+for its cars below in the importer's model menu and price list. One that
+shows up is added the usual way and comes off this list; one the maker drops
+comes off too.
+
+- **Mercedes-AMG C 53 4MATIC** (electric C-Class saloon), added 2026-12-11
+  from Electrek's report of 2026-12-09: 500 kW peak, 94 kWh usable,
+  591–666 km WLTP, 0–100 in 3,2 s, 330 kW DC with 10–80 % in 22 min,
+  2.505 kg. €81.991 in Germany, €14.280 over the C 400, which puts it near
+  14.500.000 at the C 400's ratio here (11.990.000). No European delivery
+  date yet. Look on mercedes-benz.is's "100% rafbílar" menu and the C-Class
+  list on Askja's issuu.
+- **BMW iX4** (Neue Klasse SUV coupé, built in Debrecen), added 2026-12-11.
+  On sale in Europe from March 2027 as the 40 xDrive (275 kW, up to 638 km
+  WLTP) and 50 xDrive (345 kW, up to 828 km), from €70.900 in Germany; the
+  M60 xDrive (450 kW) opens for orders at the end of January 2027. 800 V,
+  up to 400 kW DC. It is already in BL's model registry, so look in BL's
+  BMW list and `bl.overcast.is/api/cars/`.
+- **Hyundai IONIQ 4** and **IONIQ 7**, added 2026-12-11. Neither is
+  unveiled: Hyundai has said only that both come within 12 to 18 months of
+  October 2026, likely 2027. The IONIQ 4 is a small SUV expected to share
+  the IONIQ 3's 42 and 61 kWh packs; the IONIQ 7 a large 800 V SUV above
+  the IONIQ 5. Nothing about either is confirmed, so wait for the reveal
+  before estimating. Look on `hyundai.is/bilarnir/`.
+- **MG IM6** (large SUV, 800 V), added 2026-12-11. Sold in the UK, Norway
+  and Switzerland since 2025 and in Germany, France, Belgium and the
+  Netherlands since July 2026: Long Range from €56.990 and Performance from
+  €60.990 in Germany, both 100 kWh (96,5 usable), and ev-database lists a
+  73,5 kWh Standard Range from September 2026. BL imports MG; look in its
+  MG list and `bl.overcast.is/api/cars/`.
+- **Nissan Micra** (the Renault 5's twin), added 2026-12-11. Sold in Europe
+  since early 2026, 40 and 52 kWh, 308 and 408 km WLTP, from €27.990 in
+  Germany before a €1.700 cut in October 2026. BL's Nissan list had only the
+  Ariya and the Leaf on 2026-11-30; look there and in
+  `bl.overcast.is/api/cars/`.
+- **Nissan Juke** (electric, third generation), added 2026-12-11. Shown in
+  April 2026 and on sale in Europe from spring 2027, built in Sunderland on
+  the Leaf and Ariya's CMF-EV base; range and battery are not confirmed.
+  Look where the Micra is looked for.
+- **Renault Twingo E-Tech**, added 2026-12-11. Sold in Europe since January
+  2026, from about €19.500, with UK prices out in November 2026. BL imports
+  Renault and had none in `bl.overcast.is/api/cars/` on 2026-12-11; look
+  there and in BL's Renault list.
+- **Smart #2** (two-seater, the fortwo's successor), added 2026-12-11.
+  European pre-orders opened in October 2026 at €19.990, and full sales
+  start in 2027. Look on Askja's `askja.is/rafdrifnir-bilar` and smart's
+  list on its issuu.
+- **XPENG P7+, L05 and the new P7**, added 2026-12-11. The P7+ saloon is
+  already sold and assembled in Europe; the L05 SUV makes its European
+  debut at the Brussels Motor Show in January 2027, and the new P7 saloon
+  comes to Europe in Q2 2027. Look in XPENG's Icelandic list, which had none
+  of them on 2026-12-03.
+
 ## Per make
 
 | Make          | Entry point                                              | How to read it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |

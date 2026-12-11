@@ -73,7 +73,8 @@ in alphabetical order so the diff stays readable.
 
 Before opening a price list, pull up what the list currently says for that make
 (`grep -n "make: 'Kia'" modules/data/newCars.ts`, then read the entries). You are
-looking for a difference, so know the starting point.
+looking for a difference, so know the starting point. Then read the make's
+cars under "Watch list" in [sources.md](sources.md).
 
 To see which makes are worth a look first, read the "Last read" table at the
 top of [sources.md](sources.md): when each make's list was last read, and the
