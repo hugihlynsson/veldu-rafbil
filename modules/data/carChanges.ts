@@ -2066,6 +2066,9 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-10","slug":"kia-ev5-base","label":"Kia EV5","removed":true},
   {"date":"2026-12-10","slug":"mini-countryman-e","label":"Mini Countryman E","removed":true},
   {"date":"2026-12-10","slug":"mazda-cx-6e-78-kwh","label":"Mazda CX-6e 78 kWh","price":{"from":6890000,"to":6690000}},
+  {"date":"2026-12-11","slug":"tesla-model-3-long-range-fjorhjoladrif","label":"Tesla Model 3 Long Range Fjórhjóladrif","version":{"to":"2027"}},
+  {"date":"2026-12-11","slug":"tesla-model-3-performance","label":"Tesla Model 3 Performance","version":{"to":"2027"}},
+  {"date":"2026-12-11","slug":"tesla-model-y-long-range-dual-motor","label":"Tesla Model Y Long Range Dual Motor","version":{"to":"2027"}},
 ]
 
 export default carChanges
