@@ -26,7 +26,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | BMW           | 2026-12-05 | 2026-12-04 | Main list, the i7 in it too; i7 at 725 km        |
 | BYD           | 2026-11-03 | 2026-10-30 |                                                  |
 | Citroën       | 2026-12-09 | —          | No longer sold new; see 2026-12-10 note          |
-| Fiat          | 2026-11-06 | 2026-01    | 500e unpriced ("Leitið til sölumanna")           |
+| Fiat          | 2026-12-10 | 2026-01    | 500e unpriced; ÍSBAND's showroom lists no Fiat   |
 | Ford          | 2026-12-09 | 2026-12-09 | Capri, Explorer, Puma; Mach-E 2025               |
 | GWM           | 2026-11-06 | 2026-01-20 |                                                  |
 | Hongqi        | 2026-12-02 | 2026-12-01 |                                                  |
@@ -40,7 +40,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Mazda         | 2026-12-10 | 2026-12-10 | CX-6e; 6e 11-25                                  |
 | Mercedes-Benz | 2026-12-01 | 2026-11-30 | GLC; AMG GT 11-23, unpriced; C, GLA, GLB 11-16   |
 | MG            | 2026-12-04 | 2026-12-03 | MG4 Urban 54 kWh Comfort back to 4.390.000       |
-| Mini          | 2026-11-06 | —          | List lacks the Aceman                            |
+| Mini          | 2026-12-10 | 2026-11-06 | Cooper E, Countryman SE ALL4; no Aceman          |
 | Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only      |
 | Opel          | —          | —          | No longer sold new; see 2026-12-10 note          |
 | Peugeot       | 2026-12-10 | 2026-11-05 | e-308 and SW from their PDF; rest 12-10 pages    |
@@ -891,3 +891,28 @@ it no longer sells either make, which is why no price list was ever found,
 and keeps servicing them. The ë-C4, Frontera and both Grandlands are marked
 `deprecated` from that day; the two ë-C5 Aircross, only ever expected, were
 taken out. Skip both makes in a sweep unless another importer takes them on.
+
+**Checked on 2026-12-10**, the cars whose price had not moved longest, on
+the importers' sites, lists and stock rather than in a sweep:
+
+- **Marked `deprecated`**: the Audi e-tron GT (its model page's "Verðlisti"
+  links `audi/e-tron-gt.pdf`, a 404, and Hekla's showroom has none) and SQ6
+  (not in the Q6 list nor on audi.is); the BMW i5 eDrive40 and M60 (bmw.is
+  still shows the i5, but its list link is BL's main list, which has none,
+  and `bl.is/nyir-bilar/BMW/i5` says "Bíll fannst ekki"); the Mini
+  Countryman E (BL's list has only the SE ALL4, at less than the E was
+  listed for); and the front-wheel-drive Kia EV5 (Askja's showroom and list
+  have only the AWD; only kia.com's lineup "Frá" still gives its price).
+- **Held back by the owner**: the Mercedes-Benz EQT and EQV, whose issuu
+  lists have been an "Verðlistar í vinnslu" page since their upload of
+  2025-12-30, whose model pages say "Verð í vinnslu", and which Askja's
+  showroom and EV page leave out, the VLE in the EQV's place; and the Volvo
+  EX40 Recharge Twin and EC40 Twin Motor, which the MY27.5 lists sell as the
+  P8 AWD with the same battery, power and price. Brimborg's stock still had
+  EX40s at 537 km "Á lager" with 815.000 kr. off, the cars on order being P8.
+- **Still doubtful**: the Fiat 500e (fiat.is says "Hafðu samband við
+  sölumenn", and ÍSBAND's showroom, `isband.is/product-category/nyir-bilar/`,
+  lists no Fiat, the 600e included); the Mini Aceman (mini.is offers a test
+  drive and a quote, but no list or stock has it); and the Ford Mach-E,
+  offered as "Sérpöntun, hafðu samband" from a list of June 2025.
+- **Confirmed**: the Škoda Elroq 85x at 7.190.000, in Hekla's November list.

@@ -123,6 +123,7 @@ const newCars: Array<NewCar> = [
     make: 'Audi',
     model: 'e-tron GT',
     subModel: 'quattro',
+    deprecated: '2026-12-10',
     heroImageName: 'audi-etron-gt',
     price: 16_990_000,
     sellerUrl: 'https://www.audi.is/is/models/e-tron-gt/e-tron-gt/',
@@ -217,6 +218,7 @@ const newCars: Array<NewCar> = [
   {
     make: 'Audi',
     model: 'SQ6 e-tron',
+    deprecated: '2026-12-10',
     heroImageName: 'audi-q6-alt',
     price: 16_990_000,
     sellerUrl: 'https://www.audi.is/is/models/q6-e-tron/q6etron/',
@@ -309,6 +311,7 @@ const newCars: Array<NewCar> = [
     make: 'BMW',
     model: 'i5',
     subModel: 'eDrive40',
+    deprecated: '2026-12-10',
     heroImageName: 'bmw-i5',
     price: 13_500_000,
     sellerUrl: 'https://www.bmw.is/is/all-models/bmw-i/i5/bmw-i5-overview.html',
@@ -327,6 +330,7 @@ const newCars: Array<NewCar> = [
     make: 'BMW',
     model: 'i5',
     subModel: 'M60 xDrive',
+    deprecated: '2026-12-10',
     heroImageName: 'bmw-i5-m',
     price: 19_890_000,
     sellerUrl:
@@ -1101,6 +1105,7 @@ const newCars: Array<NewCar> = [
   {
     make: 'Kia',
     model: 'EV5',
+    deprecated: '2026-12-10',
     heroImageName: 'kia-ev5',
     price: 8_190_777,
     sellerUrl: 'https://www.kia.com/is/nyir-bilar/ev5/',
@@ -2179,6 +2184,7 @@ const newCars: Array<NewCar> = [
     make: 'Mini',
     model: 'Countryman',
     subModel: 'E',
+    deprecated: '2026-12-10',
     heroImageName: 'mini-countryman-e',
     price: 8_190_000,
     sellerUrl:
