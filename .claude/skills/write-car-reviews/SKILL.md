@@ -20,12 +20,11 @@ node --import ./scripts/resolve.ts scripts/car-reviews.ts <slug>…
 
 Name the cars the change put out of date: each car added or whose figures
 changed, each car whose entry in `similarCars.ts` was edited, and each car that
-offers a changed car as similar. A bare run, or
-`npx vitest run modules/data/carReviews.test.ts`, lists the ones that are
-missing or stale. A bare run stops when more than a few are due; when it
-does, something other than this change put them out of date (a change to the
-grant does it to nearly all of them), so say so and ask before writing them
-all with `--due`.
+offers a changed car as similar. `npx vitest run modules/data/carReviews.test.ts`
+lists the ones that are missing or stale, and a bare run prints the brief of
+all of them. Past a few it only lists them; then something other than this
+change put them out of date (a change to the grant does it to nearly all of
+them), so say so and ask before writing them all with `--due`.
 
 The brief prints the rules for a review and for its questions, then for each
 car its figures, the review it has now and its entry with the `facts` key
@@ -55,7 +54,8 @@ file in the list's order, formats it, and prints `No review is due` once
 every review matches its figures and has its questions. Any run stops,
 changing nothing, at an entry whose slug no car on the list has: fix a
 mistyped slug, and delete the entry of a car taken off the list or renamed,
-moving a renamed car's entry in `carDetails.json` to its new slug.
+moving a renamed car's entry in `carDetails.json` to its new slug. The file
+is written afresh from its entries, so a comment put in it is not kept.
 
 ## 3. If it stops for a car's details
 

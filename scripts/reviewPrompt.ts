@@ -688,6 +688,8 @@ export const reviewFactsKey = (car: Car): string =>
 
 /** How many questions to start on each car's page is written with */
 export const QUESTION_COUNT = 10
+// Fewer is a set the chat's pills would repeat from each time it is focused
+export const MIN_QUESTIONS = QUESTION_COUNT - 2
 // A starter is a pill that does not wrap, and has a phone's width to fit in
 export const MAX_STARTER_LENGTH = 44
 

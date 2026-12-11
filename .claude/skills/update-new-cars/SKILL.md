@@ -568,9 +568,11 @@ make, then model. The fields that are easy to get wrong:
   advisor and `/api/cars`, but keeps its page, which says it is no longer
   sold and offers the similar cars that are. A car that was only ever
   expected is taken out instead, photo and all, since its page would say it
-  had been sold here; the ë-C5 Aircross went that way. Then delete its entry
-  in `carReviews.ts` and follow the similar-cars and review steps below, so
-  other cars that offered it as similar get another. Its page shows no seller link, but the weekly link
+  had been sold here; the ë-C5 Aircross went that way. Either way, delete
+  its entry in `carReviews.ts`, as its page shows no review once it leaves
+  the list and the review script stops at an entry for a car not on it. Then
+  follow the similar-cars and review steps below, so other cars that offered
+  it as similar get another. Its page shows no seller link, but the weekly link
   check still reads `sellerUrl`, so when the seller takes its page down,
   point it at the page's latest copy on the Wayback Machine
   (`archive.org/wayback/available?url=<url>`) rather than at another car.

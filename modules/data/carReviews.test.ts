@@ -5,6 +5,7 @@ import { carSlug } from './getCarId'
 import carReviews from './carReviews'
 import {
   MAX_STARTER_LENGTH,
+  MIN_QUESTIONS,
   QUESTION_COUNT,
   reviewFactsKey,
 } from '@/scripts/reviewPrompt'
@@ -78,7 +79,7 @@ describe('the car reviews', () => {
   // The chat offers three at a time, drawn afresh each time it is focused
   it('has questions to start on with each, as pills can show them', () => {
     for (const { questions } of Object.values(carReviews)) {
-      expect(questions.length).toBeGreaterThanOrEqual(QUESTION_COUNT - 2)
+      expect(questions.length).toBeGreaterThanOrEqual(MIN_QUESTIONS)
       expect(questions.length).toBeLessThanOrEqual(QUESTION_COUNT)
       expect(new Set(questions).size).toBe(questions.length)
       for (const question of questions) {

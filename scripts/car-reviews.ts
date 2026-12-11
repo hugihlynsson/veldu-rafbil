@@ -14,8 +14,9 @@
  *
  * A run that prints no brief puts carReviews.ts in the list's order and
  * formats it, so a bare run once the reviews are written both tidies the file
- * and says whether any is still due. Every run stops at an entry for a slug
- * no car on the list has.
+ * and says whether any is still due; one that still prints a brief exits 1,
+ * as a run that leaves work undone always has. Every run stops at an entry
+ * for a slug no car on the list has.
  *
  * A review is written from every car's details in scripts/carDetails.json,
  * whichever are written: where a car stands on boot space is among all of
@@ -33,7 +34,7 @@ import cars, { type Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
 import carReviews from '@/modules/data/carReviews'
 import {
-  QUESTION_COUNT,
+  MIN_QUESTIONS,
   questionsBrief,
   questionsRules,
   reviewBrief,
@@ -66,8 +67,6 @@ const PAGE_INTERVAL_MS = 9_000
 // change to the grant puts nearly every one, and writing them all is a
 // decision of its own, asked for with --due rather than walked into
 const MAX_UNASKED = 8
-// What carReviews.test.ts holds every entry to
-const MIN_QUESTIONS = QUESTION_COUNT - 2
 // Below this share of cars with details, every standing on boot space would
 // be among too few of them to mean much
 const MIN_WITH_DETAILS = 0.9
@@ -157,7 +156,8 @@ const save = () => {
     file,
     `// The review on each car's page, by slug, written from what
 // scripts/car-reviews.ts prints for it, as the write-car-reviews skill says.
-// Read in the pull request like any other change to the data.
+// Read in the pull request like any other change to the data. A run writes
+// it afresh from its entries, so a comment put in it is not kept.
 // carReviews.test.ts fails while a car has none, or one out of date.
 
 export interface CarReview {
@@ -311,7 +311,9 @@ const main = async () => {
     return
   }
   if (questionsDue.length > 0) {
-    const details = await loadDetails()
+    // Only those already read: questions need no lookup a review did not
+    const known = readDetailsFile()
+    const details: DetailsOf = (car) => known[carSlug(car)]
     console.log(
       [
         `Write the questions to start on for each car below, replacing \`questions\` in its entry in ${path.relative(process.cwd(), file)}.`,
@@ -352,6 +354,9 @@ const main = async () => {
       ...due.map((car) => reviewBrief(car, carReviews[carSlug(car)], details)),
     ].join('\n\n'),
   )
+  // So a caller that checks, a person or the update-new-cars skill, sees the
+  // reviews are not yet written
+  if (named.size === 0 && !allDue) process.exitCode = 1
 }
 
 main().catch((error: unknown) => {

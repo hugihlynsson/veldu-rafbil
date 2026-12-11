@@ -1,6 +1,7 @@
 // The review on each car's page, by slug, written from what
 // scripts/car-reviews.ts prints for it, as the write-car-reviews skill says.
-// Read in the pull request like any other change to the data.
+// Read in the pull request like any other change to the data. A run writes
+// it afresh from its entries, so a comment put in it is not kept.
 // carReviews.test.ts fails while a car has none, or one out of date.
 
 export interface CarReview {
