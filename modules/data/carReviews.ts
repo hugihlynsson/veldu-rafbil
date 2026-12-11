@@ -538,7 +538,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'BYD Seal er stór fólksbíll með hefðbundnu skottloki, hannaður sem sportlegur stallbakur fyrir þá sem vilja mikil afköst frekar en hefðbundinn jeppling. Hann höfðar sérstaklega til þeirra sem kunna að meta lipran akstur og snögg viðbrögð í daglegu lífi.',
       'Bíllinn er meðal þeirra aflmestu og sneggstu í sínum verðflokki, og fjórhjóladrifið veitir mikið öryggi í snjó og hálku. Ólíkt mörgum lágum fólksbílum dregur hann meira en flestir keppinautar hans, eða allt að 1.500 kg, sem nýtist vel við kerrudrátt. Drægnin dugar sömuleiðis prýðilega milli landshluta.',
-      'Helsti ókosturinn er að hann hleður hægar en flestir, sem lengir hleðslustopp á hringferðum um landið, auk þess sem skottið er fremur lítið. Til samanburðar býður Tesla Model 3 Performance upp á mun stærra skott og um 40% styttri hleðslustopp, en má draga umtalsvert minna.',
+      'Helsti ókosturinn er að hann hleður hægar en flestir, sem lengir hleðslustopp á hringferðum um landið, auk þess sem skottið er fremur lítið. Til samanburðar býður Tesla Model 3 Performance upp á mun stærra skott og um 35% styttri hleðslustopp, en má draga umtalsvert minna.',
       'Seal hentar þeim sem vilja gríðarlegan kraft, fjórhjóladrif og raunhæfa dráttargetu, svo lengi sem aðeins rólegri hraðhleðsla á ferðalögum er ekki fyrirstaða.',
     ],
     questions: [
@@ -553,7 +553,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er fjöðrunin of stíf fyrir Ísland?',
       'Er hann of lágur fyrir íslenska vegi?',
     ],
-    facts: '9c3e43d0716a',
+    facts: 'ade3afc2557d',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'byd-seal-u-base': {
@@ -597,7 +597,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað er raunhæf vetrardrægni á honum?',
       'Hvað má hann draga þungan vagn?',
     ],
-    facts: 'a8512f5f5775',
+    facts: '6fa2c08ed89a',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'byd-tang-flagship': {
@@ -685,7 +685,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist fjórhjóladrifið í snjó?',
       'Hversu hratt hleður hann í kulda?',
     ],
-    facts: '7ad8589529bd',
+    facts: '2c5cda5144d5',
   },
   'ford-explorer-lr-awd': {
     paragraphs: [
@@ -712,7 +712,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Ford Mustang Mach-E LR AWD er stór jepplingur með sportlegt yfirbragð sem höfðar til þeirra sem vilja áberandi hönnun samhliða hagnýtum fjölskyldubíl. Fjórhjóladrifið veitir öryggi og gott grip í snjó og hálku á íslenskum vetrum.',
       'Drægnin dugar vel í ferðalög milli landshluta og bíllinn drífur lengra en flestir í sínum verðflokki. Farangursrýmið er einnig stærra en gengur og gerist hjá flestum keppinautum og dráttargetan dugar ágætlega fyrir hefðbundna garðkerru eða fellihýsi.',
-      'Helsti gallinn er að hann hleður hægar en flestir á langferðum, svo reikna má með að staldra aðeins lengur við á hleðslustöðvum. Fyrir þá sem vilja hámarkshagnýtingu býður Tesla Model Y Long Range Dual Motor upp á umtalsvert stærra skott og um 25% styttri hleðslustopp á nánast sama verði.',
+      'Helsti gallinn er að hann hleður hægar en flestir á langferðum, svo reikna má með að staldra aðeins lengur við á hleðslustöðvum. Fyrir þá sem vilja hámarkshagnýtingu býður Tesla Model Y Long Range Dual Motor upp á umtalsvert stærra skott og um 30% styttri hleðslustopp á nánast sama verði.',
       'Mach-E er engu að síður öflugur og laglegur ferðabíll sem sameinar góða drægni og persónuleika í akstri.',
     ],
     questions: [
@@ -727,7 +727,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað dregur 99 kWh rafhlaðan að vetri?',
       'Ræður hann vel við fellihýsi í reynd?',
     ],
-    facts: 'f7b576eaddcd',
+    facts: '4749c8f0eec4',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'ford-puma-base': {
@@ -888,7 +888,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Hyundai IONIQ 5 Long Range AWD er meðalstór jepplingur með sérstætt, framúrstefnulegt yfirbragð og afar gott rými fyrir farþega. Hann hentar sérstaklega vel fjölskyldum sem vilja þægilegan ferðabíl sem nýtist til allra verka allt árið um kring.',
       'Helsti styrkur bílsins felst í hleðslunni, en hann hleður hraðast af öllum í sínum verðflokki og styttir viðkomur á hraðhleðslustöðvum verulega á langferðum. Hann drífur lengra en flestir keppinautarnir og rafhlaðan dugar vel milli landshluta, jafnvel í íslenskum vetrarkulda. Fjórhjóladrifið tryggir öruggt grip í snjó og hálku, auk þess sem hann má draga 1.600 kg sem dugar vel fyrir fellihýsi eða léttari hjólhýsi.',
-      'Helsti veikleikinn er að farangursrýmið er aðeins í meðallagi miðað við stærð bílsins. Ef mikið skottpláss vegur þyngra kemur Tesla Model Y Long Range Dual Motor sterklega til greina, þótt sá bíll kosti meira og hleðslustoppin verði um 50% lengri.',
+      'Helsti veikleikinn er að farangursrýmið er aðeins í meðallagi miðað við stærð bílsins. Ef mikið skottpláss vegur þyngra kemur Tesla Model Y Long Range Dual Motor sterklega til greina, þótt sá bíll kosti meira og hleðslustoppin verði um 45% lengri.',
       'Á heildina litið er IONIQ 5 afar vel heppnaður ferðabíll þar sem mikill hleðsluhraði og öruggt vetrargrip vega hvað þyngst.',
     ],
     questions: [
@@ -903,7 +903,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er gott pláss fyrir þrjá í aftursætinu?',
       'Hvernig reynist fjórhjóladrifið í snjó?',
     ],
-    facts: 'cc451c53c0a9',
+    facts: 'dd38cbc7dfac',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'hyundai-ioniq-9-long-range-awd': {
@@ -1235,7 +1235,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Kia EV6 er meðalstór jepplingur með sportlegu yfirbragði sem hentar vel þeim sem vilja kraftmikinn og stöðugan bíl. Fjórhjóladrifið veitir öruggt grip í snjó og hálku, og drægnin dugar vel milli landshluta jafnvel í vetrarkulda.',
       'Bíllinn sker sig sérstaklega úr í hraðhleðslu, en hann er meðal þeirra sem hlaða hraðast miðað við bíla á svipuðu verði. Það munar miklu á langferðum þar sem hleðslustöðvar eru strjálar. Þá má hann draga 1.800 kg, sem er með því mesta sem býðst í þessum flokki, auk þess að vera sneggri upp í hundraðið en flestir keppinautarnir.',
-      'Farangursrýmið er hins vegar ekki nema í meðallagi, enda bítur sportleg hönnunin aðeins af plássinu aftur í. Ef flutningsgetan skiptir öllu máli býður Tesla Model Y Long Range Dual Motor upp á mun stærra skott og 100 km meiri drægni, þótt sá bíll sé dýrari og hleðslustoppin verði um 45% lengri.',
+      'Farangursrýmið er hins vegar ekki nema í meðallagi, enda bítur sportleg hönnunin aðeins af plássinu aftur í. Ef flutningsgetan skiptir öllu máli býður Tesla Model Y Long Range Dual Motor upp á mun stærra skott og 100 km meiri drægni, þótt sá bíll sé dýrari og hleðslustoppin verði um 40% lengri.',
       'Fyrir þá sem leita að liprum jepplingi með mikla dráttargetu og sérlega stutt stopp við hleðslustöðvar reynist EV6 mjög heilsteyptur kostur.',
     ],
     questions: [
@@ -1250,7 +1250,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hleður hann svona hratt á öllum stöðvum?',
       'Hve mikið dregur fellihýsi úr drægni?',
     ],
-    facts: '57b49cbb6c6c',
+    facts: 'c74e376a8110',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev9-base': {
@@ -1707,7 +1707,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve hratt hleður hann á ferðalögum?',
       'Hve mikið minnkar drægnin með kerru?',
     ],
-    facts: 'e98240b22e80',
+    facts: 'fa58691c40ff',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-cla-350-4matic': {
@@ -1729,7 +1729,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægni hans að vetrarlagi?',
       'Hvað tekur dæmigert hraðhleðslustopp?',
     ],
-    facts: '5141733634cd',
+    facts: 'a6de9d2e8368',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-cla-shooting-brake-350-4matic': {
@@ -2182,7 +2182,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Finnst mikil þyngd í kröppum beygjum?',
       'Hvernig er hljóðvist með blæjuna uppi?',
     ],
-    facts: 'fad4e4c2be76',
+    facts: '05881b3d0fe4',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'mg-mg4-urban-standard-range': {
@@ -2634,7 +2634,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er fjöðrunin of stíf í daglegum akstri?',
       'Hvernig reynist hann sem dráttarbíll?',
     ],
-    facts: '9e2904ad4c2d',
+    facts: 'a6c1e11b05b2',
   },
   'polestar-2-long-range-performance': {
     paragraphs: [
@@ -2655,7 +2655,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Ræður hann vel við 1.500 kg hestakerru?',
       'Hvernig er plássið í aftursætunum?',
     ],
-    facts: '7cfff78cba3d',
+    facts: '735f3ea49409',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'polestar-3-base': {
@@ -3300,7 +3300,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Munar mikið um kraftinn miðað við 85x?',
       'Hvernig nýtist aflið í vetrarfærð?',
     ],
-    facts: 'ff30646335ee',
+    facts: '22679b13ebc3',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'skoda-enyaq-85x': {
@@ -3681,7 +3681,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann er lágur og með litla veghæð, sem hentar síður á malarvegum og í djúpum snjó, og hann má aðeins draga 1.000 kg, minna en flestir þeirra. Þeir sem þurfa meiri dráttargetu gætu frekar litið á Polestar 2 Long Range Dual Motor, sem má draga 500 kg meira, en hann kostar 700.000 kr. meira og drífur 64 km styttra.',
       'Fyrir langferðir á góðum vegum er Model 3 Long Range einn sterkasti kosturinn.',
     ],
-    facts: '2452984eb205',
+    facts: '07a09cf65892',
     model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Borgar Long Range afturhjóladrif sig?',
@@ -3699,7 +3699,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'tesla-model-3-performance': {
     paragraphs: [
       'Tesla Model 3 Performance er stór fólksbíll með skottloki sem sameinar hefðbundinn fjölskyldubíl og ótrúleg sportbílsafköst. Hann er sneggstur af öllum bílum í sínum verðflokki og hentar þeim sem leita að mikilli akstursánægju án þess að fórna notagildi dags daglega.',
-      'Auk þess að búa yfir gríðarlegu afli er bíllinn meðal þeirra langdrægustu miðað við keppinautana, sem kemur sér vel í ferðum milli landshluta í vetrarkulda. Hann hleður hraðar á ferðalögum en flestir aðrir og býður upp á eitt allra stærsta farangursrýmið, auk þess sem fjórhjóladrifið tryggir öruggt grip í snjó og hálku.',
+      'Auk þess að búa yfir gríðarlegu afli drífur bíllinn lengra en flestir keppinautar hans, sem kemur sér vel í ferðum milli landshluta í vetrarkulda. Hann hleður hraðar á ferðalögum en flestir aðrir og býður upp á eitt allra stærsta farangursrýmið, auk þess sem fjórhjóladrifið tryggir öruggt grip í snjó og hálku.',
       'Helsti gallinn er dráttargetan, en bíllinn má aðeins draga 500 kg sem dugar vart fyrir venjulegri kerrueign. Ef dráttur og hagkvæmni skipta máli er Tesla Model 3 Long Range Fjórhjóladrif mun skynsamlegri kostur, enda talsvert ódýrari, drífur lengra og má draga tvöfalt meira án þess að gefa mikið eftir í afli.',
       'Fyrir þá sem setja hröðun og aksturseiginleika í fyrsta sæti gefur Model 3 Performance fá færi á sér.',
     ],
@@ -3715,7 +3715,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann of lágur fyrir íslenskan vetur?',
       'Hve mikið hefur aflið áhrif á drægnina?',
     ],
-    facts: '4ad3a8702e32',
+    facts: 'b1d5275d174b',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'tesla-model-y-standard-range': {
@@ -3765,7 +3765,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Tesla Model Y Long Range Dual Motor er stór fjölskyldujepplingur með fjórhjóladrifi sem hentar sérstaklega vel þeim sem þurfa mikið pláss og öruggan bíl í íslenska vetrarfærð.',
       'Drægnin er með því allra besta í þessum verðflokki og dugar vel í langferðir milli landshluta, jafnvel í frosti. Farangursrýmið er risavaxið og tekur langtum meira en flestir keppinautar, auk þess sem bíllinn dregur þunga kerru. Hann er sneggri en flestir, hleður hraðar en gengur og gerist og hefur beinan aðgang að hleðsluneti Tesla.',
-      'Veikleikarnir eru fáir, fyrir utan mjög naumhyggjulegt innanrými þar sem öllu er stýrt á miðlægum skjá. Ef hraðhleðsla á ferðalögum vegur þyngst býður Kia EV6 2025 Long Range AWD upp á um 30% styttri hleðslustopp og meiri dráttargetu, en hefur mun minna skott og styttri drægni.',
+      'Veikleikarnir eru fáir, fyrir utan mjög naumhyggjulegt innanrými þar sem öllu er stýrt á miðlægum skjá. Ef hraðhleðsla á ferðalögum vegur þyngst er Kia EV6 2025 Long Range AWD 840.000 kr. ódýrari, hleður með um 25% styttri stoppum og má draga meira, en skottið er mun minna og drægnin styttri.',
       'Fyrir þá sem vilja mikið pláss, mikið afl og áhyggjulausa drægni er þessi útfærsla einhver heildstæðasti kosturinn á markaðnum.',
     ],
     questions: [
@@ -3780,7 +3780,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað má hann draga þunga kerru?',
       'Hvernig er raunveruleg vetrardrægni?',
     ],
-    facts: '939b6eb463ad',
+    facts: '4ad415b4b7bd',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'tesla-model-y-performance': {
@@ -4258,7 +4258,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er veggripið miðað við aflið?',
       'Er hann nógu lipur miðað við þyngdina?',
     ],
-    facts: '2b44e762ca73',
+    facts: '69853ac2b08b',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-4-gtx': {
@@ -4688,7 +4688,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist fjórhjóladrifið í snjó?',
       'Mun drægnin duga í langferðir á veturna?',
     ],
-    facts: 'e67ce41d5b48',
+    facts: 'ba6ec5608287',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'xpeng-g9-awd-performance': {

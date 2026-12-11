@@ -1394,20 +1394,30 @@
     "cargoWithFrunk": 682
   },
   "tesla-model-3-long-range-fjorhjoladrif": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3405/Tesla-Model-3-Premium-AWD",
+    "source": "https://ev-database.org/car/3842/Tesla-Model-3-Premium-AWD",
+    "read": "2026-12-11",
+    "evDatabaseUrl": "https://ev-database.org/car/3842/Tesla-Model-3-Premium-AWD",
     "body": "Sedan",
     "segment": "D - Large",
-    "cargoWithFrunk": 682
+    "length": 4720,
+    "cargo": 594,
+    "cargoMax": 977,
+    "frunk": 88,
+    "warrantyYears": 8,
+    "warrantyKm": 192000
   },
   "tesla-model-3-performance": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2188/Tesla-Model-3-Performance",
+    "source": "https://ev-database.org/car/3841/Tesla-Model-3-Performance",
+    "read": "2026-12-11",
+    "evDatabaseUrl": "https://ev-database.org/car/3841/Tesla-Model-3-Performance",
     "body": "Sedan",
     "segment": "D - Large",
-    "cargoWithFrunk": 682
+    "length": 4720,
+    "cargo": 594,
+    "cargoMax": 977,
+    "frunk": 88,
+    "warrantyYears": 8,
+    "warrantyKm": 192000
   },
   "tesla-model-y-standard-range": {
     "source": "https://ev-database.org/",
@@ -1426,12 +1436,17 @@
     "cargoWithFrunk": 971
   },
   "tesla-model-y-long-range-dual-motor": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3333/Tesla-Model-Y-Premium-AWD",
+    "source": "https://ev-database.org/car/3843/Tesla-Model-Y-Premium-AWD",
+    "read": "2026-12-11",
+    "evDatabaseUrl": "https://ev-database.org/car/3843/Tesla-Model-Y-Premium-AWD",
     "body": "SUV",
     "segment": "D - Large",
-    "cargoWithFrunk": 938
+    "length": 4790,
+    "cargo": 822,
+    "cargoMax": 2138,
+    "frunk": 116,
+    "warrantyYears": 8,
+    "warrantyKm": 192000
   },
   "tesla-model-y-performance": {
     "source": "https://ev-database.org/",
