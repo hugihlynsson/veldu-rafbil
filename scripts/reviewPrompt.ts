@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto'
 
 import cars, { type Car } from '@/modules/data/cars'
-import type { CarReview } from '@/modules/data/carReviews'
 import { similarTo } from '@/modules/detail/similar'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
 import { towingClause } from '@/modules/copy/towingCopy'
@@ -32,7 +31,7 @@ const writingRules = [
 // so it is written to orient: what the car is, what it is good at, and what
 // it costs you, measured against every electric car sold here rather than
 // against an idea of what a car should be
-const carSystemPrompt = `${intro} Einhver hefur opnað síðu bílsins hér að neðan til að kynnast honum. Umsögnin þín er það fyrsta sem viðkomandi les um hann, á eftir tölunum. Hún á að gefa heiðarlega og upplýsandi mynd af því hvers konar bíll þetta er, hvar hann skarar fram úr og hvar hann gefur eftir, svo lesandinn viti hvort hann sé þess virði að skoða betur.
+export const reviewRules = `${intro} Einhver hefur opnað síðu bílsins hér að neðan til að kynnast honum. Umsögnin þín er það fyrsta sem viðkomandi les um hann, á eftir tölunum. Hún á að gefa heiðarlega og upplýsandi mynd af því hvers konar bíll þetta er, hvar hann skarar fram úr og hvar hann gefur eftir, svo lesandinn viti hvort hann sé þess virði að skoða betur.
 
 Áður en þú skrifar:
 - Gefðu stærð, farangursrými og dráttargetu aðeins meira vægi þar sem bíllinn sker sig úr, eins og staða hans og munurinn á honum og svipuðu bílunum sýna: það sýna tölurnar á síðunni ekki. Bíll sem má ekki draga kerru nefnirðu alltaf sem galla, enda draga margir Íslendingar kerru eða hjólhýsi.
@@ -656,18 +655,6 @@ export const carFacts = (
 ): string =>
   `Bíllinn:\n${listCars([car], details)}\n\nStaða hans á listanum:\n${describeStanding(car, all, details)}${listVariants(car, all, details)}\n\nSvipaðir bílar, næstir honum að verði og drægni:\n${listCars(similar, details)}\n\nHvernig þeir eru miðað við ${car.label}:\n${listDifferences(car, similar, details)}`
 
-/**
- * Everything the model is given for a car's review, with what ev-database
- * says of each car, which only a script with the network can read
- */
-export const reviewPrompt = (
-  car: Car,
-  details: DetailsOf = noDetails,
-): { system: string; prompt: string } => ({
-  system: carSystemPrompt,
-  prompt: carFacts(car, similarTo(car), cars, details),
-})
-
 // The figures a review is written from, as the data has them rather than as
 // the prompt words them, so rewording the prompt dates no review
 const quoted = (car: Car) => [
@@ -697,28 +684,6 @@ export const reviewFactsKey = (car: Car): string =>
     .digest('hex')
     .slice(0, 12)
 
-// A bound that only stops a runaway; the prompt asks for a fraction of it
-const MAX_LENGTH = 3000
-
-/**
- * The answer as the page shows it: its paragraphs, with the markdown the
- * prompt asks it not to write taken out anyway
- */
-export const readReview = (text: string): CarReview['paragraphs'] | null => {
-  const paragraphs = text
-    .slice(0, MAX_LENGTH)
-    .split(/\n\s*\n/)
-    .map((paragraph) =>
-      paragraph
-        .replace(/\*\*|__|^#+\s*|^[-*•]\s+/gm, '')
-        .replace(/\s+/g, ' ')
-        .trim(),
-    )
-    .filter(Boolean)
-
-  return paragraphs.length > 0 ? paragraphs : null
-}
-
 /** How many questions to start on each car's page is written with */
 export const QUESTION_COUNT = 10
 // A starter is a pill that does not wrap, and has a phone's width to fit in
@@ -727,7 +692,7 @@ export const MAX_STARTER_LENGTH = 44
 // Written after the review and from it, so they can take up what it raises
 // rather than ask what it has just said. It names no trip or need as an
 // example: the model copied them, and Akureyri reached 167 of 189 cars
-const questionsSystemPrompt = `${intro} Einhver hefur opnað síðu bílsins hér að neðan og lesið umsögnina um hann. Neðst á síðunni getur viðkomandi spurt þig um bílinn, og þar bjóðast nokkrar spurningar til að byrja á, sem ýtt er á í stað þess að skrifa. Skrifaðu ${QUESTION_COUNT} slíkar spurningar.
+export const questionsRules = `${intro} Einhver hefur opnað síðu bílsins hér að neðan og lesið umsögnina um hann. Neðst á síðunni getur viðkomandi spurt þig um bílinn, og þar bjóðast nokkrar spurningar til að byrja á, sem ýtt er á í stað þess að skrifa. Skrifaðu ${QUESTION_COUNT} slíkar spurningar.
 
 Góð spurning:
 - Er um þennan bíl og ætti ekki jafn vel við um hvaða rafbíl sem er.
@@ -747,32 +712,3 @@ Hvernig þær eru skrifaðar:
 - Gættu að beygingum og samræmi.
 
 Svaraðu með spurningunum, einni í hverri línu, án númera eða merkja, og engu öðru.`
-
-/** What the model is given to write the questions to start on a car's page */
-export const questionsPrompt = (
-  car: Car,
-  review: CarReview,
-): { system: string; prompt: string } => ({
-  system: questionsSystemPrompt,
-  prompt: `${carFacts(car, similarTo(car))}\n\nUmsögnin á síðunni:\n${review.paragraphs.join('\n\n')}`,
-})
-
-/**
- * The questions in an answer as pills show them, one a line, leaving out any
- * too long for a pill or not a question at all
- */
-export const readQuestions = (text: string): string[] => {
-  const questions = text
-    .slice(0, MAX_LENGTH)
-    .split('\n')
-    .map((line) =>
-      line
-        .replace(/^\s*(\d+[.)]|[-*•])\s+/, '')
-        .replace(/\*\*|__|["„“”]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim(),
-    )
-    .filter((line) => line.endsWith('?') && line.length <= MAX_STARTER_LENGTH)
-
-  return [...new Set(questions)].slice(0, QUESTION_COUNT)
-}

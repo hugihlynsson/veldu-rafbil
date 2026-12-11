@@ -1,6 +1,6 @@
-// The review on each car's page, by slug. Written by scripts/car-reviews.ts,
-// and read in the pull request like any other change to the data: an entry
-// can be edited by hand, and a run keeps it until its car's figures change.
+// The review on each car's page, by slug, written from what
+// scripts/car-reviews.ts prints for it, as the write-car-reviews skill says.
+// Read in the pull request like any other change to the data.
 // carReviews.test.ts fails while a car has none, or one out of date.
 
 export interface CarReview {
@@ -9,8 +9,6 @@ export interface CarReview {
   questions: ReadonlyArray<string>
   /** The figures it was written from, as reviewFactsKey hashes them */
   facts: string
-  /** The model that wrote it, and how hard it thought; none for one written by hand */
-  model?: string
 }
 
 const carReviews: Readonly<Record<string, CarReview>> = {
@@ -34,7 +32,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig eru aksturseiginleikar hans?',
     ],
     facts: '1308ab70ff31',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'audi-a2-e-tron-140-kw': {
     paragraphs: [
@@ -56,7 +53,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hratt hleður hann á ferðalögum?',
     ],
     facts: '83bbb5527ccd',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'audi-a2-e-tron-170-kw': {
     paragraphs: [
@@ -98,7 +94,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað tekur hleðslustopp á ferðalögum?',
     ],
     facts: '6811582b9784',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'audi-a6-e-tron-sportback-quattro': {
     paragraphs: [
@@ -120,7 +115,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve hratt hleður hann á ferðalögum?',
     ],
     facts: '8d0a09aa2c3e',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'audi-a6-e-tron-avant-quattro': {
     paragraphs: [
@@ -142,7 +136,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst hann milli Reykjavíkur og Akureyrar?',
     ],
     facts: '7b41afe7e1ca',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'audi-q4-e-tron-quattro': {
     paragraphs: [
@@ -194,7 +187,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Q6 e-tron er traustur kostur fyrir fjölskyldur sem ferðast um landið, með kerru eða hjólhýsi ef svo ber undir.',
     ],
     facts: '5e7dc8823c2c',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Af hverju hann frekar en Volvo EX60 P10?',
       'Er hann vandaðri en XPENG G9?',
@@ -228,7 +220,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Munast mikið um 2.400 kg dráttargetu?',
     ],
     facts: '64daecc5cfe9',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'bmw-i3-40-xdrive': {
     paragraphs: [
@@ -280,7 +271,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'i4 40 xDrive er fyrir þá sem kjósa akstursánægju og fólksbílalag fram yfir drægni og pláss.',
     ],
     facts: '30d50f6a4d20',
-    model: 'gemini-3.8-flash, thinking medium',
     questions: [
       'Kemst hann til Akureyrar án þess að hlaða?',
       'Hvað tapar hann mikilli drægni að vetri?',
@@ -335,7 +325,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Drífur hann milli landshluta á veturna?',
     ],
     facts: '8398767fc59d',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'bmw-ix-xdrive-45-sport': {
     paragraphs: [
@@ -357,7 +346,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann með fjórhjólastýringu?',
     ],
     facts: 'cd06d032aba9',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'bmw-ix-xdrive-60-sport': {
     paragraphs: [
@@ -379,7 +367,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig eru þægindin á lélegum vegum?',
     ],
     facts: '3440ca6e53a5',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'bmw-ix1-edrive-20': {
     paragraphs: [
@@ -401,7 +388,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst stór barnavagn fyrir í skottinu?',
     ],
     facts: '16fee184a118',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'bmw-ix1-xdrive-30': {
     paragraphs: [
@@ -423,7 +409,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann hljóðlátur á grófu malbiki?',
     ],
     facts: '3120513b7164',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'bmw-ix3-40': {
     paragraphs: [
@@ -445,7 +430,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvaða hleðslustöðvar nýta hann best?',
     ],
     facts: '7383d6bb3cc4',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'bmw-ix3-50-xdrive': {
     paragraphs: [
@@ -467,7 +451,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann þess virði miðað við verðið?',
     ],
     facts: 'fbb2daec8265',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'bmw-ix5-60-xdrive': {
     paragraphs: [
@@ -510,7 +493,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist fjórhjóladrifið í hálku?',
     ],
     facts: '23597662405d',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'byd-dolphin-base': {
     paragraphs: [
@@ -532,7 +514,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvar finnur maður helst sparnaðinn?',
     ],
     facts: 'cdf7b259368d',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'byd-seal-base': {
     paragraphs: [
@@ -554,7 +535,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann of lágur fyrir íslenska vegi?',
     ],
     facts: 'ade3afc2557d',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'byd-seal-u-base': {
     paragraphs: [
@@ -576,7 +556,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað rúmar skottið miðað við aðra?',
     ],
     facts: 'e89a4ce0b226',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'byd-sealion-7-base': {
     paragraphs: [
@@ -598,7 +577,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað má hann draga þungan vagn?',
     ],
     facts: '6fa2c08ed89a',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'byd-tang-flagship': {
     paragraphs: [
@@ -620,7 +598,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað felur rafhlöðuábyrgðin í sér?',
     ],
     facts: '7d8d242a568f',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'fiat-500e-base': {
     paragraphs: [
@@ -642,7 +619,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst barnabílstóll í aftursætið?',
     ],
     facts: 'b8776d419370',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'fiat-600e-base': {
     paragraphs: [
@@ -664,7 +640,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er hljóðvist og fjöðrun?',
     ],
     facts: '6040e267fa8e',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'ford-capri-base': {
     paragraphs: [
@@ -728,7 +703,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Ræður hann vel við fellihýsi í reynd?',
     ],
     facts: '4749c8f0eec4',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'ford-puma-base': {
     paragraphs: [
@@ -750,7 +724,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar framhjóladrifið vel í snjó?',
     ],
     facts: '264e9f9bdc0e',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'hongqi-ehs5-base': {
     paragraphs: [
@@ -772,7 +745,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann þægilegur eða of sportlegur?',
     ],
     facts: 'ee6131cf5ea9',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'hongqi-ehs7-premium': {
     paragraphs: [
@@ -794,7 +766,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er hljóðvistin og þægindin?',
     ],
     facts: '30f42a1a5a11',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'hyundai-inster-base': {
     paragraphs: [
@@ -816,7 +787,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Rúmar hann fjóra fullorðna vel?',
     ],
     facts: 'fcbe3fd33884',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'hyundai-inster-long-range': {
     paragraphs: [
@@ -838,7 +808,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar hann í vetrarkulda?',
     ],
     facts: 'b6bf7a7f9d01',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'hyundai-ioniq-3-standard-range': {
     paragraphs: [
@@ -860,7 +829,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst hann langt í vetrarkulda?',
     ],
     facts: '208bf7300985',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'hyundai-ioniq-3-long-range': {
     paragraphs: [
@@ -882,7 +850,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er plássið í aftursætinu?',
     ],
     facts: 'a503a0e1d581',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'hyundai-ioniq-5-long-range-awd': {
     paragraphs: [
@@ -904,7 +871,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist fjórhjóladrifið í snjó?',
     ],
     facts: 'dd38cbc7dfac',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'hyundai-ioniq-9-long-range-awd': {
     paragraphs: [
@@ -926,7 +892,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar fjórhjóladrifið í snjó?',
     ],
     facts: '08a8eff8742b',
-    model: 'gemini-3.8-flash, thinking high',
   },
   'hyundai-ioniq-9-long-range-performance-awd': {
     paragraphs: [
@@ -948,7 +913,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig stendur hann sig í miklum snjó?',
     ],
     facts: '18815a4ffc89',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'hyundai-kona-electric-65-kwh': {
     paragraphs: [
@@ -970,7 +934,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann með V2L tengi fyrir raftæki?',
     ],
     facts: '704ead389e0f',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'hyundai-staria-electric-base': {
     paragraphs: [
@@ -991,7 +954,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hentar hann vel í hópferðir á veturna?',
     ],
     facts: '89e2fcc2ba61',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'jac-e30x-base': {
     paragraphs: [
@@ -1013,7 +975,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist hann í borgarakstri?',
     ],
     facts: 'a2a2030b4468',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'jeep-avenger-base': {
     paragraphs: [
@@ -1035,7 +996,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann nógu lipur í þröngum stæðum?',
     ],
     facts: '62f578d6ab87',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'kgm-torres-evx': {
     paragraphs: [
@@ -1098,7 +1058,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Rúmast barnavagn í skottinu?',
     ],
     facts: '685d2608c117',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev3-standard-range': {
     paragraphs: [
@@ -1119,7 +1078,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað dregur hann í raun á veturna?',
     ],
     facts: 'c18b18b20177',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev3-long-range': {
     paragraphs: [
@@ -1141,7 +1099,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Rúmar skottið stóran barnavagn?',
     ],
     facts: 'c790870ef964',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev3-long-range-awd': {
     paragraphs: [
@@ -1163,7 +1120,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst hann milli landshluta á veturna?',
     ],
     facts: '97ec115c458d',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev4-base': {
     paragraphs: [
@@ -1185,7 +1141,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve hratt hleður hann á ferðalögum?',
     ],
     facts: 'd5703e8c41eb',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev4-fastback': {
     paragraphs: [
@@ -1207,7 +1162,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve miklu munar um hleðsluhraðann?',
     ],
     facts: 'bdd5e1e8f1a6',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev5-awd': {
     paragraphs: [
@@ -1229,7 +1183,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Finnst manni hann vera kraftlítill?',
     ],
     facts: '4d9b0558d53c',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev6-2025-long-range-awd': {
     paragraphs: [
@@ -1251,7 +1204,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve mikið dregur fellihýsi úr drægni?',
     ],
     facts: 'c74e376a8110',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev9-base': {
     paragraphs: [
@@ -1273,7 +1225,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann lipur í innanbæjarakstri?',
     ],
     facts: 'faa37cb49dc7',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-ev9-gt': {
     paragraphs: [
@@ -1294,7 +1245,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Rúmast fullorðnir í þriðju sætaröðinni?',
     ],
     facts: '20e4c45c5561',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'kia-pv5-base': {
     paragraphs: [
@@ -1316,7 +1266,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Tefur hæg hraðhleðsla á ferðalögum?',
     ],
     facts: '77707abb537b',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'leapmotor-t03-base': {
     paragraphs: [
@@ -1338,7 +1287,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hentar hann vel sem annar bíll?',
     ],
     facts: '27fd5e39efdf',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'leapmotor-b03x-life': {
     paragraphs: [
@@ -1360,7 +1308,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst barnavagn fyrir í skottinu?',
     ],
     facts: 'ff414f25dad4',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'leapmotor-b03x-design': {
     paragraphs: [
@@ -1381,7 +1328,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Rúmar skottið venjulegan barnavagn?',
     ],
     facts: '8cd80e62f81c',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'leapmotor-b05-design': {
     paragraphs: [
@@ -1403,7 +1349,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Má setja toppbox á hann?',
     ],
     facts: 'ba7c8accb3b4',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'leapmotor-b10-design': {
     paragraphs: [
@@ -1424,7 +1369,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann sprækari en keppinautarnir?',
     ],
     facts: '5d1b2a6d32a6',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'leapmotor-c10-design-awd': {
     paragraphs: [
@@ -1446,7 +1390,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er fótarýmið í aftursætunum?',
     ],
     facts: '17378452bbef',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'lexus-es-350e': {
     paragraphs: [
@@ -1498,7 +1441,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'RZ 350e heillar með hljóðlátum munaði, en fyrir verðið fæst meira afl og drægni annars staðar.',
     ],
     facts: 'd87c92cac77e',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Dugar framhjóladrifið í vetrarfærð?',
       'Er 500e betri kostur fyrir veturinn?',
@@ -1532,7 +1474,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er fjöðrunin og mýktin í akstri?',
     ],
     facts: '27dacf96d42a',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'lexus-rz-550e-f-sport': {
     paragraphs: [
@@ -1554,7 +1495,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann hljóðlátari en keppinautarnir?',
     ],
     facts: '56416ec934cc',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'lexus-tz-450e-standard-range': {
     paragraphs: [
@@ -1576,7 +1516,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað réttlætir hátt verð miðað við aðra?',
     ],
     facts: 'b221c8186d86',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'lexus-tz-450e-long-range': {
     paragraphs: [
@@ -1598,7 +1537,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann nógu snöggur fyrir verðið?',
     ],
     facts: '35dbfef2eedd',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'lexus-tz-550e': {
     paragraphs: [
@@ -1620,7 +1558,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er plássið í öftustu röðinni nothæft?',
     ],
     facts: '0bc8d21fb1e6',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mazda-6e-long-range': {
     paragraphs: [
@@ -1642,7 +1579,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin á þjóðveginum?',
     ],
     facts: 'fc4e107eda96',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mazda-cx-6e-78-kwh': {
     paragraphs: [
@@ -1664,7 +1600,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er farangursrýmið nógu stórt í fríið?',
     ],
     facts: '9ba381325aa3',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-c-400-4matic': {
     paragraphs: [
@@ -1674,7 +1609,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'C 400 er sterkur kostur fyrir þá sem vilja snöggan og langdrægan lúxusfólksbíl.',
     ],
     facts: '8fd50020ae86',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Kemst hann milli Reykjavíkur og Akureyrar?',
       'Hver er raunveruleg vetrardrægni hans?',
@@ -1708,7 +1642,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve mikið minnkar drægnin með kerru?',
     ],
     facts: 'fa58691c40ff',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-cla-350-4matic': {
     paragraphs: [
@@ -1730,7 +1663,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað tekur dæmigert hraðhleðslustopp?',
     ],
     facts: 'a6de9d2e8368',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-cla-shooting-brake-350-4matic': {
     paragraphs: [
@@ -1752,7 +1684,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju skutbíl frekar en jeppling?',
     ],
     facts: '62087b18ea57',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-cla-amg-45-4matic': {
     paragraphs: [
@@ -1774,7 +1705,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hratt hleður hann í reynd?',
     ],
     facts: '8060f97ff518',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-amg-gt-53-4matic': {
     paragraphs: [
@@ -1880,7 +1810,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er mikill lúxusbragur á innanrýminu?',
     ],
     facts: '8f66269c994b',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-gla-350-4matic': {
     paragraphs: [
@@ -1923,7 +1852,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað má hann draga þunga kerru?',
     ],
     facts: '8a5aafd02306',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-glc-300-4matic': {
     paragraphs: [
@@ -1944,7 +1872,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Finnst mikill munur á afli í GLC 400?',
     ],
     facts: 'd010942880ce',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-glc-400-4matic': {
     paragraphs: [
@@ -1966,7 +1893,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig eru þægindin á löngum ferðum?',
     ],
     facts: '28a3275327d4',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-eqe-suv-350-4matic': {
     paragraphs: [
@@ -1988,7 +1914,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar dráttargetan fyrir hestakerru?',
     ],
     facts: '5b95b6c7acdd',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-eqs-580-4matic': {
     paragraphs: [
@@ -2010,7 +1935,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað tekur að hlaða hann í langferð?',
     ],
     facts: 'ad730c589c50',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-eqs-suv-580-4matic': {
     paragraphs: [
@@ -2031,7 +1955,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raunveruleg vetrardrægni hans?',
     ],
     facts: 'cfdf85f6215a',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-eqt-200': {
     paragraphs: [
@@ -2053,7 +1976,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann þægilegri en vinnusendibíll?',
     ],
     facts: '42974f035d48',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-eqv-300': {
     paragraphs: [
@@ -2075,7 +1997,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað tekur langferðahleðsla langan tíma?',
     ],
     facts: 'a668d0cd1f69',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-vle-300': {
     paragraphs: [
@@ -2097,7 +2018,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hentar hann vel í fólksflutninga?',
     ],
     facts: '8d8144562a7d',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-vle-400-4matic': {
     paragraphs: [
@@ -2118,7 +2038,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Finnst manni hann vanta meiri hröðun?',
     ],
     facts: '553a278beae2',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-g-class-580-eq': {
     paragraphs: [
@@ -2140,7 +2059,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann þægilegri en bensín-G-bíllinn?',
     ],
     facts: '9095cd333476',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mercedes-benz-evito-tourer': {
     paragraphs: [
@@ -2162,7 +2080,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hentar hann í ferðaþjónustu út á land?',
     ],
     facts: '21fb1316facf',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mg-cyberster-gt': {
     paragraphs: [
@@ -2183,7 +2100,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er hljóðvist með blæjuna uppi?',
     ],
     facts: '05881b3d0fe4',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mg-mg4-urban-standard-range': {
     paragraphs: [
@@ -2226,7 +2142,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hleður hann mun hraðar en JAC E30X?',
     ],
     facts: '8d2fb0f9e420',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mg-mgs5-comfort': {
     paragraphs: [
@@ -2248,7 +2163,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann nógu kraftmikill á þjóðvegi?',
     ],
     facts: '2c4a49fb4ec6',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mg-mgs5-lux': {
     paragraphs: [
@@ -2269,7 +2183,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvar er sparað til að ná lágu verði?',
     ],
     facts: 'dddcf7020022',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mg-mgs6-dual-motor': {
     paragraphs: [
@@ -2291,7 +2204,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Fæst annað fjórhjóladrif á þessu verði?',
     ],
     facts: 'df5ddf3bd7f5',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'mini-aceman-e': {
     paragraphs: [
@@ -2362,7 +2274,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Ariya er ljúfur ferðabíll, en fyrir sama verð fæst mun meira hjá keppinautunum.',
     ],
     facts: 'a0120d4d096c',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvað hefur hann fram yfir Hyundai IONIQ 5?',
       'Borgar sig að taka e-4ORCE útfærsluna?',
@@ -2384,7 +2295,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Ariya e-4ORCE er fyrir þá sem setja þægindi ofar hleðsluhraða, en keppinautarnir gefa meira fyrir peninginn.',
     ],
     facts: 'dce03e2c7cb9',
-    model: 'gemini-3.8-flash, thinking medium',
     questions: [
       'Er e-4ORCE þess virði miðað við framdrifið?',
       'Hvað hefur hann fram yfir Kia EV6?',
@@ -2418,7 +2328,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar skottið fyrir fjölskyldu?',
     ],
     facts: 'cf63c6809676',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'nissan-leaf-extended-range': {
     paragraphs: [
@@ -2440,7 +2349,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað tekur hleðslustopp á ferðalagi?',
     ],
     facts: '744f9c1ba2ae',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'gwm-ora-3-48-kwh': {
     paragraphs: [
@@ -2450,7 +2358,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Ora 3 er skemmtilegur kostur fyrir þá sem leita að ódýrum og sérviskulegum bíl í bæjarakstur og hlaða heima, en síður sniðinn fyrir miklar langferðir.',
     ],
     facts: '5419a8711e5f',
-    model: 'gemini-3.8-flash, thinking medium',
     questions: [
       'Af hverju hann frekar en Kia EV2?',
       'Er hann betri en Renault R5 E-Tech?',
@@ -2484,7 +2391,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hentar hann vel sem fyrsti rafbíll?',
     ],
     facts: 'a002520e1a83',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'peugeot-e-308-base': {
     paragraphs: [
@@ -2557,7 +2463,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'e-3008 Dual Motor er álitlegur kostur fyrir þá sem meta afl, rými og franska hönnun ofar drægni og hraðri hleðslu.',
     ],
     facts: 'd501652f43e8',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvernig er hann við Skoda Elroq 85x?',
       'Dugar framhjóladrifna útfærslan?',
@@ -2591,7 +2496,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað má hann draga þungan vagn?',
     ],
     facts: '2d4d3db4bd71',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'peugeot-e-5008-dual-motor': {
     paragraphs: [
@@ -2613,7 +2517,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er 73 kWh rafhlaða of lítil í svona bíl?',
     ],
     facts: '7a62100fe2a4',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'polestar-2-long-range-dual-motor': {
     paragraphs: [
@@ -2656,7 +2559,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er plássið í aftursætunum?',
     ],
     facts: '735f3ea49409',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'polestar-3-base': {
     paragraphs: [
@@ -2666,7 +2568,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Polestar 3 er fyrir þá sem vilja langdrægan og kraftmikinn jeppling með sterkan svip.',
     ],
     facts: '59d6672be687',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Borgar Performance útfærslan sig?',
       'Af hverju hann frekar en Volvo EX60 P12?',
@@ -2700,7 +2601,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig ræður hann við mikinn snjó?',
     ],
     facts: '072c9d0241c4',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'polestar-4-long-range-dual-motor': {
     paragraphs: [
@@ -2710,7 +2610,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Polestar 4 er fyrir þá sem vilja mikla drægni, afl og sérkenni.',
     ],
     facts: '88c70f62cded',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Er óþægilegt að vera án afturrúðu?',
       'Borgar sig að velja SUV-útfærsluna?',
@@ -2732,7 +2631,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Polestar 4 SUV er fyrir þá sem setja akstursánægju, kraft og áberandi hönnun í fyrsta sæti.',
     ],
     facts: 'dce8e3721985',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvernig virkar myndavélaspegillinn í snjó?',
       'Kemst hann Reykjavík–Akureyri að vetri?',
@@ -2787,7 +2685,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig stendur hann sig í snjó?',
     ],
     facts: '679962bad04d',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'porsche-macan-4s-electric': {
     paragraphs: [
@@ -2809,7 +2706,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er aksturinn eins og í sportbíl?',
     ],
     facts: '2a5bd4735884',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'porsche-taycan-plus': {
     paragraphs: [
@@ -2831,7 +2727,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hratt hleður hann á ferðalagi?',
     ],
     facts: 'facfd65d4120',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'porsche-taycan-4-plus': {
     paragraphs: [
@@ -2853,7 +2748,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvaða hleðslustöðvar nýta hámarkshraðann?',
     ],
     facts: '564909320c21',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'porsche-taycan-4s-plus': {
     paragraphs: [
@@ -2875,7 +2769,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er hann í miklum snjó og hálku?',
     ],
     facts: '1d4cb06986f9',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'porsche-taycan-4-cross-turismo': {
     paragraphs: [
@@ -2897,7 +2790,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er miðsætið aftur í raun nothæft?',
     ],
     facts: 'f1f69b89d270',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'porsche-taycan-4s-cross-turismo': {
     paragraphs: [
@@ -2919,7 +2811,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist hann í vetrarfærð?',
     ],
     facts: '0c1320a87720',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'porsche-cayenne-base': {
     paragraphs: [
@@ -2962,7 +2853,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst stór barnavagn í skottið á honum?',
     ],
     facts: '071d135ecab4',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'porsche-cayenne-s': {
     paragraphs: [
@@ -2984,7 +2874,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann lipur þrátt fyrir stærðina?',
     ],
     facts: '1b4b02a0273c',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'porsche-cayenne-s-coupe': {
     paragraphs: [
@@ -3006,7 +2895,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er drægnin með 3 tonna kerru?',
     ],
     facts: 'e432aa8c2554',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'porsche-cayenne-turbo': {
     paragraphs: [
@@ -3027,7 +2915,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað er skottið nákvæmlega stórt?',
     ],
     facts: '19d19e305c4c',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'porsche-cayenne-turbo-coupe': {
     paragraphs: [
@@ -3090,7 +2977,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar loftfjöðrunin í ójöfnum?',
     ],
     facts: 'e359609a986c',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'range-rover-sport-electric-ev450': {
     paragraphs: [
@@ -3150,7 +3036,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Má setja dráttarkrók á hann?',
     ],
     facts: 'a8e24a74b3f0',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'renault-r5-e-tech-base': {
     paragraphs: [
@@ -3160,7 +3045,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'R5 er sjarmerandi bæjarbíll, en flestum borgar sig stærri rafhlaðan.',
     ],
     facts: 'b433b0cd9229',
-    model: 'gemini-3.8-flash, thinking medium',
     questions: [
       'Borgar sig að taka 52 kWh útfærsluna?',
       'Af hverju ekki Volkswagen ID. Polo 37 kWh?',
@@ -3193,7 +3077,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað tefur hleðslan á lengri ferðum?',
     ],
     facts: '6d0ab390d039',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'renault-scenic-e-tech-ev60': {
     paragraphs: [
@@ -3215,7 +3098,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig nýtist drægnin utan bæjarins?',
     ],
     facts: '1995e4316ba2',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'renault-scenic-e-tech-ev87': {
     paragraphs: [
@@ -3237,7 +3119,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin á veturna?',
     ],
     facts: '47037968f40d',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'skoda-epiq-55': {
     paragraphs: [
@@ -3258,7 +3139,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað dregur hann langt í frosti?',
     ],
     facts: 'b50d467be1e6',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'skoda-elroq-85x': {
     paragraphs: [
@@ -3301,7 +3181,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig nýtist aflið í vetrarfærð?',
     ],
     facts: '22679b13ebc3',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'skoda-enyaq-85x': {
     paragraphs: [
@@ -3311,7 +3190,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Enyaq 85X er traust og skynsamlegt val fyrir þá sem setja pláss og hagnýti í fyrsta sæti.',
     ],
     facts: 'f104dbfe5e62',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Af hverju hann frekar en Smart #5 Pulse?',
       'Er hann betri en Ford Mustang Mach-E?',
@@ -3333,7 +3211,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Enyaq RS er fyrir þá sem vilja rúmgóðan jeppling sem dregur hjólhýsi, með sportlegum blæ.',
     ],
     facts: 'edbc2a3134f7',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Borga kraftarnir sig miðað við 85X?',
       'Er 85X ekki skynsamlegri kaup?',
@@ -3355,7 +3232,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Peaq 90x er einn sterkasti sjö sæta kosturinn fyrir stórar fjölskyldur sem ferðast um landið.',
     ],
     facts: 'eb8c4e1b94f8',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Rúmast þrír barnastólar í annarri röð?',
       'Hvernig er plássið í öftustu sætunum?',
@@ -3388,7 +3264,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann að innan eins og Mercedes-Benz?',
     ],
     facts: '1f3790eccf04',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'smart-1-pulse': {
     paragraphs: [
@@ -3398,7 +3273,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Smart #1 Pulse er fyrir þá sem setja kraft og fjórhjóladrif ofar drægni og plássi.',
     ],
     facts: '58b542554782',
-    model: 'gemini-3.8-flash, thinking medium',
     questions: [
       'Af hverju hann frekar en Volvo EX30?',
       'Hvernig er hann miðað við Leapmotor C10?',
@@ -3453,7 +3327,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er fjöðrunin á slæmum vegum?',
     ],
     facts: '02c746af8136',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'smart-3-brabus': {
     paragraphs: [
@@ -3475,7 +3348,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist hann sem dráttarbíll?',
     ],
     facts: '4946b1420956',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'smart-5-pro': {
     paragraphs: [
@@ -3496,7 +3368,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er Brabus-útfærslan þess virði?',
     ],
     facts: '769a5a3f7a98',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'smart-5-pulse': {
     paragraphs: [
@@ -3506,7 +3377,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Smart #5 Pulse gefur mikið fyrir peninginn, fyrir þá sem vilja pláss, afl og hraða hleðslu.',
     ],
     facts: '8f3ee05592f3',
-    model: 'gemini-3.8-flash, thinking medium',
     questions: [
       'Hvernig er hann miðað við Skoda Enyaq 85X?',
       'Hvernig er hann í snjó miðað við Kia EV5?',
@@ -3528,7 +3398,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Smart #5 Brabus er fyrir þá sem vilja allra mest afl, en #5 Pulse gefur meira fyrir peninginn.',
     ],
     facts: '7bf4a5726be3',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Borgar sig að velja hann fram yfir Pulse?',
       'Hvernig er hann gegn Tesla Model Y?',
@@ -3550,7 +3419,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'e-Outback er traustur kostur fyrir þá sem setja grip, pláss og Subaru-merkið í forgang.',
     ],
     facts: '4e651fd06aca',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvernig dugar fjórhjóladrifið í snjó?',
       'Hvernig er raunveruleg vetrardrægni?',
@@ -3572,7 +3440,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Solterra er traustur kostur fyrir þá sem setja fjórhjóladrif og veghæð í forgang, en keppinautarnir hlaða hraðar og rúma meira.',
     ],
     facts: '9c43adc5e71f',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvernig er hann ólíkur Toyota bZ4X?',
       'Af hverju er hann ódýrari en Toyota bZ4X?',
@@ -3606,7 +3473,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er fjöðrunin á holóttum vegum?',
     ],
     facts: '68fc61c88b61',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'suzuki-e-vitara-4x4-allgrip': {
     paragraphs: [
@@ -3616,7 +3482,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'e Vitara er hagkvæmur fjórhjóladrifsbíll með langa ábyrgð, fyrir þá sem aka mest í nærumhverfinu.',
     ],
     facts: '1d5ecb055b2c',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvernig virkar AllGrip drifið í snjó?',
       'Hvernig er drægnin í vetrarkulda?',
@@ -3650,7 +3515,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst barnavagn auðveldlega í skottið?',
     ],
     facts: '91e1c57d73c3',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'tesla-model-3-long-range-afturhjoladrif': {
     paragraphs: [
@@ -3672,7 +3536,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er skottlokið óþjált fyrir barnavagn?',
     ],
     facts: '2f11269e3203',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'tesla-model-3-long-range-fjorhjoladrif': {
     paragraphs: [
@@ -3682,7 +3545,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Fyrir langferðir á góðum vegum er Model 3 Long Range einn sterkasti kosturinn.',
     ],
     facts: '07a09cf65892',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Borgar Long Range afturhjóladrif sig?',
       'Hvað fæ ég meira í Performance útgáfunni?',
@@ -3716,7 +3578,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve mikið hefur aflið áhrif á drægnina?',
     ],
     facts: 'b1d5275d174b',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'tesla-model-y-standard-range': {
     paragraphs: [
@@ -3737,7 +3598,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Ræður hann vel við 1.600 kg hjólhýsi?',
     ],
     facts: '855587cc8667',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'tesla-model-y-premium-long-range': {
     paragraphs: [
@@ -3759,7 +3619,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst hann milli landshluta í frosti?',
     ],
     facts: 'aaa55854e761',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'tesla-model-y-long-range-dual-motor': {
     paragraphs: [
@@ -3781,7 +3640,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er raunveruleg vetrardrægni?',
     ],
     facts: '4ad415b4b7bd',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'tesla-model-y-performance': {
     paragraphs: [
@@ -3802,7 +3660,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er lægri veghæðin í vetrarfærð?',
     ],
     facts: '4923a5cc420b',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'toyota-bz4x-base': {
     paragraphs: [
@@ -3812,7 +3669,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'bZ4X er skynsamlegur kostur fyrir þá sem vilja mikla drægni og þurfa hvorki fjórhjóladrif né kerru.',
     ],
     facts: '4899f28bf7b5',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Borgar sig að velja AWD-útfærsluna?',
       'Af hverju er Subaru Solterra ódýrari?',
@@ -3834,7 +3690,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'bZ4X AWD er traustur kostur fyrir þá sem vilja Toyota með fjórhjóladrifi, en systurbíllinn frá Subaru er sami bíll fyrir mun minna.',
     ],
     facts: 'adb8f9a4aab4',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvað fær maður umfram Subaru Solterra?',
       'Er Subaru Solterra nákvæmlega sami bíll?',
@@ -3856,7 +3711,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'bZ4X Touring er traustur fjölskyldubíll fyrir þá sem þurfa pláss fyrir farangur frekar en kerru.',
     ],
     facts: '7bb3d6296419',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Borgar sig að taka Touring AWD?',
       'Dugar 750 kg dráttargeta fyrir fellihýsi?',
@@ -3878,7 +3732,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'bZ4X Touring AWD er snöggur og rúmgóður fjölskyldubíll, ef tíðari hleðslustopp á hringveginum henta.',
     ],
     facts: 'dffd217f91c2',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Af hverju hann frekar en Smart #5 Brabus?',
       'Er hann betri en Subaru e-Outback?',
@@ -3912,7 +3765,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er plássið í aftursætunum?',
     ],
     facts: 'eb1d1fab8ebe',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'toyota-c-hr-77-kwh': {
     paragraphs: [
@@ -3934,7 +3786,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Heldur hann hleðsluhraða í frosti?',
     ],
     facts: 'd5491c30918a',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'toyota-c-hr-awd': {
     paragraphs: [
@@ -3944,7 +3795,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'C-HR+ AWD er fyrir þá sem vilja Toyota með fjórhjóladrifi og langa ábyrgð, en gefur eftir í plássi og hleðslu.',
     ],
     facts: 'c2969363dd35',
-    model: 'gemini-3.8-flash, thinking medium',
     questions: [
       'Af hverju er Subaru Uncharted ódýrari?',
       'Er BYD Sealion 7 betri fjölskyldubíll?',
@@ -3978,7 +3828,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hratt hleður hann á ferðalögum?',
     ],
     facts: 'c27c7ab5dbdc',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'toyota-proace-verso-base': {
     paragraphs: [
@@ -4000,7 +3849,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er framhjóladrifið í vetrarfærð?',
     ],
     facts: '25f8e592bd70',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'toyota-urban-cruiser-active-fwd': {
     paragraphs: [
@@ -4010,7 +3858,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Urban Cruiser er látlaus bæjarbíll með langa ábyrgð, en fyrir sama verð fæst mun meira annars staðar.',
     ],
     facts: 'd04275abb606',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Er hann nógu rúmgóður sem fjölskyldubíll?',
       'Kemst barnakerra fyrir í skottinu?',
@@ -4032,7 +3879,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Urban Cruiser AWD hentar þeim sem setja fjórhjóladrif og langa ábyrgð í forgang og aka mest í nærumhverfinu.',
     ],
     facts: 'd6ab3f6fbd2e',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Af hverju er Suzuki e Vitara ódýrari?',
       'Hvernig er hann miðað við Smart #3 Pulse?',
@@ -4066,7 +3912,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar dráttargetan fyrir fellihýsi?',
     ],
     facts: '28a750854a46',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-buzz-gtx': {
     paragraphs: [
@@ -4128,7 +3973,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist hann í langferðum?',
     ],
     facts: 'd4cb6c0df58e',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-polo-gti': {
     paragraphs: [
@@ -4150,7 +3994,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve mikið minnkar drægnin í vetrarkulda?',
     ],
     facts: '0a7ff8b5c7d9',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-cross-base': {
     paragraphs: [
@@ -4160,7 +4003,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'ID. Cross hentar þeim sem vilja snarpan og hagnýtan smájeppling í daglegt amstur og meta hraða hleðslu ofar mikilli drægni.',
     ],
     facts: '28692a9d0ef8',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvað dregur hann í vetrarkulda?',
       'Kemst hann til Akureyrar á einu stoppi?',
@@ -4194,7 +4036,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst hann milli landshluta á veturna?',
     ],
     facts: '00405d90decc',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-3-neo-58-kwh': {
     paragraphs: [
@@ -4216,7 +4057,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann of aflítill á þjóðveginum?',
     ],
     facts: '40fb8ba85fd6',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-3-neo-79-kwh': {
     paragraphs: [
@@ -4237,7 +4077,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig nýtist liðugildi hans í þéttbýli?',
     ],
     facts: '2b449cf33b0b',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-3-gti': {
     paragraphs: [
@@ -4259,7 +4098,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann nógu lipur miðað við þyngdina?',
     ],
     facts: '69853ac2b08b',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-4-gtx': {
     paragraphs: [
@@ -4281,7 +4119,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Tefur hleðslutíminn mikið á langferðum?',
     ],
     facts: 'f680877361e9',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-4-pro-4motion': {
     paragraphs: [
@@ -4322,7 +4159,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig fer um þrjá í aftursætinu?',
     ],
     facts: '1e9a99157fa1',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volkswagen-id-7-gtx': {
     paragraphs: [
@@ -4332,7 +4168,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'ID.7 GTX er heilsteyptur langferðabíll fyrir fjölskyldur sem vilja pláss, drægni og dráttargetu.',
     ],
     facts: 'e21acfd6f333',
-    model: 'gemini-3.8-flash, thinking high',
     questions: [
       'Hvernig hentar hann í að draga hjólhýsi?',
       'Kemst hann til Akureyrar án þess að hlaða?',
@@ -4366,7 +4201,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin á þjóðveginum?',
     ],
     facts: 'd5c0d6db302b',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-ec40-p8-awd': {
     paragraphs: [
@@ -4387,7 +4221,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann of stífur á ójöfnum vegum?',
     ],
     facts: '2e9d5103b989',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-es90-twin-motor': {
     paragraphs: [
@@ -4471,7 +4304,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist fjórhjóladrifið í snjó?',
     ],
     facts: 'c8da8825889a',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-ex30-single-motor-extended-range': {
     paragraphs: [
@@ -4514,7 +4346,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er raunveruleg vetrardrægni?',
     ],
     facts: 'a0a8426e9ce2',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-ex30-cross-country-twin-motor-performance': {
     paragraphs: [
@@ -4536,7 +4367,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve miklu hægar hleður hann en aðrir?',
     ],
     facts: 'b4f14214f0e9',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-ex60-p10': {
     paragraphs: [
@@ -4546,7 +4376,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'EX60 P10 er heildstæður kostur fyrir þá sem vilja vandaðan fjölskyldujeppa til ferðalaga um landið, með kerru aftan í ef svo ber undir.',
     ],
     facts: 'c9d8b956a70c',
-    model: 'gemini-3.8-flash, thinking medium',
     questions: [
       'Er P12-útfærslan þess virði?',
       'Af hverju hann frekar en Audi Q6 e-tron?',
@@ -4601,7 +4430,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig ræður hann við 2 tonna hjólhýsi?',
     ],
     facts: '4b9acaa3c97b',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'volvo-ex90-twin-motor-performance': {
     paragraphs: [
@@ -4623,7 +4451,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst hann langt í vetrarkulda?',
     ],
     facts: '816d6fa8d86c',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'xpeng-g6-rwd-standard-range': {
     paragraphs: [
@@ -4645,7 +4472,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er fótarýmið í aftursætunum?',
     ],
     facts: '5eac41d3ac11',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'xpeng-g6-rwd-long-range': {
     paragraphs: [
@@ -4667,7 +4493,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju hleður hann hraðar en aðrir?',
     ],
     facts: 'e283af9ab5ed',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'xpeng-g6-awd-performance': {
     paragraphs: [
@@ -4689,7 +4514,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Mun drægnin duga í langferðir á veturna?',
     ],
     facts: 'ba6ec5608287',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'xpeng-g9-awd-performance': {
     paragraphs: [
@@ -4699,7 +4523,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'G9 er fyrir þá sem vilja rúmgóðan og tæknivæddan jeppling sem hleður á mettíma.',
     ],
     facts: '7e7d26a14874',
-    model: 'gemini-3.8-flash, thinking medium',
     questions: [
       'Af hverju frekar hann en Volvo EX60?',
       'Er hann mikið þægilegri en Tesla Model Y?',
@@ -4733,7 +4556,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað er framskottið eiginlega stórt?',
     ],
     facts: '8f692c7718c3',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'xpeng-g9l-awd-performance': {
     paragraphs: [
@@ -4755,7 +4577,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar krókurinn fyrir stór hjólhýsi?',
     ],
     facts: '47bbf27a26d2',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'xpeng-l03-rwd-standard-range': {
     paragraphs: [
@@ -4815,7 +4636,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er drægnin nóg í langkeyrslu á veturna?',
     ],
     facts: 'aecd20afea55',
-    model: 'gemini-3.8-flash, thinking medium',
   },
   'xpeng-x9-awd-performance': {
     paragraphs: [
@@ -4837,7 +4657,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist hann í vetrarfærð?',
     ],
     facts: '1ad467afb4ea',
-    model: 'gemini-3.8-flash, thinking medium',
   },
 }
 

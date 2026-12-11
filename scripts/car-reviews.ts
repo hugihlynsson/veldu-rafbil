@@ -1,51 +1,44 @@
 /**
- * Writes modules/data/carReviews.ts: the review on each car's page, and the
- * questions its chat offers to start on, written by the advisor's model from
- * the prompts in scripts/reviewPrompt.ts.
+ * Prints what to write each car's review in modules/data/carReviews.ts from,
+ * for whoever writes it, by hand or as a coding agent: the rules in
+ * scripts/reviewPrompt.ts, the car's figures and where it stands, and the
+ * facts key the entry carries. It calls no model, so a run costs nothing.
  *
- *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/car-reviews.ts           the missing and out-of-date ones, if only a few
- *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/car-reviews.ts --due     the missing and out-of-date ones, however many
- *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/car-reviews.ts <slug>…   these, afresh
- *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/car-reviews.ts --all     every one, afresh
- *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/car-reviews.ts --questions [<slug>…]
- *                                                                  only the questions, keeping the reviews
- *   node --import ./scripts/resolve.ts scripts/car-reviews.ts --details                         only the details of cars with none, or a changed link
- *   node --import ./scripts/resolve.ts scripts/car-reviews.ts --refresh-details                 only the details, from ev-database, slowly
+ *   node --import ./scripts/resolve.ts scripts/car-reviews.ts                    the missing and out-of-date ones, if only a few
+ *   node --import ./scripts/resolve.ts scripts/car-reviews.ts --due              the missing and out-of-date ones, however many
+ *   node --import ./scripts/resolve.ts scripts/car-reviews.ts <slug>…            these, afresh
+ *   node --import ./scripts/resolve.ts scripts/car-reviews.ts --questions <slug>…
+ *                                                                  only the questions, from the review as it is
+ *   node --import ./scripts/resolve.ts scripts/car-reviews.ts --details          only the details of cars with none, or a changed link
+ *   node --import ./scripts/resolve.ts scripts/car-reviews.ts --refresh-details  only the details, from ev-database, slowly
  *
- * The questions are written from the review, so a review written afresh gets
- * new ones, and a review kept without any gets them on the next run.
- *
- * A review kept is kept as it is, so one edited by hand survives a run until
- * its car's figures change. Each one written is a billed request that thinks
- * for a minute or more, so a few are written at once, and the file is saved
- * after each, so a run cut short keeps what it finished.
+ * Every run also puts carReviews.ts in the list's order, drops the cars no
+ * longer on it and formats it, so a bare run once the reviews are written
+ * both tidies the file and says whether any is still due.
  *
  * A review is written from every car's details in scripts/carDetails.json,
  * whichever are written: where a car stands on boot space is among all of
- * them. Its towing is the list's own, in newCars.ts. A car with none there is looked up first, on its ev-database
- * page or else the site's front-page list, and one found on neither stops the
- * run until it is written in by hand, as the write-car-reviews skill says.
+ * them. Its towing is the list's own, in newCars.ts. A car with none there is
+ * looked up first, on its ev-database page or else the site's front-page
+ * list, and one found on neither stops the run until it is written in by
+ * hand, as the write-car-reviews skill says.
  */
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
-import { google } from '@ai-sdk/google'
-import { generateText, type LanguageModelUsage } from 'ai'
 
 import cars, { type Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
-import carReviews, { type CarReview } from '@/modules/data/carReviews'
+import carReviews from '@/modules/data/carReviews'
 import {
-  questionsPrompt,
-  QUESTION_COUNT,
-  readQuestions,
-  readReview,
+  carFacts,
+  questionsRules,
   reviewFactsKey,
-  reviewPrompt,
+  reviewRules,
   type DetailsOf,
 } from './reviewPrompt'
-import { advisorModel } from '@/modules/chat/model'
+import { similarTo } from '@/modules/detail/similar'
 import {
   allowedURLs,
   fetchOnSite,
@@ -64,26 +57,12 @@ import { evDatabaseId, fetchList, LIST_URL } from './evDatabaseList'
 
 const file = path.join(import.meta.dirname, '../modules/data/carReviews.ts')
 
-// Written once per car and kept, so it can think longer than the chat, whose
-// every answer waits on its thinking. Medium rather than high: the gaps and
-// standings are worked out in code, and high spent about twice the tokens
-// and time on thinking for reviews no better to read
-const thinkingLevel = 'medium'
-const CONCURRENCY = 4
 // One page at a time, ten in 90 s: reading 200 at six at once got a block
 // from ev-database that lasted weeks
 const PAGE_INTERVAL_MS = 9_000
-// The prompt asks for some 150 words: far fewer is an answer that stopped
-const MIN_WORDS = 70
-// Asked for QUESTION_COUNT: a few too long for a pill are left out, more is
-// a prompt the model is not following
-const MIN_QUESTIONS = QUESTION_COUNT - 2
-// Low left an ungrammatical question in about one car in five, and a
-// question costs a fraction of its review either way
-const questionsThinkingLevel = 'medium'
 // A car added or repriced puts itself and a few neighbours out of date. A
-// change to the grant puts nearly every one, at a billed minute each, and a
-// run that size is asked for with --due rather than walked into
+// change to the grant puts nearly every one, and writing them all is a
+// decision of its own, asked for with --due rather than walked into
 const MAX_UNASKED = 8
 // Below this share of cars with details, every standing on boot space would
 // be among too few of them to mean much
@@ -99,7 +78,6 @@ const saveDetailsFile = (file: DetailsFile) =>
   writeFileSync(detailsFile, `${JSON.stringify(pruned(cars, file), null, 2)}\n`)
 
 const args = process.argv.slice(2)
-const all = args.includes('--all')
 const allDue = args.includes('--due')
 const onlyQuestions = args.includes('--questions')
 const refreshDetails = args.includes('--refresh-details')
@@ -113,6 +91,15 @@ const unknown = [...named].filter(
 if (unknown.length > 0) {
   throw new Error(`No car on the list has the slug ${unknown.join(', ')}`)
 }
+if (onlyQuestions && named.size === 0) {
+  throw new Error('Name the cars whose questions to write')
+}
+const unreviewed = [...named].filter((slug) => !carReviews[slug])
+if (onlyQuestions && unreviewed.length > 0) {
+  throw new Error(
+    `The questions are written from the review, and ${unreviewed.join(', ')} has none yet`,
+  )
+}
 
 const due =
   onlyQuestions || noReviews
@@ -121,45 +108,31 @@ const due =
         const slug = carSlug(car)
         if (named.size > 0) return named.has(slug)
         return (
-          all ||
-          !carReviews[slug] ||
-          carReviews[slug].facts !== reviewFactsKey(car)
+          !carReviews[slug] || carReviews[slug].facts !== reviewFactsKey(car)
         )
       })
 
-if (named.size === 0 && !all && !allDue && due.length > MAX_UNASKED) {
+if (named.size === 0 && !allDue && due.length > MAX_UNASKED) {
   throw new Error(
-    `${due.length} reviews are due, more than a car or two changing explains. Name the ones to write, or pass --due to write them all:\n${due.map(carSlug).join(' ')}`,
+    `${due.length} reviews are due, more than a car or two changing explains. Name the ones to write, or pass --due to list them all:\n${due.map(carSlug).join(' ')}`,
   )
 }
 
-// Kept reviews whose questions are written on their own
-const questionsDue = cars.filter((car) => {
-  const slug = carSlug(car)
-  const review = carReviews[slug]
-  if (!review || due.includes(car) || noReviews) return false
-  if (onlyQuestions) return named.size === 0 || named.has(slug)
-  return !review.questions?.length
-})
+const questionsDue = onlyQuestions
+  ? cars.filter((car) => named.has(carSlug(car)))
+  : []
 
 // Every car on the list, in its order; a car no longer on it drops out
-const reviews = new Map(
-  cars.flatMap((car) => {
-    const review = carReviews[carSlug(car)]
-    return review ? [[carSlug(car), review] as const] : []
-  }),
-)
-
-const save = ({ format = false } = {}) => {
+const save = () => {
   const entries = cars.flatMap((car) => {
-    const review = reviews.get(carSlug(car))
+    const review = carReviews[carSlug(car)]
     return review ? [`  '${carSlug(car)}': ${JSON.stringify(review)},`] : []
   })
   writeFileSync(
     file,
-    `// The review on each car's page, by slug. Written by scripts/car-reviews.ts,
-// and read in the pull request like any other change to the data: an entry
-// can be edited by hand, and a run keeps it until its car's figures change.
+    `// The review on each car's page, by slug, written from what
+// scripts/car-reviews.ts prints for it, as the write-car-reviews skill says.
+// Read in the pull request like any other change to the data.
 // carReviews.test.ts fails while a car has none, or one out of date.
 
 export interface CarReview {
@@ -168,8 +141,6 @@ export interface CarReview {
   questions: ReadonlyArray<string>
   /** The figures it was written from, as reviewFactsKey hashes them */
   facts: string
-  /** The model that wrote it, and how hard it thought; none for one written by hand */
-  model?: string
 }
 
 const carReviews: Readonly<Record<string, CarReview>> = {
@@ -179,8 +150,7 @@ ${entries.join('\n')}
 export default carReviews
 `,
   )
-  // Once at the end rather than after each review, as it starts npx
-  if (format) execFileSync('npx', ['oxfmt', file], { stdio: 'ignore' })
+  execFileSync('npx', ['oxfmt', file], { stdio: 'ignore' })
 }
 
 // Each of the cars' pages, one at a time and stopping at the first 429:
@@ -237,9 +207,9 @@ const readFromList = async (wanted: ReadonlyArray<Car>, file: DetailsFile) => {
   saveDetailsFile(file)
 }
 
-// Given rather than looked up by the model, which skipped them often enough
-// that a car's boot went unsaid where it stood out. Kept in the
-// repo rather than read each run, so a run reads only the cars added since,
+// Given rather than left to the writer to look up, which a model writing the
+// reviews skipped often enough that a car's boot went unsaid where it stood
+// out. Kept in the repo rather than read each run, so a run reads only the cars added since,
 // and a block on ev-database holds up nothing but a new car's review
 const loadDetails = async (): Promise<DetailsOf> => {
   const file = readDetailsFile()
@@ -291,113 +261,31 @@ const refresh = async () => {
   )
 }
 
-const write = async (
-  car: Car,
-  details: DetailsOf,
-): Promise<{ review: CarReview; usage: LanguageModelUsage }> => {
-  const { system, prompt } = reviewPrompt(car, details)
-  const result = await generateText({
-    model: google(advisorModel),
-    system,
-    prompt,
-    providerOptions: {
-      google: { thinkingConfig: { thinkingLevel } },
-    },
-    maxOutputTokens: 16_384,
-    abortSignal: AbortSignal.timeout(300_000),
-  })
-
-  // An answer cut off by its token limit would otherwise be kept half written
-  if (result.finishReason !== 'stop') {
-    throw new Error(`it ended with ${result.finishReason}`)
-  }
-  const paragraphs = readReview(result.text)
-  if (!paragraphs || paragraphs.join(' ').split(/\s+/).length < MIN_WORDS) {
-    throw new Error(`it is too short: ${result.text}`)
-  }
-  const review = {
-    paragraphs,
-    questions: [],
-    facts: reviewFactsKey(car),
-    model: `${advisorModel}, thinking ${thinkingLevel}`,
-  }
-  const questions = await writeQuestions(car, review)
-  return {
-    review: { ...review, questions: questions.questions },
-    usage: addUsage(result.totalUsage, questions.usage),
-  }
+// What to write a car's review from: its figures as the rules expect them,
+// the review it has now, and the entry to fill in
+const reviewBrief = (car: Car, details: DetailsOf): string => {
+  const slug = carSlug(car)
+  const facts = reviewFactsKey(car)
+  const old = carReviews[slug]
+  return [
+    `### ${slug}`,
+    carFacts(car, similarTo(car), cars, details),
+    old
+      ? `The review it has now${old.facts === facts ? '' : ', written from figures since changed'}:\n\n${old.paragraphs.join('\n\n')}`
+      : '',
+    `Its entry in carReviews.ts:\n\n  '${slug}': {\n    paragraphs: ['…'],\n    questions: ['…'],\n    facts: '${facts}',\n  },`,
+  ]
+    .filter(Boolean)
+    .join('\n\n')
 }
 
-const writeQuestions = async (
-  car: Car,
-  review: CarReview,
-): Promise<{ questions: string[]; usage: LanguageModelUsage }> => {
-  const { system, prompt } = questionsPrompt(car, review)
-  const result = await generateText({
-    model: google(advisorModel),
-    system,
-    prompt,
-    providerOptions: {
-      google: { thinkingConfig: { thinkingLevel: questionsThinkingLevel } },
-    },
-    // The thinking counts toward it, and once took all of 8.192
-    maxOutputTokens: 16_384,
-    abortSignal: AbortSignal.timeout(120_000),
-  })
-
-  if (result.finishReason !== 'stop') {
-    throw new Error(`its questions ended with ${result.finishReason}`)
-  }
-  const questions = readQuestions(result.text)
-  if (questions.length < MIN_QUESTIONS) {
-    throw new Error(`it has too few questions: ${result.text}`)
-  }
-  return { questions, usage: result.totalUsage }
-}
-
-const addUsage = (
-  a: LanguageModelUsage,
-  b: LanguageModelUsage,
-): LanguageModelUsage => ({
-  ...a,
-  inputTokens: (a.inputTokens ?? 0) + (b.inputTokens ?? 0),
-  outputTokens: (a.outputTokens ?? 0) + (b.outputTokens ?? 0),
-  outputTokenDetails: {
-    ...a.outputTokenDetails,
-    reasoningTokens:
-      (a.outputTokenDetails.reasoningTokens ?? 0) +
-      (b.outputTokenDetails.reasoningTokens ?? 0),
-  },
-})
-
-const queue = [...due, ...questionsDue]
-const failed: string[] = []
-let done = 0
-
-const worker = async (details: DetailsOf) => {
-  for (let car = queue.shift(); car; car = queue.shift()) {
-    const slug = carSlug(car)
-    const started = Date.now()
-    try {
-      const kept = reviews.get(slug)
-      const { review, usage } = due.includes(car)
-        ? await write(car, details)
-        : await writeQuestions(car, kept!).then(({ questions, usage }) => ({
-            review: { ...kept!, questions },
-            usage,
-          }))
-      reviews.set(slug, review)
-      save()
-      done++
-      // What it was billed for, thinking included
-      console.log(
-        `${done}/${due.length + questionsDue.length} ${slug} (${Math.round((Date.now() - started) / 1000)} s, ${usage.inputTokens} tokens in, ${usage.outputTokens} out of which ${usage.outputTokenDetails.reasoningTokens ?? 0} thinking)`,
-      )
-    } catch (error) {
-      failed.push(slug)
-      console.error(`${slug} failed:`, error)
-    }
-  }
+const questionsBrief = (car: Car): string => {
+  const slug = carSlug(car)
+  return [
+    `### ${slug}`,
+    carFacts(car, similarTo(car)),
+    `Umsögnin á síðunni:\n\n${carReviews[slug]!.paragraphs.join('\n\n')}`,
+  ].join('\n\n')
 }
 
 const main = async () => {
@@ -414,18 +302,30 @@ const main = async () => {
     )
     return
   }
-  const details = due.length > 0 ? await loadDetails() : () => undefined
+  save()
+  if (questionsDue.length > 0) {
+    console.log(
+      [
+        `Write the questions to start on for each car below, replacing \`questions\` in its entry in ${path.relative(process.cwd(), file)}.`,
+        `## The rules\n\n${questionsRules}`,
+        ...questionsDue.map(questionsBrief),
+      ].join('\n\n'),
+    )
+    return
+  }
+  if (due.length === 0) {
+    console.log('No review is due')
+    return
+  }
+  const details = await loadDetails()
   console.log(
-    `Writing ${due.length} reviews and questions for ${questionsDue.length} more, ${CONCURRENCY} at a time`,
+    [
+      `Write the review of each car below into ${path.relative(process.cwd(), file)}, in place of its entry or as a new one, then the questions to start on with each, written from its review. Then run this again with no arguments, which puts the file in order and says whether any is still due.`,
+      `## The rules for a review\n\n${reviewRules}`,
+      `## The rules for its questions\n\n${questionsRules}`,
+      ...due.map((car) => reviewBrief(car, details)),
+    ].join('\n\n'),
   )
-  await Promise.all(Array.from({ length: CONCURRENCY }, () => worker(details)))
-  // Saved even with nothing written, to drop the cars no longer on the list
-  save({ format: true })
-  console.log(
-    `Wrote ${done} to ${path.relative(process.cwd(), file)}${failed.length ? `; failed: ${failed.join(' ')}` : ''}`,
-  )
-  // So whoever runs it, a person or the update-new-cars skill, sees a partial run
-  if (failed.length > 0) process.exitCode = 1
 }
 
 main().catch((error: unknown) => {

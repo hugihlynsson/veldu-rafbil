@@ -14,13 +14,13 @@ const bySlug = new Map(cars.map((car) => [carSlug(car), car]))
 describe('the car reviews', () => {
   it('has one for every car', () => {
     const missing = [...bySlug.keys()].filter((slug) => !(slug in carReviews))
-    // A new or renamed car: the write-car-reviews skill writes its review
+    // A new or renamed car: write its review as the write-car-reviews skill says
     expect(missing).toEqual([])
   })
 
   it('reviews only cars on the list', () => {
     const gone = Object.keys(carReviews).filter((slug) => !bySlug.has(slug))
-    // The same run drops them
+    // A run of scripts/car-reviews.ts drops them
     expect(gone).toEqual([])
   })
 
@@ -30,8 +30,18 @@ describe('the car reviews', () => {
       const review = carReviews[slug]
       return review && review.facts !== reviewFactsKey(car) ? [slug] : []
     })
-    // Their figures changed: the same run writes them again
+    // Their figures changed: write them again as the write-car-reviews skill says
     expect(stale).toEqual([])
+  })
+
+  // The rules ask for some 150 words: far fewer is a review that stopped
+  // short, far more one that retells the table above it
+  it('has each about as long as the rules ask', () => {
+    for (const [slug, { paragraphs }] of Object.entries(carReviews)) {
+      const words = paragraphs.join(' ').split(/\s+/).length
+      expect(words, slug).toBeGreaterThanOrEqual(70)
+      expect(words, slug).toBeLessThanOrEqual(260)
+    }
   })
 
   it('has each in plain paragraphs', () => {

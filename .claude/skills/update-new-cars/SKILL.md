@@ -583,12 +583,12 @@ make, then model. The fields that are easy to get wrong:
   it, in place of one offered often. Never run it with `--all`, which drops
   every hand-picked entry. A test fails until every car has an entry and is
   offered on another car's page.
-- **Each car's page has a review in `modules/data/carReviews.ts`, written by
-  the advisor's model.** After any change to a car's figures, and after the
-  similar-cars run above, follow the `write-car-reviews` skill. It names the
-  cars to write, finds a new car's boot and body when ev-database is
-  blocking, and says what to read for in the result. A test fails until they
-  are written.
+- **Each car's page has a review in `modules/data/carReviews.ts`, which you
+  write.** After any change to a car's figures, and after the similar-cars
+  run above, follow the `write-car-reviews` skill. It names the cars to
+  write, finds a new car's boot and body when ev-database is blocking, and
+  says what to read for in what you wrote. A test fails until they are
+  written.
 - **What changed is news, logged in `modules/data/carChanges.ts`.** It is
   what `/uppfaerslur` and the history on each car's page are told from. Once the
   edits to `newCars.ts` are done, run `node --import ./scripts/resolve.ts scripts/car-changes.ts`. It
