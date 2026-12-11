@@ -2274,7 +2274,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'mg-mgs6-dual-motor': {
     paragraphs: [
       'MG MGS6 Dual Motor er fimm sæta jepplingur sem sker sig sérstaklega úr fyrir að bjóða mikið afl og fjórhjóladrif á lægra verði en flestir aðrir. Hann hentar vel þeim sem leita að snöggum og öflugum bíl fyrir daglegar þarfir án þess að greiða hátt verð fyrir.',
-      'Stærsti styrkleikinn er vinnslan, en bíllinn er sneggri en flestir í sínum verðflokki og meðal þeirra aflmestu. Rafhlaðan er einnig stærri en gengur og gerist hjá sambærilegum bílum, sem veitir honum ágæta orkuforðun í daglegan akstur.',
+      'Stærsti styrkleikinn er vinnslan, en bíllinn er sneggri en flestir í sínum verðflokki og meðal þeirra aflmestu. Rafhlaðan er einnig stærri en gengur og gerist hjá sambærilegum bílum, sem veitir honum ágætan orkuforða í daglegan akstur.',
       'Helsti gallinn er hins vegar sá að hann hleður fremur hægt, og hægar en flestir keppinautarnir, sem getur lengt stopp á hraðhleðslustöðvum í lengri ferðum milli landshluta. Ef tíð ferðalög um landið skipta miklu máli er Skoda Elroq 85x álitlegri kostur, en hann gefur 88 km meiri drægni og um 30% styttri hleðslustopp fyrir lítinn verðmun.',
       'Fyrir þá sem setja mikið afl og hagstætt verð í fyrsta sæti er þessi útgáfa af MGS6 engu að síður afar freistandi valkostur.',
     ],
@@ -4436,10 +4436,10 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Volvo EX40 Recharge Twin er meðalstór jepplingur, sami bíll og hét áður XC40 Recharge: kassalaga, hár í sæti og með rólegu, skandinavísku innréttinguna sem Volvo er þekkt fyrir. Hann hentar þeim sem vilja þéttan og öruggan fjölskyldubíl sem á samt nóg inni þegar stigið er á gjöfina.',
       'Og það á hann. Hann er sneggri og aflmeiri en flestir á svipuðu verði, og krókurinn ber meira en hjá flestum keppinautum hans, svo hjólhýsið eða stóra kerran er ekkert mál.',
       'Gallinn er plássið aftast: skottið er með þeim minnstu miðað við keppinautana, og hver km drægni kostar meira en hjá flestum þeirra. BMW iX1 xDrive 30 er 700.000 kr. ódýrari og með 49 l stærra skott, en hann drífur 99 km styttra og hleðslustoppin eru um 25% lengri.',
-      'Uppfærður EX40, P8 AWD, er væntanlegur snemma 2027 með nýju andliti og stærri skjá en sama afli, og verðið hér á landi liggur ekki fyrir. EX40 er bíllinn fyrir þann sem vill kraft og krók í nettum pakka og getur lifað með minna skotti.',
+      'Uppfærður EX40, P8 AWD, er líka á listanum, með nýju andliti og stærri skjá en sama afli. EX40 er bíllinn fyrir þann sem vill kraft og krók í nettum pakka og getur lifað með minna skotti.',
     ],
     questions: [
-      'Borgar sig að bíða eftir nýja EX40?',
+      'Hvað fæst með uppfærða EX40 P8 AWD?',
       'Er hann betri kostur en Audi Q4 e-tron?',
       'Borgar sig að spara og velja BMW iX1?',
       'Hver er munurinn á EX40 og EC40?',
