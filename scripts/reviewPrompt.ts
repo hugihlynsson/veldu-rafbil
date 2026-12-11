@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto'
 
 import cars, { type Car } from '@/modules/data/cars'
+import type { CarReview } from '@/modules/data/carReviews'
+import { carSlug } from '@/modules/data/getCarId'
 import { similarTo } from '@/modules/detail/similar'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
 import { towingClause } from '@/modules/copy/towingCopy'
@@ -48,7 +50,7 @@ Veldu það sem segir mest um þennan bíl. Ekki fara yfir allt.
 
 ${writingRules}
 
-Svaraðu með um 150 orðum í þremur eða fjórum stuttum efnisgreinum og engu öðru:
+Skrifaðu um 150 orð í þremur eða fjórum stuttum efnisgreinum, án fyrirsagna eða annars texta:
 1. Lýstu bílnum sjálfum: byrjaðu á hvers konar bíll hann er, yfirbyggingu og stærð eins og gögnin segja hana, á íslensku (til dæmis smábíll, hlaðbakur, fólksbíll, jepplingur, jeppi eða fjölnotabíll), og svo hvað einkennir hann helst og hverjum hann hentar. Nefndu enga aðra bíla hér: samanburðurinn kemur síðar. Lýstu honum með því sem helst greinir hann frá svipuðu bílunum, ekki orðum sem gætu átt við hvaða bíl sem er.
 2. Aðrir helstu styrkleikar hans og hvað þeir þýða í daglegu lífi.
 3. Hvað maður gefur eftir, og hvenær einn af svipuðu bílunum væri betri kostur. Nefndu einn eða tvo mun sem skipta mestu máli, ekki upptalningu á tölum. Nefndu aðeins bíl sem er sams konar bíll og þar sem munurinn skiptir kaupanda máli, ekki fáeinir km eða smávægilegur verðmunur, aldrei fleiri en tvo og aldrei tvo sem segja það sama. Eigi enginn þeirra við, nefndu engan. Hér segirðu hvar hann gefur eftir, ekki hvar hann stendur betur en hinir: hafi hann fáa veikleika, segðu það og nefndu þann stærsta.
@@ -711,4 +713,35 @@ Hvernig þær eru skrifaðar:
 - Hver er ein spurning sem endar á spurningarmerki, ekki tvær í einni.
 - Gættu að beygingum og samræmi.
 
-Svaraðu með spurningunum, einni í hverri línu, án númera eða merkja, og engu öðru.`
+Skrifaðu spurningarnar einar, án númera eða merkja.`
+
+/**
+ * What a car's review is written from: its figures as the rules expect them,
+ * the review it has now, and its entry with the facts key filled in
+ */
+export const reviewBrief = (
+  car: Car,
+  old: CarReview | undefined,
+  details: DetailsOf = noDetails,
+): string => {
+  const slug = carSlug(car)
+  const facts = reviewFactsKey(car)
+  return [
+    `### ${slug}`,
+    carFacts(car, similarTo(car), cars, details),
+    old
+      ? `The review it has now${old.facts === facts ? '' : ', written from figures since changed'}:\n\n${old.paragraphs.join('\n\n')}`
+      : '',
+    `Its entry in carReviews.ts:\n\n  '${slug}': {\n    paragraphs: ['…'],\n    questions: ['…'],\n    facts: '${facts}',\n  },`,
+  ]
+    .filter(Boolean)
+    .join('\n\n')
+}
+
+/** What the questions to start on a car's page are written from */
+export const questionsBrief = (car: Car, review: CarReview): string =>
+  [
+    `### ${carSlug(car)}`,
+    carFacts(car, similarTo(car)),
+    `Umsögnin á síðunni:\n\n${review.paragraphs.join('\n\n')}`,
+  ].join('\n\n')

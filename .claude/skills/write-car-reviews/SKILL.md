@@ -52,7 +52,8 @@ with `--questions <slug>…`.
 
 When they are written, run the script again with no arguments. It puts the
 file in the list's order, formats it, and prints `No review is due` once
-every review matches its figures.
+every review matches its figures. It also names any entry it drops for having
+no car on the list: a mistyped slug, so put that review back from git.
 
 ## 3. If it stops for a car's details
 
@@ -129,6 +130,9 @@ Read each new review in the diff before committing, as you would the figures:
   wrong ("fólksbíll eða hlaðbakur" for an SUV): say the body the brief gives.
 - **Only the brief's figures.** Every number comes from the brief, never from
   memory; general knowledge of the make and the car is welcome.
+- **Rewritten, not re-keyed.** Each review that was due has new paragraphs.
+  Moving the new `facts` key onto the old text passes the tests, and leaves a
+  review quoting prices and gaps that no longer hold.
 - **No grant.** A review never mentions the rafbílastyrkur, not even that a
   car does not get it: the price is what the buyer pays.
 - **Tone.** Like a knowledgeable friend, not a salesman: everyday words

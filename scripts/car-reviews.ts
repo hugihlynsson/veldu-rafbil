@@ -2,7 +2,7 @@
  * Prints what to write each car's review in modules/data/carReviews.ts from,
  * for whoever writes it, by hand or as a coding agent: the rules in
  * scripts/reviewPrompt.ts, the car's figures and where it stands, and the
- * facts key the entry carries. It calls no model, so a run costs nothing.
+ * facts key the entry carries.
  *
  *   node --import ./scripts/resolve.ts scripts/car-reviews.ts                    the missing and out-of-date ones, if only a few
  *   node --import ./scripts/resolve.ts scripts/car-reviews.ts --due              the missing and out-of-date ones, however many
@@ -32,13 +32,13 @@ import cars, { type Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
 import carReviews from '@/modules/data/carReviews'
 import {
-  carFacts,
+  questionsBrief,
   questionsRules,
+  reviewBrief,
   reviewFactsKey,
   reviewRules,
   type DetailsOf,
 } from './reviewPrompt'
-import { similarTo } from '@/modules/detail/similar'
 import {
   allowedURLs,
   fetchOnSite,
@@ -112,18 +112,21 @@ const due =
         )
       })
 
-if (named.size === 0 && !allDue && due.length > MAX_UNASKED) {
-  throw new Error(
-    `${due.length} reviews are due, more than a car or two changing explains. Name the ones to write, or pass --due to list them all:\n${due.map(carSlug).join(' ')}`,
-  )
-}
-
 const questionsDue = onlyQuestions
   ? cars.filter((car) => named.has(carSlug(car)))
   : []
 
 // Every car on the list, in its order; a car no longer on it drops out
 const save = () => {
+  const dropped = Object.keys(carReviews).filter(
+    (slug) => !cars.some((car) => carSlug(car) === slug),
+  )
+  // Each is someone's writing, kept in git: a mistyped slug is the usual cause
+  if (dropped.length > 0) {
+    console.log(
+      `Dropped the reviews of ${dropped.join(', ')}, as no car on the list has that slug`,
+    )
+  }
   const entries = cars.flatMap((car) => {
     const review = carReviews[carSlug(car)]
     return review ? [`  '${carSlug(car)}': ${JSON.stringify(review)},`] : []
@@ -207,9 +210,8 @@ const readFromList = async (wanted: ReadonlyArray<Car>, file: DetailsFile) => {
   saveDetailsFile(file)
 }
 
-// Given rather than left to the writer to look up, which a model writing the
-// reviews skipped often enough that a car's boot went unsaid where it stood
-// out. Kept in the repo rather than read each run, so a run reads only the cars added since,
+// Given rather than left to the writer to look up, so a car's boot is never
+// left unsaid where it stands out. Kept in the repo rather than read each run, so a run reads only the cars added since,
 // and a block on ev-database holds up nothing but a new car's review
 const loadDetails = async (): Promise<DetailsOf> => {
   const file = readDetailsFile()
@@ -261,33 +263,6 @@ const refresh = async () => {
   )
 }
 
-// What to write a car's review from: its figures as the rules expect them,
-// the review it has now, and the entry to fill in
-const reviewBrief = (car: Car, details: DetailsOf): string => {
-  const slug = carSlug(car)
-  const facts = reviewFactsKey(car)
-  const old = carReviews[slug]
-  return [
-    `### ${slug}`,
-    carFacts(car, similarTo(car), cars, details),
-    old
-      ? `The review it has now${old.facts === facts ? '' : ', written from figures since changed'}:\n\n${old.paragraphs.join('\n\n')}`
-      : '',
-    `Its entry in carReviews.ts:\n\n  '${slug}': {\n    paragraphs: ['…'],\n    questions: ['…'],\n    facts: '${facts}',\n  },`,
-  ]
-    .filter(Boolean)
-    .join('\n\n')
-}
-
-const questionsBrief = (car: Car): string => {
-  const slug = carSlug(car)
-  return [
-    `### ${slug}`,
-    carFacts(car, similarTo(car)),
-    `Umsögnin á síðunni:\n\n${carReviews[slug]!.paragraphs.join('\n\n')}`,
-  ].join('\n\n')
-}
-
 const main = async () => {
   // As the reviews are saved below: a car no longer on the list drops out
   saveDetailsFile(readDetailsFile())
@@ -308,7 +283,9 @@ const main = async () => {
       [
         `Write the questions to start on for each car below, replacing \`questions\` in its entry in ${path.relative(process.cwd(), file)}.`,
         `## The rules\n\n${questionsRules}`,
-        ...questionsDue.map(questionsBrief),
+        ...questionsDue.map((car) =>
+          questionsBrief(car, carReviews[carSlug(car)]!),
+        ),
       ].join('\n\n'),
     )
     return
@@ -317,13 +294,21 @@ const main = async () => {
     console.log('No review is due')
     return
   }
+  // After saving, so a bare run tidies the file however many are due
+  if (named.size === 0 && !allDue && due.length > MAX_UNASKED) {
+    console.log(
+      `${due.length} reviews are due, more than a car or two changing explains. Name the ones to write, or pass --due for the brief of them all:\n${due.map(carSlug).join(' ')}`,
+    )
+    process.exitCode = 1
+    return
+  }
   const details = await loadDetails()
   console.log(
     [
       `Write the review of each car below into ${path.relative(process.cwd(), file)}, in place of its entry or as a new one, then the questions to start on with each, written from its review. Then run this again with no arguments, which puts the file in order and says whether any is still due.`,
       `## The rules for a review\n\n${reviewRules}`,
       `## The rules for its questions\n\n${questionsRules}`,
-      ...due.map((car) => reviewBrief(car, details)),
+      ...due.map((car) => reviewBrief(car, carReviews[carSlug(car)], details)),
     ].join('\n\n'),
   )
 }

@@ -3,15 +3,19 @@ import { describe, expect, it } from 'vitest'
 import { deriveCar } from '@/modules/data/cars'
 import type { NewCar } from '@/modules/data/newCarSchema'
 import cars, { type Car } from '@/modules/data/cars'
+import { carSlug } from '@/modules/data/getCarId'
+import { similarTo } from '@/modules/detail/similar'
 import { writingRules } from '@/modules/detail/writingRules'
 import {
   carFacts,
   describeStanding,
   MAX_STARTER_LENGTH,
   QUESTION_COUNT,
+  questionsBrief,
   questionsRules,
   readDetails,
   type DetailsOf,
+  reviewBrief,
   reviewFactsKey,
   reviewRules,
 } from './reviewPrompt'
@@ -152,6 +156,38 @@ describe('the rules', () => {
   it('asks for as many questions as a page holds, each short enough for a pill', () => {
     expect(questionsRules).toContain(`Skrifaðu ${QUESTION_COUNT} slíkar`)
     expect(questionsRules).toContain(`${MAX_STARTER_LENGTH} stafir`)
+  })
+})
+
+describe('the briefs', () => {
+  const [a] = cars as readonly [Car, Car, Car, ...Car[]]
+  const old = {
+    paragraphs: ['Fyrsta efnisgrein.', 'Önnur.'],
+    questions: [],
+    facts: 'stale',
+  }
+
+  // carReviews.test.ts holds the entry to this key, so it has to be exact
+  it('gives a review its entry, with the key of its figures now', () => {
+    const brief = reviewBrief(a, undefined)
+    expect(brief).toContain(`'${carSlug(a)}': {`)
+    expect(brief).toContain(`facts: '${reviewFactsKey(a)}',`)
+    expect(brief).toContain('Staða hans á listanum:')
+    for (const rival of similarTo(a)) expect(brief).toContain(rival.label)
+  })
+
+  it('shows the review it has, and whether its figures have changed', () => {
+    expect(reviewBrief(a, old)).toContain(
+      'written from figures since changed:\n\nFyrsta efnisgrein.',
+    )
+    const current = reviewBrief(a, { ...old, facts: reviewFactsKey(a) })
+    expect(current).toContain('The review it has now:\n\nFyrsta efnisgrein.')
+  })
+
+  it('writes the questions from the review and the cars it can name', () => {
+    const brief = questionsBrief(a, old)
+    expect(brief).toContain('Umsögnin á síðunni:\n\nFyrsta efnisgrein.')
+    for (const rival of similarTo(a)) expect(brief).toContain(rival.label)
   })
 })
 
