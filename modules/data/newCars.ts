@@ -2623,7 +2623,7 @@ const newCars: Array<NewCar> = [
     capacity: 100,
     range: 590,
     evDatabaseUrl:
-      'https://ev-database.org/car/1842/Polestar-4-Long-Range-Dual-Motor',
+      'https://ev-database.org/car/3607/Polestar-4-Coupe-Dual-Motor',
     drive: 'AWD',
     seats: 5,
     towing: 2000,
