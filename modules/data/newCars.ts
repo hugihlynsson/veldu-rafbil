@@ -3446,7 +3446,7 @@ const newCars: Array<NewCar> = [
     acceleration: 6.2,
     capacity: 60.0,
     range: 572,
-    evDatabaseUrl: 'https://ev-database.org/car/3186/Tesla-Model-3-RWD',
+    evDatabaseUrl: 'https://ev-database.org/car/3740/Tesla-Model-3-RWD',
     drive: 'RWD',
     seats: 5,
     towing: 1000,

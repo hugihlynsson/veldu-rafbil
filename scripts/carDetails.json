@@ -1378,12 +1378,17 @@
     "cargoWithFrunk": 238
   },
   "tesla-model-3-afturhjoladrif": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3186/Tesla-Model-3-RWD",
+    "source": "https://ev-database.org/car/3740/Tesla-Model-3-RWD",
+    "read": "2026-12-11",
+    "evDatabaseUrl": "https://ev-database.org/car/3740/Tesla-Model-3-RWD",
     "body": "Sedan",
     "segment": "D - Large",
-    "cargoWithFrunk": 682
+    "length": 4720,
+    "cargo": 594,
+    "cargoMax": 977,
+    "frunk": 88,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "tesla-model-3-long-range-afturhjoladrif": {
     "source": "https://ev-database.org/",

@@ -1641,7 +1641,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar afturhjóladrifið í snjó?',
       'Hver er raundrægnin á þjóðveginum?',
     ],
-    facts: 'fc4e107eda96',
+    facts: 'd8fe447d41cb',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'mazda-cx-6e-78-kwh': {
@@ -3649,7 +3649,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar dráttargetan fyrir léttan vagn?',
       'Kemst barnavagn auðveldlega í skottið?',
     ],
-    facts: '91e1c57d73c3',
+    facts: 'c2b094577ddb',
     model: 'gemini-3.8-flash, thinking medium',
   },
   'tesla-model-3-long-range-afturhjoladrif': {
