@@ -165,7 +165,7 @@ export const readDetails = (
   }
 }
 
-// With a decimal comma, as the model would otherwise copy the point into
+// With a decimal comma, as the writer would otherwise copy the point into
 // Icelandic text
 const decimal = (value: number) => String(value).replace('.', ',')
 const oneDecimal = (value: number) => decimal(Number(value.toFixed(1)))
@@ -484,7 +484,7 @@ const metrics: Metric[] = [
 ]
 
 // The site's body types in the words an Icelandic buyer uses for them. An
-// SUV is a jepplingur or a jeppi by its size, which the model is left to say
+// SUV is a jepplingur or a jeppi by its size, which the writer is left to say
 export const bodyNames: Readonly<Record<string, string>> = {
   SUV: 'jepplingur eða jeppi, eftir stærð',
   Sedan: 'fólksbíll með skottloki (stallbakur)',
@@ -518,7 +518,7 @@ const describeDetails = (details: CarDetails | undefined): string[] => {
 }
 
 // The price is what the buyer pays, grant or none: a review treats it as part
-// of the price, so the model is not told which cars have it. Its charging is
+// of the price, so the brief does not say which cars have it. Its charging is
 // left to its standing and the comparisons, which say it without a figure.
 // When it arrives is left out too: a review kept for years would read as dated
 // by it
@@ -540,7 +540,7 @@ const listCars = (cars: ReadonlyArray<Car>, details: DetailsOf) =>
   cars.map((car) => `- ${describeCar(car, details)}`).join('\n')
 
 // Each similar car said against this one rather than against the best of
-// them, so a difference the model quotes is one between the two cars it names
+// them, so a difference the review quotes is one between the two cars it names
 const listDifferences = (
   car: Car,
   similar: ReadonlyArray<Car>,
@@ -569,7 +569,7 @@ const MIN_BAND = 5
 // pages were blocked, would rank a car against those few as if against all
 const MIN_WITH_FIGURE = 0.5
 
-// In words rather than as a share, since a share is what the model would
+// In words rather than as a share, since a share is what the writer would
 // quote, and "ahead of 98% of them" reads as a spec sheet, not as advice
 // A figure most of them share is ordinary, as the warranty most have is, and
 // otherwise a tie counts half, so one shared with a few does not count as
@@ -602,7 +602,7 @@ const standingAmong = (
 /**
  * Where the car stands among every other car on the list, and among those at
  * a similar price, on each figure: what makes a number good or ordinary,
- * worked out so the model need not guess it
+ * worked out so the writer need not guess it
  */
 export const describeStanding = (
   car: Car,
@@ -658,7 +658,7 @@ export const carFacts = (
   `Bíllinn:\n${listCars([car], details)}\n\nStaða hans á listanum:\n${describeStanding(car, all, details)}${listVariants(car, all, details)}\n\nSvipaðir bílar, næstir honum að verði og drægni:\n${listCars(similar, details)}\n\nHvernig þeir eru miðað við ${car.label}:\n${listDifferences(car, similar, details)}`
 
 // The figures a review is written from, as the data has them rather than as
-// the prompt words them, so rewording the prompt dates no review
+// the brief words them, so rewording the rules dates no review
 const quoted = (car: Car) => [
   car.label,
   car.priceWithGrant,
@@ -739,9 +739,13 @@ export const reviewBrief = (
 }
 
 /** What the questions to start on a car's page are written from */
-export const questionsBrief = (car: Car, review: CarReview): string =>
+export const questionsBrief = (
+  car: Car,
+  review: CarReview,
+  details: DetailsOf = noDetails,
+): string =>
   [
     `### ${carSlug(car)}`,
-    carFacts(car, similarTo(car)),
+    carFacts(car, similarTo(car), cars, details),
     `Umsögnin á síðunni:\n\n${review.paragraphs.join('\n\n')}`,
   ].join('\n\n')

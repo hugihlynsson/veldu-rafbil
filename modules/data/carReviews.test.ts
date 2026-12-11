@@ -20,7 +20,7 @@ describe('the car reviews', () => {
 
   it('reviews only cars on the list', () => {
     const gone = Object.keys(carReviews).filter((slug) => !bySlug.has(slug))
-    // A run of scripts/car-reviews.ts drops them
+    // A car taken off the list or renamed: delete its entry
     expect(gone).toEqual([])
   })
 
@@ -78,7 +78,7 @@ describe('the car reviews', () => {
   // The chat offers three at a time, drawn afresh each time it is focused
   it('has questions to start on with each, as pills can show them', () => {
     for (const { questions } of Object.values(carReviews)) {
-      expect(questions.length).toBeGreaterThanOrEqual(3)
+      expect(questions.length).toBeGreaterThanOrEqual(QUESTION_COUNT - 2)
       expect(questions.length).toBeLessThanOrEqual(QUESTION_COUNT)
       expect(new Set(questions).size).toBe(questions.length)
       for (const question of questions) {

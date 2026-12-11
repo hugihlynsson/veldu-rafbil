@@ -12,9 +12,9 @@
  *   node --import ./scripts/resolve.ts scripts/car-reviews.ts --details          only the details of cars with none, or a changed link
  *   node --import ./scripts/resolve.ts scripts/car-reviews.ts --refresh-details  only the details, from ev-database, slowly
  *
- * Every run also puts carReviews.ts in the list's order, drops the cars no
- * longer on it and formats it, so a bare run once the reviews are written
- * both tidies the file and says whether any is still due.
+ * A bare run also puts carReviews.ts in the list's order and formats it, so
+ * one once the reviews are written both tidies the file and says whether any
+ * is still due. It stops at an entry for a slug no car on the list has.
  *
  * A review is written from every car's details in scripts/carDetails.json,
  * whichever are written: where a car stands on boot space is among all of
@@ -85,6 +85,16 @@ const onlyDetails = args.includes('--details')
 const noReviews = refreshDetails || onlyDetails
 const named = new Set(args.filter((arg) => !arg.startsWith('--')))
 
+const flags = ['--due', '--questions', '--details', '--refresh-details']
+const unknownFlags = args.filter(
+  (arg) => arg.startsWith('--') && !flags.includes(arg),
+)
+if (unknownFlags.length > 0) {
+  throw new Error(
+    `Unknown ${unknownFlags.join(', ')}: it takes ${flags.join(', ')} and slugs`,
+  )
+}
+
 const unknown = [...named].filter(
   (slug) => !cars.some((car) => carSlug(car) === slug),
 )
@@ -116,15 +126,16 @@ const questionsDue = onlyQuestions
   ? cars.filter((car) => named.has(carSlug(car)))
   : []
 
-// Every car on the list, in its order; a car no longer on it drops out
+// Every car on the list, in its order
 const save = () => {
-  const dropped = Object.keys(carReviews).filter(
+  const orphans = Object.keys(carReviews).filter(
     (slug) => !cars.some((car) => carSlug(car) === slug),
   )
-  // Each is someone's writing, kept in git: a mistyped slug is the usual cause
-  if (dropped.length > 0) {
-    console.log(
-      `Dropped the reviews of ${dropped.join(', ')}, as no car on the list has that slug`,
+  // Each is someone's writing, maybe not yet committed: left for them to fix
+  // or delete rather than dropped, as a mistyped slug is the usual cause
+  if (orphans.length > 0) {
+    throw new Error(
+      `No car on the list has the slug ${orphans.join(', ')}. Fix the entry's slug in ${path.relative(process.cwd(), file)}, or delete it if the car has left the list or been renamed`,
     )
   }
   const entries = cars.flatMap((car) => {
@@ -277,14 +288,17 @@ const main = async () => {
     )
     return
   }
-  save()
+  // Only a bare run rewrites the file, so one printing a brief leaves the
+  // file as its writer last read it
+  if (named.size === 0 && !allDue) save()
   if (questionsDue.length > 0) {
+    const details = await loadDetails()
     console.log(
       [
         `Write the questions to start on for each car below, replacing \`questions\` in its entry in ${path.relative(process.cwd(), file)}.`,
         `## The rules\n\n${questionsRules}`,
         ...questionsDue.map((car) =>
-          questionsBrief(car, carReviews[carSlug(car)]!),
+          questionsBrief(car, carReviews[carSlug(car)]!, details),
         ),
       ].join('\n\n'),
     )
