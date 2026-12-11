@@ -58,6 +58,13 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Volvo         | 2026-11-21 | 2026-11-18 | EX40 and EC40 MY27.5 11-18; EX90 11-03           |
 | XPENG         | 2026-12-03 | 2026-12-03 | No G9L in the December list                      |
 
+## New on ev-database
+
+Where `scripts/ev-database-new.ts` starts, as "New on ev-database" in SKILL.md
+says. The script prints the line to put here.
+
+Checked up to id 3912 on 2026-12-11; not yet listed: 3743–3782, 3828–3829, 3833–3837, 3849–3851, 3858–3859, 3862–3865, 3871–3874, 3883–3899, 3902–3904, 3908–3909.
+
 ## Importers with one page for several makes
 
 Two importers publish nearly everything on issuu. Their profile pages list the

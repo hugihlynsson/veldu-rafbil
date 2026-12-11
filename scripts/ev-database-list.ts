@@ -10,7 +10,7 @@
  * update-new-cars skill says where those come from instead.
  */
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
-import { fetchList, findInList, type ListRow } from './evDatabaseList'
+import { fetchList, findInList, pricesOf, type ListRow } from './evDatabaseList'
 
 const queries = process.argv.slice(2)
 if (queries.length === 0) {
@@ -18,7 +18,7 @@ if (queries.length === 0) {
 }
 
 const describe = (row: ListRow): string => {
-  const { specs, prices } = row
+  const { specs } = row
   const figures = [
     row.drive,
     row.seats && `${row.seats} seats (European)`,
@@ -32,10 +32,7 @@ const describe = (row: ListRow): string => {
       ? 'no towbar'
       : specs.towingBraked && `tows ${specs.towingBraked} braked`,
   ].filter(Boolean)
-  const priced = Object.entries(prices).map(
-    ([country, { price, status }]) =>
-      `${price} ${country.toUpperCase()}${status === 'current' ? '' : ` (${status})`}`,
-  )
+  const priced = pricesOf(row)
   return [
     `${row.name}  ${row.url}`,
     `  ${row.availability ?? 'no availability given'}`,

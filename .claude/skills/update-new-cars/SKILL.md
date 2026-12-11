@@ -1,6 +1,6 @@
 ---
 name: update-new-cars
-description: Refresh the car list in modules/data/newCars.ts against the sellers' current price lists — prices, new and discontinued variants, expected deliveries, seat counts. Use when asked to update, sweep, or check prices or seats for one make or all of them.
+description: Refresh the car list in modules/data/newCars.ts against the sellers' current price lists — prices, new and discontinued variants, expected deliveries, seat counts — and check what ev-database has added since the last run, and which links it has replaced. Use when asked to update, sweep, or check prices or seats for one make or all of them, or what is new on ev-database and whether it is sold here.
 ---
 
 # Updating the car list
@@ -759,6 +759,61 @@ run should show the warnings a clean checkout shows and no more.
 Leave the changes uncommitted unless asked. When asked, one commit per make,
 with a short plain message in the repo's style: `Update Skoda lineup`,
 `Update Tesla Model Y prices`, `Add Mazda CX-6e`.
+
+## New on ev-database
+
+A sweep starts from the importers' lists, so it never sees a car an importer
+has not listed yet, nor a link left on a page ev-database has replaced. This
+run starts from ev-database instead, and is the one to follow when asked what
+is new there, whether anything announced is sold here yet, or to check the
+links.
+
+Work in a worktree off `origin/main`, not in whatever branch is checked out:
+a run once redid a whole update that had merged days before. Then:
+
+```bash
+node --import ./scripts/resolve.ts scripts/ev-database-new.ts
+```
+
+It reads the front page once and prints every car added since the cursor in
+[sources.md](sources.md), then every car on sale whose link the site marks
+discontinued or no longer lists. The survey takes no car page: read one only
+to settle a figure, a few seconds apart, as the rate limit above says.
+
+**Each new car** comes tagged with what the list has of it:
+
+- **linked**: nothing to do.
+- **make not listed**: look for an importer here (the table in sources.md, a
+  search for the make with "Ísland" or "umboð"). Nearly always there is none;
+  say so in one line of the report.
+- **make listed** or **same model**: read the importer's model menu and price
+  list for it, as sources.md says. Sold here: add it, as "Adding a car" says.
+  Announced but not offered: put it on the watch list. A new page for a model
+  already on the list is the next rule.
+
+**A link moves to a newer page only when the Icelandic seller's figures are
+that page's.** The newest page is often a version not sold here yet: on
+2026-12-11 the Elroq 85x moved, but the Enyaq 85X, Leapmotor C10 Design AWD,
+B10 Design and Renault 4 matched their older pages and stayed. Find the
+figures where the two pages differ — the list rows show 0-100, usable battery,
+boot and towing; read the pages for WLTP and power when those agree — and
+compare them with the seller's list or spec page. Then:
+
+- A car marked `deprecated` keeps its link: it points at what was sold.
+- A link that moves is a new version, so its figures come from the new page
+  and it gets `version`, as "Specs on existing cars" says. Run
+  `scripts/car-reviews.ts --details` for its details, and rewrite the reviews
+  it puts out of date as the `write-car-reviews` skill says: a changed link
+  dates every review that compares against the car, often a dozen or more,
+  and a model run for them is paid, so ask first or rewrite them by hand.
+- A stale link with no newer page of the same name stays, under **Doubtful**
+  in the report: the site may have renamed the car.
+
+**Move the cursor** by replacing its line in sources.md with the one the
+script prints, in the same commit as what the run found. Besides the newest
+id, the line keeps the ids under it that the site had not published yet, so a
+car published late is still caught. Go through every car the script lists
+before moving it, or leave it where it was and say how far the run got.
 
 ## The report
 
