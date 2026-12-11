@@ -1,14 +1,5 @@
 import type { Car } from '@/modules/data/cars'
-import { evDatabaseId, type ListRow } from './evDatabaseList'
-
-// ev-database writes names in ASCII ("Citroen e-C5"), where the car list
-// keeps the accents ("Citroën ë-C5")
-const folded = (text: string): string =>
-  text
-    .normalize('NFKD')
-    .replace(/\p{Mark}/gu, '')
-    .toLowerCase()
-    .trim()
+import { evDatabaseId, folded, type ListRow } from './evDatabaseList'
 
 // Whole words only, so the Kia EV3 is not taken for an EV
 const startsWithWords = (name: string, words: string): boolean => {
@@ -20,24 +11,95 @@ const startsWithWords = (name: string, words: string): boolean => {
   )
 }
 
-/** Where the cursor in sources.md stands: the last id a run went through */
-export const readCursor = (sources: string): number | undefined => {
-  const id = sources.match(/Checked up to id (\d+)/)?.[1]
-  return id ? Number(id) : undefined
+// Makes the site names otherwise: its Range Rovers are Land Rovers, which the
+// same importer sells
+const siteMakes: Readonly<Record<string, string>> = {
+  'Range Rover': 'Land Rover',
 }
 
 /**
- * The cars added since a run went through `since`, newest first. The site
- * numbers its pages as it adds them, a new page for a car already listed
- * included, so a higher id is a newer entry.
+ * How far the last run went: the newest id it checked, and the ids below it
+ * that were not on the list yet. The site numbers a page when it creates it
+ * and lists it when it publishes it, so a page can appear below the newest id
+ * long after; on 2026-12-11 some 80 of the 200 ids under the newest were
+ * missing.
  */
+export interface Cursor {
+  id: number
+  unseen: number[]
+}
+
+const rangePattern = /(\d+)(?:[–-](\d+))?/g
+
+/** The cursor as sources.md writes it */
+export const readCursor = (sources: string): Cursor | undefined => {
+  const line = sources.match(/Checked up to id (\d+)[^\n]*/)
+  if (!line) return undefined
+  const unseenText = line[0].split('not yet listed:')[1] ?? ''
+  const unseen = [...unseenText.matchAll(rangePattern)].flatMap(
+    ([, from, to]) => {
+      const start = Number(from)
+      const end = Number(to ?? from)
+      return Array.from({ length: end - start + 1 }, (_, i) => start + i)
+    },
+  )
+  return { id: Number(line[1]), unseen }
+}
+
+// A missing id this far under the newest is taken to be gone for good, so the
+// line stays short
+const UNSEEN_WINDOW = 200
+
+const ranges = (ids: number[]): string =>
+  ids
+    .reduce<number[][]>((runs, id) => {
+      const last = runs.at(-1)
+      if (last && id === last.at(-1)! + 1) last.push(id)
+      else runs.push([id])
+      return runs
+    }, [])
+    .map((run) => (run.length === 1 ? `${run[0]}` : `${run[0]}–${run.at(-1)}`))
+    .join(', ')
+
+/** The line to put in sources.md once every car a run listed is done */
+export const cursorLine = (
+  list: ReadonlyMap<string, ListRow>,
+  newest: number,
+  date: string,
+): string => {
+  const unseen = Array.from(
+    { length: UNSEEN_WINDOW },
+    (_, i) => newest - UNSEEN_WINDOW + i,
+  ).filter((id) => id > 0 && !list.has(String(id)))
+  return `Checked up to id ${newest} on ${date}${unseen.length > 0 ? `; not yet listed: ${ranges(unseen)}` : ''}.`
+}
+
+/** The cars added since the cursor, or published under it since, newest first */
 export const newSince = (
   list: ReadonlyMap<string, ListRow>,
-  since: number,
-): ListRow[] =>
-  [...list.values()]
-    .filter((row) => Number(row.id) > since)
+  cursor: Cursor,
+): ListRow[] => {
+  const unseen = new Set(cursor.unseen)
+  return [...list.values()]
+    .filter((row) => Number(row.id) > cursor.id || unseen.has(Number(row.id)))
     .sort((a, b) => Number(b.id) - Number(a.id))
+}
+
+/**
+ * Whether the list read is the whole front page: a page that answers but is
+ * not the list (a bot check, changed markup) parses to few rows or none, and
+ * would show every car as new to none and every link as stale.
+ */
+export const isWhole = (
+  list: ReadonlyMap<string, ListRow>,
+  cars: ReadonlyArray<Car>,
+): boolean => {
+  const linked = cars.flatMap((car) => {
+    const id = car.evDatabaseUrl && evDatabaseId(car.evDatabaseUrl)
+    return id ? [id] : []
+  })
+  return linked.filter((id) => list.has(id)).length > linked.length / 2
+}
 
 export type Standing =
   | { kind: 'linked'; cars: Car[] }
@@ -63,7 +125,9 @@ export const standingOf = (
     startsWithWords(row.name, `${car.make} ${car.model}`),
   )
   if (sameModel.length > 0) return { kind: 'same model', cars: sameModel }
-  return cars.some((car) => startsWithWords(row.name, car.make))
+  return cars.some((car) =>
+    startsWithWords(row.name, siteMakes[car.make] ?? car.make),
+  )
     ? { kind: 'make listed' }
     : { kind: 'make not listed' }
 }

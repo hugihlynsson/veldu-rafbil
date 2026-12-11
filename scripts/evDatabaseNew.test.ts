@@ -2,7 +2,14 @@ import { describe, expect, it } from 'vitest'
 
 import type { Car } from '@/modules/data/cars'
 import type { ListRow } from './evDatabaseList'
-import { newSince, readCursor, staleLinks, standingOf } from './evDatabaseNew'
+import {
+  cursorLine,
+  isWhole,
+  newSince,
+  readCursor,
+  staleLinks,
+  standingOf,
+} from './evDatabaseNew'
 
 const row = (
   id: number,
@@ -29,7 +36,31 @@ const car = (make: string, model: string, linkId?: number) =>
 
 describe('the cursor', () => {
   it('is read from sources.md', () => {
-    expect(readCursor('…\nChecked up to id 3912 on 2026-12-11.\n')).toBe(3912)
+    expect(readCursor('…\nChecked up to id 3912 on 2026-12-11.\n')).toEqual({
+      id: 3912,
+      unseen: [],
+    })
+  })
+
+  it('keeps the ids under it the site had not published yet', () => {
+    expect(
+      readCursor(
+        'Checked up to id 3912 on 2026-12-11; not yet listed: 3883–3885, 3908.',
+      ),
+    ).toEqual({ id: 3912, unseen: [3883, 3884, 3885, 3908] })
+  })
+
+  it('is written back with the ids still missing under the newest', () => {
+    const line = cursorLine(
+      list(row(3905, 'a'), row(3906, 'b'), row(3910, 'c'), row(3912, 'd')),
+      3912,
+      '2026-12-18',
+    )
+    expect(line).toMatch(
+      /^Checked up to id 3912 on 2026-12-18; not yet listed: /,
+    )
+    expect(line).toMatch(/, 3907–3909, 3911\.$/)
+    expect(readCursor(line)?.unseen).toContain(3911)
   })
 
   it('is missing rather than zero, so a run never lists the whole site', () => {
@@ -40,7 +71,29 @@ describe('the cursor', () => {
 describe('the cars added since a run', () => {
   it('are those above the cursor, newest first', () => {
     const rows = list(row(3866, 'a'), row(3912, 'b'), row(3838, 'c'))
-    expect(newSince(rows, 3838).map((r) => r.id)).toEqual(['3912', '3866'])
+    expect(newSince(rows, { id: 3838, unseen: [] }).map((r) => r.id)).toEqual([
+      '3912',
+      '3866',
+    ])
+  })
+
+  it('include one published under the cursor since', () => {
+    const rows = list(row(3885, 'late'), row(3886, 'checked'), row(3920, 'new'))
+    expect(
+      newSince(rows, { id: 3912, unseen: [3884, 3885] }).map((r) => r.id),
+    ).toEqual(['3920', '3885'])
+  })
+})
+
+describe('the list read', () => {
+  const cars = [car('Tesla', 'Model 3', 3842), car('Kia', 'EV3', 3000)]
+
+  it('is whole when it holds most of the pages the list links', () => {
+    expect(isWhole(list(row(3842, 'a'), row(3000, 'b')), cars)).toBe(true)
+  })
+
+  it('is not when a page that answered held no cars', () => {
+    expect(isWhole(list(), cars)).toBe(false)
   })
 })
 
@@ -49,6 +102,7 @@ describe('what the car list has of a car on the site', () => {
     car('Tesla', 'Model 3', 3842),
     car('Kia', 'EV3'),
     car('Citroën', 'ë-C5 Aircross'),
+    car('Range Rover', 'Electric'),
   ]
 
   it('is the cars linking its page', () => {
@@ -81,6 +135,12 @@ describe('what the car list has of a car on the site', () => {
     )
     expect(standingOf(row(3905, 'Zeekr 7X Core RWD'), cars).kind).toBe(
       'make not listed',
+    )
+  })
+
+  it('knows the makes the site names otherwise', () => {
+    expect(standingOf(row(3906, 'Land Rover Defender EV'), cars).kind).toBe(
+      'make listed',
     )
   })
 })

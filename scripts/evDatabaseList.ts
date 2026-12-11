@@ -138,11 +138,19 @@ export const readList = (html: string): Map<string, ListRow> =>
 
 // ev-database writes names in ASCII ("Citroen e-C5"), where the car list
 // keeps the accents ("Citroën ë-C5")
-const folded = (text: string): string =>
+export const folded = (text: string): string =>
   text
     .normalize('NFKD')
     .replace(/\p{Mark}/gu, '')
     .toLowerCase()
+    .trim()
+
+/** A row's prices as the site writes them, the ones no longer asked marked */
+export const pricesOf = ({ prices }: ListRow): string[] =>
+  Object.entries(prices).map(
+    ([country, { price, status }]) =>
+      `${price} ${country.toUpperCase()}${status === 'current' ? '' : ` (${status})`}`,
+  )
 
 /**
  * The cars a search names: those whose name has every word of it, whatever

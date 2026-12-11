@@ -807,9 +807,11 @@ compare them with the seller's list or spec page. Then:
 - A stale link with no newer page of the same name stays, under **Doubtful**
   in the report: the site may have renamed the car.
 
-**Move the cursor** to the newest id the run went through, in the same commit
-as what it found; the script prints it. Go through every car it lists before
-moving it, or leave it where it was and say how far the run got.
+**Move the cursor** by replacing its line in sources.md with the one the
+script prints, in the same commit as what the run found. Besides the newest
+id, the line keeps the ids under it that the site had not published yet, so a
+car published late is still caught. Go through every car the script lists
+before moving it, or leave it where it was and say how far the run got.
 
 ## The report
 
