@@ -49,7 +49,7 @@ describe('the car reviews', () => {
       expect(paragraphs.length).toBeGreaterThan(0)
       for (const paragraph of paragraphs) {
         expect(paragraph.trim()).toBe(paragraph)
-        expect(paragraph).not.toMatch(/\*\*|^#|\n/)
+        expect(paragraph).not.toMatch(/\*\*|__|^#|^[-*•]\s|\n/)
       }
     }
   })
@@ -84,6 +84,7 @@ describe('the car reviews', () => {
       for (const question of questions) {
         expect(question.trim()).toBe(question)
         expect(question).toMatch(/\?$/)
+        expect(question).not.toMatch(/^\d+[.)]\s|^[-*•]\s|["„“”]|\*\*/)
         expect(question.length).toBeLessThanOrEqual(MAX_STARTER_LENGTH)
       }
     }

@@ -12,9 +12,10 @@
  *   node --import ./scripts/resolve.ts scripts/car-reviews.ts --details          only the details of cars with none, or a changed link
  *   node --import ./scripts/resolve.ts scripts/car-reviews.ts --refresh-details  only the details, from ev-database, slowly
  *
- * A bare run also puts carReviews.ts in the list's order and formats it, so
- * one once the reviews are written both tidies the file and says whether any
- * is still due. It stops at an entry for a slug no car on the list has.
+ * A run that prints no brief puts carReviews.ts in the list's order and
+ * formats it, so a bare run once the reviews are written both tidies the file
+ * and says whether any is still due. Every run stops at an entry for a slug
+ * no car on the list has.
  *
  * A review is written from every car's details in scripts/carDetails.json,
  * whichever are written: where a car stands on boot space is among all of
@@ -32,6 +33,7 @@ import cars, { type Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
 import carReviews from '@/modules/data/carReviews'
 import {
+  QUESTION_COUNT,
   questionsBrief,
   questionsRules,
   reviewBrief,
@@ -64,6 +66,8 @@ const PAGE_INTERVAL_MS = 9_000
 // change to the grant puts nearly every one, and writing them all is a
 // decision of its own, asked for with --due rather than walked into
 const MAX_UNASKED = 8
+// What carReviews.test.ts holds every entry to
+const MIN_QUESTIONS = QUESTION_COUNT - 2
 // Below this share of cars with details, every standing on boot space would
 // be among too few of them to mean much
 const MIN_WITH_DETAILS = 0.9
@@ -110,6 +114,17 @@ if (onlyQuestions && unreviewed.length > 0) {
     `The questions are written from the review, and ${unreviewed.join(', ')} has none yet`,
   )
 }
+const staleNamed = cars.filter(
+  (car) =>
+    named.has(carSlug(car)) &&
+    carReviews[carSlug(car)] &&
+    carReviews[carSlug(car)]!.facts !== reviewFactsKey(car),
+)
+if (onlyQuestions && staleNamed.length > 0) {
+  throw new Error(
+    `The review of ${staleNamed.map(carSlug).join(', ')} is out of date: write it again first, and its questions with it`,
+  )
+}
 
 const due =
   onlyQuestions || noReviews
@@ -126,18 +141,14 @@ const questionsDue = onlyQuestions
   ? cars.filter((car) => named.has(carSlug(car)))
   : []
 
+// Kept reviews with too few questions, which carReviews.test.ts fails on
+const fewQuestions = cars.filter((car) => {
+  const review = carReviews[carSlug(car)]
+  return review && !due.includes(car) && review.questions.length < MIN_QUESTIONS
+})
+
 // Every car on the list, in its order
 const save = () => {
-  const orphans = Object.keys(carReviews).filter(
-    (slug) => !cars.some((car) => carSlug(car) === slug),
-  )
-  // Each is someone's writing, maybe not yet committed: left for them to fix
-  // or delete rather than dropped, as a mistyped slug is the usual cause
-  if (orphans.length > 0) {
-    throw new Error(
-      `No car on the list has the slug ${orphans.join(', ')}. Fix the entry's slug in ${path.relative(process.cwd(), file)}, or delete it if the car has left the list or been renamed`,
-    )
-  }
   const entries = cars.flatMap((car) => {
     const review = carReviews[carSlug(car)]
     return review ? [`  '${carSlug(car)}': ${JSON.stringify(review)},`] : []
@@ -275,7 +286,18 @@ const refresh = async () => {
 }
 
 const main = async () => {
-  // As the reviews are saved below: a car no longer on the list drops out
+  const orphans = Object.keys(carReviews).filter(
+    (slug) => !cars.some((car) => carSlug(car) === slug),
+  )
+  // Each is someone's writing, maybe not yet committed: left for them to fix
+  // or delete rather than dropped, as a mistyped slug is the usual cause.
+  // Before the details are pruned, so a renamed car's are still there to move
+  if (orphans.length > 0) {
+    throw new Error(
+      `No car on the list has the slug ${orphans.join(', ')}. Fix the entry's slug in ${path.relative(process.cwd(), file)}, or delete it if the car has left the list or been renamed, moving its entry in ${path.relative(process.cwd(), detailsFile)} to the new slug`,
+    )
+  }
+  // A car no longer on the list drops out
   saveDetailsFile(readDetailsFile())
   if (refreshDetails) return refresh()
   if (onlyDetails) {
@@ -288,9 +310,6 @@ const main = async () => {
     )
     return
   }
-  // Only a bare run rewrites the file, so one printing a brief leaves the
-  // file as its writer last read it
-  if (named.size === 0 && !allDue) save()
   if (questionsDue.length > 0) {
     const details = await loadDetails()
     console.log(
@@ -304,12 +323,20 @@ const main = async () => {
     )
     return
   }
+  // Only a run that prints no brief rewrites the file, so the writer's copy
+  // stays the one they last read while they write from one
   if (due.length === 0) {
-    console.log('No review is due')
+    save()
+    console.log(
+      fewQuestions.length > 0
+        ? `No review is due, but these have too few questions: ${fewQuestions.map(carSlug).join(' ')}. Print their brief with --questions`
+        : 'No review is due',
+    )
+    if (fewQuestions.length > 0) process.exitCode = 1
     return
   }
-  // After saving, so a bare run tidies the file however many are due
   if (named.size === 0 && !allDue && due.length > MAX_UNASKED) {
+    save()
     console.log(
       `${due.length} reviews are due, more than a car or two changing explains. Name the ones to write, or pass --due for the brief of them all:\n${due.map(carSlug).join(' ')}`,
     )

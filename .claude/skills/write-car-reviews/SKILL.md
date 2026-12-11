@@ -52,9 +52,10 @@ with `--questions <slug>…`.
 
 When they are written, run the script again with no arguments. It puts the
 file in the list's order, formats it, and prints `No review is due` once
-every review matches its figures. It stops, changing nothing, at an entry
-whose slug no car on the list has: fix a mistyped slug, and delete the entry
-of a car taken off the list or renamed.
+every review matches its figures and has its questions. Any run stops,
+changing nothing, at an entry whose slug no car on the list has: fix a
+mistyped slug, and delete the entry of a car taken off the list or renamed,
+moving a renamed car's entry in `carDetails.json` to its new slug.
 
 ## 3. If it stops for a car's details
 

@@ -153,7 +153,8 @@ sets is what it has to stop, which is what its hourly budget is for.
   against it need no asking — `scripts/eval-filter-intent.ts` costs cents.
   Ask only if a run would be unusually large. The reviews on the cars' pages
   cost nothing: whoever is working on the repo writes them, rather than a
-  script paying a model to, so keep it that way.
+  script paying the advisor's model to. That gives up a writer picked on
+  Icelandic for a free one, on purpose, so keep it that way.
 
 ## Published data
 
