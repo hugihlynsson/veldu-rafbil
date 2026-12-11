@@ -241,9 +241,9 @@ comes off too.
   Renault and had none in `bl.overcast.is/api/cars/` on 2026-12-11; look
   there and in BL's Renault list.
 - **Smart #2** (two-seater, the fortwo's successor), added 2026-12-11.
-  European pre-orders opened in October 2026 at €19.990, with full sales in
-  2027. Look on Askja's `askja.is/rafdrifnir-bilar` and smart's list on its
-  issuu.
+  European pre-orders opened in October 2026 at €19.990, and full sales
+  start in 2027. Look on Askja's `askja.is/rafdrifnir-bilar` and smart's
+  list on its issuu.
 - **XPENG P7+, L05 and the new P7**, added 2026-12-11. The P7+ saloon is
   already sold and assembled in Europe; the L05 SUV makes its European
   debut at the Brussels Motor Show in January 2027, and the new P7 saloon
