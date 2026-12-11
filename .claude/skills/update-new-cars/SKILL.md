@@ -568,9 +568,11 @@ make, then model. The fields that are easy to get wrong:
   advisor and `/api/cars`, but keeps its page, which says it is no longer
   sold and offers the similar cars that are. A car that was only ever
   expected is taken out instead, photo and all, since its page would say it
-  had been sold here; the ë-C5 Aircross went that way. Then run the similar-cars and
-  review scripts below: its review is dropped, and other cars that offered it
-  as similar get another. Its page shows no seller link, but the weekly link
+  had been sold here; the ë-C5 Aircross went that way. Either way, delete
+  its entry in `carReviews.ts`, as its page shows no review once it leaves
+  the list and the review script stops at an entry for a car not on it. Then
+  follow the similar-cars and review steps below, so other cars that offered
+  it as similar get another. Its page shows no seller link, but the weekly link
   check still reads `sellerUrl`, so when the seller takes its page down,
   point it at the page's latest copy on the Wayback Machine
   (`archive.org/wayback/available?url=<url>`) rather than at another car.
@@ -583,12 +585,12 @@ make, then model. The fields that are easy to get wrong:
   it, in place of one offered often. Never run it with `--all`, which drops
   every hand-picked entry. A test fails until every car has an entry and is
   offered on another car's page.
-- **Each car's page has a review in `modules/data/carReviews.ts`, written by
-  the advisor's model.** After any change to a car's figures, and after the
-  similar-cars run above, follow the `write-car-reviews` skill. It names the
-  cars to write, finds a new car's boot and body when ev-database is
-  blocking, and says what to read for in the result. A test fails until they
-  are written.
+- **Each car's page has a review in `modules/data/carReviews.ts`, which you
+  write.** After any change to a car's figures, and after the similar-cars
+  run above, follow the `write-car-reviews` skill. It names the cars to
+  write, finds a new car's boot and body when ev-database is blocking, and
+  says what to read for in what you wrote. A test fails until they are
+  written.
 - **What changed is news, logged in `modules/data/carChanges.ts`.** It is
   what `/uppfaerslur` and the history on each car's page are told from. Once the
   edits to `newCars.ts` are done, run `node --import ./scripts/resolve.ts scripts/car-changes.ts`. It

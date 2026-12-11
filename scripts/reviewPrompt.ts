@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 
 import cars, { type Car } from '@/modules/data/cars'
 import type { CarReview } from '@/modules/data/carReviews'
+import { carSlug } from '@/modules/data/getCarId'
 import { similarTo } from '@/modules/detail/similar'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
 import { towingClause } from '@/modules/copy/towingCopy'
@@ -32,7 +33,7 @@ const writingRules = [
 // so it is written to orient: what the car is, what it is good at, and what
 // it costs you, measured against every electric car sold here rather than
 // against an idea of what a car should be
-const carSystemPrompt = `${intro} Einhver hefur opnað síðu bílsins hér að neðan til að kynnast honum. Umsögnin þín er það fyrsta sem viðkomandi les um hann, á eftir tölunum. Hún á að gefa heiðarlega og upplýsandi mynd af því hvers konar bíll þetta er, hvar hann skarar fram úr og hvar hann gefur eftir, svo lesandinn viti hvort hann sé þess virði að skoða betur.
+export const reviewRules = `${intro} Einhver hefur opnað síðu bílsins hér að neðan til að kynnast honum. Umsögnin þín er það fyrsta sem viðkomandi les um hann, á eftir tölunum. Hún á að gefa heiðarlega og upplýsandi mynd af því hvers konar bíll þetta er, hvar hann skarar fram úr og hvar hann gefur eftir, svo lesandinn viti hvort hann sé þess virði að skoða betur.
 
 Áður en þú skrifar:
 - Gefðu stærð, farangursrými og dráttargetu aðeins meira vægi þar sem bíllinn sker sig úr, eins og staða hans og munurinn á honum og svipuðu bílunum sýna: það sýna tölurnar á síðunni ekki. Bíll sem má ekki draga kerru nefnirðu alltaf sem galla, enda draga margir Íslendingar kerru eða hjólhýsi.
@@ -49,7 +50,7 @@ Veldu það sem segir mest um þennan bíl. Ekki fara yfir allt.
 
 ${writingRules}
 
-Svaraðu með um 150 orðum í þremur eða fjórum stuttum efnisgreinum og engu öðru:
+Skrifaðu um 150 orð í þremur eða fjórum stuttum efnisgreinum, án fyrirsagna eða annars texta:
 1. Lýstu bílnum sjálfum: byrjaðu á hvers konar bíll hann er, yfirbyggingu og stærð eins og gögnin segja hana, á íslensku (til dæmis smábíll, hlaðbakur, fólksbíll, jepplingur, jeppi eða fjölnotabíll), og svo hvað einkennir hann helst og hverjum hann hentar. Nefndu enga aðra bíla hér: samanburðurinn kemur síðar. Lýstu honum með því sem helst greinir hann frá svipuðu bílunum, ekki orðum sem gætu átt við hvaða bíl sem er.
 2. Aðrir helstu styrkleikar hans og hvað þeir þýða í daglegu lífi.
 3. Hvað maður gefur eftir, og hvenær einn af svipuðu bílunum væri betri kostur. Nefndu einn eða tvo mun sem skipta mestu máli, ekki upptalningu á tölum. Nefndu aðeins bíl sem er sams konar bíll og þar sem munurinn skiptir kaupanda máli, ekki fáeinir km eða smávægilegur verðmunur, aldrei fleiri en tvo og aldrei tvo sem segja það sama. Eigi enginn þeirra við, nefndu engan. Hér segirðu hvar hann gefur eftir, ekki hvar hann stendur betur en hinir: hafi hann fáa veikleika, segðu það og nefndu þann stærsta.
@@ -164,7 +165,7 @@ export const readDetails = (
   }
 }
 
-// With a decimal comma, as the model would otherwise copy the point into
+// With a decimal comma, as the writer would otherwise copy the point into
 // Icelandic text
 const decimal = (value: number) => String(value).replace('.', ',')
 const oneDecimal = (value: number) => decimal(Number(value.toFixed(1)))
@@ -483,7 +484,7 @@ const metrics: Metric[] = [
 ]
 
 // The site's body types in the words an Icelandic buyer uses for them. An
-// SUV is a jepplingur or a jeppi by its size, which the model is left to say
+// SUV is a jepplingur or a jeppi by its size, which the writer is left to say
 export const bodyNames: Readonly<Record<string, string>> = {
   SUV: 'jepplingur eða jeppi, eftir stærð',
   Sedan: 'fólksbíll með skottloki (stallbakur)',
@@ -517,7 +518,7 @@ const describeDetails = (details: CarDetails | undefined): string[] => {
 }
 
 // The price is what the buyer pays, grant or none: a review treats it as part
-// of the price, so the model is not told which cars have it. Its charging is
+// of the price, so the brief does not say which cars have it. Its charging is
 // left to its standing and the comparisons, which say it without a figure.
 // When it arrives is left out too: a review kept for years would read as dated
 // by it
@@ -539,7 +540,7 @@ const listCars = (cars: ReadonlyArray<Car>, details: DetailsOf) =>
   cars.map((car) => `- ${describeCar(car, details)}`).join('\n')
 
 // Each similar car said against this one rather than against the best of
-// them, so a difference the model quotes is one between the two cars it names
+// them, so a difference the review quotes is one between the two cars it names
 const listDifferences = (
   car: Car,
   similar: ReadonlyArray<Car>,
@@ -568,7 +569,7 @@ const MIN_BAND = 5
 // pages were blocked, would rank a car against those few as if against all
 const MIN_WITH_FIGURE = 0.5
 
-// In words rather than as a share, since a share is what the model would
+// In words rather than as a share, since a share is what the writer would
 // quote, and "ahead of 98% of them" reads as a spec sheet, not as advice
 // A figure most of them share is ordinary, as the warranty most have is, and
 // otherwise a tie counts half, so one shared with a few does not count as
@@ -601,7 +602,7 @@ const standingAmong = (
 /**
  * Where the car stands among every other car on the list, and among those at
  * a similar price, on each figure: what makes a number good or ordinary,
- * worked out so the model need not guess it
+ * worked out so the writer need not guess it
  */
 export const describeStanding = (
   car: Car,
@@ -656,20 +657,8 @@ export const carFacts = (
 ): string =>
   `Bíllinn:\n${listCars([car], details)}\n\nStaða hans á listanum:\n${describeStanding(car, all, details)}${listVariants(car, all, details)}\n\nSvipaðir bílar, næstir honum að verði og drægni:\n${listCars(similar, details)}\n\nHvernig þeir eru miðað við ${car.label}:\n${listDifferences(car, similar, details)}`
 
-/**
- * Everything the model is given for a car's review, with what ev-database
- * says of each car, which only a script with the network can read
- */
-export const reviewPrompt = (
-  car: Car,
-  details: DetailsOf = noDetails,
-): { system: string; prompt: string } => ({
-  system: carSystemPrompt,
-  prompt: carFacts(car, similarTo(car), cars, details),
-})
-
 // The figures a review is written from, as the data has them rather than as
-// the prompt words them, so rewording the prompt dates no review
+// the brief words them, so rewording the rules dates no review
 const quoted = (car: Car) => [
   car.label,
   car.priceWithGrant,
@@ -697,37 +686,17 @@ export const reviewFactsKey = (car: Car): string =>
     .digest('hex')
     .slice(0, 12)
 
-// A bound that only stops a runaway; the prompt asks for a fraction of it
-const MAX_LENGTH = 3000
-
-/**
- * The answer as the page shows it: its paragraphs, with the markdown the
- * prompt asks it not to write taken out anyway
- */
-export const readReview = (text: string): CarReview['paragraphs'] | null => {
-  const paragraphs = text
-    .slice(0, MAX_LENGTH)
-    .split(/\n\s*\n/)
-    .map((paragraph) =>
-      paragraph
-        .replace(/\*\*|__|^#+\s*|^[-*•]\s+/gm, '')
-        .replace(/\s+/g, ' ')
-        .trim(),
-    )
-    .filter(Boolean)
-
-  return paragraphs.length > 0 ? paragraphs : null
-}
-
 /** How many questions to start on each car's page is written with */
 export const QUESTION_COUNT = 10
+// Fewer is a set the chat's pills would repeat from each time it is focused
+export const MIN_QUESTIONS = QUESTION_COUNT - 2
 // A starter is a pill that does not wrap, and has a phone's width to fit in
 export const MAX_STARTER_LENGTH = 44
 
 // Written after the review and from it, so they can take up what it raises
 // rather than ask what it has just said. It names no trip or need as an
 // example: the model copied them, and Akureyri reached 167 of 189 cars
-const questionsSystemPrompt = `${intro} Einhver hefur opnað síðu bílsins hér að neðan og lesið umsögnina um hann. Neðst á síðunni getur viðkomandi spurt þig um bílinn, og þar bjóðast nokkrar spurningar til að byrja á, sem ýtt er á í stað þess að skrifa. Skrifaðu ${QUESTION_COUNT} slíkar spurningar.
+export const questionsRules = `${intro} Einhver hefur opnað síðu bílsins hér að neðan og lesið umsögnina um hann. Neðst á síðunni getur viðkomandi spurt þig um bílinn, og þar bjóðast nokkrar spurningar til að byrja á, sem ýtt er á í stað þess að skrifa. Skrifaðu ${QUESTION_COUNT} slíkar spurningar.
 
 Góð spurning:
 - Er um þennan bíl og ætti ekki jafn vel við um hvaða rafbíl sem er.
@@ -746,33 +715,39 @@ Hvernig þær eru skrifaðar:
 - Hver er ein spurning sem endar á spurningarmerki, ekki tvær í einni.
 - Gættu að beygingum og samræmi.
 
-Svaraðu með spurningunum, einni í hverri línu, án númera eða merkja, og engu öðru.`
-
-/** What the model is given to write the questions to start on a car's page */
-export const questionsPrompt = (
-  car: Car,
-  review: CarReview,
-): { system: string; prompt: string } => ({
-  system: questionsSystemPrompt,
-  prompt: `${carFacts(car, similarTo(car))}\n\nUmsögnin á síðunni:\n${review.paragraphs.join('\n\n')}`,
-})
+Skrifaðu spurningarnar einar, án númera eða merkja.`
 
 /**
- * The questions in an answer as pills show them, one a line, leaving out any
- * too long for a pill or not a question at all
+ * What a car's review is written from: its figures as the rules expect them,
+ * the review it has now, and its entry with the facts key filled in
  */
-export const readQuestions = (text: string): string[] => {
-  const questions = text
-    .slice(0, MAX_LENGTH)
-    .split('\n')
-    .map((line) =>
-      line
-        .replace(/^\s*(\d+[.)]|[-*•])\s+/, '')
-        .replace(/\*\*|__|["„“”]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim(),
-    )
-    .filter((line) => line.endsWith('?') && line.length <= MAX_STARTER_LENGTH)
-
-  return [...new Set(questions)].slice(0, QUESTION_COUNT)
+export const reviewBrief = (
+  car: Car,
+  old: CarReview | undefined,
+  details: DetailsOf = noDetails,
+): string => {
+  const slug = carSlug(car)
+  const facts = reviewFactsKey(car)
+  return [
+    `### ${slug}`,
+    carFacts(car, similarTo(car), cars, details),
+    old
+      ? `The review it has now${old.facts === facts ? '' : ', written from figures since changed'}:\n\n${old.paragraphs.join('\n\n')}`
+      : '',
+    `Its entry in carReviews.ts:\n\n  '${slug}': {\n    paragraphs: ['…'],\n    questions: ['…'],\n    facts: '${facts}',\n  },`,
+  ]
+    .filter(Boolean)
+    .join('\n\n')
 }
+
+/** What the questions to start on a car's page are written from */
+export const questionsBrief = (
+  car: Car,
+  review: CarReview,
+  details: DetailsOf = noDetails,
+): string =>
+  [
+    `### ${carSlug(car)}`,
+    carFacts(car, similarTo(car), cars, details),
+    `Umsögnin á síðunni:\n\n${review.paragraphs.join('\n\n')}`,
+  ].join('\n\n')
