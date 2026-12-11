@@ -47,14 +47,6 @@
     "segment": "E - Executive",
     "cargoWithFrunk": 529
   },
-  "audi-e-tron-gt-quattro": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/1420/Audi-e-tron-GT-quattro",
-    "body": "Sedan",
-    "segment": "F - Luxury",
-    "cargoWithFrunk": 490
-  },
   "audi-q4-e-tron-quattro": {
     "source": "https://ev-database.org/car/3589/Audi-Q4-e-tron-quattro",
     "read": "2026-12-06",
@@ -97,14 +89,6 @@
     "segment": "D - Large",
     "cargoWithFrunk": 575
   },
-  "audi-sq6-e-tron-base": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2147/Audi-SQ6-SUV-e-tron",
-    "body": "SUV",
-    "segment": "D - Large",
-    "cargoWithFrunk": 578
-  },
   "bmw-i3-40-xdrive": {
     "source": "https://ev-database.org/",
     "read": "2026-11-14",
@@ -136,22 +120,6 @@
     "body": "Liftback Sedan",
     "segment": "D - Large",
     "cargoWithFrunk": 470
-  },
-  "bmw-i5-edrive40": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/1906/BMW-i5-eDrive40-Sedan",
-    "body": "Sedan",
-    "segment": "E - Executive",
-    "cargoWithFrunk": 490
-  },
-  "bmw-i5-m60-xdrive": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3114/BMW-i5-M60-xDrive-Sedan",
-    "body": "Sedan",
-    "segment": "E - Executive",
-    "cargoWithFrunk": 490
   },
   "bmw-i7-60-xdrive": {
     "source": "https://ev-database.org/car/3557/BMW-i7-60-xDrive",
@@ -496,14 +464,6 @@
     "body": "Sedan",
     "segment": "C - Medium",
     "cargoWithFrunk": 490
-  },
-  "kia-ev5-base": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3300/Kia-EV5-814-kWh",
-    "body": "SUV",
-    "segment": "C - Medium",
-    "cargoWithFrunk": 610
   },
   "kia-ev5-awd": {
     "source": "https://ev-database.org/",
@@ -920,14 +880,6 @@
     "body": "Hatchback",
     "segment": "B - Compact",
     "cargoWithFrunk": 200
-  },
-  "mini-countryman-e": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/1994/Mini-Countryman-E",
-    "body": "SUV",
-    "segment": "C - Medium",
-    "cargoWithFrunk": 460
   },
   "mini-countryman-se-4x4": {
     "source": "https://ev-database.org/",

@@ -2059,6 +2059,12 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-10","slug":"opel-grandland-awd","label":"Opel Grandland AWD","removed":true},
   {"date":"2026-12-10","slug":"citroen-e-c5-aircross-comfort-range","label":"Citroën ë-C5 Aircross Comfort Range","name":"Citroën ë-C5 Aircross","removed":true},
   {"date":"2026-12-10","slug":"citroen-e-c5-aircross-long-range","label":"Citroën ë-C5 Aircross Long Range","name":"Citroën ë-C5 Aircross","removed":true},
+  {"date":"2026-12-10","slug":"audi-e-tron-gt-quattro","label":"Audi e-tron GT quattro","removed":true},
+  {"date":"2026-12-10","slug":"audi-sq6-e-tron-base","label":"Audi SQ6 e-tron","removed":true},
+  {"date":"2026-12-10","slug":"bmw-i5-edrive40","label":"BMW i5 eDrive40","removed":true},
+  {"date":"2026-12-10","slug":"bmw-i5-m60-xdrive","label":"BMW i5 M60 xDrive","removed":true},
+  {"date":"2026-12-10","slug":"kia-ev5-base","label":"Kia EV5","removed":true},
+  {"date":"2026-12-10","slug":"mini-countryman-e","label":"Mini Countryman E","removed":true},
   {"date":"2026-12-10","slug":"mazda-cx-6e-78-kwh","label":"Mazda CX-6e 78 kWh","price":{"from":6890000,"to":6690000}},
 ]
 

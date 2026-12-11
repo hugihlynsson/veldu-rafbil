@@ -37,7 +37,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'audi-e-tron-gt-quattro': [
     'porsche-taycan-4-plus',
-    'bmw-i5-m60-xdrive',
+    'polestar-5-performance',
     'mercedes-benz-cla-amg-45-4matic',
   ],
   'audi-q4-e-tron-quattro': [
@@ -98,7 +98,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'bmw-i7-60-xdrive': [
     'mercedes-benz-eqs-580-4matic',
     'mercedes-benz-amg-gt-53-4matic',
-    'bmw-i5-m60-xdrive',
+    'polestar-5-performance',
   ],
   'bmw-ix-xdrive-45-sport': [
     'porsche-macan-4-electric',
@@ -107,11 +107,11 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'bmw-ix-xdrive-60-sport': [
     'porsche-cayenne-base',
-    'audi-sq6-e-tron-base',
+    'porsche-macan-4s-electric',
     'mercedes-benz-eqe-suv-350-4matic',
   ],
   'bmw-ix1-edrive-20': [
-    'mini-countryman-e',
+    'mini-countryman-se-4x4',
     'peugeot-e-3008-base',
     'byd-seal-u-base',
   ],
@@ -382,13 +382,13 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'xpeng-g6-rwd-standard-range',
   ],
   'lexus-es-350e': [
-    'bmw-i5-edrive40',
+    'bmw-i4-40-xdrive',
     'volvo-es90-twin-motor',
     'mercedes-benz-c-400-4matic',
   ],
   'lexus-es-500e': [
     'volvo-es90-twin-motor-performance',
-    'bmw-i5-edrive40',
+    'bmw-i4-m60-xdrive',
     'porsche-taycan-plus',
   ],
   'lexus-rz-350e': [
@@ -403,7 +403,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'lexus-rz-550e-f-sport': [
     'porsche-macan-4s-electric',
-    'audi-sq6-e-tron-base',
+    'bmw-ix-xdrive-45-sport',
     'mercedes-benz-eqe-suv-350-4matic',
   ],
   'lexus-tz-450e-standard-range': [
@@ -439,7 +439,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'mercedes-benz-c-400-4matic': [
     'bmw-i4-40-xdrive',
     'audi-a6-e-tron-sportback-quattro',
-    'bmw-i5-edrive40',
+    'volvo-es90-twin-motor',
   ],
   'mercedes-benz-cla-200': [
     'polestar-2-long-range-performance',
@@ -594,7 +594,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'mini-countryman-e': [
     'bmw-ix1-edrive-20',
     'mercedes-benz-eqa-suv-300-4matic',
-    'kia-ev5-base',
+    'kia-ev5-awd',
   ],
   'mini-countryman-se-4x4': [
     'bmw-ix1-xdrive-30',
@@ -602,7 +602,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'volvo-ex30-cross-country-twin-motor-performance',
   ],
   'nissan-ariya-base': [
-    'kia-ev5-base',
+    'kia-ev5-awd',
     'toyota-bz4x-base',
     'hyundai-ioniq-5-long-range-awd',
   ],
@@ -717,7 +717,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'bmw-ix3-40',
   ],
   'polestar-5-performance': [
-    'bmw-i5-m60-xdrive',
+    'bmw-i7-60-xdrive',
     'porsche-taycan-4s-cross-turismo',
     'mercedes-benz-amg-gt-53-4matic',
   ],
@@ -734,15 +734,15 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'porsche-taycan-plus': [
     'mercedes-benz-cla-amg-45-4matic',
     'bmw-i4-m60-xdrive',
-    'audi-e-tron-gt-quattro',
+    'lexus-es-500e',
   ],
   'porsche-taycan-4-plus': [
-    'audi-e-tron-gt-quattro',
+    'polestar-5-performance',
     'porsche-cayenne-base',
     'bmw-i4-m60-xdrive',
   ],
   'porsche-taycan-4s-plus': [
-    'bmw-i5-m60-xdrive',
+    'mercedes-benz-amg-gt-53-4matic',
     'polestar-5-performance',
     'porsche-cayenne-s',
   ],
@@ -753,18 +753,18 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'porsche-taycan-4s-cross-turismo': [
     'porsche-cayenne-s',
-    'bmw-i5-m60-xdrive',
+    'bmw-ix-xdrive-60-sport',
     'audi-a6-e-tron-avant-quattro',
   ],
   'porsche-cayenne-base': [
     'bmw-ix5-60-xdrive',
-    'audi-sq6-e-tron-base',
+    'mercedes-benz-eqe-suv-350-4matic',
     'porsche-macan-4s-electric',
   ],
   'porsche-cayenne-coupe': [
     'bmw-ix-xdrive-60-sport',
     'porsche-taycan-4-cross-turismo',
-    'audi-sq6-e-tron-base',
+    'lexus-rz-550e-f-sport',
   ],
   'porsche-cayenne-s': [
     'bmw-ix-xdrive-60-sport',
@@ -899,7 +899,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'smart-5-pulse': [
     'skoda-enyaq-85x',
     'ford-mustang-mach-e-lr-awd',
-    'kia-ev5-base',
+    'kia-ev5-awd',
   ],
   'smart-5-brabus': [
     'tesla-model-y-performance',
@@ -954,7 +954,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'tesla-model-y-premium-long-range': [
     'skoda-enyaq-85x',
     'toyota-c-hr-77-kwh',
-    'kia-ev5-base',
+    'nissan-ariya-base',
   ],
   'tesla-model-y-long-range-dual-motor': [
     'ford-mustang-mach-e-lr-awd',
@@ -968,7 +968,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'toyota-bz4x-base': [
     'nissan-ariya-base',
-    'kia-ev5-base',
+    'skoda-enyaq-85x',
     'subaru-solterra-base',
   ],
   'toyota-bz4x-awd': [
@@ -978,7 +978,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'toyota-bz4x-touring-base': [
     'subaru-e-outback-base',
-    'kia-ev5-base',
+    'kia-ev5-awd',
     'smart-5-pulse',
   ],
   'toyota-bz4x-touring-awd': [
@@ -994,7 +994,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'toyota-c-hr-77-kwh': [
     'tesla-model-y-premium-long-range',
     'nissan-ariya-base',
-    'kia-ev5-base',
+    'kia-ev6-2025-long-range-awd',
   ],
   'toyota-c-hr-awd': [
     'subaru-uncharted-base',
@@ -1102,7 +1102,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'skoda-enyaq-rs',
   ],
   'volvo-es90-twin-motor': [
-    'bmw-i5-edrive40',
+    'lexus-es-350e',
     'mercedes-benz-c-400-4matic',
     'audi-a6-e-tron-sportback-quattro',
   ],
@@ -1129,7 +1129,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'volvo-ex30-single-motor-extended-range': [
     'smart-1-pro',
     'toyota-c-hr-base',
-    'mini-countryman-e',
+    'smart-5-pro',
   ],
   'volvo-ex30-twin-motor-performance': [
     'smart-3-pulse',
