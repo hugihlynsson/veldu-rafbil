@@ -194,10 +194,13 @@ be, at an estimate under "Estimating a price" in SKILL.md.
 
 ## Watch list
 
-Electric cars announced abroad that no importer here offers yet. When a make
-is swept, look for its cars below in the importer's model menu and price
-list. One that shows up is added the usual way and comes off this list; one
-the maker drops comes off too.
+Electric cars of makes already sold here that are on sale abroad, or shown
+with a date for Europe, but that no importer here offers yet: the ones most
+likely to arrive soon. A car that is only announced or shown as a concept
+waits until it has a production car and a date. When a make is swept, look
+for its cars below in the importer's model menu and price list. One that
+shows up is added the usual way and comes off this list; one the maker drops
+comes off too.
 
 - **Mercedes-AMG C 53 4MATIC** (electric C-Class saloon), added 2026-12-11
   from Electrek's report of 2026-12-09: 500 kW peak, 94 kWh usable,
@@ -229,6 +232,23 @@ the maker drops comes off too.
   Germany before a €1.700 cut in October 2026. BL's Nissan list had only the
   Ariya and the Leaf on 2026-11-30; look there and in
   `bl.overcast.is/api/cars/`.
+- **Nissan Juke** (electric, third generation), added 2026-12-11. Shown in
+  April 2026 and on sale in Europe from spring 2027, built in Sunderland on
+  the Leaf and Ariya's CMF-EV base; range and battery are not confirmed.
+  Look where the Micra is looked for.
+- **Renault Twingo E-Tech**, added 2026-12-11. Sold in Europe since January
+  2026, from about €19.500, with UK prices out in November 2026. BL imports
+  Renault and had none in `bl.overcast.is/api/cars/` on 2026-12-11; look
+  there and in BL's Renault list.
+- **Smart #2** (two-seater, the fortwo's successor), added 2026-12-11.
+  European pre-orders opened in October 2026 at €19.990, with full sales in
+  2027. Look on Askja's `askja.is/rafdrifnir-bilar` and smart's list on its
+  issuu.
+- **XPENG P7+, L05 and the new P7**, added 2026-12-11. The P7+ saloon is
+  already sold and assembled in Europe; the L05 SUV makes its European
+  debut at the Brussels Motor Show in January 2027, and the new P7 saloon
+  comes to Europe in Q2 2027. Look in XPENG's Icelandic list, which had none
+  of them on 2026-12-03.
 
 ## Per make
 
