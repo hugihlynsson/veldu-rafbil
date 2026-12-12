@@ -1019,12 +1019,17 @@
     "cargoWithFrunk": 516
   },
   "polestar-4-long-range-dual-motor": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/1842/Polestar-4-Long-Range-Dual-Motor",
+    "source": "https://ev-database.org/car/3607/Polestar-4-Coupe-Dual-Motor",
+    "read": "2026-12-11",
+    "evDatabaseUrl": "https://ev-database.org/car/3607/Polestar-4-Coupe-Dual-Motor",
     "body": "Liftback Sedan",
     "segment": "E - Executive",
-    "cargoWithFrunk": 541
+    "length": 4840,
+    "cargo": 526,
+    "cargoMax": 1536,
+    "frunk": 15,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "polestar-4-suv-long-range-dual-motor": {
     "source": "https://ev-database.org/",
@@ -1370,20 +1375,30 @@
     "cargoWithFrunk": 238
   },
   "tesla-model-3-afturhjoladrif": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3186/Tesla-Model-3-RWD",
+    "source": "https://ev-database.org/car/3740/Tesla-Model-3-RWD",
+    "read": "2026-12-11",
+    "evDatabaseUrl": "https://ev-database.org/car/3740/Tesla-Model-3-RWD",
     "body": "Sedan",
     "segment": "D - Large",
-    "cargoWithFrunk": 682
+    "length": 4720,
+    "cargo": 594,
+    "cargoMax": 977,
+    "frunk": 88,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "tesla-model-3-long-range-afturhjoladrif": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3330/Tesla-Model-3-Long-Range-RWD",
+    "source": "https://ev-database.org/car/3404/Tesla-Model-3-Premium-RWD",
+    "read": "2026-12-11",
+    "evDatabaseUrl": "https://ev-database.org/car/3404/Tesla-Model-3-Premium-RWD",
     "body": "Sedan",
     "segment": "D - Large",
-    "cargoWithFrunk": 682
+    "length": 4720,
+    "cargo": 594,
+    "cargoMax": 977,
+    "frunk": 88,
+    "warrantyYears": 8,
+    "warrantyKm": 192000
   },
   "tesla-model-3-long-range-fjorhjoladrif": {
     "source": "https://ev-database.org/car/3842/Tesla-Model-3-Premium-AWD",

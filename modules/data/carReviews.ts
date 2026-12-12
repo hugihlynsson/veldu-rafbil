@@ -115,7 +115,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist quattro-drifið í snjó?',
       'Hve hratt hleður hann á ferðalögum?',
     ],
-    facts: '8d0a09aa2c3e',
+    facts: 'bdbb81a6670f',
   },
   'audi-a6-e-tron-avant-quattro': {
     paragraphs: [
@@ -178,7 +178,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað drífur hann í raun í vetrarkulda?',
       'Er hann hægur miðað við keppinautana?',
     ],
-    facts: '7e5ffb267851',
+    facts: '11bf2855b814',
   },
   'audi-q6-e-tron-base': {
     paragraphs: [
@@ -1120,7 +1120,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist framhjóladrifið í snjó?',
       'Hve hratt hleður hann á ferðalögum?',
     ],
-    facts: 'd5703e8c41eb',
+    facts: '2c4a7ce3a63f',
   },
   'kia-ev4-fastback': {
     paragraphs: [
@@ -1141,7 +1141,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er skottið með hefðbundið lok eða lúgu?',
       'Hve miklu munar um hleðsluhraðann?',
     ],
-    facts: 'bdd5e1e8f1a6',
+    facts: '5df98bb15320',
   },
   'kia-ev5-awd': {
     paragraphs: [
@@ -1558,7 +1558,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar afturhjóladrifið í snjó?',
       'Hver er raundrægnin á þjóðveginum?',
     ],
-    facts: 'fc4e107eda96',
+    facts: 'd8fe447d41cb',
   },
   'mazda-cx-6e-78-kwh': {
     paragraphs: [
@@ -2079,7 +2079,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Finnst mikil þyngd í kröppum beygjum?',
       'Hvernig er hljóðvist með blæjuna uppi?',
     ],
-    facts: '05881b3d0fe4',
+    facts: 'de08a79e9a6a',
   },
   'mg-mg4-urban-standard-range': {
     paragraphs: [
@@ -2589,7 +2589,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hraðhleðslan og skottið eru hins vegar aðeins í meðallagi. Tesla Model Y Performance er 160.000 kr. ódýrari, álíka snöggur og með 328 l stærra skott, en má draga 400 kg minna.',
       'Polestar 4 er fyrir þá sem vilja mikla drægni, afl og sérkenni.',
     ],
-    facts: '88c70f62cded',
+    facts: '5384d9e74c4b',
     questions: [
       'Er óþægilegt að vera án afturrúðu?',
       'Borgar sig að velja SUV-útfærsluna?',
@@ -3494,7 +3494,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar dráttargetan fyrir léttan vagn?',
       'Kemst barnavagn auðveldlega í skottið?',
     ],
-    facts: '91e1c57d73c3',
+    facts: 'c2b094577ddb',
   },
   'tesla-model-3-long-range-afturhjoladrif': {
     paragraphs: [
@@ -3515,7 +3515,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst mikið í framskottið?',
       'Er skottlokið óþjált fyrir barnavagn?',
     ],
-    facts: '2f11269e3203',
+    facts: '163ff085a59d',
   },
   'tesla-model-3-long-range-fjorhjoladrif': {
     paragraphs: [
@@ -3639,7 +3639,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig hafa 21 tommu felgurnar áhrif?',
       'Hvernig er lægri veghæðin í vetrarfærð?',
     ],
-    facts: '4923a5cc420b',
+    facts: 'f8338ffa7f14',
   },
   'toyota-bz4x-base': {
     paragraphs: [
@@ -4147,7 +4147,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hann er hins vegar fremur dýr og afl og snerpa eru aðeins í meðallagi miðað við verðið. Polestar 4 Long Range Dual Motor er 400.000 kr. ódýrari og mun sneggri, en skottið er 79 l minna.',
       'ID.7 GTX er heilsteyptur langferðabíll fyrir fjölskyldur sem vilja pláss, drægni og dráttargetu.',
     ],
-    facts: 'e21acfd6f333',
+    facts: '7242bbb32e1e',
     questions: [
       'Hvernig hentar hann í að draga hjólhýsi?',
       'Kemst hann til Akureyrar án þess að hlaða?',
