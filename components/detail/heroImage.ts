@@ -1,6 +1,6 @@
 import type { Car } from '@/modules/data/cars'
 
-/** The photo at the top, which CarSheet also preloads for the cars either side */
+/** The photo at the top, which the sheet also preloads for the cars either side, in useSheetNavigation */
 export const heroImageProps = (car: Car, sheet?: boolean) => ({
   alt: '',
   sizes: sheet

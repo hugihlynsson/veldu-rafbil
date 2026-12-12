@@ -4,8 +4,6 @@ import {
   type ReactNode,
   type SyntheticEvent,
   useDeferredValue,
-  useEffect,
-  useEffectEvent,
   useRef,
   useState,
 } from 'react'
@@ -50,7 +48,6 @@ import prefersReducedMotion from '@/utils/prefersReducedMotion'
 import { useFilters, useSorting, useView } from '@/utils/useListState'
 import { rememberListSearch } from '@/utils/listReturn'
 import {
-  closeCarSheet,
   opensInSheet,
   scrollSheetToTop,
   showCarSheet,
@@ -61,7 +58,8 @@ import useComparison, {
   addComparedCar,
   toggleComparedCar,
 } from '@/utils/useComparison'
-import useInputModality, { getInputModality } from '@/utils/inputModality'
+import useInputModality from '@/utils/inputModality'
+import useSheetReturn from '@/utils/useSheetReturn'
 import CompareTray from '@/components/detail/CompareTray'
 import type { SheetChat } from '@/components/detail/CarSheet'
 import { track } from '@/utils/track'
@@ -184,57 +182,8 @@ export default function CarList({ latest }: Props) {
   // From the start, so the sheet knows whether a key or a tap opened it
   useInputModality()
 
-  // Closing hands a key's focus back to the card that opened the sheet, which
-  // a step through it has since left behind: the list goes to the car last
-  // shown instead, focused only for a key, as a tap would ring it. Smooth, so
-  // the list is seen to move from where the sheet opened. A task later, as
-  // the browser puts back the list's scroll as of opening once the back's
-  // popstate is done, which Next renders in, and would cut a scroll short.
-  const openedSheetCar = useRef(sheetCar)
-  const lastSheetCar = useRef(sheetCar)
-  // Filters asked for in a sheet wait for it to close, as set while it is
-  // open they would go into the car's address and leave with it. The list
-  // they narrow takes the scroll then, rather than the car last shown.
-  const filtersFromSheet = useRef<{ filters: Filters; from: AskedFrom } | null>(
-    null,
-  )
-  // Once: a second back before the first has landed would leave the list too
-  const applyFiltersFromSheet = (next: Filters, from: AskedFrom = 'pill') => {
-    const closing = filtersFromSheet.current !== null
-    filtersFromSheet.current = { filters: next, from }
-    if (!closing) closeCarSheet()
-  }
-  const applyAskedFilters = useEffectEvent(applySuggestedFilters)
-  useEffect(() => {
-    const opened = openedSheetCar.current
-    const last = lastSheetCar.current
-    lastSheetCar.current = sheetCar
-    if (sheetCar) {
-      if (!last) openedSheetCar.current = sheetCar
-      return
-    }
-    const asked = filtersFromSheet.current
-    if (last && asked) {
-      const timer = setTimeout(() => {
-        filtersFromSheet.current = null
-        applyAskedFilters(asked.filters, asked.from)
-      })
-      return () => clearTimeout(timer)
-    }
-    if (!last || last.id === opened?.id) return
-    const card = document.getElementById(last.id)
-    if (!card) return
-    const timer = setTimeout(() => {
-      card.scrollIntoView({
-        block: 'center',
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      })
-      if (getInputModality() === 'keyboard') {
-        card.focus({ preventScroll: true })
-      }
-    })
-    return () => clearTimeout(timer)
-  }, [sheetCar])
+  // Filters asked for in the sheet's chat are applied as it closes
+  const applyFiltersAfterSheet = useSheetReturn(sheetCar, applySuggestedFilters)
 
   const comparison = useComparison()
   const isComparing = comparison.selected.length > 0
@@ -323,7 +272,7 @@ export default function CarList({ latest }: Props) {
     starters: sheetChat?.starters,
     onShowCar: showCar,
     filters,
-    onApplyFilters: sheetChat ? applyFiltersFromSheet : applySuggestedFilters,
+    onApplyFilters: sheetChat ? applyFiltersAfterSheet : applySuggestedFilters,
   })
   return (
     <div className="max-w-page mx-auto">

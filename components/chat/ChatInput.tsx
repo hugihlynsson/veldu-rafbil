@@ -1,17 +1,8 @@
 'use client'
 
-import React, {
-  Suspense,
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-} from 'react'
+import React, { Suspense, useRef, useState } from 'react'
 import { trackEvent } from 'fathom-client'
-import {
-  CHAT_SUGGESTIONS,
-  getRandomSuggestions,
-} from '@/modules/chat/suggestions'
+import { CHAT_SUGGESTIONS } from '@/modules/chat/suggestions'
 import { MAX_QUESTION_LENGTH } from '@/modules/chat/questionLength'
 import useInputModality, { getInputModality } from '@/utils/inputModality'
 import clsx from 'clsx'
@@ -24,18 +15,14 @@ import SendIcon from '@/components/SendIcon'
 import type { BarAction } from '@/components/filters/FilterSuggestions'
 import type { ShownSuggestions } from '@/modules/list/suggestionOutcome'
 import reportSuggestionOutcome from '@/utils/reportSuggestionOutcome'
+import useBarAction from '@/utils/useBarAction'
+import useStarterQuestions from '@/utils/useStarterQuestions'
 
 // The parser and its patterns are fetched once someone focuses the input,
 // rather than with the chat. One import for both, as in ChatContainer.
 const importFilterSuggestions = () =>
   import('@/components/filters/FilterSuggestions')
 const FilterSuggestions = dynamic(importFilterSuggestions)
-
-const noAction: BarAction = { text: '', filter: null }
-
-// The longest a send waits on the suggestions before it goes to the chat:
-// past the route's own timeout, for a chunk that never arrives
-const READ_WAIT = 2_000
 
 export interface ChatInputQuestions {
   list: ReadonlyArray<string>
@@ -100,27 +87,13 @@ const ChatInput: React.FunctionComponent<Props> = ({
   filterSuggestions,
 }) => {
   const [isFocused, setIsFocused] = useState(false)
-  const [selectedSuggestions, setSelectedSuggestions] = useState<string[]>([])
-  // Focus can outlive the page, as on a mouse's back button, and the last
-  // page's questions would stay up on the next
-  const [suggestedFrom, setSuggestedFrom] = useState(starters)
-  if (starters !== suggestedFrom) {
-    setSuggestedFrom(starters)
-    setSelectedSuggestions(getRandomSuggestions(starters, 3))
-  }
   // The filter pills are fetched on the first keystroke, then kept mounted so
   // they can play their exit when the text is cleared or the input left
   const [hasTyped, setHasTyped] = useState(value !== '')
-  const [action, setAction] = useState<BarAction>(noAction)
-  // Sent before the suggestions had read it, so it goes once they have
-  const [sendWhenRead, setSendWhenRead] = useState<string | null>(null)
+  const starterQuestions = useStarterQuestions(starters)
   const formRef = useRef<HTMLFormElement>(null)
   const filterPills = useRef<ShownSuggestions | null>(null)
   useInputModality()
-
-  const filter = filterSuggestions && value.trim() ? action.filter : null
-  const carsLeft =
-    filter && `${filter.count} ${agree(filter.count, 'bíll', 'bílar')}`
 
   const ask = () => {
     // A busy chat takes no message, however it was sent
@@ -149,30 +122,16 @@ const ChatInput: React.FunctionComponent<Props> = ({
     }
   }
 
-  const handleAction = (next: BarAction) => {
-    setAction(next)
-    if (sendWhenRead !== null && next.text === sendWhenRead) {
-      setSendWhenRead(null)
-      send(next)
-    }
-  }
-
-  const askUnread = useEffectEvent(() => {
-    setSendWhenRead(null)
-    ask()
-  })
-  useEffect(() => {
-    if (sendWhenRead === null) return
-    const timer = setTimeout(askUnread, READ_WAIT)
-    return () => clearTimeout(timer)
-  }, [sendWhenRead])
+  const bar = useBarAction(Boolean(filterSuggestions), send)
+  const filter = filterSuggestions && value.trim() ? bar.action.filter : null
+  const carsLeft =
+    filter && `${filter.count} ${agree(filter.count, 'bíll', 'bílar')}`
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const text = value.trim()
     if (text) {
-      if (filterSuggestions && action.text !== text) setSendWhenRead(text)
-      else send(action)
+      bar.submit(text)
     } else if (hasMessages) {
       // Without this there is no keyboard route back into an open chat
       onOpenChat()
@@ -181,7 +140,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onValueChange(e.target.value)
-    setSendWhenRead(null)
+    bar.cancel()
     if (e.target.value) setHasTyped(true)
   }
 
@@ -196,9 +155,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
     setIsFocused(true)
     onIntent?.()
     if (filterSuggestions) void importFilterSuggestions()
-    if (!hasMessages) {
-      setSelectedSuggestions(getRandomSuggestions(starters, 3))
-    }
+    if (!hasMessages) starterQuestions.redraw()
   }
 
   // Opening on focus alone made this a keyboard trap: every tab onto it
@@ -305,9 +262,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
           <Suspense fallback={null}>
             <FilterSuggestions
               // Kept reading while a send waits on it, should the input be left
-              active={
-                (isFocused || sendWhenRead !== null) && value.trim() !== ''
-              }
+              active={(isFocused || bar.waiting) && value.trim() !== ''}
               text={value}
               aboutCar={filterSuggestions.aboutCar}
               filters={filterSuggestions.filters}
@@ -315,7 +270,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
               onShownChange={(shown) => {
                 filterPills.current = shown
               }}
-              onAction={handleAction}
+              onAction={bar.onRead}
               onAsk={ask}
             />
           </Suspense>
@@ -324,13 +279,13 @@ const ChatInput: React.FunctionComponent<Props> = ({
         <SuggestionPills
           label="Tillögur að spurningum"
           concealed={questions?.concealed}
-          pills={(questions
-            ? value
-              ? []
-              : questions.list
-            : isFocused && !hasMessages && !value
-              ? selectedSuggestions
-              : []
+          pills={(value
+            ? []
+            : questions
+              ? questions.list
+              : isFocused && !hasMessages
+                ? starterQuestions.questions
+                : []
           ).map((question, index) => ({
             key: question,
             content: question,
