@@ -1,7 +1,7 @@
 import { type RefObject, useEffect, useRef, useState } from 'react'
 
 import type { Car } from '@/modules/data/cars'
-import { getInputModality } from '@/utils/inputModality'
+import { getInputModality } from './inputModality'
 
 const KEEPS_FOCUS = 'data-keeps-focus'
 

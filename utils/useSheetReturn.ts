@@ -1,9 +1,9 @@
 import { useEffect, useEffectEvent, useRef } from 'react'
 
 import type { Car } from '@/modules/data/cars'
-import { closeCarSheet } from '@/utils/carSheet'
-import { getInputModality } from '@/utils/inputModality'
-import prefersReducedMotion from '@/utils/prefersReducedMotion'
+import { closeCarSheet } from './carSheet'
+import { getInputModality } from './inputModality'
+import prefersReducedMotion from './prefersReducedMotion'
 
 /**
  * What the list does as the car sheet over it closes.

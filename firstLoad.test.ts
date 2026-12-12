@@ -131,6 +131,24 @@ describe('the reviews', () => {
   })
 })
 
+// The sheet is loaded as a pointer reaches the cars, and what only it does
+// waits with it, though the list shares carSheet.ts with it
+describe("the sheet's own utils", () => {
+  const { files } = importGraph(carList)
+
+  it.each([
+    'utils/useSheetFocus.ts',
+    'utils/useSheetNavigation.ts',
+    'utils/useSheetPanel.ts',
+    'utils/stretchOverscroll.ts',
+  ])('stay out of the list: %s', (util) => {
+    expect(
+      importGraph(path.join(root, 'components/detail/CarSheet.tsx')).files,
+    ).toContain(path.join(root, util))
+    expect(files).not.toContain(path.join(root, util))
+  })
+})
+
 // Every car's similar cars, kept by hand: the tray suggests from them once a
 // car is in it, which few visits get to
 describe('the similar cars', () => {

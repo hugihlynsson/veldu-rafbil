@@ -14,9 +14,9 @@ import type { SheetStep } from '@/modules/detail/sheetStep'
 import { carAtPath } from '@/modules/detail/slugs'
 import { neighboursOf } from '@/modules/list/neighbours'
 import { heroImageProps } from '@/components/detail/heroImage'
-import { prefetchCarReview } from '@/utils/carFiles'
-import { isPlainClick, sheetStepOf, showCarSheet } from '@/utils/carSheet'
-import { track } from '@/utils/track'
+import { prefetchCarReview } from './carFiles'
+import { isPlainClick, sheetStepOf, showCarSheet } from './carSheet'
+import { track } from './track'
 
 /**
  * Every way another car takes the sheet's place: a step to the car either
