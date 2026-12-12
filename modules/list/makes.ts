@@ -25,6 +25,8 @@ export const carCountOf = (make: string): number => carCounts.get(make) ?? 0
  * follow the list order. List opens favour the cheapest, so arrivals from
  * outside and comparisons break a close call. Fixed rather than counted, so
  * the row never reorders under a thumb, and re-picked this way now and then.
+ * As many as wrap to two lines from md, with room to spare for a count that
+ * gains a digit; nine did not, with Mercedes-Benz among them.
  */
 export const rowMakes = [
   'XPENG',
@@ -34,7 +36,6 @@ export const rowMakes = [
   'BMW',
   'Tesla',
   'Mercedes-Benz',
-  'MG',
   'Volvo',
 ]
 
