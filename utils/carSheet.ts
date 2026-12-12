@@ -1,7 +1,13 @@
-import { useLayoutEffect, type MouseEvent } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  type MouseEvent,
+  type RefObject,
+} from 'react'
 
 import { scrollDepth } from '@/modules/analytics/visit'
 import prefersReducedMotion from '@/utils/prefersReducedMotion'
+import { stretchOverscroll } from '@/utils/stretchOverscroll'
 import type { Car } from '@/modules/data/cars'
 import { carPathOf } from '@/modules/detail/paths'
 import { stepOfKey, type SheetStep } from '@/modules/detail/sheetStep'
@@ -56,13 +62,22 @@ export const useListShown = () =>
 
 export const isListShown = (): boolean => listShown
 
-/** The sheet's panel, which scrolls in the page's place while it is open */
-export const holdSheetPanel = (panel: HTMLElement): (() => void) => {
-  sheetPanel = panel
-  return () => {
-    if (sheetPanel === panel) sheetPanel = null
-  }
-}
+/**
+ * Held by the sheet for its panel, which scrolls in the page's place while it
+ * is open, the page being locked: how far down it is read is the panel's
+ * scroll, and a bounce at its top stretches the photo.
+ */
+export const useSheetPanel = (panelRef: RefObject<HTMLElement | null>) =>
+  useEffect(() => {
+    const panel = panelRef.current
+    if (!panel) return
+    sheetPanel = panel
+    const unstretch = stretchOverscroll(panel)
+    return () => {
+      unstretch()
+      if (sheetPanel === panel) sheetPanel = null
+    }
+  }, [panelRef])
 
 /** How far down the sheet has been read; the top until it has arrived */
 export const sheetScrollDepth = (): number =>
