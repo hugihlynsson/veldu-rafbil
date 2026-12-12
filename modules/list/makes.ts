@@ -16,22 +16,26 @@ for (const car of cars) {
 export const carCountOf = (make: string): number => carCounts.get(make) ?? 0
 
 /**
- * The makes chosen most without the row's help, typed or picked from the sheet
- * of every make, with comparisons breaking a close call; late November 2026,
- * most first. Not taps on the row, which follow a chip's place in it, nor car
- * views, which follow price, as the list opens cheapest first. Fixed
- * rather than counted, so the row never reorders under a thumb, and re-picked
- * from the filters_changed events now and then.
+ * The makes most visitors reached a car or a comparison of without filtering
+ * to that make by any route, most first; mid-December 2026, the last two weeks
+ * weighed most so a new make rises fast. Not taps on the row, which follow a
+ * chip's place in it, nor picks off the row, which a make already in it never
+ * gets: either way the row would feed its own next pick. Arrivals from the
+ * news, or after reading it, are left out, as are steps from car to car, which
+ * follow the list order. List opens favour the cheapest, so arrivals from
+ * outside and comparisons break a close call. Fixed rather than counted, so
+ * the row never reorders under a thumb, and re-picked this way now and then.
+ * As many as wrap to two lines from md, with room to spare for a count that
+ * gains a digit; nine did not, with Mercedes-Benz among them.
  */
 export const rowMakes = [
-  'Tesla',
   'XPENG',
-  'Skoda',
   'Kia',
-  'BYD',
-  'Hyundai',
-  'BMW',
   'Leapmotor',
+  'Skoda',
+  'BMW',
+  'Tesla',
+  'Mercedes-Benz',
   'Volvo',
 ]
 
