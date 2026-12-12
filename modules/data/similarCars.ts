@@ -178,7 +178,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'fiat-600e-base': [
     'peugeot-e-2008-54-kwh',
     'volkswagen-id-cross-base',
-    'jeep-avenger-base',
+    'hyundai-kona-electric-65-kwh',
   ],
   'ford-capri-base': [
     'polestar-2-long-range-dual-motor',
@@ -922,9 +922,9 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'kia-ev3-long-range-awd',
   ],
   'suzuki-e-vitara-4x4-allgrip': [
-    'jeep-avenger-base',
     'smart-1-pulse',
     'toyota-urban-cruiser-active-fwd',
+    'kia-ev3-long-range',
   ],
   'tesla-model-3-afturhjoladrif': [
     'mazda-6e-long-range',
@@ -1013,8 +1013,8 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'toyota-urban-cruiser-active-fwd': [
     'suzuki-e-vitara-4x4-allgrip',
-    'jeep-avenger-base',
     'kia-ev3-long-range',
+    'hyundai-kona-electric-65-kwh',
   ],
   'toyota-urban-cruiser-active-awd': [
     'suzuki-e-vitara-4x4-allgrip',

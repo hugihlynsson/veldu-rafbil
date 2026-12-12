@@ -630,7 +630,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     questions: [
       'Er Volkswagen ID. Cross betri kostur?',
-      'Er hann betri kaup en Jeep Avenger?',
+      'Er Hyundai Kona Electric betri kaup?',
       'Af hverju hann frekar en Peugeot e-2008?',
       'Má setja hjólafestingu á hann?',
       'Kemst barnavagn fyrir í skottinu?',
@@ -640,7 +640,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist hann í snjó?',
       'Hvernig er hljóðvist og fjöðrun?',
     ],
-    facts: '6040e267fa8e',
+    facts: '573e6ea75768',
   },
   'ford-capri-base': {
     paragraphs: [
@@ -976,27 +976,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist hann í borgarakstri?',
     ],
     facts: 'a2a2030b4468',
-  },
-  'jeep-avenger-base': {
-    paragraphs: [
-      'Jeep Avenger er afar nettur og snaggaralegur smájepplingur, sniðinn fyrir þá sem heillast af grófu útliti vörumerkisins en aka aðallega innanbæjar. Hann er framhjóladrifinn og meðal allra stystu bílanna á markaðnum, sem gerir hann lipran í þéttbýli og þægilegan að leggja í þröng stæði.',
-      'Þótt tölurnar geri ekki mikið tilkall til afreka býður hann upp á ágæta veghæð og farangursrýmið er töluvert stærra en í nánustu japönsku keppinautunum. Fyrir vikið reynist hann þægilegur og laglegur samgöngubíll í daglegu amstri.',
-      'Helstu veikleikarnir eru að hann drífur fremur stutt, hleður mjög hægt á ferðalögum milli landshluta og má alls ekki draga kerru. Fyrir þá sem vilja öruggt grip í snjó og möguleika á að kippa með léttri kerru er Suzuki e Vitara 4x4 AllGrip mun fýsilegri kostur, enda með fjórhjóladrif og 750 kg dráttargetu fyrir aðeins 50.000 kr. meira.',
-      'Avenger er fyrst og fremst hugsaður fyrir borgarlífið og útlitið, frekar en krefjandi vetrarfærð eða langkeyrslu um landið.',
-    ],
-    questions: [
-      'Af hverju er hann dýrari en Fiat 600e?',
-      'Er Suzuki e Vitara betri í vetrarfærð?',
-      'Er hann betri en Toyota Urban Cruiser?',
-      'Er hægt að fá hann fjórhjóladrifinn?',
-      'Af hverju má alls ekki setja krók á hann?',
-      'Hvernig nýtist veghæðin án fjórhjóladrifs?',
-      'Hvað tefur hraðhleðslan í langferðum?',
-      'Hversu rúmgott er farangursrýmið?',
-      'Finnst manni hann vera aflítill?',
-      'Er hann nógu lipur í þröngum stæðum?',
-    ],
-    facts: '62f578d6ab87',
   },
   'kgm-torres-evx': {
     paragraphs: [
@@ -3482,12 +3461,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann er meðal þeirra sem drífa styst og hlaða hægast á svipuðu verði, skottið er eitt það minnsta og hann má aðeins draga 750 kg. Smart #1 Pulse er 350.000 kr. ódýrari, líka fjórhjóladrifinn, hleður með um 40% styttri stoppum, er með 75 l stærra skott og má draga 850 kg meira.',
       'e Vitara er hagkvæmur fjórhjóladrifsbíll með langa ábyrgð, fyrir þá sem aka mest í nærumhverfinu.',
     ],
-    facts: '1d5ecb055b2c',
+    facts: '8f002d7001f0',
     questions: [
       'Hvernig virkar AllGrip drifið í snjó?',
       'Hvernig er drægnin í vetrarkulda?',
       'Af hverju hann frekar en Smart #1 Pulse?',
-      'Hvernig er hann miðað við Jeep Avenger?',
+      'Hvernig er hann miðað við Kia EV3?',
       'Hvað tekur að keyra hann til Akureyrar?',
       'Hversu hæg er hraðhleðslan í raun?',
       'Kemst barnavagn fyrir í skottinu?',
@@ -3858,7 +3837,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann drífur styttra, hleður hægar og er hægari en flestir á svipuðu verði, skottið er eitt það minnsta og hann má aðeins draga 750 kg. Kia EV3 Long Range er 400.000 kr. ódýrari, drífur 179 km lengra, hleður með um 50% styttri stoppum, er með 222 l stærra skott og má draga 250 kg meira.',
       'Urban Cruiser er látlaus bæjarbíll með langa ábyrgð, en fyrir sama verð fæst mun meira annars staðar.',
     ],
-    facts: 'd04275abb606',
+    facts: 'a5f4779eeab2',
     questions: [
       'Er hann nógu rúmgóður sem fjölskyldubíll?',
       'Kemst barnakerra fyrir í skottinu?',
