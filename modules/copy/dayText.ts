@@ -20,10 +20,6 @@ export const dayText = (date: string): string => {
   return `${day}. ${months[month - 1]} ${year}`
 }
 
-/** The month a day is in, as "október 2026" */
-export const monthText = (date: string): string =>
-  dayText(date).replace(/^\d+\. /, '')
-
 /**
  * The days from one to another, saying the month and year once where they
  * share them: "4.–17. desember 2023", "20. nóvember – 17. desember 2023"
