@@ -1,5 +1,6 @@
 import type { Car } from '@/modules/data/cars'
 import cars from '@/modules/data/cars'
+import { escapeRegExp } from '@/modules/escapeRegExp'
 
 interface Model {
   base?: Car
@@ -11,9 +12,6 @@ interface Name {
   model: Model
   variant?: Car
 }
-
-const escapeRegExp = (text: string) =>
-  text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 const nameKey = (name: string) => name.toLowerCase().replace(/\s+/g, ' ')
 

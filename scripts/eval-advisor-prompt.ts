@@ -16,6 +16,7 @@ import { generateText } from 'ai'
 
 import systemPrompt from '@/app/api/chat/prompt'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
+import { splitMarkers } from '@/modules/chat/answerMarkers'
 import { advisorModel } from '@/modules/chat/model'
 import { carRef, resolveCarRefs } from '@/modules/chat/cars'
 import cars, { type Car } from '@/modules/data/cars'
@@ -189,8 +190,7 @@ const ask = async (testCase: Case): Promise<Result> => {
       google: { thinkingConfig: { thinkingLevel: 'low' } },
     },
   })
-  const refs = [...text.matchAll(/\[car:([^\]]+)\]/g)].map((m) => m[1]!.trim())
-  const answer = text.replace(/\[(car|q):[^\]]*\]/g, '')
+  const { text: answer, cars: refs } = splitMarkers(text)
   return {
     case: testCase,
     figure: testCase.figures.some((figure) => answer.includes(figure)),
