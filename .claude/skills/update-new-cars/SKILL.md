@@ -189,9 +189,12 @@ its price history, update its figures and photo, and set `version` to its
 model year, as `'2026'`, or change the one it has. The change log then tells
 it as "Ný útgáfa" on `/uppfaerslur` and on the car's page. Set it in the same
 branch as the new figures, and only then: a correction, a range the lower-of-two
-rule moved, or a seat count confirmed is not a new version, and setting
-`version` on a car that has not changed announces one. Never set it on cars to
-fill it in, and never take it off. The XPENG G6 facelift of 2026-12 is the
+rule moved, a seat count confirmed, or a link moved to a newer ev-database
+page for what the seller already sold (see "New on ev-database") is not a new
+version, and setting `version` on a car that has not changed announces one.
+Never set it on cars to fill it in, and never take it off unless it was set
+in error, as on the three Teslas of 2026-12-11, along with its entry in the
+change log. The XPENG G6 facelift of 2026-12 is the
 first.
 
 **A list that beats the car is a lead, not rounding.** Where a list prints
@@ -800,8 +803,11 @@ boot and towing; read the pages for WLTP and power when those agree — and
 compare them with the seller's list or spec page. Then:
 
 - A car marked `deprecated` keeps its link: it points at what was sold.
-- A link that moves is a new version, so its figures come from the new page
-  and it gets `version`, as "Specs on existing cars" says. Run
+- A link that moves takes its figures from the new page, but it is not news
+  and gets no `version`: ev-database adding a page for what the seller was
+  already selling is the list catching up, not a new car on sale. The owner
+  settled this on 2026-12-12, and took `version` back off the three Teslas
+  relinked on 2026-12-11. Run
   `scripts/car-reviews.ts --details` for its details, and rewrite the reviews
   it puts out of date as the `write-car-reviews` skill says: a changed link
   dates every review that compares against the car, often a dozen or more,

@@ -57,7 +57,8 @@ export const newCarSchema = z.strictObject({
   // Which version of the car this is, by its model year, as '2026'. Set or
   // change it only when the seller starts selling a new version — a facelift,
   // a new battery — as the news tells every car it is set on. So it is never
-  // back-filled, and once set it is changed rather than taken off.
+  // back-filled, and once set it is changed rather than taken off, unless it
+  // was set in error and its change-log entry goes with it.
   version: z.string().trim().min(1).max(20).optional(),
 })
 

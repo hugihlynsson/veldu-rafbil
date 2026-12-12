@@ -3490,7 +3490,6 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 138 },
     power: 396,
     timeToCharge10To80: 28,
-    version: '2027',
   },
   {
     make: 'Tesla',
@@ -3509,7 +3508,6 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 128 },
     power: 491,
     timeToCharge10To80: 28,
-    version: '2027',
   },
   {
     make: 'Tesla',
@@ -3564,7 +3562,6 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 167 },
     power: 364,
     timeToCharge10To80: 28,
-    version: '2027',
   },
   {
     make: 'Tesla',
