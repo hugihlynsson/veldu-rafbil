@@ -418,20 +418,30 @@
     "cargoWithFrunk": 377
   },
   "kia-ev3-standard-range": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2211/Kia-EV3-Standard-Range",
+    "source": "https://ev-database.org/car/3637/Kia-EV3-Standard-Range",
+    "read": "2026-12-12",
+    "evDatabaseUrl": "https://ev-database.org/car/3637/Kia-EV3-Standard-Range",
     "body": "SUV",
     "segment": "B - Compact",
-    "cargoWithFrunk": 485
+    "length": 4300,
+    "cargo": 460,
+    "cargoMax": 1251,
+    "frunk": 25,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "kia-ev3-long-range": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2212/Kia-EV3-Long-Range",
+    "source": "https://ev-database.org/car/3638/Kia-EV3-Long-Range",
+    "read": "2026-12-12",
+    "evDatabaseUrl": "https://ev-database.org/car/3638/Kia-EV3-Long-Range",
     "body": "SUV",
     "segment": "B - Compact",
-    "cargoWithFrunk": 485
+    "length": 4300,
+    "cargo": 460,
+    "cargoMax": 1251,
+    "frunk": 25,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "kia-ev3-long-range-awd": {
     "source": "https://ev-database.org/",
@@ -442,12 +452,17 @@
     "cargoWithFrunk": 438
   },
   "kia-ev4-base": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3124/Kia-EV4-Hatchback-814-kWh",
+    "source": "https://ev-database.org/car/3669/Kia-EV4-Hatchback-814-kWh",
+    "read": "2026-12-12",
+    "evDatabaseUrl": "https://ev-database.org/car/3669/Kia-EV4-Hatchback-814-kWh",
     "body": "Hatchback",
     "segment": "C - Medium",
-    "cargoWithFrunk": 435
+    "length": 4430,
+    "cargo": 435,
+    "cargoMax": 1415,
+    "frunk": 0,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "kia-ev4-fastback": {
     "source": "https://ev-database.org/",

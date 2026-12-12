@@ -32,7 +32,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju er hann dýrari en Kia EV4?',
       'Hvernig eru aksturseiginleikar hans?',
     ],
-    facts: '1308ab70ff31',
+    facts: 'dfa285833e88',
   },
   'audi-a2-e-tron-140-kw': {
     paragraphs: [
@@ -1043,7 +1043,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Kia EV3 Standard Range er nettur jepplingur sem hentar einkar vel sem lipur hversdagsbíll fyrir minni fjölskyldur eða í almennan borgarakstur. Hann býður upp á nútímalegt útlit og góða setstöðu í þægilegri stærð sem er auðvelt að leggja í þröng stæði.',
       'Farangursrýmið kemur skemmtilega á óvart og er stærra en hjá flestum bílum í þessum verðflokki, auk þess sem lítið framskott nýtist prýðilega undir hleðslukapla. Þá er hann sneggri upp á ferðina en flestir keppinautar hans, sem veitir aukið öryggi og lipurð við framúrakstur og innkomu á stofnbrautir.',
-      'Helsti gallinn er dráttargetan, en hann má aðeins draga 500 kg, og ábyrgðin á rafhlöðunni er styttri en gerist og gengur. Fyrir þá sem ferðast mikið milli landshluta eða þurfa að draga meiri þyngd borgar sig að líta á Kia EV3 Long Range, sem býður upp á 175 km meiri drægni og 500 kg meiri dráttargetu fyrir tiltölulega lítið verðálag. Fyrir hefðbundinn daglegan akstur er grunnútgáfan samt sem áður einstaklega hagkvæmur kostur.',
+      'Helsti gallinn er dráttargetan, en hann má aðeins draga 500 kg. Fyrir þá sem ferðast mikið milli landshluta eða þurfa að draga meiri þyngd borgar sig að líta á Kia EV3 Long Range, sem býður upp á 175 km meiri drægni og 500 kg meiri dráttargetu fyrir tiltölulega lítið verðálag. Fyrir hefðbundinn daglegan akstur er grunnútgáfan samt sem áður einstaklega hagkvæmur kostur.',
     ],
     questions: [
       'Borgar sig að taka Long Range?',
@@ -1057,13 +1057,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst barnavagn fyrir í skottinu?',
       'Hvað dregur hann í raun á veturna?',
     ],
-    facts: 'c18b18b20177',
+    facts: '655b792ea44a',
   },
   'kia-ev3-long-range': {
     paragraphs: [
       'Kia EV3 Long Range er nettur og nútímalegur jepplingur sem hentar afar vel sem hagkvæmur fjölskyldubíll eða fyrir þá sem ferðast mikið. Hann sameinar lipra stærð í innanbæjarakstri og gott innanrými með eiginleikum sem nýtast sérstaklega vel á lengri ferðum.',
       'Drægnin er með því allra mesta sem býðst á svipuðu verði og dugar léttilega á milli landshluta, jafnvel í frosti og vetrarfærð. Bíllinn hleður hraðar en flestir keppinautar hans á ferðalögum og skottið er stærra en gengur og gerist í þessum stærðarflokki, auk þess sem hann má draga allt að 1.000 kg kerru.',
-      'Helsti ókosturinn er að bíllinn er aðeins framhjóladrifinn og aflminni en margir aðrir, auk þess sem ábyrgðin á rafhlöðunni er styttri en hjá flestum. Ef fjórhjóladrif og meiri dráttargeta skipta sköpu í snjó og hálku kemur Kia EV3 Long Range AWD sterklega til greina, þótt sú útfærsla sé talsvert dýrari.',
+      'Helsti ókosturinn er að bíllinn er aðeins framhjóladrifinn og aflminni en margir aðrir. Ef fjórhjóladrif og meiri dráttargeta skipta sköpum í snjó og hálku kemur Kia EV3 Long Range AWD sterklega til greina, þótt sú útfærsla sé talsvert dýrari.',
       'Fyrir þá sem vilja hámarksdrægni og gott pláss fyrir peninginn er þessi útfærsla af EV3 einn hagstæðasti kosturinn á markaðnum.',
     ],
     questions: [
@@ -1073,12 +1073,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann betri en Hyundai Kona Electric?',
       'Hvernig er hann miðað við Mazda 6e?',
       'Hvernig er hann miðað við Nissan Leaf?',
-      'Af hverju er rafhlöðuábyrgðin styttri?',
+      'Hvað er ábyrgðin á rafhlöðunni löng?',
       'Finnst manni hann vanta meira afl?',
       'Hvernig dugar framdrifið í snjó?',
       'Rúmar skottið stóran barnavagn?',
     ],
-    facts: 'c790870ef964',
+    facts: '5b30c1089fcc',
   },
   'kia-ev3-long-range-awd': {
     paragraphs: [
@@ -1120,7 +1120,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist framhjóladrifið í snjó?',
       'Hve hratt hleður hann á ferðalögum?',
     ],
-    facts: 'd5703e8c41eb',
+    facts: '5f5f7b16b2d7',
   },
   'kia-ev4-fastback': {
     paragraphs: [
@@ -2142,7 +2142,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hentar hann sem aðalbíll á heimilinu?',
       'Er hann nógu kraftmikill á þjóðvegi?',
     ],
-    facts: '2c4a49fb4ec6',
+    facts: '2ab6177d58d5',
   },
   'mg-mgs5-lux': {
     paragraphs: [
@@ -2162,7 +2162,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar hann vel sem fjölskyldubíll?',
       'Hvar er sparað til að ná lágu verði?',
     ],
-    facts: 'dddcf7020022',
+    facts: '74f1fd3164bc',
   },
   'mg-mgs6-dual-motor': {
     paragraphs: [
@@ -2328,7 +2328,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst hann til Akureyrar án þess að hlaða?',
       'Hvað tekur hleðslustopp á ferðalagi?',
     ],
-    facts: '744f9c1ba2ae',
+    facts: 'bcdb5a861aac',
   },
   'gwm-ora-3-48-kwh': {
     paragraphs: [
@@ -2391,7 +2391,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst barnavagn í lítið skottið?',
       'Hvernig hafa rafbílar Peugeot reynst?',
     ],
-    facts: 'a5482f2751cc',
+    facts: '8488f5391f2e',
   },
   'peugeot-e-308-sw-base': {
     paragraphs: [
@@ -2412,7 +2412,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar hann í langferð að vetri?',
       'Hvernig hafa rafbílar Peugeot reynst?',
     ],
-    facts: '2fbc0a66f35b',
+    facts: 'c17093637cb5',
   },
   'peugeot-e-3008-base': {
     paragraphs: [
@@ -3098,7 +3098,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu stórt er skottið í samanburði?',
       'Hver er raundrægnin á veturna?',
     ],
-    facts: '47037968f40d',
+    facts: '8553228397d0',
   },
   'skoda-epiq-55': {
     paragraphs: [
@@ -3243,7 +3243,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Nýtist aflið vel á afturhjóladrifinu?',
       'Er hann að innan eins og Mercedes-Benz?',
     ],
-    facts: '1f3790eccf04',
+    facts: 'fe0f0ece8221',
   },
   'smart-1-pulse': {
     paragraphs: [
@@ -3461,7 +3461,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann er meðal þeirra sem drífa styst og hlaða hægast á svipuðu verði, skottið er eitt það minnsta og hann má aðeins draga 750 kg. Smart #1 Pulse er 350.000 kr. ódýrari, líka fjórhjóladrifinn, hleður með um 40% styttri stoppum, er með 75 l stærra skott og má draga 850 kg meira.',
       'e Vitara er hagkvæmur fjórhjóladrifsbíll með langa ábyrgð, fyrir þá sem aka mest í nærumhverfinu.',
     ],
-    facts: '8f002d7001f0',
+    facts: 'fdcbe232c867',
     questions: [
       'Hvernig virkar AllGrip drifið í snjó?',
       'Hvernig er drægnin í vetrarkulda?',
@@ -3837,7 +3837,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann drífur styttra, hleður hægar og er hægari en flestir á svipuðu verði, skottið er eitt það minnsta og hann má aðeins draga 750 kg. Kia EV3 Long Range er 400.000 kr. ódýrari, drífur 179 km lengra, hleður með um 50% styttri stoppum, er með 222 l stærra skott og má draga 250 kg meira.',
       'Urban Cruiser er látlaus bæjarbíll með langa ábyrgð, en fyrir sama verð fæst mun meira annars staðar.',
     ],
-    facts: 'a5f4779eeab2',
+    facts: '2d3a640d8d06',
     questions: [
       'Er hann nógu rúmgóður sem fjölskyldubíll?',
       'Kemst barnakerra fyrir í skottinu?',
@@ -4015,7 +4015,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Fæst hann með fjórhjóladrifi?',
       'Kemst hann milli landshluta á veturna?',
     ],
-    facts: '00405d90decc',
+    facts: '77d8c54ffbef',
   },
   'volkswagen-id-3-neo-58-kwh': {
     paragraphs: [
@@ -4036,7 +4036,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar hann í hringferð um landið?',
       'Er hann of aflítill á þjóðveginum?',
     ],
-    facts: '40fb8ba85fd6',
+    facts: 'a0ee9c5f6a27',
   },
   'volkswagen-id-3-neo-79-kwh': {
     paragraphs: [
@@ -4056,7 +4056,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve hratt hleður hann í langferðum?',
       'Hvernig nýtist liðugildi hans í þéttbýli?',
     ],
-    facts: '2b449cf33b0b',
+    facts: '9d4ec64a1435',
   },
   'volkswagen-id-3-gti': {
     paragraphs: [
@@ -4565,7 +4565,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að drægnin er samt fremur stutt, sérstaklega í vetrarkulda, og skottið er fremur lítið. XPENG L03 RWD Long Range kostar 500.000 kr. meira og drífur 75 km lengra, með um 20% styttri hleðslustopp. Kia EV3 Standard Range kostar 300.000 kr. meira frá rótgrónara merki, en drífur 15 km styttra og stoppin eru um 40% lengri.',
       'L03 Standard Range gefur mikið fyrir lítið, svo lengi sem drægnin dugar.',
     ],
-    facts: '763efac8ac1a',
+    facts: 'b9be0fe02750',
     questions: [
       'Borgar Long Range útfærslan sig?',
       'Af hverju hann frekar en Kia EV3?',
@@ -4584,7 +4584,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Skottið er hins vegar fremur lítið, og afturhjóladrifið kallar á aðgát í snjó og hálku. Kia EV3 Long Range kostar 400.000 kr. meira og drífur 85 km lengra, en stoppin eru um 35% lengri og hann má draga 500 kg minna. XPENG L03 AWD Performance fæst með fjórhjóladrifi fyrir 500.000 kr. meira, en drífur 80 km styttra.',
       'Long Range er skynsamlegasta útfærsla L03 fyrir flesta.',
     ],
-    facts: '082c90fe7ff9',
+    facts: 'a9c02fba51c9',
     questions: [
       'Borgar AWD Performance sig fyrir veturinn?',
       'Af hverju hann frekar en Kia EV3 Long Range?',
