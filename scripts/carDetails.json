@@ -404,12 +404,16 @@
     "cargoWithFrunk": 310
   },
   "kgm-torres-evx": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2189/KGM-Torres-EVX",
+    "source": "https://ev-database.org/car/3389/KGM-Torres-EVX-806-kWh",
+    "read": "2026-12-12",
+    "evDatabaseUrl": "https://ev-database.org/car/3389/KGM-Torres-EVX-806-kWh",
     "body": "SUV",
     "segment": "C - Medium",
-    "cargoWithFrunk": 839
+    "length": 4715,
+    "cargo": 839,
+    "cargoMax": 1662,
+    "warrantyYears": 10,
+    "warrantyKm": 1000000
   },
   "kia-ev2-standard-range": {
     "source": "https://ev-database.org/",

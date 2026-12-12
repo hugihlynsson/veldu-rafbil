@@ -979,9 +979,9 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'kgm-torres-evx': {
     paragraphs: [
-      'KGM Torres EVX er millistór jepplingur með hrjúft og kassalaga yfirbragð sem höfðar sérstaklega til fjölskyldna og fólks sem þarf mikið notagildi í hversdagsleikanum. Drægnin dugar vel í daglegan akstur og innanbæjarstúss, en bíllinn sker sig fyrst og fremst úr fyrir rými og áreiðanleika.',
+      'KGM Torres EVX er millistór jepplingur með hrjúft og kassalaga yfirbragð sem höfðar sérstaklega til fjölskyldna og fólks sem þarf mikið notagildi í hversdagsleikanum. Hann drífur lengra en flestir á svipuðu verði, en sker sig fyrst og fremst úr fyrir rými og áreiðanleika.',
       'Farangursrýmið er það stærsta meðal bíla á svipuðu verði, eða 839 lítrar, sem tekur áreynslulaust við miklum farangri eða útivistarbúnaði. Hann má draga 1.500 kg, sem er meira en flestir keppinautar bjóða upp á, og tíu ára ábyrgð á rafhlöðunni veitir óvenju mikla hugarró til langs tíma litið.',
-      'Helstu málamiðlanirnar snúa að hleðslu og vetrarakstri. Hann hleður hægar en flestir og er aðeins framhjóladrifinn, sem getur reynst galli í snjó og ófærð. Sá sem vill meiri þægindi á langferðum gæti skoðað XPENG L03 RWD Long Range, sem býður upp á um 50% styttri hleðslustopp og 58 km meiri drægni fyrir 150.000 kr. minna, en gefur á móti eftir 383 lítra í skottplássi.',
+      'Helstu málamiðlanirnar snúa að hleðslu og vetrarakstri. Hann hleður hægar en flestir og er aðeins framhjóladrifinn, sem getur reynst galli í snjó og ófærð. Sá sem vill meiri þægindi á langferðum gæti skoðað XPENG L03 RWD Long Range, sem býður upp á um 45% styttri hleðslustopp og 17 km meiri drægni fyrir 150.000 kr. minna, en gefur á móti eftir 383 lítra í skottplássi.',
       'Fyrir kaupendur sem setja risastórt skott, dráttargetu og trausta ábyrgð í öndvegi er Torres EVX einkar hagkvæmur og hagnýtur kostur.',
     ],
     questions: [
@@ -996,7 +996,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig nýtast 839 lítrar í skottinu?',
       'Er hann nógu sprækur miðað við stærðina?',
     ],
-    facts: '4031aa60e1c6',
+    facts: '6c7a8740a563',
   },
   'kia-ev2-standard-range': {
     paragraphs: [
@@ -2162,7 +2162,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar hann vel sem fjölskyldubíll?',
       'Hvar er sparað til að ná lágu verði?',
     ],
-    facts: '74f1fd3164bc',
+    facts: '89ccb9ac631b',
   },
   'mg-mgs6-dual-motor': {
     paragraphs: [
@@ -3077,7 +3077,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hentar hann vel sem aðalbíll heimilisins?',
       'Hvernig nýtist drægnin utan bæjarins?',
     ],
-    facts: '1995e4316ba2',
+    facts: '4fd55114a707',
   },
   'renault-scenic-e-tech-ev87': {
     paragraphs: [
