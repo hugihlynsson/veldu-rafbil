@@ -954,7 +954,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er auðvelt að fjarlægja aftari sætin?',
       'Hentar hann vel í hópferðir á veturna?',
     ],
-    facts: '89e2fcc2ba61',
+    facts: 'e08b12c15f01',
   },
   'jac-e30x-base': {
     paragraphs: [
@@ -1228,7 +1228,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'kia-pv5-base': {
     paragraphs: [
-      'Kia PV5 er stór fimm sæta fjölnotabíll sem byggður er á sendibíl. Hann er sérsniðinn fyrir þá sem þurfa fyrst og fremst á gríðarlegu flutningsrými og hagnýtu innanrými að halda, hvort sem er fyrir fjölskylduna, áhugamálin eða vinnuna.',
+      'Kia PV5 er stór fjölnotabíll, byggður á sendibíl, sem fæst bæði fimm og sjö sæta. Hann er sérsniðinn fyrir þá sem þurfa fyrst og fremst á gríðarlegu flutningsrými og hagnýtu innanrými að halda, hvort sem er fyrir fjölskylduna, áhugamálin eða vinnuna.',
       'Mesti styrkur bílsins liggur í plássinu, en hann er með stærsta farangursrýmið í sínum verðflokki og tekur ótrúlegt magn af farangri jafnvel með fullan bíl. Að auki má hann draga allt að 1.500 kg kerru, sem er kærkomið fyrir þá sem ferðast með tjaldvagn eða annan búnað.',
       'Á móti kemur að bíllinn drífur fremur stutt og er meðal þeirra sem drífa styst miðað við verð, auk þess sem hraðhleðslustoppin á langferðum verða lengri en hjá flestum keppinautum. Hann er eingöngu framhjóladrifinn og mjög aflítill. Ef fólki dugar aðeins minna en samt rausnarlegt skott býður jepplingurinn Peugeot e-5008 Dual Motor upp á fjórhjóladrif í vetrarfærðina, meira afl og lengri drægni á lægra verði.',
       'Kia PV5 er því fyrst og fremst vinnuhestur þar sem pláss og notagildi eru tekin fram yfir snerpu og langdrægni.',
@@ -1238,14 +1238,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju hann frekar en Peugeot e-5008?',
       'Er hann betri en Toyota Proace City Verso?',
       'Er hann betri en Mercedes-Benz EQT 200?',
-      'Er hann til með þriðju sætaröð?',
+      'Hvað má sjö sæta útfærslan draga?',
       'Hentar hann sem ferðabíll til að gista í?',
       'Finnur maður mikið fyrir aflleysinu?',
       'Er hann eins og sendibíll í akstri?',
       'Ræður hann vel við 1.500 kg kerru?',
       'Tefur hæg hraðhleðsla á ferðalögum?',
     ],
-    facts: '77707abb537b',
+    facts: 'cdc66c43d715',
   },
   'leapmotor-t03-base': {
     paragraphs: [
@@ -1955,7 +1955,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst hann langt í vetrarkulda?',
       'Er hann þægilegri en vinnusendibíll?',
     ],
-    facts: '42974f035d48',
+    facts: '47e188a07bfa',
   },
   'mercedes-benz-eqv-300': {
     paragraphs: [
@@ -2475,7 +2475,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Tefur hleðslutíminn mikið á ferðalögum?',
       'Hvað má hann draga þungan vagn?',
     ],
-    facts: '2d4d3db4bd71',
+    facts: 'b520f453aa10',
   },
   'peugeot-e-5008-dual-motor': {
     paragraphs: [
@@ -2496,7 +2496,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er skottið nýtilegt með öll sjö sætin?',
       'Er 73 kWh rafhlaða of lítil í svona bíl?',
     ],
-    facts: '7a62100fe2a4',
+    facts: 'c92646e82ac0',
   },
   'polestar-2-long-range-dual-motor': {
     paragraphs: [
@@ -3792,7 +3792,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Toyota Proace City Verso er fjölnotabíll byggður á sendibíl sem rúmar allt að sjö manns í sæti. Hann er látlaus og hannaður með praktísk not í fyrirrúmi, sem höfðar sérstaklega til stórra fjölskyldna eða þeirra sem þurfa að flytja marga dags daglega.',
       'Helsti styrkleiki bílsins er plássið, enda er farangursrýmið eitt það stærsta miðað við aðra í hans verðflokki. Það gerir hversdaginn auðveldan þegar koma þarf fyrir barnakerrum, íþróttatöskum eða miklum farangri án þess að þrengja að farþegum.',
-      'Helsti gallinn er að bíllinn drífur mjög stutt, sem reynir á þegar vetrarkuldinn bætist við, auk þess sem hann hleður hægt á ferðalögum milli landshluta. Hann er einnig aflítill og má aðeins draga 750 kg, sem dugir skammt fyrir þá sem vilja ferðast með tjaldvagn eða þyngri kerru. Til samanburðar býður Kia PV5 upp á 67 km meiri drægni, mun meiri dráttargetu og umtalsvert stærra skott, en tekur aðeins fimm.',
+      'Helsti gallinn er að bíllinn drífur mjög stutt, sem reynir á þegar vetrarkuldinn bætist við, auk þess sem hann hleður hægt á ferðalögum milli landshluta. Hann er einnig aflítill og má aðeins draga 750 kg, sem dugir skammt fyrir þá sem vilja ferðast með tjaldvagn eða þyngri kerru. Til samanburðar býður Kia PV5 upp á 67 km meiri drægni, mun meiri dráttargetu og umtalsvert stærra skott, en kostar 540.000 kr. meira.',
       'Proace City Verso er því einkum sniðinn fyrir stórar fjölskyldur sem aka aðallega innanbæjar og leita að miklu sæta- og skottplássi á viðráðanlegu verði.',
     ],
     questions: [
@@ -3807,7 +3807,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst hann langt að vetrarlagi?',
       'Hversu hratt hleður hann á ferðalögum?',
     ],
-    facts: 'c27c7ab5dbdc',
+    facts: 'd19c4bd47249',
   },
   'toyota-proace-verso-base': {
     paragraphs: [
@@ -3911,7 +3911,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar fjórhjóladrifið í snjó?',
       'Hvað skerðist drægnin mikið í kulda?',
     ],
-    facts: '592788d13982',
+    facts: '1348a4e99778',
   },
   'volkswagen-id-polo-37-kwh': {
     paragraphs: [
