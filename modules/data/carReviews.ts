@@ -913,7 +913,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar hann til að draga hjólhýsi?',
       'Hvernig stendur hann sig í miklum snjó?',
     ],
-    facts: '18815a4ffc89',
+    facts: 'f9d59d9e568d',
   },
   'hyundai-kona-electric-65-kwh': {
     paragraphs: [
@@ -1224,7 +1224,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er raundrægni með 2.500 kg á krók?',
       'Rúmast fullorðnir í þriðju sætaröðinni?',
     ],
-    facts: '20e4c45c5561',
+    facts: 'ebe14a25a480',
   },
   'kia-pv5-base': {
     paragraphs: [
@@ -1480,7 +1480,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Lexus TZ 450e Standard Range er stór lúxusjeppi með fjórhjóladrifi og sæti fyrir allt að sex manns. Bíllinn höfðar einkum til þeirra sem sækjast eftir þekktu handbragði og þægindum Lexus, en vilja rúmgóðan fjölskyldubíl þar sem fágun og gæði eru í fyrirrúmi.',
       'Fjórhjóladrifið veitir gott grip í vetrarfærð og sex sæta innanrýmið býður upp á mikil þægindi fyrir stórar fjölskyldur. Helsti styrkur bílsins felst í hljóðlátum akstri og orðspori merkisins um endingu, enda hefur hann fátt fram yfir keppinauta sína þegar kemur að tölunum.',
-      'Bíllinn drífur fremur stutt og er meðal þeirra sem drífa styst í sínum verðflokki, auk þess sem hann hleður hægar en flestir á langferðum. Dráttargetan er einnig takmörkuð við 1.500 kg, sem dugar skammt fyrir stærri vagna. Fyrir þá sem vilja meira notagildi er Volvo EX90 Twin Motor mun hagstæðari kostur, en hann er 2.100.000 kr. ódýrari, kemst 156 km lengra á hleðslunni, dregur 700 kg meira og tekur um 20% styttri hleðslustopp.',
+      'Bíllinn drífur fremur stutt og er meðal þeirra sem drífa styst í sínum verðflokki, auk þess sem hann hleður hægar en flestir á langferðum. Dráttargetan er einnig takmörkuð við 1.500 kg, sem dugar skammt fyrir stærri vagna. Fyrir þá sem vilja meira notagildi er Volvo EX90 Twin Motor mun hagstæðari kostur, en hann er 2.100.000 kr. ódýrari, kemst 156 km lengra á hleðslunni, dregur 700 kg meira og tekur um 45% styttri hleðslustopp.',
       'Lexus TZ höfðar því fyrst og fremst til dyggra unnenda merkisins sem meta lúxus og vörumerki meira en tæknilega getu.',
     ],
     questions: [
@@ -1495,13 +1495,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar dráttargetan fyrir hestakerru?',
       'Hvað réttlætir hátt verð miðað við aðra?',
     ],
-    facts: 'b221c8186d86',
+    facts: 'bc6eb5a0d9db',
   },
   'lexus-tz-450e-long-range': {
     paragraphs: [
       'Lexus TZ 450e Long Range er stór lúxusjeppi með sæti fyrir allt að sex manns og fjórhjóladrifi. Hann höfðar til þeirra sem vilja fágað yfirbragð, mikil þægindi og rótgróin gæði Lexus í rúmgóðum bíl.',
       'Helstu kostirnir felast í sveigjanlegu rými fyrir sex og fjórhjóladrifinu sem veitir gott grip í snjó og hálku. Drægnin dugar vel í daglegan akstur og hefðbundnar ferðir milli landshluta að sumarlagi, þótt reikna verði með töluverðri rýrnun í íslenskum vetrarkulda.',
-      'Á móti kemur að bíllinn gefur mikið eftir miðað við háan verðmiðann. Hann drífur styttra en flestir á svipuðu verði, er meðal þeirra sem hlaða hægast og dregur aðeins 1.500 kg. Til samanburðar býður Volvo EX90 Twin Motor upp á sjö sæti, 76 km meiri drægni, um 25% styttri hleðslustopp og 700 kg meiri dráttargetu, auk þess að vera 3.900.000 kr. ódýrari.',
+      'Á móti kemur að bíllinn gefur mikið eftir miðað við háan verðmiðann. Hann drífur styttra en flestir á svipuðu verði, er meðal þeirra sem hlaða hægast og dregur aðeins 1.500 kg. Til samanburðar býður Volvo EX90 Twin Motor upp á sjö sæti, 76 km meiri drægni, um 45% styttri hleðslustopp og 700 kg meiri dráttargetu, auk þess að vera 3.900.000 kr. ódýrari.',
       'Bíllinn höfðar einkum til þeirra sem setja vörumerkið og lúxusinn í fyrsta sæti, en þeir sem horfa fremur í drægni, hraðhleðslu og alhliða nytsemi fá meira fyrir peninginn annars staðar.',
     ],
     questions: [
@@ -1516,7 +1516,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju dregur hann bara 1.500 kg?',
       'Er hann nógu snöggur fyrir verðið?',
     ],
-    facts: '35dbfef2eedd',
+    facts: '0914628f7388',
   },
   'lexus-tz-550e': {
     paragraphs: [
@@ -1537,7 +1537,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hæg er hleðslan miðað við aðra?',
       'Er plássið í öftustu röðinni nothæft?',
     ],
-    facts: '0bc8d21fb1e6',
+    facts: 'a4c5016fa1d4',
   },
   'mazda-6e-long-range': {
     paragraphs: [
@@ -1934,7 +1934,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hægt að hækka hann upp í snjó?',
       'Hver er raunveruleg vetrardrægni hans?',
     ],
-    facts: 'cfdf85f6215a',
+    facts: 'aadf98e1d19b',
   },
   'mercedes-benz-eqt-200': {
     paragraphs: [
@@ -2017,7 +2017,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann erfiður í þröngum bílastæðum?',
       'Finnst manni hann vanta meiri hröðun?',
     ],
-    facts: '44b9474bf9a4',
+    facts: 'd8641953491f',
   },
   'mercedes-benz-g-class-580-eq': {
     paragraphs: [
@@ -4394,8 +4394,8 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Volvo EX90 Twin Motor er veglegur og stór lúxusjeppi sem býður upp á allt að sjö sæti, mikil þægindi og þá ríkulegu áherslu á öryggi sem einkennir sænska merkið. Hann er sérsniðinn fyrir stórar fjölskyldur sem leita að rúmgóðum og fáguðum ferðabíl.',
       'Drægnin er rífleg og dugar vel til að fara milli landshluta, jafnvel í vetrarkulda. Fjórhjóladrifið tryggir gott grip í snjó og hálku, og með 2.200 kg dráttargetu og mjög stóru farangursrými ræður hann léttilega við kerrudrátt og allan fjölskyldufarangurinn.',
-      'Á móti kemur að bíllinn hleður hægar en flestir keppinautar hans og hleðslustoppin verða því nokkru lengri á langferðum. Þeir sem vilja styttri biðtíma og enn meira rými gætu litið á Hyundai IONIQ 9 Long Range Performance AWD, sem er 2.500.000 kr. ódýrari, með um 25% styttri hleðslustopp og 257 l stærra skott. Hafi fólk áhuga á meira afli er einnig hægt að velja Twin Motor Performance útfærsluna, sem er 800.000 kr. dýrari og sneggri af stað.',
-      'Volvo EX90 er fyrsta flokks fjölskyldubíll sem heillar með rými og öryggi, en krefst nokkurrar þolinmæði við hraðhleðslustöðvar.',
+      'Á móti kemur að hann er mjög dýr og hægari en flestir á svipuðu verði. Þeir sem vilja spara og fá enn meira rými gætu litið á Hyundai IONIQ 9 Long Range Performance AWD, sem er 2.500.000 kr. ódýrari, með 257 l stærra skott og álíka löng hleðslustopp. Hafi fólk áhuga á meira afli er einnig hægt að velja Twin Motor Performance útfærsluna, sem er 800.000 kr. dýrari og 1,3 s sneggri í hundraðið.',
+      'Volvo EX90 er fyrsta flokks fjölskyldubíll sem heillar með rými, öryggi og dráttargetu.',
     ],
     questions: [
       'Borgar Performance-útfærslan sig?',
@@ -4404,18 +4404,18 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er skottið minna en í Hyundai IONIQ 9?',
       'Hvernig er hann miðað við Kia EV9 GT?',
       'Er hann betri en Mercedes-Benz VLE 300?',
-      'Tefur hæg hleðsla mikið á ferðalögum?',
+      'Hve löng eru hleðslustoppin á ferðalögum?',
       'Rúmast fullorðnir í öftustu röðinni?',
       'Er gott skottpláss með öll sæti uppi?',
       'Hvernig ræður hann við 2 tonna hjólhýsi?',
     ],
-    facts: '4b9acaa3c97b',
+    facts: '8e8c8b706caf',
   },
   'volvo-ex90-twin-motor-performance': {
     paragraphs: [
       'Volvo EX90 Twin Motor Performance er stór sjö sæta lúxusjeppi sem sameinar mikil afköst, fágun og skandinavíska hönnun. Hann er sniðinn að stórum fjölskyldum sem vilja öflugan og veglegan ferðabíl með ríkulegu rými og miklu afli.',
       'Bíllinn drífur fremur langt, sem kemur sér vel í vetrarveðri og langferðum milli landshluta. Fjórhjóladrifið tryggir öruggt grip í snjó og hálku, farangursrýmið er sérlega stórt og bíllinn má draga mjög þungt. Þá er hann sneggri og aflmeiri en flestir keppinautar hans.',
-      'Helsti ókosturinn er að á ferðalögum hleður hann hægar en flestir á svipuðu verði. Fyrir þá sem þurfa ekki hámarksafköst er hefðbundinn Volvo EX90 Twin Motor góður kostur, enda 800.000 kr. ódýrari með sömu drægni, burðargetu og rými, þótt hann sé 1,7 s hægari í hundraðið. Kia EV9 GT býður einnig upp á um 20% styttri hleðslustopp og 177 l stærra skott fyrir lægra verð, en kemst styttra á hleðslunni.',
+      'Helsti ókosturinn er verðið, sem er með því hæsta á listanum. Fyrir þá sem þurfa ekki hámarksafköst er hefðbundinn Volvo EX90 Twin Motor góður kostur, enda 800.000 kr. ódýrari með sömu drægni, burðargetu og rými, þótt hann sé 1,3 s hægari í hundraðið. Kia EV9 GT býður einnig upp á 177 l stærra skott og 300 kg meiri dráttargetu fyrir 1.800.000 kr. lægra verð, en kemst 96 km styttra á hleðslunni.',
       'EX90 Performance er afar glæsilegur og kraftmikill valkostur fyrir þá sem leita að rúmgóðum lúxusjeppa og vilja engu fórna í aksturseiginleikum.',
     ],
     questions: [
@@ -4425,12 +4425,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er skottið miklu minna en í Kia EV9 GT?',
       'Er Mercedes-Benz VLE betri ferðabíll?',
       'Hvers vegna er Lexus TZ miklu dýrari?',
-      'Hversu mikill ókostur er hæg hleðsla?',
+      'Hve hratt hleður hann á ferðalögum?',
       'Rúmast fullorðnir í öftustu sætunum?',
       'Hvernig ræður hann við 2.200 kg kerru?',
       'Hvað kemst hann langt í vetrarkulda?',
     ],
-    facts: '816d6fa8d86c',
+    facts: '55928c24fdb3',
   },
   'xpeng-g6-rwd-standard-range': {
     paragraphs: [
