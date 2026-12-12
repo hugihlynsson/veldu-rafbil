@@ -53,7 +53,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Finnst manni hann vera kraftlítill?',
       'Hversu hratt hleður hann á ferðalögum?',
     ],
-    facts: '83bbb5527ccd',
+    facts: 'beb53ccc8036',
   },
   'audi-a2-e-tron-170-kw': {
     paragraphs: [
@@ -115,7 +115,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist quattro-drifið í snjó?',
       'Hve hratt hleður hann á ferðalögum?',
     ],
-    facts: 'bdbb81a6670f',
+    facts: 'be14aa763ef5',
   },
   'audi-a6-e-tron-avant-quattro': {
     paragraphs: [
@@ -241,7 +241,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað dregur kerra drægnina mikið niður?',
       'Hvernig er nýi skjárinn í notkun?',
     ],
-    facts: '5f47f9b24c56',
+    facts: 'cc452b704550',
   },
   'bmw-i3-50-xdrive': {
     paragraphs: [
@@ -388,7 +388,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin á þjóðveginum?',
       'Kemst stór barnavagn fyrir í skottinu?',
     ],
-    facts: '16fee184a118',
+    facts: '246c1e6e1980',
   },
   'bmw-ix1-xdrive-30': {
     paragraphs: [
@@ -556,7 +556,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar framhjóladrifið í snjó?',
       'Hvað rúmar skottið miðað við aðra?',
     ],
-    facts: 'e89a4ce0b226',
+    facts: '614ba758772f',
   },
   'byd-sealion-7-base': {
     paragraphs: [
@@ -745,7 +745,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Eyðir hann miklu með svona mikið afl?',
       'Er hann þægilegur eða of sportlegur?',
     ],
-    facts: 'ee6131cf5ea9',
+    facts: 'bcccb4b30701',
   },
   'hongqi-ehs7-premium': {
     paragraphs: [
@@ -1579,7 +1579,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve hratt hleður hann á ferðalögum?',
       'Er farangursrýmið nógu stórt í fríið?',
     ],
-    facts: '9ba381325aa3',
+    facts: 'ea337682dd32',
   },
   'mercedes-benz-c-400-4matic': {
     paragraphs: [
@@ -1588,7 +1588,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Helsti ókosturinn er að skottið er minna en hjá flestum keppinautum hans. Audi A6 e-tron Sportback quattro er 1.500.000 kr. ódýrari, með 32 l stærra skott og má draga 300 kg meira, þótt hann drífi 50 km styttra.',
       'C 400 er sterkur kostur fyrir þá sem vilja snöggan og langdrægan lúxusfólksbíl.',
     ],
-    facts: '8fd50020ae86',
+    facts: 'f4129dba5770',
     questions: [
       'Kemst hann milli Reykjavíkur og Akureyrar?',
       'Hver er raunveruleg vetrardrægni hans?',
@@ -1642,7 +1642,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægni hans að vetrarlagi?',
       'Hvað tekur dæmigert hraðhleðslustopp?',
     ],
-    facts: 'a6de9d2e8368',
+    facts: 'd3bb1ab1a607',
   },
   'mercedes-benz-cla-shooting-brake-350-4matic': {
     paragraphs: [
@@ -2433,7 +2433,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er fótaplássið í aftursætunum?',
       'Er skottið nógu stórt fyrir barnavagn?',
     ],
-    facts: '74fa533975fb',
+    facts: 'b4acaf0f574c',
   },
   'peugeot-e-3008-dual-motor': {
     paragraphs: [
@@ -3098,7 +3098,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu stórt er skottið í samanburði?',
       'Hver er raundrægnin á veturna?',
     ],
-    facts: '8553228397d0',
+    facts: '86a29be4cff3',
   },
   'skoda-epiq-55': {
     paragraphs: [
@@ -3744,7 +3744,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu lipur er hann í borgarakstri?',
       'Hvernig er plássið í aftursætunum?',
     ],
-    facts: '6dd990fb9b45',
+    facts: '7db5e633ddcb',
   },
   'toyota-c-hr-77-kwh': {
     paragraphs: [
@@ -4221,7 +4221,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er erfitt að leggja honum í bænum?',
       'Er hann betri en Mercedes-Benz C 400?',
     ],
-    facts: '3980a5e203b0',
+    facts: '9e80c6abe5dd',
   },
   'volvo-es90-twin-motor-performance': {
     paragraphs: [
@@ -4472,7 +4472,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Kemst stór barnavagn fyrir í skottinu?',
       'Af hverju hleður hann hraðar en aðrir?',
     ],
-    facts: 'e283af9ab5ed',
+    facts: '671a8b55f72e',
   },
   'xpeng-g6-awd-performance': {
     paragraphs: [
