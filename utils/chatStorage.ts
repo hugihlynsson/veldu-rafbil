@@ -1,5 +1,5 @@
 import type { ChatMessage } from '@/modules/chat/message'
-import { isStoredChatFresh } from '@/modules/chat/storedChat'
+import { isStoredChatFresh, readsAsCurrent } from '@/modules/chat/storedChat'
 
 const CHAT_STORAGE_KEY = 'veldu-rafbil-chat-messages'
 const SAVED_AT_KEY = 'veldu-rafbil-chat-saved-at'
@@ -39,7 +39,11 @@ export const readStoredMessages = async (): Promise<ChatMessage[]> => {
     // Behind an import() so the bar can import this file without zod
     const { parseStoredMessages } = await import('@/modules/chat/message')
     const messages = await parseStoredMessages(stored)
-    if (messages.length === 0) clearStoredMessages()
+    const unstamped = localStorage.getItem(SAVED_AT_KEY) === null
+    if (messages.length === 0 || (unstamped && !readsAsCurrent(messages))) {
+      clearStoredMessages()
+      return []
+    }
     return messages
   } catch {
     return []
