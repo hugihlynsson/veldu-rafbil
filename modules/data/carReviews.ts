@@ -388,7 +388,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin á þjóðveginum?',
       'Kemst stór barnavagn fyrir í skottinu?',
     ],
-    facts: '246c1e6e1980',
+    facts: 'b2cff38460e1',
   },
   'bmw-ix1-xdrive-30': {
     paragraphs: [
@@ -556,7 +556,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar framhjóladrifið í snjó?',
       'Hvað rúmar skottið miðað við aðra?',
     ],
-    facts: '614ba758772f',
+    facts: '32214368d21b',
   },
   'byd-sealion-7-base': {
     paragraphs: [

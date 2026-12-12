@@ -550,7 +550,7 @@ const newCars: Array<NewCar> = [
     heroImageName: 'byd-seal-u',
     price: 7_290_000,
     sellerUrl: 'https://byd.is/typur/byd-seal-u/',
-    acceleration: 9.3,
+    acceleration: 9.6,
     capacity: 87,
     range: 500,
     evDatabaseUrl: 'https://ev-database.org/car/2067/BYD-SEAL-U-87-kWh-Design',
