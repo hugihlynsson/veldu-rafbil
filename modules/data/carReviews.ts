@@ -32,7 +32,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju er hann dýrari en Kia EV4?',
       'Hvernig eru aksturseiginleikar hans?',
     ],
-    facts: 'dfa285833e88',
+    facts: 'a66a81e9846a',
   },
   'audi-a2-e-tron-140-kw': {
     paragraphs: [
@@ -2204,7 +2204,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Komast fullorðnir fyrir í aftursætunum?',
       'Dugar hann sem eini bíll á heimilinu?',
     ],
-    facts: 'a78d1f4a030f',
+    facts: '2f5b7b4ad00d',
   },
   'mini-cooper-se': {
     paragraphs: [
@@ -2244,7 +2244,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar drægnin á hringveginum?',
       'Hvernig virkar fjórhjóladrifið í hálku?',
     ],
-    facts: 'd011f7a21436',
+    facts: '248fb00fac60',
   },
   'nissan-ariya-base': {
     paragraphs: [
@@ -3285,7 +3285,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Eyðir hann miklu í Brabus-stillingu?',
       'Hentar hann sem eini bíll á heimilinu?',
     ],
-    facts: '8f6e79236372',
+    facts: '8afd5a07053f',
   },
   'smart-3-pulse': {
     paragraphs: [
@@ -3306,7 +3306,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raunveruleg drægni á veturna?',
       'Hvernig er fjöðrunin á slæmum vegum?',
     ],
-    facts: '02c746af8136',
+    facts: 'b092fd660d05',
   },
   'smart-3-brabus': {
     paragraphs: [
@@ -3327,7 +3327,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hentar hann sem eini bíll á heimilinu?',
       'Hvernig reynist hann sem dráttarbíll?',
     ],
-    facts: '4946b1420956',
+    facts: '61b204d7c796',
   },
   'smart-5-pro': {
     paragraphs: [
@@ -3744,7 +3744,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu lipur er hann í borgarakstri?',
       'Hvernig er plássið í aftursætunum?',
     ],
-    facts: 'eb1d1fab8ebe',
+    facts: '6dd990fb9b45',
   },
   'toyota-c-hr-77-kwh': {
     paragraphs: [
@@ -4288,7 +4288,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'volvo-ex30-single-motor-extended-range': {
     paragraphs: [
       'Volvo EX30 Single Motor Extended Range er lítill og nettur jepplingur með vandaðri skandinavískri hönnun, fyrir þá sem vilja gæðatilfinningu í lipurri stærð frekar en stóran fjölskyldubíl.',
-      'Hann er sneggri og hleður hraðar en flestir á svipuðu verði, og þrátt fyrir smæðina má hann draga 1.600 kg, meira en flestir þeirra.',
+      'Hann er sneggri en flestir á svipuðu verði, og þrátt fyrir smæðina má hann draga 1.600 kg, meira en flestir þeirra.',
       'Hins vegar er skottið eitt það minnsta, aftursætin eru þröng og hann er aðeins afturhjóladrifinn. Toyota C-HR+ kostar 800.000 kr. meira og er með 91 l stærra skott, en hann er 3 s hægari í 0–100 km/klst og má aðeins draga 750 kg.',
       'EX30 er snarpur og vandaður smábíll sem getur dregið kerru, en síðri kostur fyrir fjölskyldur sem þurfa pláss.',
     ],
@@ -4304,7 +4304,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve hratt hleður hann í miklu frosti?',
       'Er skjástýringin flókin í akstri?',
     ],
-    facts: '161d79afbfb9',
+    facts: '8943b6c8e02e',
   },
   'volvo-ex30-twin-motor-performance': {
     paragraphs: [
@@ -4325,7 +4325,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu miklu munar um fjórhjóladrifið?',
       'Hvernig er raunveruleg vetrardrægni?',
     ],
-    facts: 'a0a8426e9ce2',
+    facts: '0411f9d1d35a',
   },
   'volvo-ex30-cross-country-twin-motor-performance': {
     paragraphs: [
@@ -4346,7 +4346,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er aftursætið of þröngt fyrir fullorðna?',
       'Hve miklu hægar hleður hann en aðrir?',
     ],
-    facts: 'b4f14214f0e9',
+    facts: '6b6aa641a430',
   },
   'volvo-ex60-p10': {
     paragraphs: [

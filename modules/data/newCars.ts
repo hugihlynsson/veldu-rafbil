@@ -4196,7 +4196,7 @@ const newCars: Array<NewCar> = [
     towing: 1600,
     groundClearance: { mm: 171 },
     power: 200,
-    timeToCharge10To80: 27,
+    timeToCharge10To80: 28,
   },
   {
     make: 'Volvo',
@@ -4215,7 +4215,7 @@ const newCars: Array<NewCar> = [
     towing: 1600,
     groundClearance: { mm: 171 },
     power: 315,
-    timeToCharge10To80: 27,
+    timeToCharge10To80: 28,
   },
   {
     make: 'Volvo',
@@ -4224,7 +4224,7 @@ const newCars: Array<NewCar> = [
     heroImageName: 'volvo-ex30-cc',
     price: 7_990_000,
     sellerUrl: 'https://www.volvocars.com/is/cars/ex30-electric/',
-    acceleration: 3.6,
+    acceleration: 3.7,
     capacity: 69,
     range: 427,
     evDatabaseUrl: 'https://ev-database.org/car/3118/Volvo-EX30-Cross-Country',
@@ -4233,7 +4233,7 @@ const newCars: Array<NewCar> = [
     towing: 1600,
     groundClearance: { mm: 190 },
     power: 315,
-    timeToCharge10To80: 27,
+    timeToCharge10To80: 28,
   },
   {
     make: 'Volvo',
