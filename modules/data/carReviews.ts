@@ -136,7 +136,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hratt hleður hann á ferðalögum?',
       'Kemst hann milli Reykjavíkur og Akureyrar?',
     ],
-    facts: '7b41afe7e1ca',
+    facts: '38a6ab74c356',
   },
   'audi-q4-e-tron-quattro': {
     paragraphs: [
@@ -241,7 +241,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað dregur kerra drægnina mikið niður?',
       'Hvernig er nýi skjárinn í notkun?',
     ],
-    facts: '64e1dbaae0b4',
+    facts: '5f47f9b24c56',
   },
   'bmw-i3-50-xdrive': {
     paragraphs: [
@@ -1663,7 +1663,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig fer um fullorðna í aftursætinu?',
       'Af hverju skutbíl frekar en jeppling?',
     ],
-    facts: '62087b18ea57',
+    facts: 'f8ba3651cb81',
   },
   'mercedes-benz-cla-amg-45-4matic': {
     paragraphs: [
@@ -2589,7 +2589,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hraðhleðslan og skottið eru hins vegar aðeins í meðallagi. Tesla Model Y Performance er 160.000 kr. ódýrari, álíka snöggur og með 328 l stærra skott, en má draga 400 kg minna.',
       'Polestar 4 er fyrir þá sem vilja mikla drægni, afl og sérkenni.',
     ],
-    facts: '5384d9e74c4b',
+    facts: '550ee46d8bec',
     questions: [
       'Er óþægilegt að vera án afturrúðu?',
       'Borgar sig að velja SUV-útfærsluna?',
@@ -2610,7 +2610,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hraðhleðslan og skottið eru hins vegar aðeins í meðallagi. BMW iX3 40 kostar 200.000 kr. meira, drífur 37 km lengra og hleður með um 35% styttri stoppum, en er aðeins afturhjóladrifinn og mun hægari.',
       'Polestar 4 SUV er fyrir þá sem setja akstursánægju, kraft og áberandi hönnun í fyrsta sæti.',
     ],
-    facts: 'dce8e3721985',
+    facts: '81efd9423360',
     questions: [
       'Hvernig virkar myndavélaspegillinn í snjó?',
       'Kemst hann Reykjavík–Akureyri að vetri?',
@@ -4143,11 +4143,11 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'volkswagen-id-7-gtx': {
     paragraphs: [
       'Volkswagen ID.7 GTX er stór skutbíll með fjórhjóladrifi, tæpir fimm metrar á lengd, hljóðlátur og rúmgóður, fyrir þá sem ferðast mikið og vilja ekki jeppling.',
-      'Hann drífur lengra og hleður hraðar en flestir á svipuðu verði, skottið er stærra en hjá flestum þeirra og hann má draga 1.800 kg, sem fáir keppinautar hans jafna.',
-      'Hann er hins vegar fremur dýr og afl og snerpa eru aðeins í meðallagi miðað við verðið. Polestar 4 Long Range Dual Motor er 400.000 kr. ódýrari og mun sneggri, en skottið er 79 l minna.',
-      'ID.7 GTX er heilsteyptur langferðabíll fyrir fjölskyldur sem vilja pláss, drægni og dráttargetu.',
+      'Hann hleður hraðar en flestir á svipuðu verði, skottið er stærra en hjá flestum þeirra og hann má draga 1.800 kg, sem fáir keppinautar hans jafna.',
+      'Hann er hins vegar fremur dýr og afl og snerpa eru aðeins í meðallagi miðað við verðið. Polestar 4 Long Range Dual Motor er 400.000 kr. ódýrari, mun sneggri og drífur 16 km lengra, en skottið er 64 l minna.',
+      'ID.7 GTX er heilsteyptur langferðabíll fyrir fjölskyldur sem vilja pláss, hraða hleðslu og dráttargetu.',
     ],
-    facts: '7242bbb32e1e',
+    facts: 'a3e9cb1ee49d',
     questions: [
       'Hvernig hentar hann í að draga hjólhýsi?',
       'Kemst hann til Akureyrar án þess að hlaða?',
