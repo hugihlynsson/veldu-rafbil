@@ -1976,7 +1976,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hentar hann í fólksflutninga á Íslandi?',
       'Hvað tekur langferðahleðsla langan tíma?',
     ],
-    facts: 'a668d0cd1f69',
+    facts: '7bb4ed17128f',
   },
   'mercedes-benz-vle-300': {
     paragraphs: [
@@ -1997,7 +1997,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst mikill farangur með 7 sætum?',
       'Hentar hann vel í fólksflutninga?',
     ],
-    facts: '8d8144562a7d',
+    facts: '967309aac917',
   },
   'mercedes-benz-vle-400-4matic': {
     paragraphs: [
@@ -2017,7 +2017,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann erfiður í þröngum bílastæðum?',
       'Finnst manni hann vanta meiri hröðun?',
     ],
-    facts: '553a278beae2',
+    facts: '44b9474bf9a4',
   },
   'mercedes-benz-g-class-580-eq': {
     paragraphs: [
@@ -3897,7 +3897,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Volkswagen ID. Buzz GTX er stór fjölnotabíll byggður á sendibíl, með hið kunnuglega og skemmtilega „rúgbrauðsútlit“. Hann rúmar allt að sjö manns og hentar sérstaklega vel fyrir stórar fjölskyldur eða fólk sem þarf mikið rými fyrir búnað og útivist.',
       'Helsti styrkur bílsins er plássið, enda er hann með eitt stærsta skott rafbíla á markaðnum. Fjórhjóladrifið gefur honum öruggt grip í snjó og vetrarfærð, auk þess sem GTX-útfærslan færir honum meira afl, snarpari viðbrögð og 600 kg meiri dráttargetu en Pro-útfærslan.',
-      'Aftur á móti drífur hann fremur stutt og er meðal þeirra sem drífa styst í sínum verðflokki, auk þess sem hann hleður hægar en keppinautarnir. Ef drægni á langferðum skiptir sköpum gæti Hyundai IONIQ 9 Long Range AWD hentað betur, en hann býður upp á 132 km meiri drægni, 900 kg meiri dráttargetu og um 30% styttri hleðslustopp. ID. Buzz GTX er bíll sem fólk velur fyrst og fremst fyrir persónuleikann og hið mikla innanrými.',
+      'Aftur á móti drífur hann fremur stutt og er meðal þeirra sem drífa styst í sínum verðflokki, auk þess sem hann hleður hægar en keppinautarnir. Ef drægni á langferðum skiptir sköpum gæti Hyundai IONIQ 9 Long Range AWD hentað betur, en hann býður upp á 137 km meiri drægni, 900 kg meiri dráttargetu og um 35% styttri hleðslustopp. ID. Buzz GTX er bíll sem fólk velur fyrst og fremst fyrir persónuleikann og hið mikla innanrými.',
     ],
     questions: [
       'Af hverju hann frekar en Hyundai IONIQ 9?',
@@ -3911,7 +3911,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar fjórhjóladrifið í snjó?',
       'Hvað skerðist drægnin mikið í kulda?',
     ],
-    facts: '1348a4e99778',
+    facts: 'de88503a0f93',
   },
   'volkswagen-id-polo-37-kwh': {
     paragraphs: [
@@ -4636,7 +4636,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað tekur venjulegt hleðslustopp?',
       'Hvernig reynist hann í vetrarfærð?',
     ],
-    facts: '1ad467afb4ea',
+    facts: 'af8ad577959d',
   },
 }
 

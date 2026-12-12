@@ -1580,12 +1580,17 @@
     "warrantyKm": 160000
   },
   "volkswagen-id-buzz-gtx": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2157/Volkswagen-ID-Buzz-LWB-GTX-",
+    "source": "https://ev-database.org/car/3636/Volkswagen-ID-Buzz-LWB-GTX",
+    "read": "2026-12-12",
+    "evDatabaseUrl": "https://ev-database.org/car/3636/Volkswagen-ID-Buzz-LWB-GTX",
     "body": "Small Passenger Van",
     "segment": "N - Passenger Van",
-    "cargoWithFrunk": 1340
+    "length": 4960,
+    "cargo": 1340,
+    "cargoMax": 2469,
+    "frunk": 0,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "volkswagen-id-polo-37-kwh": {
     "source": "https://ev-database.org/car/3675/Volkswagen-ID-Polo-99-kW---37-kWh",
