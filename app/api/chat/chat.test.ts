@@ -455,8 +455,7 @@ describe('parseChatRequest', () => {
         ],
       },
     ],
-    // As the tool once took, before it took a car: the chat drops a history
-    // that old rather than send it
+    // The tool takes a car, never a page
     [
       'a car-details call by URL',
       {

@@ -13,36 +13,34 @@ let unstoredConversationId: string | undefined
 // the LAN goes without an id rather than without the chat
 const newConversationId = (): string | undefined => crypto.randomUUID?.()
 
-// A stale conversation is cleared as it is found, so the bar never says one
-// is waiting that the chat would not show
-const storedMessages = (): string | null => {
-  const stored = localStorage.getItem(CHAT_STORAGE_KEY)
-  if (!stored) return null
-  if (isStoredChatFresh(localStorage.getItem(SAVED_AT_KEY), Date.now())) {
-    return stored
-  }
-  clearStoredMessages()
-  return null
-}
+const isFresh = (): boolean =>
+  isStoredChatFresh(localStorage.getItem(SAVED_AT_KEY), Date.now())
 
 // Unvalidated, so the bar can tell a conversation is waiting without loading
 // what reads one
 export const hasStoredMessages = (): boolean => {
   try {
-    return storedMessages() !== null
+    return Boolean(localStorage.getItem(CHAT_STORAGE_KEY)) && isFresh()
   } catch {
     return false
   }
 }
 
-// Private mode can make even reading throw
+// Private mode can make even reading throw. One that is stale, or no longer
+// reads as a conversation, is cleared with its id, so the next is a new one
 export const readStoredMessages = async (): Promise<ChatMessage[]> => {
   try {
-    const stored = storedMessages()
+    const stored = localStorage.getItem(CHAT_STORAGE_KEY)
     if (!stored) return []
+    if (!isFresh()) {
+      clearStoredMessages()
+      return []
+    }
     // Behind an import() so the bar can import this file without zod
     const { parseStoredMessages } = await import('@/modules/chat/message')
-    return await parseStoredMessages(stored)
+    const messages = await parseStoredMessages(stored)
+    if (messages.length === 0) clearStoredMessages()
+    return messages
   } catch {
     return []
   }
@@ -50,8 +48,9 @@ export const readStoredMessages = async (): Promise<ChatMessage[]> => {
 
 export const writeStoredMessages = (messages: ChatMessage[]): void => {
   try {
-    localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages))
+    // The time first, so a history too big to store never sits there without
     localStorage.setItem(SAVED_AT_KEY, String(Date.now()))
+    localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages))
   } catch {
     // A conversation too big to store is still fine to keep talking in
   }
