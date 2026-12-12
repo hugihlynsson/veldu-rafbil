@@ -74,20 +74,30 @@
     "warrantyKm": 160000
   },
   "audi-q6-e-tron-base": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2146/Audi-Q6-SUV-e-tron-quattro",
+    "source": "https://ev-database.org/car/3487/Audi-Q6-SUV-e-tron-quattro",
+    "read": "2026-12-12",
+    "evDatabaseUrl": "https://ev-database.org/car/3487/Audi-Q6-SUV-e-tron-quattro",
     "body": "SUV",
     "segment": "D - Large",
-    "cargoWithFrunk": 590
+    "length": 4771,
+    "cargo": 526,
+    "cargoMax": 1517,
+    "frunk": 64,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "audi-q6-e-tron-sportback": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3043/Audi-Q6-Sportback-e-tron-quattro",
+    "source": "https://ev-database.org/car/3488/Audi-Q6-Sportback-e-tron-quattro",
+    "read": "2026-12-12",
+    "evDatabaseUrl": "https://ev-database.org/car/3488/Audi-Q6-Sportback-e-tron-quattro",
     "body": "SUV",
     "segment": "D - Large",
-    "cargoWithFrunk": 575
+    "length": 4771,
+    "cargo": 511,
+    "cargoMax": 1373,
+    "frunk": 64,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "bmw-i3-40-xdrive": {
     "source": "https://ev-database.org/",

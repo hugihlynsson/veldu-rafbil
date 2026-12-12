@@ -184,10 +184,10 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Audi Q6 e-tron er stór og vandaður lúxusjepplingur með fjórhjóladrifi, ætlaður fjölskyldum sem vilja þægilegan og öruggan ferðabíl með hárri setstöðu og góðu útsýni.',
       'Hann drífur lengra en flestir á svipuðu verði og hleður fremur hratt, svo langferðir milli landshluta verða áhyggjulausar, jafnvel í vetrarkulda. Hann má draga 2.400 kg, með því mesta í hans verðflokki, og auk skottsins er 64 l framskott.',
-      'Helsti ókosturinn er að hann er hægari en flestir keppinautar hans. Volvo EX60 P10 kostar 100.000 kr. minna, drífur 35 km lengra, hleður með um 15% styttri stoppum og er mun sneggri.',
+      'Hann er hins vegar fremur dýr og hleðslan er aðeins í meðallagi miðað við verðið. Volvo EX60 P10 kostar 100.000 kr. minna, drífur 25 km lengra, hleður með um 20% styttri stoppum og er hálfri sekúndu sneggri.',
       'Q6 e-tron er traustur kostur fyrir fjölskyldur sem ferðast um landið, með kerru eða hjólhýsi ef svo ber undir.',
     ],
-    facts: '5e7dc8823c2c',
+    facts: '42e7b32659fa',
     questions: [
       'Af hverju hann frekar en Volvo EX60 P10?',
       'Er hann vandaðri en XPENG G9?',
@@ -204,9 +204,9 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'audi-q6-e-tron-sportback': {
     paragraphs: [
       'Audi Q6 e-tron Sportback er stór og rennilegur jepplingur með aflíðandi þaklínu, ætlaður þeim sem leita að fáguðu útliti í bland við mikla getu. Fjórhjóladrifið kemur sér vel á íslenskum vegum og veitir öruggt grip í snjó og vetrarfærð.',
-      'Bíllinn hentar prýðilega í langferðir enda drífur hann mjög langt og hleður hraðar en flestir í sínum verðflokki, sem þýðir stutt hleðslustopp á leiðinni milli landshluta. Dráttargetan er einnig í sérflokki, en hann má draga allt að 2.400 kg sem gerir hann að einum öflugasta dráttarbílnum í þessum verðflokki.',
-      'Að baki lúxusútlitsins er fórnað nokkru rými, því skottið er minna en í flestum keppinautum og bíllinn er hægari í spyrnunni en margir á svipuðu verði. Ef útlitið skiptir ekki öllu máli fæst hefðbundinn Audi Q6 e-tron með aðeins stærra skotti á 600.000 kr. lægra verði. Þá býður BMW iX3 50 xDrive upp á heilum 168 km meiri drægni fyrir 200.000 kr. meira.',
-      'Þetta er glæsilegur ferðabíll fyrir þá sem vilja mikla dráttargetu og snarpa hleðslu í sportlegum búningi.',
+      'Bíllinn hentar prýðilega í langferðir enda drífur hann lengra en flestir í sínum verðflokki og hleður fremur hratt, svo hleðslustoppin á leiðinni milli landshluta eru stutt. Dráttargetan er einnig í sérflokki, en hann má draga allt að 2.400 kg sem gerir hann að einum öflugasta dráttarbílnum í þessum verðflokki.',
+      'Útlitið kostar sitt, því hann er fremur dýr og hvorki hleðsla né snerpa skara fram úr miðað við verðið. Ef útlitið skiptir ekki öllu máli fæst hefðbundinn Audi Q6 e-tron með 15 l stærra skotti á 600.000 kr. lægra verði. Þá býður BMW iX3 50 xDrive upp á heilum 165 km meiri drægni fyrir 200.000 kr. meira.',
+      'Þetta er glæsilegur ferðabíll fyrir þá sem vilja mikla dráttargetu og langa drægni í sportlegum búningi.',
     ],
     questions: [
       'Af hverju hann frekar en BMW iX3 50 xDrive?',
@@ -216,11 +216,11 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Borgar sig að taka hefðbundinn Q6 e-tron?',
       'Af hverju drífur hann lengra en Q6 e-tron?',
       'Bitnar þaklínan mikið á höfuðrýminu?',
-      'Af hverju er hann svona hægur í spyrnu?',
+      'Hvernig nýtast 340 kW í daglegum akstri?',
       'Hve hratt hleður hann í raun á ferðalagi?',
       'Munast mikið um 2.400 kg dráttargetu?',
     ],
-    facts: '64daecc5cfe9',
+    facts: 'f28e92fc0091',
   },
   'bmw-i3-40-xdrive': {
     paragraphs: [
@@ -451,7 +451,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hratt hleður 108 kWh rafhlaðan?',
       'Er hann þess virði miðað við verðið?',
     ],
-    facts: 'fbb2daec8265',
+    facts: '8a878641e227',
   },
   'bmw-ix5-60-xdrive': {
     paragraphs: [
@@ -1420,7 +1420,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Í sínum verðflokki drífur hann hins vegar styttra, hleður hægar og er meðal þeirra aflminnstu, og hann má aðeins draga 750 kg. Polestar 3 er 200.000 kr. ódýrari, fjórhjóladrifinn, drífur 69 km lengra, er mun sneggri og má draga 1.450 kg meira.',
       'RZ 350e heillar með hljóðlátum munaði, en fyrir verðið fæst meira afl og drægni annars staðar.',
     ],
-    facts: 'd87c92cac77e',
+    facts: '3ba5a0c98c06',
     questions: [
       'Dugar framhjóladrifið í vetrarfærð?',
       'Er 500e betri kostur fyrir veturinn?',
@@ -1851,7 +1851,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst mikið fyrir í framskottinu?',
       'Finnst mikill munur á afli í GLC 400?',
     ],
-    facts: 'd010942880ce',
+    facts: 'ebab82a82471',
   },
   'mercedes-benz-glc-400-4matic': {
     paragraphs: [
@@ -1872,7 +1872,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hratt hleður hann í kulda?',
       'Hvernig eru þægindin á löngum ferðum?',
     ],
-    facts: '28a3275327d4',
+    facts: 'fa28adf6a96f',
   },
   'mercedes-benz-eqe-suv-350-4matic': {
     paragraphs: [
@@ -4355,7 +4355,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann er fremur dýr og skottið er aðeins í meðallagi. Þurfi enn meiri drægni fæst Volvo EX60 P12 fyrir 1.000.000 kr. meira, með 810 km drægni.',
       'EX60 P10 er heildstæður kostur fyrir þá sem vilja vandaðan fjölskyldujeppa til ferðalaga um landið, með kerru aftan í ef svo ber undir.',
     ],
-    facts: 'c9d8b956a70c',
+    facts: 'f00d79d247f7',
     questions: [
       'Er P12-útfærslan þess virði?',
       'Af hverju hann frekar en Audi Q6 e-tron?',
@@ -4388,7 +4388,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve hratt hleður hann á ferðalögum?',
       'Borgar risarafhlaðan sig miðað við verð?',
     ],
-    facts: 'd5bd72911a4b',
+    facts: 'd57263fb68b0',
   },
   'volvo-ex90-twin-motor': {
     paragraphs: [
