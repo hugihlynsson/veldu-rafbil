@@ -33,7 +33,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Hyundai       | 2026-11-20 | 2026-11-19 | STARIA in the main list again                    |
 | JAC           | 2026-11-03 | 2026-10-30 |                                                  |
 | Jeep          | 2026-12-11 | 2026-10-30 | 4xe hybrid only; electric Avenger marked gone    |
-| KGM           | 2026-11-10 | 2026-10-30 |                                                  |
+| KGM           | 2026-12-12 | 2026-10    | Torres EVX at 80,6 kWh; list from the PDF link   |
 | Kia           | 2026-12-12 | 2026-12-11 | PV5; EV2, EV3 12-01; EV9 11-12; EV5, EV6 11-10   |
 | Leapmotor     | 2026-12-09 | 2026-12-08 | ÍSBAND PDF list; prices are images               |
 | Lexus         | 2026-12-11 | —          | TZ unpriced; estimated from NL prices            |
@@ -309,7 +309,10 @@ its PDF, and `pdf text` reads it. The first figure is the price. The page's
 
 **KGM** (Bílabúð Benna): `kgm.benni.is/musso-ev/` and `/torres-evx/` link a PDF
 under `wp-content/uploads/<year>/<month>/`. Its text layer loses most digits, so
-render it with `pdf pages` at scale 3 or more. Read on 2026-10-31.
+render it with `pdf pages` at scale 3 or more. Read on 2026-10-31. When the
+page is stuck behind Cloudflare, ask the owner for the PDF: on 2026-12-12
+`wp-content/uploads/2026/10/102906-TorresEVX-vef.pdf` opened in their
+browser, while curl and the built-in browser still got the Cloudflare check.
 
 **Suzuki**: `suzuki.is/e-vitara/` links a PDF that `pdf text` reads, "Verð - Verð
 m/ styrk" on one line. Read on 2026-10-31.
