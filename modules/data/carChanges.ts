@@ -2070,6 +2070,7 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-11","slug":"tesla-model-3-performance","label":"Tesla Model 3 Performance","version":{"to":"2027"}},
   {"date":"2026-12-11","slug":"tesla-model-y-long-range-dual-motor","label":"Tesla Model Y Long Range Dual Motor","version":{"to":"2027"}},
   {"date":"2026-12-11","slug":"jeep-avenger-base","label":"Jeep Avenger","removed":true},
+  {"date":"2026-12-12","slug":"kia-pv5-base","label":"Kia PV5","price":{"from":8690777,"to":8590777}},
 ]
 
 export default carChanges
