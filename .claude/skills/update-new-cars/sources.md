@@ -310,9 +310,9 @@ its PDF, and `pdf text` reads it. The first figure is the price. The page's
 **KGM** (Bílabúð Benna): `kgm.benni.is/musso-ev/` and `/torres-evx/` link a PDF
 under `wp-content/uploads/<year>/<month>/`. Its text layer loses most digits, so
 render it with `pdf pages` at scale 3 or more. Read on 2026-10-31. When the
-page is stuck behind Cloudflare, the PDF itself may still open from its own
-link, as `wp-content/uploads/2026/10/102906-TorresEVX-vef.pdf` did on
-2026-12-12.
+page is stuck behind Cloudflare, ask the owner for the PDF: on 2026-12-12
+`wp-content/uploads/2026/10/102906-TorresEVX-vef.pdf` opened in their
+browser, while curl and the built-in browser still got the Cloudflare check.
 
 **Suzuki**: `suzuki.is/e-vitara/` links a PDF that `pdf text` reads, "Verð - Verð
 m/ styrk" on one line. Read on 2026-10-31.
