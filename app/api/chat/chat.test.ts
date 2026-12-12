@@ -455,35 +455,29 @@ describe('parseChatRequest', () => {
         ],
       },
     ],
+    // As the tool once took, before it took a car: the chat drops a history
+    // that old rather than send it
+    [
+      'a car-details call by URL',
+      {
+        messages: [
+          {
+            ...answer,
+            parts: [
+              {
+                type: 'tool-fetchCarDetails',
+                toolCallId: 'c',
+                state: 'input-available',
+                input: {
+                  url: cars.find((car) => car.evDatabaseUrl)!.evDatabaseUrl,
+                },
+              },
+            ],
+          },
+        ],
+      },
+    ],
   ])('refuses %s', async (_label, body) => {
     expect(await parseChatRequest(body)).toBeNull()
-  })
-})
-
-describe('a conversation stored before the car-details tool took a car', () => {
-  it('is still answered, its calls read as calls by car', async () => {
-    const car = cars.find((car) => car.evDatabaseUrl)!
-    const stored = {
-      id: 'a0',
-      role: 'assistant',
-      parts: [
-        {
-          type: 'tool-fetchCarDetails',
-          toolCallId: 'c',
-          state: 'output-available',
-          input: { url: car.evDatabaseUrl, carName: car.label },
-          output: { carName: car.label, specifications: 'seats: 5' },
-        },
-        { type: 'text', text: 'Svar.' },
-      ],
-    }
-
-    const messages = await parseChatRequest({
-      messages: [{ ...question, id: 'q0' }, stored, question],
-    })
-
-    expect(messages?.[1]?.parts[0]).toMatchObject({
-      input: { car: carRef(car) },
-    })
   })
 })

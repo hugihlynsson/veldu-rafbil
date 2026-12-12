@@ -10,7 +10,6 @@ import {
   groupIntoTurns,
   MAX_TAGGED_CARS,
   parseStoredMessages,
-  upgradeStoredMessage,
   validateChatMessages,
   type ChatMessage,
 } from './message'
@@ -97,45 +96,6 @@ describe('validateChatMessages', () => {
   })
 })
 
-// The history in localStorage predates the metadata, and outlives the deploy
-describe('upgradeStoredMessage', () => {
-  it('moves the markers of a stored answer into its metadata', () => {
-    const stored = message([
-      { type: 'step-start' },
-      {
-        type: 'text',
-        text: 'Svarið.\n[q:Hvað fer hann langt?]\n[q:Er hann dýr?]',
-      },
-    ])
-
-    expect(upgradeStoredMessage(stored)).toEqual({
-      ...stored,
-      parts: [{ type: 'step-start' }, { type: 'text', text: 'Svarið.' }],
-      metadata: { followUps: ['Hvað fer hann langt?', 'Er hann dýr?'] },
-    })
-  })
-
-  it('leaves an answer that is already upgraded, or needs none, alone', () => {
-    const upgraded: ChatMessage = {
-      ...message([{ type: 'text', text: 'Svarið.' }]),
-      metadata: { followUps: ['Er hann dýr?'], cars: ['car-byd-seal-base'] },
-    }
-    const plain = message([{ type: 'text', text: 'Svarið.' }])
-
-    expect(upgradeStoredMessage(upgraded)).toBe(upgraded)
-    expect(upgradeStoredMessage(plain)).toEqual(plain)
-  })
-
-  // Someone asking about the format is not the model offering follow-ups
-  it('leaves what a user typed alone', () => {
-    const typed: ChatMessage = {
-      ...message([{ type: 'text', text: 'Hvað þýðir [q:x]?' }]),
-      role: 'user',
-    }
-    expect(upgradeStoredMessage(typed)).toBe(typed)
-  })
-})
-
 describe('parseStoredMessages', () => {
   const question: ChatMessage = {
     id: 'q',
@@ -154,33 +114,6 @@ describe('parseStoredMessages', () => {
     const stored = JSON.stringify([question, answer])
 
     expect(await parseStoredMessages(stored)).toEqual([question, answer])
-  })
-
-  // Its cars are left to the fallback on the names in its text
-  it('reads a history from before the cars were tagged', async () => {
-    const answer: ChatMessage = {
-      ...message([{ type: 'text', text: 'Nei.' }]),
-      metadata: { followUps: ['Hvað fer hann langt?'] },
-    }
-    const stored = JSON.stringify([question, answer])
-
-    expect(await parseStoredMessages(stored)).toEqual([question, answer])
-  })
-
-  // What every history written before the metadata looks like
-  it('reads and upgrades a history from before the metadata', async () => {
-    const stored = JSON.stringify([
-      question,
-      message([{ type: 'text', text: 'Nei.\n[q:Hvað fer hann langt?]' }]),
-    ])
-
-    expect(await parseStoredMessages(stored)).toEqual([
-      question,
-      {
-        ...message([{ type: 'text', text: 'Nei.' }]),
-        metadata: { followUps: ['Hvað fer hann langt?'] },
-      },
-    ])
   })
 
   it.each([

@@ -20,10 +20,7 @@ import {
 } from '@/modules/chat/answerMarkers'
 import { resolveCarRefs } from '@/modules/chat/cars'
 import { readListMarker } from '@/modules/chat/answerList'
-import {
-  createFetchCarDetailsTool,
-  upgradeCarDetailsCalls,
-} from './tools/fetchCarDetails'
+import { createFetchCarDetailsTool } from './tools/fetchCarDetails'
 import { getSellerLinkTool } from './tools/getSellerLink'
 import { SELLER_LINK_TOOL } from '@/modules/chat/answerLinks'
 import { withPageContext } from './pageContext'
@@ -55,14 +52,7 @@ export const parseChatRequest = async (
   const bounded = requestSchema.safeParse(body)
   if (!bounded.success) return null
 
-  return validateChatMessages(
-    bounded.data.messages.map((message) =>
-      message.role === 'assistant'
-        ? { ...message, parts: upgradeCarDetailsCalls(message.parts) }
-        : message,
-    ),
-    tools,
-  )
+  return validateChatMessages(bounded.data.messages, tools)
 }
 
 // Ours to log, not to trust: anything but a UUID is dropped rather than written
