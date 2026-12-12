@@ -6,27 +6,58 @@ description: Write or refresh the reviews on each car's page in modules/data/car
 # Writing the car reviews
 
 Each car's page has a short review in `modules/data/carReviews.ts`, with the
-questions its chat offers to start on. `scripts/car-reviews.ts` writes them
-with the advisor's model, from prompts in `scripts/reviewPrompt.ts` that work
-out every gap and standing in code. The model is the one chosen for its
-Icelandic (see the comment on `advisorModel`), so the script stays the writer;
-this skill is everything around it.
+questions its chat offers to start on. You write them yourself: no script
+calls a model, so they cost nothing. `scripts/car-reviews.ts` gives you what
+to write from — the rules in `scripts/reviewPrompt.ts`, and for each car its
+figures, the gaps to its similar cars and where it stands on the list, all
+worked out in code — and this skill is everything around it.
 
-## 1. Run the script, naming the cars
+## 1. Print the brief, naming the cars
 
 ```bash
-node --env-file=.env.local --import ./scripts/resolve.ts scripts/car-reviews.ts <slug>…
+node --import ./scripts/resolve.ts scripts/car-reviews.ts <slug>…
 ```
 
 Name the cars the change put out of date: each car added or whose figures
 changed, each car whose entry in `similarCars.ts` was edited, and each car that
 offers a changed car as similar. `npx vitest run modules/data/carReviews.test.ts`
-lists the ones that are missing or stale. Each review is a billed minute of
-thinking, so a bare run stops when more than a few are due; when it does,
-something other than this change put them out of date (a change to the grant
-does it to nearly all of them), so say so rather than passing `--due`.
+lists the ones that are missing or stale, and a bare run prints the brief of
+all of them. Past a few it only lists them; then something other than this
+change put them out of date (a change to the grant does it to nearly all of
+them), so say so and ask before writing them all with `--due`.
 
-## 2. If it stops for a car's details
+The brief prints the rules for a review and for its questions, then for each
+car its figures, the review it has now and its entry with the `facts` key
+filled in.
+
+## 2. Write each review, then its questions
+
+Read the rules in the brief and follow them: they are in Icelandic because
+the review is, and they were tuned over many runs, so they win over anything
+here. Write the review into the car's entry, in place of the old one or as a
+new entry, then its questions from the review you wrote. Write each afresh
+from its brief rather than patching the old text: the old review is there to
+show what changed, and it may quote figures that no longer hold. Keep the
+`facts` key exactly as printed.
+
+The reviews are read side by side, so keep them alike in shape: some 150
+words in three or four short paragraphs, the car first, then its strengths,
+then what it gives up and which similar car is the better pick when, and a
+short closing line. Read two or three current reviews of cars near it before
+writing, for the register.
+
+To rewrite only the questions of a review that stands, print their brief
+with `--questions <slug>…`.
+
+When they are written, run the script again with no arguments. It puts the
+file in the list's order, formats it, and prints `No review is due` once
+every review matches its figures and has its questions. Any run stops,
+changing nothing, at an entry whose slug no car on the list has: fix a
+mistyped slug, and delete the entry of a car taken off the list or renamed,
+moving a renamed car's entry in `carDetails.json` to its new slug. The file
+is written afresh from its entries, so a comment put in it is not kept.
+
+## 3. If it stops for a car's details
 
 A review is written from every car's details in `scripts/carDetails.json`:
 body, segment, length, boot, frunk and battery warranty, by slug. Most were
@@ -93,29 +124,26 @@ Where to look, in order:
 
 A variant shares the body, segment, length and boot of its siblings.
 
-## 3. Read what it wrote
+## 4. Read what you wrote
 
 Read each new review in the diff before committing, as you would the figures:
 
-- **Body and size.** With details missing or thin, the model has guessed a
-  body wrong before ("fólksbíll eða hlaðbakur" for an SUV).
+- **Body and size.** With details missing or thin, it is easy to guess a body
+  wrong ("fólksbíll eða hlaðbakur" for an SUV): say the body the brief gives.
+- **Only the brief's figures.** Every number comes from the brief, never from
+  memory; general knowledge of the make and the car is welcome.
+- **Rewritten, not re-keyed.** Each review that was due has new paragraphs.
+  Moving the new `facts` key onto the old text passes the tests, and leaves a
+  review quoting prices and gaps that no longer hold.
 - **No grant.** A review never mentions the rafbílastyrkur, not even that a
   car does not get it: the price is what the buyer pays.
 - **Tone.** Like a knowledgeable friend, not a salesman: everyday words
   ("krókur", not "dráttargeta"), short closing lines. Never "þú" or "ég": a
   review speaks of "fólk sem vill…" or "þá sem þurfa…", never "fyrir þig sem
   vilt…" or "færðu". `carReviews.test.ts` fails on either.
-- **Typos and grammar.** Fix them by hand in `carReviews.ts`. An edited review
-  is kept by later runs until its car's figures change.
-
-## When the script cannot write at all
-
-Without the API key, or with the provider down, write the review by hand from
-the same facts. Print `reviewPrompt(car, details)` and `reviewFactsKey(car)`
-from `scripts/reviewPrompt.ts` with a throwaway script in `scripts/`, where the
-`@/` imports resolve, and read details from `carDetails.json`. Write to the
-prompt's rules, set `facts` to the key and leave out `model`. Then write its
-questions the same way, from `questionsPrompt`.
+- **Typos and grammar.** Read it once more for declension and agreement.
+  `carReviews.test.ts` also checks each review's length, and each question's
+  length and question mark.
 
 ## Keeping the details current
 

@@ -945,6 +945,7 @@ const newCars: Array<NewCar> = [
   {
     make: 'Jeep',
     model: 'Avenger',
+    deprecated: '2026-10-30',
     heroImageName: 'jeep-avenger',
     price: 6_590_000,
     sellerUrl: 'https://www.jeep.com/is/jeep-avenger/new-jeep-avenger.html',

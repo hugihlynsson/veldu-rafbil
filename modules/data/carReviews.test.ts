@@ -5,6 +5,7 @@ import { carSlug } from './getCarId'
 import carReviews from './carReviews'
 import {
   MAX_STARTER_LENGTH,
+  MIN_QUESTIONS,
   QUESTION_COUNT,
   reviewFactsKey,
 } from '@/scripts/reviewPrompt'
@@ -14,13 +15,13 @@ const bySlug = new Map(cars.map((car) => [carSlug(car), car]))
 describe('the car reviews', () => {
   it('has one for every car', () => {
     const missing = [...bySlug.keys()].filter((slug) => !(slug in carReviews))
-    // A new or renamed car: the write-car-reviews skill writes its review
+    // A new or renamed car: write its review as the write-car-reviews skill says
     expect(missing).toEqual([])
   })
 
   it('reviews only cars on the list', () => {
     const gone = Object.keys(carReviews).filter((slug) => !bySlug.has(slug))
-    // The same run drops them
+    // A car taken off the list or renamed: delete its entry
     expect(gone).toEqual([])
   })
 
@@ -30,8 +31,18 @@ describe('the car reviews', () => {
       const review = carReviews[slug]
       return review && review.facts !== reviewFactsKey(car) ? [slug] : []
     })
-    // Their figures changed: the same run writes them again
+    // Their figures changed: write them again as the write-car-reviews skill says
     expect(stale).toEqual([])
+  })
+
+  // The rules ask for some 150 words: far fewer is a review that stopped
+  // short, far more one that retells the table above it
+  it('has each about as long as the rules ask', () => {
+    for (const [slug, { paragraphs }] of Object.entries(carReviews)) {
+      const words = paragraphs.join(' ').split(/\s+/).length
+      expect(words, slug).toBeGreaterThanOrEqual(70)
+      expect(words, slug).toBeLessThanOrEqual(260)
+    }
   })
 
   it('has each in plain paragraphs', () => {
@@ -39,7 +50,7 @@ describe('the car reviews', () => {
       expect(paragraphs.length).toBeGreaterThan(0)
       for (const paragraph of paragraphs) {
         expect(paragraph.trim()).toBe(paragraph)
-        expect(paragraph).not.toMatch(/\*\*|^#|\n/)
+        expect(paragraph).not.toMatch(/\*\*|__|^#|^[-*•]\s|\n/)
       }
     }
   })
@@ -68,12 +79,13 @@ describe('the car reviews', () => {
   // The chat offers three at a time, drawn afresh each time it is focused
   it('has questions to start on with each, as pills can show them', () => {
     for (const { questions } of Object.values(carReviews)) {
-      expect(questions.length).toBeGreaterThanOrEqual(3)
+      expect(questions.length).toBeGreaterThanOrEqual(MIN_QUESTIONS)
       expect(questions.length).toBeLessThanOrEqual(QUESTION_COUNT)
       expect(new Set(questions).size).toBe(questions.length)
       for (const question of questions) {
         expect(question.trim()).toBe(question)
         expect(question).toMatch(/\?$/)
+        expect(question).not.toMatch(/^\d+[.)]\s|^[-*•]\s|["„“”]|\*\*/)
         expect(question.length).toBeLessThanOrEqual(MAX_STARTER_LENGTH)
       }
     }

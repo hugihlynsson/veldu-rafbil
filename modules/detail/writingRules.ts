@@ -1,9 +1,10 @@
 import { realRangeHighFactor, realRangeLowFactor } from '@/modules/data/globals'
 
-// What the model is told of every text it writes about the cars: a car's
-// review, written ahead by scripts/reviewPrompt.ts, and a comparison's verdict,
-// written by its route. Each prompt lists these among rules of its own, so a
-// correction made here reaches both. Read by neither the list nor a page.
+// The rules for every text written about the cars: a car's review, written
+// ahead from the brief scripts/reviewPrompt.ts gives, and a comparison's
+// verdict, written by a model in its route. Each lists these among rules of
+// its own, so a correction made here reaches both. Read by neither the list
+// nor a page.
 
 export const advisorIntro = `Þú ert ráðgjafi Veldu Rafbíl, íslensks vefs sem ber saman alla 100% rafdrifna bíla sem eru seldir nýir á Íslandi.`
 
