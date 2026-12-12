@@ -1661,20 +1661,30 @@
     "cargo": 385
   },
   "volkswagen-id-4-gtx": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3252/Volkswagen-ID4-GTX",
+    "source": "https://ev-database.org/car/3498/Volkswagen-ID4-GTX",
+    "read": "2026-12-12",
+    "evDatabaseUrl": "https://ev-database.org/car/3498/Volkswagen-ID4-GTX",
     "body": "SUV",
     "segment": "C - Medium",
-    "cargoWithFrunk": 543
+    "length": 4582,
+    "cargo": 533,
+    "cargoMax": 1565,
+    "frunk": 0,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "volkswagen-id-4-pro-4motion": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3251/Volkswagen-ID4-Pro-4MOTION",
+    "source": "https://ev-database.org/car/3497/Volkswagen-ID4-Pro-4MOTION",
+    "read": "2026-12-12",
+    "evDatabaseUrl": "https://ev-database.org/car/3497/Volkswagen-ID4-Pro-4MOTION",
     "body": "SUV",
     "segment": "C - Medium",
-    "cargoWithFrunk": 543
+    "length": 4582,
+    "cargo": 533,
+    "cargoMax": 1565,
+    "frunk": 0,
+    "warrantyYears": 8,
+    "warrantyKm": 160000
   },
   "volkswagen-id-tiguan-pro-4motion": {
     "source": "https://ev-database.org/",

@@ -682,7 +682,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin í frosti á Íslandi?',
       'Hvernig reynist fjórhjóladrifið í hálku?',
     ],
-    facts: '66848ced452b',
+    facts: 'e1279e5bf8a6',
   },
   'ford-mustang-mach-e-lr-awd': {
     paragraphs: [
@@ -2442,7 +2442,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Gallinn er að hann hleður hægar en flestir keppinautar hans. Skoda Elroq 85x er 300.000 kr. ódýrari, drífur 73 km lengra, hleður með um 25% styttri stoppum og má draga 450 kg meira, en skottið er 97 l minna. Subaru Uncharted kostar það sama og hleður með um 20% styttri stoppum, en skottið er 185 l minna. Þurfi ekki fjórhjóladrif fæst framhjóladrifinn Peugeot e-3008 fyrir 500.000 kr. minna, og hann drífur 25 km lengra.',
       'e-3008 Dual Motor er álitlegur kostur fyrir þá sem meta afl, rými og franska hönnun ofar drægni og hraðri hleðslu.',
     ],
-    facts: 'd501652f43e8',
+    facts: 'db1ed05617c2',
     questions: [
       'Hvernig er hann við Skoda Elroq 85x?',
       'Dugar framhjóladrifna útfærslan?',
@@ -3124,7 +3124,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Skoda Elroq 85x er meðalstór jepplingur með fjórhjóladrifi, hagnýtu innanrými og hárri setstöðu. Hann er fyrir fjölskyldur sem vilja traustan bíl í vetrarfærð og á ferðalögum.',
       'Hann drífur lengra, hleður hraðar og er sneggri en flestir á svipuðu verði, og má draga 1.800 kg, meira en flestir þeirra. Fáir bjóða jafn marga km drægni fyrir hverja krónu.',
-      'Veikleikarnir eru fáir, en skottið er aðeins í meðallagi. Peugeot e-3008 Dual Motor kostar 300.000 kr. meira og er með 97 l stærra skott, en drífur 73 km styttra og hleður með um 40% lengri stoppum. Volkswagen ID.4 Pro 4MOTION er 200.000 kr. ódýrari með 52 l stærra skott, en drífur 37 km styttra og má draga 600 kg minna.',
+      'Veikleikarnir eru fáir, en skottið er aðeins í meðallagi. Peugeot e-3008 Dual Motor kostar 300.000 kr. meira og er með 97 l stærra skott, en drífur 73 km styttra og hleður með um 40% lengri stoppum. Volkswagen ID.4 Pro 4MOTION er 200.000 kr. ódýrari með 42 l stærra skott, en drífur 29 km styttra.',
       'Elroq 85x er einn heildstæðasti fjórhjóladrifni bíllinn á sínu verði.',
     ],
     questions: [
@@ -3139,7 +3139,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hratt hleður hann á ferðalögum?',
       'Hvað drífur hann í raun í vetrarkulda?',
     ],
-    facts: 'a51fde703040',
+    facts: 'bf278ec05685',
   },
   'skoda-elroq-rs': {
     paragraphs: [
@@ -3160,7 +3160,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Munar mikið um kraftinn miðað við 85x?',
       'Hvernig nýtist aflið í vetrarfærð?',
     ],
-    facts: '22679b13ebc3',
+    facts: '91d68af1eb7e',
   },
   'skoda-enyaq-85x': {
     paragraphs: [
@@ -3190,7 +3190,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann er fremur dýr og drægni og hleðsla eru aðeins í meðallagi. Smart #5 Brabus er 200.000 kr. ódýrari, drífur álíka langt, hleður með um 40% styttri stoppum og er mun sneggri, en má draga 200 kg minna. Náskyldur Volkswagen ID.4 GTX er 2.300.000 kr. ódýrari og drífur 22 km styttra.',
       'Enyaq RS er fyrir þá sem vilja rúmgóðan jeppling sem dregur hjólhýsi, með sportlegum blæ.',
     ],
-    facts: 'edbc2a3134f7',
+    facts: '2c49b933dc46',
     questions: [
       'Borga kraftarnir sig miðað við 85X?',
       'Er 85X ekki skynsamlegri kaup?',
@@ -4083,7 +4083,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Volkswagen ID.4 GTX er fjórhjóladrifinn jepplingur í millistærðarflokki sem sameinar hefðbundin fjölskyldugæði og aukinn kraft. Hann hentar vel fyrir fólk sem leitar að rúmgóðum ferðabíl fyrir heimilið en vill jafnframt öruggt grip og lipra svörun við allar aðstæður.',
       'Stærsti kostur GTX-útfærslunnar er hve sneggri og aflmeiri hún er en flestir bílar á svipuðu verði. Fjórhjóladrifið kemur sér sérlega vel í vetrarfærð og dráttargetan er mikill styrkur, en bíllinn er meðal þeirra sem draga mest og ræður vandræðalaust við 1.800 kg kerru eða tjaldvagn.',
-      'Á móti kemur að drægni og hleðslutími eru í meðallagi, svo hann sker sig ekki úr á lengri ferðalögum. Sé ríflegt afl ekki forgangsatriði er hægt að spara 900.000 kr. með því að velja Volkswagen ID.4 Pro 4MOTION, þótt fórna þurfi 600 kg af dráttargetunni. Einnig býður Volkswagen ID. Tiguan Pro 4MOTION upp á meiri dráttargetu og örlítið lengri drægni fyrir aðeins 100.000 kr. viðbót.',
+      'Á móti kemur að drægni og hleðslutími eru í meðallagi, svo hann sker sig ekki úr á lengri ferðalögum. Sé ríflegt afl ekki forgangsatriði er hægt að spara 900.000 kr. með því að velja Volkswagen ID.4 Pro 4MOTION, sem drífur auk þess 23 km lengra og dregur jafn mikið. Einnig býður Volkswagen ID. Tiguan Pro 4MOTION upp á meiri dráttargetu og örlítið lengri drægni fyrir aðeins 100.000 kr. viðbót.',
       'Á heildina litið er GTX öflugur og heilsteyptur kostur fyrir þá sem þurfa mikið tog, fjórhjóladrif og öfluga dráttargetu í dagsins önn.',
     ],
     questions: [
@@ -4098,33 +4098,33 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar fjórhjóladrifið í snjó?',
       'Tefur hleðslutíminn mikið á langferðum?',
     ],
-    facts: 'f680877361e9',
+    facts: 'ef17b3dd59cb',
   },
   'volkswagen-id-4-pro-4motion': {
     paragraphs: [
       'Volkswagen ID.4 Pro 4MOTION er meðalstór jepplingur með fjórhjóladrifi sem hentar vel fólki sem leitar að traustum bíl í allar íslenskar aðstæður. Hann sameinar gott rými og öruggt grip í snjó og hálku án þess að verðið fari úr böndunum.',
-      'Í sínum verðflokki skarar hann fram úr á mörgum mikilvægum sviðum. Hann drífur lengra en flestir keppinautarnir, sem veitir aukið öryggi í vetrarkulda og ferðalögum milli landshluta. Að auki hleður hann hraðar á langferðum, er sneggri af stað og býður upp á stærra skott en gerist og gengur á þessu verði, sem skilar sér í mjög hagstæðu verði á hvern kílómetra drægni.',
-      'Helsti veikleikinn snýr að dráttargetunni, en hann má draga fremur lítið. Þeir sem þurfa að flytja þyngri kerrur eða hjólhýsi ættu frekar að skoða Volkswagen ID.4 GTX, sem leyfir umtalsvert meiri þyngd á krókinn en kostar meira. Fyrir venjulegan fjölskylduakstur er þessi útfærsla engu að síður eitt allra heildstæðasta tilboðið á markaðnum.',
+      'Í sínum verðflokki skarar hann fram úr á mörgum mikilvægum sviðum. Hann drífur lengra en flestir keppinautarnir, sem veitir aukið öryggi í vetrarkulda og ferðalögum milli landshluta. Að auki hleður hann hraðar á langferðum, er sneggri af stað og býður upp á stærra skott en gerist og gengur á þessu verði, sem skilar sér í mjög hagstæðu verði á hvern kílómetra drægni. Hann má líka draga 1.800 kg, sem er með því mesta á þessu verði.',
+      'Veikleikarnir eru fáir, en miðað við alla bíla á listanum eru drægni og hleðsla aðeins í meðallagi. Volkswagen ID. Tiguan Pro 4MOTION kostar 1.000.000 kr. meira, drífur 16 km lengra og má draga 200 kg meira. Fyrir venjulegan fjölskylduakstur er þessi útfærsla engu að síður eitt allra heildstæðasta tilboðið á markaðnum.',
     ],
     questions: [
-      'Þarf ég GTX-útfærsluna fyrir hjólhýsi?',
+      'Er GTX-útfærslan 900.000 kr. virði?',
       'Hvað fæst annað með GTX-útfærslunni?',
       'Borgar Volkswagen ID. Tiguan sig frekar?',
       'Hvernig er hann miðað við Ford Explorer?',
       'Hleður XPENG G6 miklu hraðar en hann?',
       'Er XPENG G6 betri kostur á langferðum?',
-      'Hvaða kerrur má draga með 1.200 kg getu?',
+      'Hvaða kerrur má draga með 1.800 kg getu?',
       'Hvernig reynist fjórhjóladrifið í snjó?',
       'Rúmar skottið stóran barnavagn?',
       'Hversu mikið dregur úr drægni í frosti?',
     ],
-    facts: '0df257dbb9ea',
+    facts: '2bfff59e2659',
   },
   'volkswagen-id-tiguan-pro-4motion': {
     paragraphs: [
       'Volkswagen ID. Tiguan Pro 4MOTION er meðalstór jepplingur sem höfðar beint til íslenskra fjölskyldna sem leita að traustum og fjölhæfum ferðabíl. Hann sameinar hagnýta stærð í innanbæjarakstri og ríflegt pláss sem nýtist vel í hvers kyns ferðalög.',
       'Bíllinn stendur sérstaklega vel að vígi þegar kemur að nytsemi. Fjórhjóladrifið tryggir öruggt grip í snjó og hálku, drægnin dugar léttilega á milli landshluta og skottið er stærra en hjá flestum á svipuðu verði. Hann skarar þó einna helst fram úr með tveggja tonna dráttargetu, en hann dregur mest allra keppinauta sinna og ræður vandræðalaust við stórar tjaldvagna- eða hestakerrur. Hleðslustoppin á langferðum eru einnig styttri en hjá flestum þeirra.',
-      'Veikleikarnir eru fáir. Þeir sem vilja sem allra sneggst hleðslustopp á hringferðum ættu þó að skoða Hyundai IONIQ 5 Long Range AWD, þar sem stopp í hleðslu eru um 40% styttri á sama verði. Ef dráttargetan skiptir ekki höfuðmáli má líka spara heila milljón með Volkswagen ID.4 Pro 4MOTION. Fyrir þá sem þurfa mikla dráttargetu, gott pláss og öruggt vetrargrip er Tiguan engu að síður afburða heilsteyptur kostur.',
+      'Veikleikarnir eru fáir. Þeir sem vilja sem allra sneggst hleðslustopp á hringferðum ættu þó að skoða Hyundai IONIQ 5 Long Range AWD, þar sem stopp í hleðslu eru um 40% styttri á sama verði. Þeir sem komast af með 200 kg minni dráttargetu geta líka sparað heila milljón með Volkswagen ID.4 Pro 4MOTION. Fyrir þá sem þurfa mikla dráttargetu, gott pláss og öruggt vetrargrip er Tiguan engu að síður afburða heilsteyptur kostur.',
     ],
     questions: [
       'Hvað fæst umfram Volkswagen ID.4?',
@@ -4138,7 +4138,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin á hringveginum?',
       'Hvernig fer um þrjá í aftursætinu?',
     ],
-    facts: '1e9a99157fa1',
+    facts: '0ad3d032f5a7',
   },
   'volkswagen-id-7-gtx': {
     paragraphs: [
@@ -4493,7 +4493,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist fjórhjóladrifið í snjó?',
       'Mun drægnin duga í langferðir á veturna?',
     ],
-    facts: 'ba6ec5608287',
+    facts: 'f2ebccf8db3b',
   },
   'xpeng-g9-awd-performance': {
     paragraphs: [
