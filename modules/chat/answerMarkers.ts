@@ -133,7 +133,7 @@ export const createMarkerSplitter = () => {
   }
 }
 
-/** The same split over a finished text, for answers stored before this ran */
+/** The same split over a finished text */
 export const splitMarkers = (
   text: string,
 ): AnswerMarkers & { text: string } => {

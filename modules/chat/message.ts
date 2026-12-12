@@ -1,7 +1,7 @@
 import { safeValidateUIMessages, type UIMessage } from 'ai'
 import { z } from 'zod'
 
-import { MAX_LIST_QUERY, splitMarkers } from './answerMarkers'
+import { MAX_LIST_QUERY } from './answerMarkers'
 import { MAX_COMPARED } from '@/modules/detail/comparison'
 
 // The most cars an answer tags. The route sends no more than this, as a
@@ -73,27 +73,6 @@ export const getFollowUps = (message: ChatMessage | undefined): string[] =>
   message?.role === 'assistant' ? (message.metadata?.followUps ?? []) : []
 
 /**
- * Answers stored before the follow-ups moved to metadata still carry them as
- * [q:…] markers in their text. Moved over on read, so nothing else has to
- * know that shape existed. No answer was ever stored with car markers in it.
- */
-export const upgradeStoredMessage = (message: ChatMessage): ChatMessage => {
-  if (message.role !== 'assistant' || message.metadata) return message
-
-  const followUps: string[] = []
-  const parts = message.parts.map((part) => {
-    if (part.type !== 'text' || !part.text.includes('[q:')) return part
-    const split = splitMarkers(part.text)
-    followUps.push(...split.followUps)
-    return { ...part, text: split.text }
-  })
-
-  return followUps.length
-    ? { ...message, parts, metadata: { followUps } }
-    : { ...message, parts }
-}
-
-/**
  * A history as localStorage holds it, or none. Anything that fails to
  * validate reads as empty: sent back with the next question, it would be
  * refused, and the chat with it.
@@ -108,7 +87,7 @@ export const parseStoredMessages = async (
     return []
   }
 
-  return (await validateChatMessages(messages))?.map(upgradeStoredMessage) ?? []
+  return (await validateChatMessages(messages)) ?? []
 }
 
 /**

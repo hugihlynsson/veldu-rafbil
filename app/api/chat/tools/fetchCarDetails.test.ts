@@ -1,10 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import {
-  CAR_DETAILS_PART,
   createFetchCarDetailsTool,
   MAX_CALLS_PER_ANSWER,
-  upgradeCarDetailsCalls,
 } from './fetchCarDetails'
 import cars from '@/modules/data/cars'
 import { carRef } from '@/modules/chat/cars'
@@ -270,43 +268,5 @@ describe('fetchCarDetails, redirected', () => {
 
     expect(fetchSpy.mock.calls.length).toBeLessThan(10)
     expect(result.specifications).toMatch(/does not follow/)
-  })
-})
-
-describe('upgradeCarDetailsCalls', () => {
-  const call = (input: unknown) => ({
-    type: CAR_DETAILS_PART,
-    toolCallId: 'c',
-    state: 'output-available',
-    input,
-  })
-
-  it('reads a call by URL, stored before the tool took a car, as one by car', () => {
-    const car = withPage[0]!
-
-    expect(
-      upgradeCarDetailsCalls([call({ url: car.evDatabaseUrl, carName: 'x' })]),
-    ).toEqual([call({ car: carRef(car) })])
-  })
-
-  it('drops a call by URL for a page no car on the list points at', () => {
-    const text = { type: 'text', text: 'Svar.' }
-
-    expect(
-      upgradeCarDetailsCalls([
-        call({ url: 'https://ev-database.org/car/1/Gone', carName: 'x' }),
-        text,
-      ]),
-    ).toEqual([text])
-  })
-
-  it('leaves every other part as it is', () => {
-    const parts = [
-      call({ car: 'x' }),
-      call({ url: 42 }),
-      { type: 'text', text: 'Svar.' },
-    ]
-
-    expect(upgradeCarDetailsCalls(parts)).toEqual(parts)
   })
 })

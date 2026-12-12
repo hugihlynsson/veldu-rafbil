@@ -18,34 +18,6 @@ const carPages = new Map(
   ),
 )
 
-const refsByPage = new Map(
-  [...carPages].map(([ref, { url }]) => [url, ref] as const),
-)
-
-export const CAR_DETAILS_PART = 'tool-fetchCarDetails'
-
-const hasUrlInput = (part: object): part is { input: { url: string } } =>
-  'input' in part &&
-  typeof part.input === 'object' &&
-  part.input !== null &&
-  'url' in part.input &&
-  typeof part.input.url === 'string'
-
-/**
- * A stored conversation from before the tool took a car still asks by URL,
- * and comes back with every question. Each such call is read as a call by
- * car, or dropped for a page no car on the list points at, so the history
- * validates rather than the question being refused with it.
- */
-export const upgradeCarDetailsCalls = <Part extends { type: string }>(
-  parts: Part[],
-): Part[] =>
-  parts.flatMap((part) => {
-    if (part.type !== CAR_DETAILS_PART || !hasUrlInput(part)) return [part]
-    const car = refsByPage.get(part.input.url)
-    return car ? [{ ...part, input: { car } }] : []
-  })
-
 // The list carries braked towing, checked against the makers. The page's own
 // reads 0 for no figure as well as for no towbar, and handed both, the model
 // has to pick one.

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useChat } from '@ai-sdk/react'
 import { DefaultChatTransport, type ChatStatus } from 'ai'
 import { getMessageText, type ChatMessage } from '@/modules/chat/message'
@@ -55,20 +55,28 @@ export default function ChatEngine({ onChange, questionMetadata }: Props) {
   const { messages, status, error, sendMessage, setMessages } =
     useChat<ChatMessage>({ transport })
   const [hasRestored, setHasRestored] = useState<boolean>(false)
+  const restoredLastId = useRef<string | undefined>(undefined)
 
   // Nothing can be sent until this is in, as the session is held back until
   // then
   useEffect(() => {
     void readStoredMessages().then((stored) => {
+      restoredLastId.current = stored.at(-1)?.id
       if (stored.length > 0) setMessages(stored)
       setHasRestored(true)
     })
   }, [setMessages])
 
   // Messages change on every streamed chunk, and each write serialises the
-  // whole history, so the answer is stored once it has arrived
+  // whole history, so the answer is stored once it has arrived. The history
+  // as restored is not written back: that would restart its time in storage
+  // on every visit, though no one picked it up again.
   useEffect(() => {
-    if (status !== 'streaming' && messages.length > 0) {
+    if (
+      status !== 'streaming' &&
+      messages.length > 0 &&
+      messages.at(-1)?.id !== restoredLastId.current
+    ) {
       writeStoredMessages(messages)
     }
   }, [messages, status])
