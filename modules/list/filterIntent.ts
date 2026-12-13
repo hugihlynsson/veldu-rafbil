@@ -1,5 +1,6 @@
 import type { Drive } from '@/modules/data/newCarSchema'
 import cars, { type Car } from '@/modules/data/cars'
+import { escapeRegExp } from '@/modules/escapeRegExp'
 import {
   normalizeFilters,
   type FilterKey,
@@ -68,10 +69,25 @@ export const readNumber = (raw: string, preferDecimal = false): number =>
 export const within = (value: number, min: number, max: number) =>
   Number.isFinite(value) && value >= min && value <= max
 
-// Below the lightest a car tows and above what the EU allows one. Shared with
-// the filter suggestions, so a number reads as towing in both or in neither.
+// The bounds a number is read within for each filter. Shared with the filter
+// suggestions, so a number reads as that filter in both or in neither.
+export const MIN_PRICE = 1_000_000
+export const MAX_PRICE = 100_000_000
+// Nothing but its size says a bare "undir 9" is a price, so a number with no
+// unit is taken for millions only below a tighter ceiling
+export const MAX_BARE_PRICE = 60_000_000
+export const MIN_RANGE = 50
+export const MAX_RANGE = 1500
+export const MIN_ACCELERATION = 1.5
+export const MAX_ACCELERATION = 20
+export const MIN_PRICE_PER_KM = 1000
+export const MAX_PRICE_PER_KM = 200_000
+// Below the lightest a car tows and above what the EU allows one
 export const MIN_TOWING = 300
 export const MAX_TOWING = 3500
+// The schema's bounds
+export const MIN_GROUND_CLEARANCE = 100
+export const MAX_GROUND_CLEARANCE = 350
 
 /**
  * A towing weight in kg, where a number under ten can only be tonnes. Digits
@@ -92,10 +108,6 @@ const towingWords = new RegExp(
   String.raw`${START}(?:${TOWING_VERB}|krok\w*|kerr\w*|hjolhys\w*|fellihys\w*|tjaldvag\w*|eftirvag\w*|hestaker\w*|bat|batur|batinn|batnum|bats|batar|batana)${END}`,
   'u',
 )
-
-// The schema's bounds, shared with the filter suggestions like the towing ones
-export const MIN_GROUND_CLEARANCE = 100
-export const MAX_GROUND_CLEARANCE = 350
 
 const CENTIMETRES = String.raw`(?:cm|sm|sentimetr\w*|centimetr\w*)`
 const CLEARANCE_UNIT = String.raw`(?:mm|millimetr\w*|${CENTIMETRES})`
@@ -201,13 +213,11 @@ const negations = new Set(['ekki', 'enga', 'engin', 'ekkert', 'an'])
 const negatedBefore = (before: string) =>
   lastWords(before, 2).some((word) => negations.has(word))
 
-const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-
 const namePattern = (name: string) =>
   foldText(name)
     .split(/[\s-]+/)
     .filter(Boolean)
-    .map(escape)
+    .map(escapeRegExp)
     .join(String.raw`[\s-]*`)
 
 // Teslu, Polestarinn: a make is a noun, and it inflects
@@ -458,7 +468,7 @@ export const parseFilterIntent = (text: string): ParsedIntent => {
     String.raw`${START}${NUM}\s*(thus\w*\s*)?${KRONUR}?\s*(?:\/|a|per)\s*(?:km|kilometr\w*)${END}`,
     ([, raw, thousand]) => {
       const max = parseNumber(raw) * (thousand ? 1000 : 1)
-      if (within(max, 1000, 200_000)) set('value', max)
+      if (within(max, MIN_PRICE_PER_KM, MAX_PRICE_PER_KM)) set('value', max)
     },
   )
 
@@ -555,10 +565,7 @@ export const parseFilterIntent = (text: string): ParsedIntent => {
       const max = parseNumber(raw, true) * 1_000_000
       // There is no lowest price to filter on, so "yfir 5 milljónum" is read
       // and dropped rather than mistaken for a ceiling
-      if (
-        within(max, 1_000_000, 100_000_000) &&
-        boundBefore(before) !== 'lower'
-      )
+      if (within(max, MIN_PRICE, MAX_PRICE) && boundBefore(before) !== 'lower')
         set('price', max)
     },
   )
@@ -567,14 +574,14 @@ export const parseFilterIntent = (text: string): ParsedIntent => {
     String.raw`${START}${NUM}\s*(?:thusund\w*|thus\.?)\s*${KRONUR}?${END}`,
     ([, raw], before) => {
       const max = parseNumber(raw) * 1000
-      if (!within(max, 1_000_000, 100_000_000)) return false
+      if (!within(max, MIN_PRICE, MAX_PRICE)) return false
       if (boundBefore(before) !== 'lower') set('price', max)
     },
   )
 
   take(String.raw`${START}${NUM}\s*${KRONUR}?${END}`, ([, raw], before) => {
     const max = parseNumber(raw)
-    if (!within(max, 1_000_000, 100_000_000)) return false
+    if (!within(max, MIN_PRICE, MAX_PRICE)) return false
     if (boundBefore(before) !== 'lower') set('price', max)
   })
 
@@ -582,7 +589,7 @@ export const parseFilterIntent = (text: string): ParsedIntent => {
     String.raw`${START}${NUM}\s*\+?\s*(?:km|kilometr\w*)${END}(?!\s*(?:\/|a|per)\s*(?:klst|kl|h|t|min))`,
     ([, raw], before) => {
       const min = parseNumber(raw)
-      if (!within(min, 50, 1500)) return false
+      if (!within(min, MIN_RANGE, MAX_RANGE)) return false
       if (boundBefore(before) !== 'upper') set('range', min)
     },
   )
@@ -591,7 +598,7 @@ export const parseFilterIntent = (text: string): ParsedIntent => {
     String.raw`(?:draegni|draegi)\w*\s+(?:\p{L}+\s+){0,3}${NUM}${END}`,
     ([, raw]) => {
       const min = parseNumber(raw)
-      if (!within(min, 50, 1500)) return false
+      if (!within(min, MIN_RANGE, MAX_RANGE)) return false
       set('range', min)
     },
   )
@@ -613,7 +620,7 @@ export const parseFilterIntent = (text: string): ParsedIntent => {
 
   take(String.raw`${START}${NUM}\s*(?:sek\w*|s)${END}`, ([, raw]) => {
     const max = parseNumber(raw)
-    if (!within(max, 1.5, 20)) return false
+    if (!within(max, MIN_ACCELERATION, MAX_ACCELERATION)) return false
     set('acceleration', max)
   })
 
@@ -622,7 +629,7 @@ export const parseFilterIntent = (text: string): ParsedIntent => {
     String.raw`${START}(?:undir|hamark|max|budget|ekki yfir)\s+(?:um\s+|ca\.?\s+)?${NUM}${END}`,
     ([, raw]) => {
       const max = parseNumber(raw, true) * 1_000_000
-      if (!within(max, 1_000_000, 60_000_000)) return false
+      if (!within(max, MIN_PRICE, MAX_BARE_PRICE)) return false
       set('price', max)
     },
   )

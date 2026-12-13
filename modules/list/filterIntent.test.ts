@@ -4,8 +4,10 @@ import cars from '@/modules/data/cars'
 import { newCarSchema } from '@/modules/data/newCarSchema'
 import carFilter from './carFilter'
 import {
+  MAX_BARE_PRICE,
   MAX_GROUND_CLEARANCE,
   MAX_INTENT_LENGTH,
+  MAX_PRICE,
   MAX_TOWING,
   MIN_GROUND_CLEARANCE,
   MIN_TOWING,
@@ -397,6 +399,23 @@ describe('readsAsQuestion', () => {
     expect(readsAsQuestion('Erum fimm í fjölskyldunni')).toBe(false)
     expect(readsAsQuestion('Má ekki kosta meira en 6.000.000')).toBe(false)
     expect(readsAsQuestion('Er að leita að jeppa sem dregur kerru')).toBe(false)
+  })
+})
+
+describe('price bounds', () => {
+  const millions = MAX_BARE_PRICE / 1_000_000
+
+  it('takes a bare number for millions only up to its own ceiling', () => {
+    expect(read(`undir ${millions}`)).toEqual({ price: MAX_BARE_PRICE })
+    expect(read(`undir ${millions + 1}`)).toEqual({})
+    expect(read(`undir ${millions + 1} milljónum`)).toEqual({
+      price: MAX_BARE_PRICE + 1_000_000,
+    })
+  })
+
+  it('reads a price written out up to the highest', () => {
+    expect(read(`${MAX_PRICE} kr`)).toEqual({ price: MAX_PRICE })
+    expect(read(`${MAX_PRICE + 1} kr`)).toEqual({})
   })
 })
 

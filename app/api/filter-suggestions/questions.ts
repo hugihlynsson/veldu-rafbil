@@ -7,6 +7,15 @@ import type {
 import type { FilterKey, FilterValue } from '@/modules/list/filters'
 import cars, { type Car } from '@/modules/data/cars'
 import {
+  MAX_ACCELERATION,
+  MAX_BARE_PRICE,
+  MAX_PRICE,
+  MAX_PRICE_PER_KM,
+  MAX_RANGE,
+  MIN_ACCELERATION,
+  MIN_PRICE,
+  MIN_PRICE_PER_KM,
+  MIN_RANGE,
   readGroundClearance,
   readNumber,
   readTowing,
@@ -143,9 +152,9 @@ export const buildIntentQuestions = (list: ReadonlyArray<Car> = cars) => {
       fromNumber: (text) => {
         const kronur = readNumber(text)
         const inMillions = Math.round(readNumber(text, true) * 1_000_000)
-        const max = within(kronur, 1_000_000, 100_000_000)
+        const max = within(kronur, MIN_PRICE, MAX_PRICE)
           ? kronur
-          : within(inMillions, 1_000_000, 60_000_000)
+          : within(inMillions, MIN_PRICE, MAX_BARE_PRICE)
             ? inMillions
             : undefined
         if (max === undefined) return undefined
@@ -180,7 +189,7 @@ export const buildIntentQuestions = (list: ReadonlyArray<Car> = cars) => {
         },
       ],
       fromNumber: statedNumber(
-        [50, 1500],
+        [MIN_RANGE, MAX_RANGE],
         (min) => `at_least_${min}_km`,
         (min) =>
           `as the distance the car must go on a charge: at least ${min} km WLTP`,
@@ -353,7 +362,7 @@ export const buildIntentQuestions = (list: ReadonlyArray<Car> = cars) => {
         },
       ],
       fromNumber: statedNumber(
-        [1.5, 20],
+        [MIN_ACCELERATION, MAX_ACCELERATION],
         (max) => `under_${slug(max)}_seconds`,
         (max) => `as acceleration: 0-100 km/h in at most ${max} s`,
       ),
@@ -400,7 +409,7 @@ export const buildIntentQuestions = (list: ReadonlyArray<Car> = cars) => {
         },
       ],
       fromNumber: statedNumber(
-        [1000, 200_000],
+        [MIN_PRICE_PER_KM, MAX_PRICE_PER_KM],
         (max) => `${max}_isk_a_km`,
         (max) => `as the price per km of range: at most ${max} ISK a km`,
       ),

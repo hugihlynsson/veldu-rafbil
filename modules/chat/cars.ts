@@ -24,8 +24,7 @@ export const resolveCarRefs = (refs: string[]): string[] => {
 
 /**
  * The cars to show under an answer: the ones the model tagged, best first.
- * An answer from before it tagged any, or one it tagged none in, falls back
- * to the cars its text names.
+ * One it tagged none in falls back to the cars its text names.
  */
 export const getAnswerCars = (message: ChatMessage): Car[] => {
   // A stored answer can name a car that has since left the list

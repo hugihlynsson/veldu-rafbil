@@ -1,14 +1,7 @@
 'use client'
 
-import type { FunctionComponent, MouseEvent } from 'react'
-import {
-  useEffect,
-  useEffectEvent,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
-import { preload } from 'react-dom'
+import type { FunctionComponent } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import clsx from 'clsx'
 import { getImageProps } from 'next/image'
 
@@ -16,32 +9,20 @@ import type { Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
 import { carPathOf } from '@/modules/detail/paths'
 import { similarTo } from '@/modules/detail/similar'
-import { carAtPath } from '@/modules/detail/slugs'
-import { neighboursOf } from '@/modules/list/neighbours'
 import type { SheetStep } from '@/modules/detail/sheetStep'
 import Modal, { panelMotion } from '@/components/Modal'
 import CrossIcon from '@/components/CrossIcon'
 import ExpandIcon from '@/components/ExpandIcon'
 import ChevronIcon from '@/components/ChevronIcon'
-import {
-  closeCarSheet,
-  holdSheetPanel,
-  isPlainClick,
-  sheetStepOf,
-  showCarSheet,
-} from '@/utils/carSheet'
-import { getInputModality } from '@/utils/inputModality'
+import { closeCarSheet, isPlainClick } from '@/utils/carSheet'
 import { leavePageBeforeLoad } from '@/utils/pageBeforeLoad'
-import { stretchOverscroll } from '@/utils/stretchOverscroll'
 import { track } from '@/utils/track'
-import {
-  prefetchCarReview,
-  useCarHistory,
-  useCarReview,
-} from '@/utils/carFiles'
+import { useCarHistory, useCarReview } from '@/utils/carFiles'
+import useSheetFocus, { keepsSheetFocus } from '@/utils/useSheetFocus'
+import useSheetNavigation from '@/utils/useSheetNavigation'
+import useSheetPanel from '@/utils/useSheetPanel'
 import SheetDetails, { SHEET_TITLE_ID } from './SheetDetails'
 import SheetHero from './SheetHero'
-import { heroImageProps } from './heroImage'
 
 /** The chat bar's place in the sheet, and what it offers to ask there */
 export interface SheetChat {
@@ -103,6 +84,39 @@ const steps = {
   },
 } as const
 
+interface StepButtonProps {
+  to: SheetStep
+  /** The car it steps to, if there is one that way */
+  car: Car | undefined
+  onStep: (to: SheetStep, method: 'button') => void
+}
+
+const StepButton: FunctionComponent<StepButtonProps> = ({
+  to,
+  car,
+  onStep,
+}) => (
+  <div className={clsx(stepMotion, steps[to].from)}>
+    <button
+      {...keepsSheetFocus}
+      type="button"
+      title={car?.label}
+      aria-label={steps[to].label}
+      aria-keyshortcuts={steps[to].key}
+      aria-disabled={!car}
+      className={stepButton}
+      onClick={(event) => {
+        // Safari does not focus a clicked button, and focus left on the body
+        // would be moved to close
+        event.currentTarget.focus({ preventScroll: true })
+        onStep(to, 'button')
+      }}
+    >
+      <ChevronIcon size={16} direction={steps[to].chevron} />
+    </button>
+  </div>
+)
+
 /**
  * A car's page over the list on a desktop, so a look at one car leaves the
  * list where it was. Its review and updates are fetched for the one car, as
@@ -113,93 +127,17 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
   const panelRef = useRef<HTMLDivElement>(null)
   const chatSlotRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
-  const previousRef = useRef<HTMLButtonElement>(null)
-  const nextRef = useRef<HTMLButtonElement>(null)
-  const shownCar = useRef(car)
   const path = carPathOf(car)
-  const { previous, next } = neighboursOf(shown, car)
   const history = useCarHistory(carSlug(car))
   const review = useCarReview(carSlug(car))
-  // Which way the car came in, so what is under its photo slides from that side
-  const [arrival, setArrival] = useState<SheetStep | null>(null)
-
-  // The close button for a keyboard, to start from; for a tap or a click the
-  // panel, as focus moved by script rings what it lands on, and on the panel
-  // the keys scroll the sheet
-  const focusStart = () =>
-    getInputModality() === 'keyboard' ? closeRef : panelRef
-  const [initialFocusRef] = useState(focusStart)
-
-  // A car linked from this one takes its place, read from its top. The link
-  // that opened it is gone with the page it was on, so focus needs a new home.
-  // Not on arrival, when the modal has already focused where it starts, nor
-  // from a step button, which is still there to press again.
-  useEffect(() => {
-    if (shownCar.current === car) return
-    shownCar.current = car
-    panelRef.current?.scrollTo({ top: 0 })
-    const focused = document.activeElement
-    if (focused === previousRef.current || focused === nextRef.current) return
-    focusStart().current?.focus({ preventScroll: true })
-  }, [car])
-
-  // From the address rather than the render, which a second quick press can
-  // beat. In place in history, as a linked car is, so closing is back to the list.
-  const step = (to: SheetStep, method: 'key' | 'button') => {
-    const other = neighboursOf(
-      shown,
-      carAtPath(window.location.pathname) ?? car,
-    )[to]
-    if (!other) return
-    setArrival(to)
-    track({
-      name: 'car_sheet_stepped',
-      car: carSlug(other),
-      direction: to,
-      method,
-    })
-    showCarSheet(other, 'replace')
-  }
-
-  const stepByKey = useEffectEvent((event: KeyboardEvent) => {
-    const to = sheetStepOf(event, panelRef.current?.closest('dialog'))
-    if (!to) return
-    event.preventDefault()
-    step(to, 'key')
-  })
-
-  const stepButtonTo = (to: SheetStep) => {
-    const other = to === 'previous' ? previous : next
-    return (
-      <div className={clsx(stepMotion, steps[to].from)}>
-        <button
-          ref={to === 'previous' ? previousRef : nextRef}
-          type="button"
-          title={other?.label}
-          aria-label={steps[to].label}
-          aria-keyshortcuts={steps[to].key}
-          aria-disabled={!other}
-          className={stepButton}
-          onClick={(event) => {
-            // Safari does not focus a clicked button, and focus left on the
-            // body would be moved to close
-            event.currentTarget.focus({ preventScroll: true })
-            step(to, 'button')
-          }}
-        >
-          <ChevronIcon size={16} direction={steps[to].chevron} />
-        </button>
-      </div>
-    )
-  }
+  const initialFocusRef = useSheetFocus(car, panelRef, closeRef)
+  const { previous, next, arrival, step, openLinkedCar } = useSheetNavigation(
+    car,
+    shown,
+    panelRef,
+  )
   const canStep = Boolean(previous || next)
-
-  // On the window: a click on the sheet's text leaves the focus on the body
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => stepByKey(event)
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+  useSheetPanel(panelRef)
 
   // The review's questions come from here, as the list does not have them.
   // Layout, so the bar is in before a paint.
@@ -209,50 +147,6 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
     onChat({ container, starters: review?.questions })
     return () => onChat(null)
   }, [review, onChat])
-
-  // How far down it is read is the panel's scroll, the page being locked
-  useEffect(() => {
-    const panel = panelRef.current
-    return panel ? holdSheetPanel(panel) : undefined
-  }, [])
-
-  useEffect(() => {
-    const panel = panelRef.current
-    return panel ? stretchOverscroll(panel) : undefined
-  }, [])
-
-  // Every link to another car's page, wherever the page has one, so none
-  // leaves the sheet for a page with the list gone from under it. Captured,
-  // as a Link navigates in its own click unless that is prevented first. In
-  // place in history, so closing the sheet is always back to the list.
-  const openLinkedCar = (event: MouseEvent) => {
-    if (!isPlainClick(event) || !(event.target instanceof Element)) return
-    const link = event.target.closest('a')
-    if (!link || link.origin !== window.location.origin || link.target) return
-    const other = carAtPath(link.pathname)
-    // The expand button links to this car, and opens its page on its own
-    if (!other || other.id === car.id) return
-    event.preventDefault()
-    setArrival(null)
-    showCarSheet(other, 'replace')
-  }
-
-  // A step swaps the photo at once, rather than leaving the last one up
-  // until the next has loaded, so the next is fetched before it is asked for,
-  // and its review with it
-  useEffect(() => {
-    for (const other of [previous, next]) {
-      if (!other) continue
-      prefetchCarReview(carSlug(other))
-      const { props } = getImageProps(heroImageProps(other, true))
-      preload(props.src, {
-        as: 'image',
-        imageSrcSet: props.srcSet,
-        imageSizes: props.sizes,
-        fetchPriority: 'low',
-      })
-    }
-  }, [previous, next])
 
   return (
     <Modal
@@ -266,7 +160,9 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
         <>
           {/* Its gaps are the backdrop's, which a click there closes */}
           <div className="flex items-center gap-4 pointer-events-none *:pointer-events-auto">
-            {canStep && stepButtonTo('previous')}
+            {canStep && (
+              <StepButton to="previous" car={previous} onStep={step} />
+            )}
             {/* The car page's photo width, which is the list's content, less
                 room at either side for a step button and its gap, kept when
                 there are none so the sheet is one width. The sheet's photo
@@ -334,7 +230,7 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
                 />
               </article>
             </div>
-            {canStep && stepButtonTo('next')}
+            {canStep && <StepButton to="next" car={next} onStep={step} />}
           </div>
           {/* Beside the panel: its translate would hold the fixed bar inside */}
           <div ref={chatSlotRef} className="contents" />
