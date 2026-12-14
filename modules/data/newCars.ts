@@ -3794,7 +3794,7 @@ const newCars: Array<NewCar> = [
     evDatabaseUrl:
       'https://ev-database.org/car/2154/Volkswagen-ID-Buzz-LWB-Pro',
     drive: 'RWD',
-    seats: 7,
+    seats: 5,
     towing: 1000,
     groundClearance: null,
     power: 210,
@@ -3886,7 +3886,7 @@ const newCars: Array<NewCar> = [
     sellerUrl: 'https://www.volkswagen.is/is/bilar/id-cross.html',
     acceleration: 7.1,
     capacity: 52,
-    range: 427,
+    range: 426,
     evDatabaseUrl:
       'https://ev-database.org/car/3673/Volkswagen-ID-Cross-155-kW---52-kWh',
     drive: 'FWD',
