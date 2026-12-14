@@ -940,7 +940,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Hyundai STARIA Electric er stór fjölnotabíll byggður á sendibíl sem vekur mikla athygli fyrir framúrstefnulegt útlit. Með sæti fyrir allt að níu manns er hann einkum sniðinn fyrir stórar fjölskyldur, hópferðir eða ferðaþjónustu þar sem hámarksfjöldi farþega skiptir höfuðmáli.',
       'Stærsti styrkleikinn felst í dráttargetunni, en bíllinn má draga 2.000 kg sem er talsvert meira en flestir keppinautar ráða við. Farangursrýmið er sömuleiðis mjög stórt og býður upp á mikinn sveigjanleika þegar flytja þarf bæði stóran hóp og mikinn farangur samtímis.',
-      'Á móti kemur að bíllinn drífur mjög stutt og hleður hægar en flestir í sínum verðflokki, sem kallar á nákvæmara skipulag á langferðum yfir vetrarmánuðina. Framhjóladrifið getur einnig reynst krefjandi í mikilli hálku og snjó á svo þungum bíl. Dugi sjö sæti er Volkswagen ID. Buzz Pro ódýrari og kemst 77 km lengra, þótt hann megi draga 1.000 kg minna. Fyrir þá sem þurfa níu sæti og mikinn dráttarkraft á rafmagni stendur STARIA þó upp úr.',
+      'Á móti kemur að bíllinn drífur mjög stutt og hleður hægar en flestir í sínum verðflokki, sem kallar á nákvæmara skipulag á langferðum yfir vetrarmánuðina. Framhjóladrifið getur einnig reynst krefjandi í mikilli hálku og snjó á svo þungum bíl. Dugi sjö sæti er Kia PV5 1.900.000 kr. ódýrari og með mun stærra skott, þótt hann megi draga 500 kg minna. Fyrir þá sem þurfa níu sæti og mikinn dráttarkraft á rafmagni stendur STARIA þó upp úr.',
     ],
     questions: [
       'Er hann betri en Volkswagen ID. Buzz Pro?',
@@ -954,7 +954,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er auðvelt að fjarlægja aftari sætin?',
       'Hentar hann vel í hópferðir á veturna?',
     ],
-    facts: 'e08b12c15f01',
+    facts: 'a4b75c818ec1',
   },
   'jac-e30x-base': {
     paragraphs: [
@@ -3814,7 +3814,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Toyota Proace Verso er stór fjölnotabíll byggður á sendibíl sem rúmar allt að níu manns. Hann er einkum hugsaður sem fólksflutningabíll fyrir stórar fjölskyldur eða ferðaþjónustu sem þurfa að flytja marga í einu.',
       'Helsti kosturinn er einmitt sætaframboðið, enda bjóða fáir rafbílar pláss fyrir níu farþega. Farangursrýmið er einnig ágætt og bíllinn nýtur góðs af traustu þjónustuneti Toyota hér á landi.',
-      'Á móti kemur að hann gefur mikið eftir í tölunum. Hann drífur stutt, hleður meðal þeirra hægustu í sínum verðflokki og er afar aflítill. Þá er 1.000 kg dráttargeta frekar rýr fyrir svo stóran bíl. Þeir sem þurfa níu sæti ættu að skoða Hyundai STARIA Electric, sem býður um 50% styttri hleðslustopp og 1.000 kg meiri dráttargetu. Dugi sjö sæti er Volkswagen ID. Buzz Pro aðeins 100.000 kr. dýrari en kemst 125 km lengra og býður mun stærra skott.',
+      'Á móti kemur að hann gefur mikið eftir í tölunum. Hann drífur stutt, hleður meðal þeirra hægustu í sínum verðflokki og er afar aflítill. Þá er 1.000 kg dráttargeta frekar rýr fyrir svo stóran bíl. Þeir sem þurfa níu sæti ættu að skoða Hyundai STARIA Electric, sem býður um 50% styttri hleðslustopp og 1.000 kg meiri dráttargetu. Dugi fimm sæti er Volkswagen ID. Buzz Pro aðeins 100.000 kr. dýrari en kemst 125 km lengra og býður mun stærra skott.',
       'Proace Verso er því einkum heppilegur þegar níu sæti eru ófrávíkjanleg krafa og aksturinn er að mestu bundinn við styttri ferðir.',
     ],
     questions: [
@@ -3829,7 +3829,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er mikill sendibílsbragur á akstrinum?',
       'Hvernig er framhjóladrifið í vetrarfærð?',
     ],
-    facts: '25f8e592bd70',
+    facts: '7de0871a68c2',
   },
   'toyota-urban-cruiser-active-fwd': {
     paragraphs: [
@@ -3875,9 +3875,9 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'volkswagen-id-buzz-pro': {
     paragraphs: [
-      'Volkswagen ID. Buzz Pro er stór fjölnotabíll sem byggður er á sendibíl og tekur allt að sjö manns í sæti. Hann sker sig úr fyrir sérstakt útlit með skýrri vísun í hinn klassíska forvera sinn og höfðar einkum til fjölskyldufólks sem leitar að miklu rými frekar en hefðbundnum jepplingi.',
+      'Volkswagen ID. Buzz Pro er stór fjölnotabíll sem byggður er á sendibíl og tekur fimm manns í sæti. Hann sker sig úr fyrir sérstakt útlit með skýrri vísun í hinn klassíska forvera sinn og höfðar einkum til fjölskyldufólks sem leitar að miklu rými frekar en hefðbundnum jepplingi.',
       'Helsti styrkur bílsins felst í innanrýminu, enda er skottið með því allra stærsta sem gerist. Hér er nægt pláss fyrir allan farangur jafnvel þótt öll sæti séu nýtt, auk þess sem lofthæð og aðgengi um rennihurðir gera hann afar þægilegan í allri umgengni.',
-      'Helstu veikleikarnir snúa að notagildi að vetrarlagi og í langkeyrslu. Hann er eingöngu afturhjóladrifinn, dráttargetan er fremur lítil og drægnin er með því stysta miðað við aðra á svipuðu verði. Hleðslustoppin á lengri ferðum verða einnig nokkru lengri en hjá flestum keppinautum. Fyrir þá sem þurfa endilega fjórhjóladrif í snjó og hálku eða vilja geta dregið þyngri kerru er Volkswagen ID. Buzz GTX til staðar, en sú útfærsla kostar talsvert meira.',
+      'Helstu veikleikarnir snúa að notagildi að vetrarlagi og í langkeyrslu. Hann er eingöngu afturhjóladrifinn, dráttargetan er fremur lítil og drægnin er með því stysta miðað við aðra á svipuðu verði. Hleðslustoppin á lengri ferðum verða einnig nokkru lengri en hjá flestum keppinautum. Fyrir þá sem þurfa sjö sæti, fjórhjóladrif í snjó og hálku eða vilja geta dregið þyngri kerru er Volkswagen ID. Buzz GTX til staðar, en sú útfærsla kostar talsvert meira.',
       'Þessi bíll heillar fyrst og fremst með gríðarlegu plássi og skemmtilegum karakter, en krefst nokkurra málamiðlana í íslenskum vetraraðstæðum.',
     ],
     questions: [
@@ -3886,13 +3886,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er meira pláss í Hyundai STARIA Electric?',
       'Hleður hann hraðar en Toyota Proace Verso?',
       'Hvernig er afturhjóladrifið í hálku?',
-      'Hvað kemst í skottið með öll sjö sætin?',
+      'Þarf GTX-útfærsluna til að fá sjö sæti?',
       'Hvernig er aðgengið um rennihurðirnar?',
       'Er hann eins og sendibíll í akstri?',
-      'Er fullorðnum vært í öftustu sætunum?',
+      'Hvernig er plássið í aftursætinu?',
       'Dugar dráttargetan fyrir fellihýsi?',
     ],
-    facts: '28a750854a46',
+    facts: '66708b506cf6',
   },
   'volkswagen-id-buzz-gtx': {
     paragraphs: [
