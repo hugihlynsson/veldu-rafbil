@@ -121,8 +121,8 @@ describe('parseFilterIntent', () => {
     expect(read('kemur hann snart')).toEqual({})
   })
 
-  it('leaves a word more than one letter from any make', () => {
-    expect(read('Polstr')).toEqual({})
+  it('leaves a word in a sentence more than one letter from any make', () => {
+    expect(read('er Polstr góður')).toEqual({})
     expect(read('Chervolet')).toEqual({})
   })
 
@@ -156,6 +156,71 @@ describe('parseFilterIntent', () => {
       const found = cars.filter(carFilter({ name }))
       expect(found.every((other) => other.model === car.model)).toBe(true)
     }
+  })
+
+  it('reads a model typed without its punctuation', () => {
+    expect(read('Id buzz')).toEqual({ name: ['ID. Buzz'] })
+    expect(read('id.buzz')).toEqual({ name: ['ID. Buzz'] })
+    expect(read('id 4')).toEqual({ name: ['ID.4'] })
+    expect(read('VW ID Polo')).toEqual({ name: ['ID. Polo'] })
+  })
+
+  // What the list's name filter would find typed as people type: the make,
+  // then the model with spaces for its punctuation
+  it('reads every car on the list as a name the list finds it by', () => {
+    for (const car of cars) {
+      const typed = `${car.make} ${car.model.replace(/[^\p{L}\p{N}#]+/gu, ' ')}`
+      const { name } = read(typed)
+      if (!name) continue
+      expect(cars.filter(carFilter({ name })), typed).toContain(car)
+    }
+  })
+
+  it('reads a longer model by a word of its own', () => {
+    expect(read('Audi a6')).toEqual({ name: ['A6 e-tron'] })
+    expect(read('Staria')).toEqual({ name: ['STARIA Electric'] })
+    expect(read('Polo')).toEqual({ name: ['ID. Polo'] })
+    // The AMG GT finds the AMG GT SUV too
+    expect(read('Amg')).toEqual({ name: ['AMG GT'] })
+    // A word several models share is that word, which finds each of them
+    expect(read('Ioniq')).toEqual({ name: ['IONIQ'] })
+  })
+
+  it('reads a word of a model that is an everyday word only after its make', () => {
+    expect(read('Hyundai Kona')).toEqual({ name: ['Kona Electric'] })
+    expect(read('ég er kona með tvö börn')).toEqual({})
+    expect(read('Range Rover Sport')).toEqual({ name: ['Sport Electric'] })
+    expect(read('sport')).toEqual({})
+  })
+
+  it('does not read a describing word as a model', () => {
+    expect(read('cross')).toEqual({})
+    expect(read('electric')).toEqual({})
+    expect(read('city')).toEqual({})
+  })
+
+  // Lookups people typed into the chat bar
+  it('reads a lookup misspelled further than a sentence would be', () => {
+    expect(read('Honq')).toEqual({ make: ['Hongqi'] })
+    expect(read('Xpeb')).toEqual({ make: ['XPENG'] })
+    expect(read('Hondai')).toEqual({ make: ['Hyundai'] })
+    expect(read('Polstr')).toEqual({ make: ['Polestar'] })
+    expect(read('Toyo')).toEqual({ make: ['Toyota'] })
+    expect(read('bmwix5')).toEqual({ name: ['iX5'] })
+  })
+
+  it('reads a misspelled model in a lookup only beside its make', () => {
+    expect(read('Skoda peac')).toEqual({ name: ['Peaq'] })
+    expect(read('Leapmotor n03x')).toEqual({ name: ['B03X'] })
+    expect(read('peac')).toEqual({})
+  })
+
+  it('leaves the everyday words near a car in a lookup alone', () => {
+    expect(read('átta sæti')).toEqual({ seats: 8 })
+    expect(read('minni bíll')).toEqual({})
+    expect(read('fyrir fólk')).toEqual({})
+    expect(read('land')).toEqual({})
+    expect(read('Honq?')).toEqual({})
   })
 
   it('does not read a bare digit as a model called "3"', () => {
