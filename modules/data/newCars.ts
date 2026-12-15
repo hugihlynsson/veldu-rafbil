@@ -691,6 +691,7 @@ const newCars: Array<NewCar> = [
     make: 'Ford',
     model: 'Mustang Mach-E',
     subModel: 'LR AWD',
+    deprecated: '2026-12-15',
     heroImageName: 'ford-mach-e',
     price: 8_390_000,
     sellerUrl: 'https://ford.is/bill/mustang-mach-e',

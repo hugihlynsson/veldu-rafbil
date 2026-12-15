@@ -27,7 +27,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | BYD           | 2026-11-03 | 2026-10-30 |                                                |
 | Citroën       | 2026-12-09 | —          | No longer sold new; see 2026-12-10 note        |
 | Fiat          | 2026-12-10 | 2026-01    | 500e unpriced; ÍSBAND's showroom lists no Fiat |
-| Ford          | 2026-12-09 | 2026-12-09 | Capri, Explorer, Puma; Mach-E 2025             |
+| Ford          | 2026-12-15 | 2026-12-09 | Capri, Explorer, Puma; Mach-E no longer sold   |
 | GWM           | 2026-11-06 | 2026-01-20 |                                                |
 | Hongqi        | 2026-12-02 | 2026-12-01 |                                                |
 | Hyundai       | 2026-11-20 | 2026-11-19 | STARIA in the main list again                  |
@@ -306,6 +306,8 @@ middle of an A4 sheet, so crop the middle third at scale 4 to read the row.
 **Ford** (Brimborg): each `ford.is/bill/<model>` page, readable with curl, links
 its PDF, and `pdf text` reads it. The first figure is the price. The page's
 "Tilboð" rows are offers on stock cars, not the list price. Read on 2026-10-31.
+Brimborg said on 2026-12-15 that the Mustang Mach-E is no longer sold new,
+though its page and June 2025 list were still up.
 
 **KGM** (Bílabúð Benna): `kgm.benni.is/musso-ev/` and `/torres-evx/` link a PDF
 under `wp-content/uploads/<year>/<month>/`. Its text layer loses most digits, so
