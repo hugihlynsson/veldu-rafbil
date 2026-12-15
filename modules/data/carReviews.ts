@@ -772,7 +772,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Hyundai INSTER er örjepplingur og einn allra minnsti rafbíllinn sem völ er á. Hann er sérsniðinn fyrir þá sem leita að nettum og liprum borgarbíl en vilja um leið njóta hækkaðrar setustöðu jepplingsins.',
       'Fyrir daglegan akstur og snatt innanbæjar reynist hann einkar hentugur, sérstaklega í þröngum bílastæðum. Þessi Long Range útgáfa hefur bæði meiri drægni og talsvert stærra skott en ódýrari útfærsla bílsins, sem gerir hann mun hagnýtari í hversdagslegri notkun. Drægnin dugar ágætlega innanbæjar allan ársins hring, þótt gera verði ráð fyrir að hún dragist saman í íslenskum vetrarkulda.',
-      'Að baki býr þó að bíllinn er mjög aflítill og með þeim hægustu í sínum verðflokki. Hann hleður einnig hægar en flestir keppinautar hans, sem kemur niður á honum á langferðum milli landshluta. Ef pláss og kraftur skipta máli er Ford Puma 100.000 kr. ódýrari og býður upp á 172 lítrum stærra skott og um 25% styttri hleðslustopp.',
+      'Að baki býr þó að bíllinn er mjög aflítill og með þeim hægustu í sínum verðflokki. Hann hleður einnig hægar en flestir keppinautar hans, sem kemur niður á honum á langferðum milli landshluta. Ef pláss og kraftur skipta máli er Ford Puma 100.000 kr. ódýrari og býður upp á 215 lítrum stærra skott og um 25% styttri hleðslustopp.',
       'INSTER Long Range er lipur og skemmtilegur kostur í þéttbýli, en hentar síður sem alhliða fjölskyldubíll eða í mikil ferðalög.',
     ],
     questions: [
@@ -780,14 +780,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Borgar ódýrari útfærslan sig frekar?',
       'Er skottið virkilega stærra í Long Range?',
       'Er Renault R5 E-Tech betri kostur?',
-      'Hvernig er hann miðað við GWM Ora 3?',
+      'Hvernig er hann miðað við ID. Polo?',
       'Er hann of máttlaus á þjóðvegum?',
       'Hversu hátt situr maður í honum?',
       'Rúmast fullorðnir í aftursætunum?',
       'Hvað tekur hraðhleðsla langan tíma?',
       'Hvernig dugar hann í vetrarkulda?',
     ],
-    facts: 'b6bf7a7f9d01',
+    facts: 'c864031a4d3b',
   },
   'hyundai-ioniq-3-standard-range': {
     paragraphs: [
@@ -989,14 +989,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju er Long Range-útfærslan hægari?',
       'Er Volkswagen ID. Polo 37 kWh betri kostur?',
       'Hvernig er hann miðað við Hyundai INSTER?',
-      'Er GWM Ora 3 betur búinn en hann?',
+      'Er Renault R5 betur búinn en hann?',
       'Hvaða áhrif hefur kerra á drægnina?',
       'Hve lengi er hann að hlaða á ferðalögum?',
       'Hvernig er fótaplássið í aftursætunum?',
       'Kemst barnavagn fyrir í skottinu?',
       'Dugar drægnin í daglegan vetrarakstur?',
     ],
-    facts: '75b10e784b02',
+    facts: 'e590897265f0',
   },
   'kia-ev2-long-range': {
     paragraphs: [
@@ -2310,27 +2310,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     facts: 'bcdb5a861aac',
   },
-  'gwm-ora-3-48-kwh': {
-    paragraphs: [
-      'GWM Ora 3 er sérstæður smábíll með skemmtilegt retro-útlit sem sker sig vel úr í umferðinni. Hann er fyrst og fremst hannaður sem borgarbíll eða laglegur annar bíll heimilisins, lipur í þröngum bílastæðum og þægilegur í allt daglegt skutl innanbæjar.',
-      'Helsti styrkur hans er lágt kaupverð og sérstætt útlit, og í hröðun og afli er hann í meðallagi á þessu verði.',
-      'Á móti kemur að hann er meðal þeirra sem drífa styst og hlaða hægast í sínum verðflokki, skottið er eitt það minnsta og hann má ekki draga kerru. Kia EV2 Standard Range er 500.000 kr. ódýrari, hleður með um 35% styttri stoppum, er með 134 l stærra skott og má draga 750 kg.',
-      'Ora 3 er skemmtilegur kostur fyrir þá sem leita að ódýrum og sérviskulegum bíl í bæjarakstur og hlaða heima, en síður sniðinn fyrir miklar langferðir.',
-    ],
-    facts: '5419a8711e5f',
-    questions: [
-      'Af hverju hann frekar en Kia EV2?',
-      'Er hann betri en Renault R5 E-Tech?',
-      'Kemst barnavagn í skottið?',
-      'Hvernig er plássið í aftursætinu?',
-      'Hver er raundrægnin í frosti?',
-      'Kemst hann milli Reykjavíkur og Akureyrar?',
-      'Hvað tekur venjulegt hraðhleðslustopp?',
-      'Er til útgáfa með stærri rafhlöðu?',
-      'Hvaða merki er GWM eiginlega?',
-      'Dugar hann sem eini bíll heimilisins?',
-    ],
-  },
   'peugeot-e-2008-54-kwh': {
     paragraphs: [
       'Peugeot e-2008 er lítill jepplingur sem hentar vel í borgarakstur og daglega vinnusókn. Hann er lipur í þröngum götum og auðveldur í umgengni, en með framhjóladrifi einu er hann meira fyrir malbikið en erfiða vetrarfærð.',
@@ -3004,7 +2983,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann er meðal þeirra sem drífa styst og hlaða hægast á svipuðu verði, skottið er eitt það minnsta og hann má aðeins draga 500 kg. Renault R5 E-Tech 52 kWh kostar 500.000 kr. meira og drífur 109 km lengra, og Volkswagen ID. Polo 37 kWh er 200.000 kr. ódýrari, drífur 31 km lengra og er með 115 lítrum stærra skott.',
       'R5 er sjarmerandi bæjarbíll, en flestum borgar sig stærri rafhlaðan.',
     ],
-    facts: 'b433b0cd9229',
+    facts: '684a7f179914',
     questions: [
       'Borgar sig að taka 52 kWh útfærsluna?',
       'Af hverju ekki Volkswagen ID. Polo 37 kWh?',

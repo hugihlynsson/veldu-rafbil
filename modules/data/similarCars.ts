@@ -217,7 +217,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'hyundai-inster-long-range': [
     'ford-puma-base',
-    'gwm-ora-3-48-kwh',
+    'volkswagen-id-polo-37-kwh',
     'renault-r5-e-tech-base',
   ],
   'hyundai-ioniq-3-standard-range': [
@@ -273,7 +273,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'kia-ev2-standard-range': [
     'volkswagen-id-polo-37-kwh',
     'hyundai-inster-base',
-    'gwm-ora-3-48-kwh',
+    'renault-r5-e-tech-base',
   ],
   'kia-ev2-long-range': [
     'volkswagen-id-polo-52-kwh',
@@ -813,7 +813,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'renault-r5-e-tech-base': [
     'volkswagen-id-polo-37-kwh',
-    'gwm-ora-3-48-kwh',
+    'byd-dolphin-base',
     'hyundai-inster-long-range',
   ],
   'renault-r5-e-tech-52-kwh': [
