@@ -934,14 +934,6 @@
     "segment": "C - Medium",
     "cargoWithFrunk": 437
   },
-  "gwm-ora-3-48-kwh": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2091/GWM-ORA-03-48-kWh",
-    "body": "Hatchback",
-    "segment": "C - Medium",
-    "cargoWithFrunk": 228
-  },
   "peugeot-e-2008-54-kwh": {
     "source": "https://ev-database.org/",
     "read": "2026-11-14",

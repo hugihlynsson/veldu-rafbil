@@ -2362,6 +2362,7 @@ const newCars: Array<NewCar> = [
     make: 'GWM',
     model: 'Ora 3',
     subModel: '48 kWh',
+    deprecated: '2026-12-15',
     heroImageName: 'ora-funky-cat',
     price: 4_990_000,
     sellerUrl: 'https://www.gwmora.is/',

@@ -28,7 +28,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Citroën       | 2026-12-09 | —          | No longer sold new; see 2026-12-10 note        |
 | Fiat          | 2026-12-10 | 2026-01    | 500e unpriced; ÍSBAND's showroom lists no Fiat |
 | Ford          | 2026-12-15 | 2026-12-09 | Capri, Explorer, Puma; Mach-E no longer sold   |
-| GWM           | 2026-11-06 | 2026-01-20 |                                                |
+| GWM           | 2026-12-15 | 2026-01-20 | ORA 03 marked gone; none in Hekla's stock      |
 | Hongqi        | 2026-12-02 | 2026-12-01 |                                                |
 | Hyundai       | 2026-11-20 | 2026-11-19 | STARIA in the main list again                  |
 | JAC           | 2026-11-03 | 2026-10-30 |                                                |
@@ -402,6 +402,9 @@ it said 8.590.777 for the PV5 Passenger, which the list prices at 7.790.777.
   The Jeep list sells the Avenger as the 4xe hybrid only; the Fiat list (January 2026) prints "Leitið til sölumanna" for the 500e.
 - **GWM** (Hekla): `hekla.is/static/files/efni/verdlistar/ora/ora-03.pdf`, where
   the car is now the ORA 300 Pure.
+  Marked gone on 2026-12-15: the list was still January's, with the old
+  500.000 kr. grant, Hekla's showroom listed no ORA in stock, and ev-database
+  had it discontinued in Europe since October 2026. Hekla was asked to confirm.
 - **Opel and Citroën**: still none. opelisland.is links a van list through
   `/navigation-partials/…/brochures-pricelist.html`, but no car list was found.
 

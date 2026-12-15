@@ -2069,6 +2069,7 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-11","slug":"jeep-avenger-base","label":"Jeep Avenger","removed":true},
   {"date":"2026-12-12","slug":"kia-pv5-base","label":"Kia PV5","price":{"from":8690777,"to":8590777}},
   {"date":"2026-12-15","slug":"ford-mustang-mach-e-lr-awd","label":"Ford Mustang Mach-E LR AWD","removed":true},
+  {"date":"2026-12-15","slug":"gwm-ora-3-48-kwh","label":"GWM Ora 3 48 kWh","removed":true},
 ]
 
 export default carChanges
