@@ -3,7 +3,7 @@
  * the parser alone, and, when GOOGLE_GENERATIVE_AI_API_KEY is set, the parser
  * with the model the route asks, or with --model=<id> another Gemini decision
  * model. Each case the parser cannot finish is a real, billed request, of
- * about 2,000 input tokens: a run costs a few cents, so ask before one.
+ * about 2,000 input tokens: about 3 cents a run.
  *
  *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-filter-intent.ts [--verbose] [--model=<id>]
  */
