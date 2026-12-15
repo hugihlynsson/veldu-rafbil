@@ -1,5 +1,3 @@
-import type { SystemOneRequest } from '@typesafe-ai/sdk'
-
 import type { FilterKey } from '@/modules/list/filters'
 import {
   needsModel,
@@ -17,8 +15,8 @@ import {
   intentRequest,
   withNumbers,
   type IntentQuestion,
+  type IntentRequest,
   type Option,
-  type Questions,
 } from './questions'
 
 // The share of the probability that has to be off "none" for a filter to be
@@ -48,10 +46,29 @@ export const conservativeIndex = (
   return index
 }
 
+// Measured on the 192 Icelandic requests in cases.ts (December 2026; its
+// answers came out the same on every run): with the parser it gets 186 exactly
+// right to the parser's 98, at 98% precision and 97% recall, p95 ~170–340 ms,
+// ~1,950 input tokens a request; 26 of the 28 that give a bare number for it
+// to place, and all 30 questions to the advisor. Of the 8 held-out
+// typed-number cases, written before TYPED_SHARE was set, 7. Jev (TypeSafe),
+// the model before it, got 168–177 on the same cases: it read filters into
+// vague wishes that never asked for them, where this one leans on a bracket
+// beside a number the person typed, which TYPED_SHARE allows for. Ahead of it
+// on the Artificial Analysis Decision Index too, 79 to 66, but chosen on these
+// cases. Re-run scripts/eval-filter-intent.ts before changing it. Dec 2026
+// list price: $0.10 a million input tokens, output free — about $0.0002 a
+// request, and about 3 cents for an eval run.
+export const suggestionsModel = 'gemini-decision-2'
+
+// The share of what applies that a number the person typed needs to win over
+// the brackets. Beside a word like "langdrægur", Gemini Decision 2 splits a
+// number that is meant for the filter with the bracket the word names: on
+// cases.ts it gave those 0.12–0.99, and a number about something else 0.00.
+const TYPED_SHARE = 0.1
+
 // Above this, the request is a question for the advisor rather than a wish.
-// On cases.ts every question but two scored 0.8 or more and every wish but two
-// under 0.5; those two, short wishes with no verb, came to 0.55–0.77, so it
-// sits close above them.
+// On cases.ts every question scored 0.93 or more and every wish 0.34 or less.
 const ADVISOR_THRESHOLD = 0.8
 
 // The response is whatever came back over the wire, so it is read defensively
@@ -72,14 +89,14 @@ const readProbabilities = (
   return total > 0 ? values.map((value) => value / total) : null
 }
 
-const readNoul = (answer: unknown): number | null => {
+const readYes = (answer: unknown): number | null => {
   if (!answer || typeof answer !== 'object') return null
-  const noul = (answer as { noul?: unknown }).noul
-  return typeof noul === 'number' && within(noul, 0, 1) ? noul : null
+  const yes = (answer as { probability?: unknown }).probability
+  return typeof yes === 'number' && within(yes, 0, 1) ? yes : null
 }
 
 const readsAsAdvisor = (answers: Record<string, unknown>) =>
-  (readNoul(answers[ADVISOR_KEY]) ?? 0) >= ADVISOR_THRESHOLD
+  (readYes(answers[ADVISOR_KEY]) ?? 0) >= ADVISOR_THRESHOLD
 
 /**
  * The model's answers as suggestions. It can only ever pick one of the
@@ -135,7 +152,11 @@ export const suggestionsFromAnswers = (
       const likeliest = numbers.indexOf(Math.max(...numbers))
       const typed = stated[likeliest]
       const typedShare = numbers[likeliest]
-      if (typed && typedShare !== undefined && typedShare >= onBrackets)
+      if (
+        typed &&
+        typedShare !== undefined &&
+        typedShare >= TYPED_SHARE * applies
+      )
         return pick(typed, applies, typedShare)
       const bracket =
         options[conservativeIndex(brackets.map((share) => share / onBrackets))]
@@ -179,7 +200,7 @@ export const suggestionsFromAnswers = (
 export type ModelStatus = 'answered' | 'not-needed' | 'unavailable' | 'failed'
 
 export type AskModel = (
-  request: SystemOneRequest<Questions>,
+  request: IntentRequest,
 ) => PromiseLike<{ answers: Record<string, unknown> }>
 
 export interface SuggestionResult {

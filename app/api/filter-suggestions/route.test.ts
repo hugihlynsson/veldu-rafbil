@@ -1,4 +1,3 @@
-import { zstdDecompressSync } from 'node:zlib'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { MAX_INTENT_LENGTH } from '@/modules/list/filterIntent'
@@ -7,7 +6,7 @@ import { MAX_INTENT_LENGTH } from '@/modules/list/filterIntent'
 // the keys it means: a key in the shell running the tests must not be spent
 const loadPost = async (key: string) => {
   vi.resetModules()
-  vi.stubEnv('TYPESAFE_API_KEY', key)
+  vi.stubEnv('GOOGLE_GENERATIVE_AI_API_KEY', key)
   vi.stubEnv('AXIOM_TOKEN', '')
   const { POST } = await import('./route')
   return (body: unknown, address = '10.1.0.1') =>
@@ -20,9 +19,37 @@ const loadPost = async (key: string) => {
     )
 }
 
-// The SDK sends a body this size zstd-compressed
-const readSent = (init?: RequestInit) =>
-  JSON.parse(zstdDecompressSync(init?.body as Uint8Array).toString())
+const readSent = (init?: RequestInit) => JSON.parse(init?.body as string)
+
+interface SentQuestion {
+  type: 'choice' | 'noul'
+  criteria?: Record<string, string | null>
+}
+
+// What Google's Decisions API returns: an answer to every question, and a
+// whole distribution for a choice
+const answerAll =
+  (picks: Record<string, Record<string, number>>) =>
+  async (_url: string, init?: RequestInit) => {
+    const questions: Record<string, SentQuestion> = readSent(init).questions
+    const answers = Object.fromEntries(
+      Object.entries(questions).map(([key, question]) => {
+        if (question.type === 'noul') return [key, { type: 'noul', noul: 0.1 }]
+        const options = Object.keys(question.criteria ?? {})
+        const probabilities = Object.fromEntries(
+          options.map((option) => [
+            option,
+            picks[key]?.[option] ?? (picks[key] || option !== 'none' ? 0 : 1),
+          ]),
+        )
+        const choice = Object.entries(probabilities).sort(
+          ([, a], [, b]) => b - a,
+        )[0]![0]
+        return [key, { type: 'choice', choice, probabilities }]
+      }),
+    )
+    return Response.json({ answers, usage: { total_input_tokens: 500 } })
+  }
 
 afterEach(() => {
   vi.unstubAllEnvs()
@@ -82,29 +109,10 @@ describe('POST /api/filter-suggestions', () => {
 })
 
 describe('POST /api/filter-suggestions with a key', () => {
-  it('asks Jev about what the text left open, and adds what it is sure of', async () => {
-    const fetch = vi.fn(async (_url: string, init?: RequestInit) => {
-      const { questions } = readSent(init)
-      const answers = Object.fromEntries(
-        Object.keys(questions).map((key) => [
-          key,
-          {
-            type: 'choice',
-            choice: key === 'drive' ? 'all_wheel_drive' : 'none',
-            confidence: 0.9,
-            probabilities:
-              key === 'drive'
-                ? { none: 0.1, all_wheel_drive: 0.9 }
-                : { none: 1 },
-          },
-        ]),
-      )
-      return Response.json({
-        model: 'jev-test',
-        answers,
-        usage: { input_tokens: 500, output_tokens: 0 },
-      })
-    })
+  it('asks Gemini about what the text left open, and adds what it is sure of', async () => {
+    const fetch = vi.fn(
+      answerAll({ drive: { none: 0.1, all_wheel_drive: 0.9 } }),
+    )
     vi.stubGlobal('fetch', fetch)
     const post = await loadPost('test-key')
 
@@ -113,9 +121,13 @@ describe('POST /api/filter-suggestions with a key', () => {
     const sent = readSent(init)
 
     expect(fetch).toHaveBeenCalledTimes(1)
-    expect(url).toBe('https://api.typesafe.ai/v1/systemone')
-    expect(new Headers(init?.headers).get('content-encoding')).toBe('zstd')
-    expect(sent.state).toEqual({ request: '7 sæta fyrir veturinn' })
+    expect(url).toBe(
+      'https://generativelanguage.googleapis.com/v1beta/decisions',
+    )
+    expect(sent.model).toBe('gemini-decision-2')
+    expect(sent.input).toEqual([
+      { type: 'text', text: '{"request":"7 sæta fyrir veturinn"}' },
+    ])
     expect(Object.keys(sent.questions)).not.toContain('seats')
     expect(await response.json()).toEqual({
       suggestions: [
@@ -127,7 +139,7 @@ describe('POST /api/filter-suggestions with a key', () => {
     })
   })
 
-  it('answers from the text, asking once, when Jev fails', async () => {
+  it('answers from the text, asking once, when Gemini fails', async () => {
     const fetch = vi.fn(async () => new Response('down', { status: 503 }))
     vi.stubGlobal('fetch', fetch)
     vi.spyOn(console, 'error').mockImplementation(() => {})
