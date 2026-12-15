@@ -1,14 +1,20 @@
 /**
  * Scores the filter suggestions against app/api/filter-suggestions/cases.ts: the
  * parser alone, and, when TYPESAFE_API_KEY is set, the parser with Jev.
+ * With --gemini[=model], the parser with a Gemini decision model as well
+ * (gemini-decision-2 by default), which is billed at a few cents a run: ask
+ * before running it.
  *
- *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-filter-intent.ts [--verbose]
+ *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-filter-intent.ts [--verbose] [--gemini]
  *
  * Each case the parser cannot finish is a real, billed request, of about
  * 2,000 input tokens. Jev's answers vary a little from run to run, so a
  * difference of a few cases between two runs is noise rather than a result.
  */
+import { google } from '@ai-sdk/google'
+import type { JSONObject } from '@ai-sdk/provider'
 import { TypeSafeClient } from '@typesafe-ai/sdk'
+import type { Experimental_DecisionQuestion } from 'ai'
 
 import type { Filters } from '@/modules/list/filters'
 import { filterDefinitions } from '@/modules/list/filters'
@@ -26,6 +32,10 @@ import {
 } from '@/app/api/filter-suggestions/model'
 
 const verbose = process.argv.includes('--verbose')
+const geminiFlag = process.argv.find((arg) => arg.startsWith('--gemini'))
+const geminiModel = geminiFlag
+  ? geminiFlag.split('=')[1] || 'gemini-decision-2'
+  : undefined
 
 interface Run {
   name: string
@@ -130,9 +140,78 @@ const parserOnly = (): Run => {
   return run
 }
 
-const withModel = async (client: TypeSafeClient) => {
+interface Answered {
+  answers: Record<string, unknown>
+  inputTokens: number
+}
+
+type Caller = (request: Parameters<AskModel>[0]) => Promise<Answered>
+
+const jev = (): Caller => {
+  const client = new TypeSafeClient({ retry: { maxRetries: 0 } })
+  return async (request) => {
+    const result = await client.systemOne(request)
+    return {
+      answers: result.answers,
+      inputTokens: result.usage.input_tokens ?? 0,
+    }
+  }
+}
+
+// Google's Decisions API asks the same two kinds of question as Jev — a
+// choice with a distribution over its options, and a yes/no ("noul") — so its
+// answers go back into the shape suggestFilters already reads
+const asText = (value: unknown) =>
+  typeof value === 'string' ? value : JSON.stringify(value)
+
+const gemini = (modelId: string): Caller => {
+  const model = google.decisionModel(modelId)
+  return async (request) => {
+    const questions: Record<string, Experimental_DecisionQuestion> =
+      Object.fromEntries(
+        Object.entries(request.questions).map(([key, question]) => {
+          const instructions = asText(question.instructions)
+          const criteria = Object.fromEntries(
+            Object.entries(question.criteria ?? {}).map(([option, text]) => [
+              option,
+              asText(text),
+            ]),
+          )
+          return [
+            key,
+            question.type === 'noul'
+              ? { type: 'boolean', instructions, criteria }
+              : { type: 'choice', instructions, criteria },
+          ]
+        }),
+      )
+    const result = await model.doDecide({
+      state: [{ type: 'json', value: request.state as JSONObject }],
+      questions,
+    })
+    return {
+      answers: Object.fromEntries(
+        Object.entries(result.answers).map(([key, answer]) => {
+          if (answer.type === 'boolean')
+            return [key, { noul: answer.probability }]
+          if (answer.type === 'choice')
+            return [
+              key,
+              {
+                probabilities: answer.probabilities ?? { [answer.choice]: 1 },
+              },
+            ]
+          return [key, answer]
+        }),
+      ),
+      inputTokens: result.usage?.inputTokens ?? 0,
+    }
+  }
+}
+
+const withModel = async (name: string, call: Caller) => {
   const run: Run = {
-    name: 'Parser + Jev',
+    name: `Parser + ${name}`,
     scores: [],
     millis: [],
     inputTokens: 0,
@@ -145,16 +224,23 @@ const withModel = async (client: TypeSafeClient) => {
     let millis: number | undefined
     const ask: AskModel = async (request) => {
       const started = performance.now()
-      const result = await client.systemOne(request)
+      const result = await call(request).catch((error: unknown) => {
+        if (verbose) console.log(`  ${JSON.stringify(testCase.text)} ${error}`)
+        throw error
+      })
       millis = Math.round(performance.now() - started)
-      run.inputTokens += result.usage.input_tokens ?? 0
+      run.inputTokens += result.inputTokens
       if (verbose) {
         console.log(
           `  ${JSON.stringify(testCase.text)} ${JSON.stringify(
             Object.fromEntries(
               Object.entries(result.answers).map(([key, answer]) => [
                 key,
-                'probabilities' in answer ? answer.probabilities : answer,
+                answer &&
+                typeof answer === 'object' &&
+                'probabilities' in answer
+                  ? answer.probabilities
+                  : answer,
               ]),
             ),
           )}`,
@@ -181,13 +267,18 @@ const main = async () => {
   console.log(`${intentCases.length} cases`)
   parserOnly()
 
-  if (!process.env.TYPESAFE_API_KEY) {
-    console.log('\nTYPESAFE_API_KEY is not set, so Jev was not asked.')
-    return
-  }
+  if (process.env.TYPESAFE_API_KEY) await withModel('Jev', jev())
+  else console.log('\nTYPESAFE_API_KEY is not set, so Jev was not asked.')
 
-  const client = new TypeSafeClient({ retry: { maxRetries: 0 } })
-  await withModel(client)
+  // Billed per run, unlike Jev, so only when asked for by name
+  if (geminiModel) {
+    if (process.env.GOOGLE_GENERATIVE_AI_API_KEY)
+      await withModel(geminiModel, gemini(geminiModel))
+    else
+      console.log(
+        `\nGOOGLE_GENERATIVE_AI_API_KEY is not set, so ${geminiModel} was not asked.`,
+      )
+  }
 }
 
 main().catch((error) => {
