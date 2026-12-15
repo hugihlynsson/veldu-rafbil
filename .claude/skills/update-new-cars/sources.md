@@ -216,6 +216,15 @@ comes off too.
   14.500.000 at the C 400's ratio here (11.990.000). No European delivery
   date yet. Look on mercedes-benz.is's "100% rafbílar" menu and the C-Class
   list on Askja's issuu.
+- **Mercedes-AMG GLC 53 4MATIC** (electric GLC), added 2026-12-16 from the
+  launch reports of 2026-12-15: the C 53's running gear, about 500 kW
+  (671 hp), 94 kWh, 800 V, 330 kW DC, 0–100 in 3,3 s and over 600 km WLTP,
+  with a final figure still to come. Reports put German prices anywhere
+  from about €73.400 to €87.346 and sales in the second half of 2027. At
+  the C 53's step over the C 400 (about 20 %), it would land near
+  15.000.000 above the GLC 400's 12.390.000. mercedes-benz.is and Askja
+  had no page for it on 2026-12-16. Look where the C 53 is looked for, and
+  in the electric GLC list, `n_r_glc_ver_listi`.
 - **BMW iX4** (Neue Klasse SUV coupé, built in Debrecen), added 2026-12-11.
   On sale in Europe from March 2027 as the 40 xDrive (275 kW, up to 638 km
   WLTP) and 50 xDrive (345 kW, up to 828 km), from €70.900 in Germany; the

@@ -1603,7 +1603,7 @@ const newCars: Array<NewCar> = [
     subModel: '400 4MATIC',
     heroImageName: 'mercedes-c',
     price: 11_990_000,
-    sellerUrl: 'https://www.mercedes-benz.is/new-models/alrafmagnadur-c-class/',
+    sellerUrl: 'https://www.mercedes-benz.is/new-models/c-class-electric/',
     acceleration: 4.0,
     capacity: 95,
     range: 762,
