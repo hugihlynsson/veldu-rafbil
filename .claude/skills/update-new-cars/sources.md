@@ -45,7 +45,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Opel          | —          | —          | No longer sold new; see 2026-12-10 note        |
 | Peugeot       | 2026-12-14 | 2026-11-05 | e-308 and SW from their PDF; rest 12-14 pages  |
 | Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29         |
-| Porsche       | 2026-11-12 | 2026-10-30 |                                                |
+| Porsche       | 2026-12-15 | 2026-10-30 | Site back after the 12-14 404s; lists 102906   |
 | Range Rover   | 2026-11-06 | 2026-10-14 |                                                |
 | Renault       | 2026-12-08 | 2026-12-08 | R5, R4 and Scenic                              |
 | Škoda         | 2026-12-06 | 2026-11-24 | Elroq; Peaq and Enyaq 12-01; Epiq 11-09        |
@@ -1051,3 +1051,13 @@ the importers' sites, lists and stock rather than in a sweep:
   drive and a quote, but no list or stock has it); and the Ford Mach-E,
   offered as "Sérpöntun, hafðu samband" from a list of June 2025.
 - **Confirmed**: the Škoda Elroq 85x at 7.190.000, in Hekla's November list.
+
+**Read on 2026-12-15, Porsche**: `dealer.porsche.com/is/island/is-IS/nyir-bilar`
+and its model pages answer again, at the URLs the list links. The price
+lists are the same files as last read, now linked as `102906-…` and
+`102926-TaycanCrossTurismo-vef.pdf`, `Last-Modified` 2026-10-30, and every
+price matched; the Macan Turbo is still "Sérpöntun". The sheets give towing
+as 2.000 kg for the Macan and 3.500 kg for the Cayenne, which replaced the
+2.500 and 3.000 taken from ev-database. The Cayenne Coupé sheet lists "4
+sæti" as standard; it stays at 5 until a list says the 2+1 bench is not
+offered here.
