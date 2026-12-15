@@ -346,7 +346,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann með loftpúðafjöðrun?',
       'Er hann með fjórhjólastýringu?',
     ],
-    facts: 'cd06d032aba9',
+    facts: 'b5054d97e43a',
   },
   'bmw-ix-xdrive-60-sport': {
     paragraphs: [
@@ -367,7 +367,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dettur drægnin mikið niður í vetrarkulda?',
       'Hvernig eru þægindin á lélegum vegum?',
     ],
-    facts: '3440ca6e53a5',
+    facts: '94f743b7649b',
   },
   'bmw-ix1-edrive-20': {
     paragraphs: [
@@ -457,7 +457,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'BMW iX5 60 xDrive er stór fjórhjóladrifinn lúxusjeppi, rafmagnsútgáfan af X5, með loftpúðafjöðrun. Hann er fyrir fjölskylduna sem vill pláss, kraft og drægni í einum bíl og ætlar sér að draga eitthvað þungt.',
       'Miðað við aðra í sínum verðflokki drífur hann lengst og er ódýrastur á hvern km drægni, svo hringferð að vetri er lítið mál. Hann hleður líka hraðar en flestir, skottið er stærra en hjá flestum og hann er meðal þeirra sem draga mest, svo hjólhýsið er ekki vandamál.',
-      'Á móti kemur að hann er mjög dýr, og hann tekur fimm, svo hann er ekki bíllinn fyrir þá sem þurfa sjö sæti. Porsche Cayenne er 540.000 kr. ódýrari, með 163 l stærra skott og dregur 300 kg meira, en drífur 203 km styttra, svo hann hentar betur ef plássið og kerran skipta meira máli en drægnin.',
+      'Á móti kemur að hann er mjög dýr, og hann tekur fimm, svo hann er ekki bíllinn fyrir þá sem þurfa sjö sæti. Porsche Cayenne er 540.000 kr. ódýrari, með 163 l stærra skott og dregur 800 kg meira, en drífur 203 km styttra, svo hann hentar betur ef plássið og kerran skipta meira máli en drægnin.',
       'Fyrir fólk sem vill stóran jeppa sem kemst lengst á hleðslunni er fátt sem slær hann út á þessu verði.',
     ],
     questions: [
@@ -472,7 +472,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann of stór fyrir bílastæði í bænum?',
       'Hvernig reynist hann í djúpum snjó?',
     ],
-    facts: '092f09685864',
+    facts: 'a232498534dd',
   },
   'byd-atto-3-evo-base': {
     paragraphs: [
@@ -1453,13 +1453,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar drægnin milli landshluta á vetri?',
       'Hvernig er fjöðrunin og mýktin í akstri?',
     ],
-    facts: '27dacf96d42a',
+    facts: '6b01d2f77bbf',
   },
   'lexus-rz-550e-f-sport': {
     paragraphs: [
       'Lexus RZ 550e F SPORT er stór lúxusjepplingur með fjórhjóladrifi sem höfðar fyrst og fremst til þeirra sem leita eftir hljóðlátri mýkt, vönduðum frágangi og þekktum gæðum merkisins.',
       'Helsti styrkur hans felst í lipurri hröðun og miklu afli, sem gerir framúrakstur og aðrennsli á þjóðvegum afar létt, auk þess sem fjórhjóladrifið veitir mikið öryggi í vetrarfærð. Farangursrýmið er í meðallagi og dugar ágætlega fyrir hefðbundinn farangur fjölskyldunnar.',
-      'Á móti kemur að bíllinn drífur stutt miðað við aðra í sínum verðflokki og hleður hægt, sem þýðir mun lengri bið við hraðhleðslustöðvar á langferðum um landið. Stærsti ókosturinn er þó sá að hann má alls ekki draga kerru. Til samanburðar býður Porsche Macan 4s Electric upp á 149 km meiri drægni, um 45% styttri hleðslustopp og 2.500 kg dráttargetu á lægra verði. Þá má nefna að Lexus RZ 500e fær leyfi fyrir 1.500 kg vagni og kostar 1.900.000 kr. minna án þess að fórna miklu afli.',
+      'Á móti kemur að bíllinn drífur stutt miðað við aðra í sínum verðflokki og hleður hægt, sem þýðir mun lengri bið við hraðhleðslustöðvar á langferðum um landið. Stærsti ókosturinn er þó sá að hann má alls ekki draga kerru. Til samanburðar býður Porsche Macan 4s Electric upp á 149 km meiri drægni, um 45% styttri hleðslustopp og 2.000 kg dráttargetu á lægra verði. Þá má nefna að Lexus RZ 500e fær leyfi fyrir 1.500 kg vagni og kostar 1.900.000 kr. minna án þess að fórna miklu afli.',
       'Þetta er afar þægilegur bíll í daglegan akstur en drægnin og skortur á dráttargetu veikja stöðu hans sem alhliða fjölskyldubíls.',
     ],
     questions: [
@@ -1474,7 +1474,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægnin á veturna?',
       'Er hann hljóðlátari en keppinautarnir?',
     ],
-    facts: '56416ec934cc',
+    facts: 'd7e2cf7d20eb',
   },
   'lexus-tz-450e-standard-range': {
     paragraphs: [
@@ -1714,7 +1714,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Gallarnir eru að skottið er eitt það minnsta á þessu verði og hann má ekki draga kerru. Mercedes-Benz EQS 580 4MATIC er 3.500.000 kr. ódýrari, drífur 169 km lengra, með 154 l stærra skott og má draga allt að 1.700 kg, en er 1,3 s hægari. Og Mercedes-Benz AMG GT 53 4MATIC+ sparar 7.000.000 kr. og drífur 109 km lengra, en er 1,1 s hægari.',
       'GT 55 er hraðskreiður ferðabíll sem fórnar fáu nema skotti og krók.',
     ],
-    facts: 'bc9171fa67e3',
+    facts: 'fe4b0b557c9a',
     questions: [
       'Er hann 7 milljóna virði umfram GT 53?',
       'Hvað munar miklu á honum og GT 63?',
@@ -1735,7 +1735,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann er mjög dýr, skottið er fremur lítið og hann má ekki draga kerru. Mercedes-Benz AMG GT 55 4MATIC+ er 6.000.000 kr. ódýrari og aðeins 0,4 s hægari, en hleðslustoppin eru um 45% lengri. Polestar 5 Performance er 16.000.000 kr. ódýrari og má draga allt að 1.800 kg, en er 0,8 s hægari og stoppin um 150% lengri.',
       'GT 63 er fyrir fólk sem vill hraðskreiðasta rafbílinn hér og spyr ekki um verðið.',
     ],
-    facts: 'ada71436d9f0',
+    facts: 'a6cd5c46cd9f',
     questions: [
       'Er hann 6 milljóna virði umfram GT 55?',
       'Hvað fæ ég fyrir verðið umfram GT 53?',
@@ -1753,7 +1753,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Mercedes-AMG GT SUV 53 4MATIC+ er stór og sportlegur lúxusjeppi, fyrsti jeppinn sem AMG hefur þróað frá grunni. Hann er fyrir fólk sem vill aksturseiginleika og afl AMG í bíl sem rúmar fjölskylduna og farangurinn hennar.',
       'Þar sem hann sker sig helst úr er á langferðum. Hann drífur lengra en flestir í sínum verðflokki, sem dugar milli landshluta jafnvel í vetrarkulda, og hleðslustoppin eru þau stystu sem bjóðast á þessu verði. Skottið er stærra en hjá flestum keppinautum, með aukarými undir vélarhlífinni, og hann má draga þungt hjólhýsi.',
-      'Á móti kemur að hann verður mjög dýr, og þótt hann sé snöggur er hann aflminni en flestir jafn dýrir keppinautar. Porsche Cayenne S verður líklega nokkrum milljónum ódýrari og er 0,4 s sneggri, með 186 l stærra skott og 790 kg meiri dráttargetu, þótt hleðslustoppin séu um 35% lengri.',
+      'Á móti kemur að hann verður mjög dýr, og þótt hann sé snöggur er hann aflminni en flestir jafn dýrir keppinautar. Porsche Cayenne S verður líklega nokkrum milljónum ódýrari og er 0,4 s sneggri, með 186 l stærra skott og 1.290 kg meiri dráttargetu, þótt hleðslustoppin séu um 35% lengri.',
       'AMG GT SUV hentar þeim sem ferðast mikið um landið og vilja sportjeppa sem hleður hratt og drífur langt.',
     ],
     questions: [
@@ -1768,7 +1768,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann of stór í bílastæðahúsum?',
       'Hvernig er plássið í aftursætunum?',
     ],
-    facts: '56ad79a6f81d',
+    facts: 'ac771e907c30',
   },
   'mercedes-benz-eqa-suv-300-4matic': {
     paragraphs: [
@@ -1893,7 +1893,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er fágaða innanrýmið í raun?',
       'Dugar dráttargetan fyrir hestakerru?',
     ],
-    facts: '5b95b6c7acdd',
+    facts: '572884f06581',
   },
   'mercedes-benz-eqs-580-4matic': {
     paragraphs: [
@@ -1920,7 +1920,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Mercedes-Benz EQS SUV 580 4MATIC er stór og veglegur lúxusjeppi sem býður upp á mikil þægindi og sæti fyrir allt að sjö manns. Hann hentar vel efnuðum fjölskyldum og þeim sem gera miklar kröfur um hljóðvist, vönduð efnistök og vilja ferðast áreynslulaust á milli landshluta.',
       'Stærsti kosturinn er drægnin, en hann drífur lengra en flestir í sínum verðflokki og kemst langar leiðir án þess að þurfa að stoppa, jafnvel í íslenskum vetrarkulda. Fjórhjóladrifið veitir öryggi í snjó og hálku, auk þess sem skottið er mjög rúmgott fyrir allan farangur.',
-      'Á móti kemur að hann hleður hægar en flestir keppinautar og dráttargetan mætti vera meiri fyrir svo stóran bíl. Porsche Cayenne Turbo kostar til dæmis nánast það sama en býður upp á um helmingi styttri hleðslustopp og má draga 3.000 kg, þótt hann rúmi aðeins fimm. Fyrir þá sem setja sjö sæti, mýkt og sem lengsta drægni í fyrsta sæti er EQS SUV engu að síður einkar glæsilegur ferðabíll.',
+      'Á móti kemur að hann hleður hægar en flestir keppinautar og dráttargetan mætti vera meiri fyrir svo stóran bíl. Porsche Cayenne Turbo kostar til dæmis nánast það sama en býður upp á um helmingi styttri hleðslustopp og má draga 3.500 kg, þótt hann rúmi aðeins fimm. Fyrir þá sem setja sjö sæti, mýkt og sem lengsta drægni í fyrsta sæti er EQS SUV engu að síður einkar glæsilegur ferðabíll.',
     ],
     questions: [
       'Er hann mýkri en Porsche Cayenne Turbo?',
@@ -1934,7 +1934,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hægt að hækka hann upp í snjó?',
       'Hver er raunveruleg vetrardrægni hans?',
     ],
-    facts: 'aadf98e1d19b',
+    facts: '4672ad429313',
   },
   'mercedes-benz-eqt-200': {
     paragraphs: [
@@ -2022,7 +2022,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'mercedes-benz-g-class-580-eq': {
     paragraphs: [
       'Mercedes-Benz G-class 580 EQ er stór lúxusjeppi sem færir eina þekktustu jeppagoðsögn sögunnar yfir á rafmagn. Hann heldur sínu sígilda kassalaga útliti, miklu torfæruafli og sterkri nærveru á götunni, og höfðar til þeirra sem vilja lúxus með ósviknum jeppakarakter.',
-      'Stærsti kostur bílsins er dráttargetan, en hann dregur 3.500 kg sem er mest allra rafbíla á Íslandi. Aflið er mjög mikið og fjórhjóladrifið sér til þess að djúpur snjór, ófærir vegir eða þungir hestakerrur verða honum ekki að falli.',
+      'Stærsti kostur bílsins er dráttargetan, en hann dregur 3.500 kg, og enginn rafbíll á Íslandi má draga meira. Aflið er mjög mikið og fjórhjóladrifið sér til þess að djúpur snjór, ófærir vegir eða þungir hestakerrur verða honum ekki að falli.',
       'Kassalaga lagið hefur þó sín áhrif. Hann drífur fremur stutt og er meðal þeirra sem drífa styst í sínum verðflokki, auk þess að vera meðal þeirra sem hlaða hægast. Skottið er einnig með þeim minnstu miðað við verðið. Sá sem horfir á langferðir og meira pláss gæti frekar skoðað Range Rover Electric EV450, sem býður upp á 127 km meiri drægni, um 50% styttri hleðslustopp og 178 l stærra skott.',
       'G-bíllinn er fyrst og fremst val hjartans: konungur dráttargetu og persónuleika, en krefst meiri þolinmæði við hraðhleðslustöðvar á langferðum.',
     ],
@@ -2038,7 +2038,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju er skottið svona lítið?',
       'Er hann þægilegri en bensín-G-bíllinn?',
     ],
-    facts: '9095cd333476',
+    facts: 'fdaed75d4867',
   },
   'mercedes-benz-evito-tourer': {
     paragraphs: [
@@ -2581,7 +2581,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað má hann draga mikla þyngd?',
       'Hvernig ræður hann við mikinn snjó?',
     ],
-    facts: '072c9d0241c4',
+    facts: 'c3f66fc2f85b',
   },
   'polestar-4-long-range-dual-motor': {
     paragraphs: [
@@ -2649,7 +2649,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'porsche-macan-4-electric': {
     paragraphs: [
       'Porsche Macan 4 Electric er stór jepplingur með fjórhjóladrifi sem sameinar rómaða aksturseiginleika merkisins og fjölskylduvænt notagildi. Hann höfðar einkum til þeirra sem leita að fágaðri og sportlegri upplifun en vilja um leið traustan ferðabíl fyrir íslenskar aðstæður.',
-      'Bíllinn kemur verulega á óvart í praktískum atriðum: farangursrýmið er stærra en hjá flestum í sínum verðflokki og dráttargetan er með því allra mesta sem gerist. Hann drífur fremur langt, sem dugar vel á milli landshluta í misjöfnum veðrum, og hleður fremur hratt svo stopp við hraðhleðslustöðvar verða stutt.',
+      'Bíllinn kemur verulega á óvart í praktískum atriðum: farangursrýmið er stærra en hjá flestum í sínum verðflokki og á króknum má hann draga fremur þunga kerru. Hann drífur fremur langt, sem dugar vel á milli landshluta í misjöfnum veðrum, og hleður fremur hratt svo stopp við hraðhleðslustöðvar verða stutt.',
       'Veikleikar bílsins eru fáir, en hröðun og afl eru aðeins í meðallagi miðað við keppinauta á svipuðu verði. Þeir sem sækjast eftir meiri spyrnu gætu skoðað Polestar 3 Performance, sem er sneggri en hefur þó minna skott og um 65% lengri hleðslustopp. Ef meira afl er skilyrði innan sömu gerðar er Macan 4s Electric einnig sneggri kostur, en hann kostar 1.000.000 kr. meira.',
       'Fyrir þá sem hafa bolmagn til kaupanna er Macan 4 heildstæður lúxusjepplingur sem fórnar engu í plássi eða notagildi.',
     ],
@@ -2665,12 +2665,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Finnst manni hann vanta meira afl?',
       'Hvernig stendur hann sig í snjó?',
     ],
-    facts: '679962bad04d',
+    facts: '5e0dc1d3b800',
   },
   'porsche-macan-4s-electric': {
     paragraphs: [
       'Porsche Macan 4s Electric er stór og sportlegur jepplingur sem sameinar rómaða aksturseiginleika þýska lúxusmerkisins og heilmikið notagildi. Hann er sniðinn að þeim sem vilja mikla akstursánægju og afköst án þess að fórna rými fyrir fjölskylduna.',
-      'Bíllinn stendur sérstaklega vel að vígi í langkeyrslu. Drægnin dugar áreiðanlega milli landshluta og á ferðalögum hleður hann hraðar en flestir í sínum verðflokki, sem styttir stopp við hleðslustöðvar til muna. Fjórhjóladrifið tryggir öruggt grip í vetrarfærð, skottið er stærra en hjá flestum keppinautum og dráttargetan er með því allra mesta sem gerist.',
+      'Bíllinn stendur sérstaklega vel að vígi í langkeyrslu. Drægnin dugar áreiðanlega milli landshluta og á ferðalögum hleður hann hraðar en flestir í sínum verðflokki, sem styttir stopp við hleðslustöðvar til muna. Fjórhjóladrifið tryggir öruggt grip í vetrarfærð, skottið er stærra en hjá flestum keppinautum og krókurinn ber fremur þunga kerru.',
       'Veikleikarnir eru fáir fyrir utan hátt verðið, en vert er að skoða Porsche Macan 4 Electric sem er 1.000.000 kr. ódýrari. Hann hefur nákvæmlega sömu drægni, hleðsluhæfni og burðargetu, en er 1,1 sekúndu hægari í hundraðið sem skiptir flesta litlu máli dags daglega.',
       'Ef markmiðið er hins vegar ósvikin sportbílshröðun í hagnýtum fjölskyldubíl gefur Macan 4s fá færi á sér.',
     ],
@@ -2686,7 +2686,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist hann í vetrarfærð?',
       'Er aksturinn eins og í sportbíl?',
     ],
-    facts: '2a5bd4735884',
+    facts: 'e0b2eaba3b49',
   },
   'porsche-taycan-plus': {
     paragraphs: [
@@ -2728,13 +2728,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig fer um fullorðna í aftursætinu?',
       'Hvaða hleðslustöðvar nýta hámarkshraðann?',
     ],
-    facts: '564909320c21',
+    facts: '00bd834329ad',
   },
   'porsche-taycan-4s-plus': {
     paragraphs: [
       'Porsche Taycan 4S Plus er lúxusfólksbíll með skottloki í stærsta flokki, hannaður sem hreinræktaður sportbíll fyrir þá sem setja akstursánægju, hámarksgæði og afköst í fyrsta sæti. Fjórhjóladrifið sér til þess að gríðarlegt aflið nýtist af fullu öryggi í hálku og snjó á íslenskum vegum.',
       'Bíllinn er meðal þeirra allra sneggstu í sínum verðflokki og viðbragðið er lygilegt. Hann hleður jafnframt mjög hratt, sem styttir stopp á ferðalögum um landið, og drægnin dugar vel í lengri ferðir á milli landshluta þótt gera verði ráð fyrir að hún dragist saman í vetrarkulda.',
-      'Mest gefur bíllinn eftir í notagildi: hann má alls ekki draga kerru og farangursrýmið er minna en hjá flestum keppinautum. Ef dráttargeta skiptir máli kemur Porsche Cayenne S sterklega til greina, en hann kostar það sama og má draga allt að 3.000 kg. Þá fæst útfærslan Taycan 4s Cross Turismo á sama verði, með 53 km meiri drægni og stærra skotti.',
+      'Mest gefur bíllinn eftir í notagildi: hann má alls ekki draga kerru og farangursrýmið er minna en hjá flestum keppinautum. Ef dráttargeta skiptir máli kemur Porsche Cayenne S sterklega til greina, en hann kostar það sama og má draga allt að 3.500 kg. Þá fæst útfærslan Taycan 4s Cross Turismo á sama verði, með 53 km meiri drægni og stærra skotti.',
       'Þetta er draumbíll fyrir áhugafólk um akstur sem vill rafmagnaðan sportbíl án málamiðlana, svo fremi sem praktískir hlutir eins og kerrudráttur séu ekki á óskalistanum.',
     ],
     questions: [
@@ -2749,7 +2749,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hratt hleður hann á ferðalögum?',
       'Hvernig er hann í miklum snjó og hálku?',
     ],
-    facts: '1d4cb06986f9',
+    facts: 'c6e9fdad5db1',
   },
   'porsche-taycan-4-cross-turismo': {
     paragraphs: [
@@ -2770,13 +2770,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar veghæðin í vetrarsnjó?',
       'Er miðsætið aftur í raun nothæft?',
     ],
-    facts: 'f1f69b89d270',
+    facts: 'a1cba86125a3',
   },
   'porsche-taycan-4s-cross-turismo': {
     paragraphs: [
       'Porsche Taycan 4s Cross Turismo er lúxusskutbíll sem sameinar afbragðs sportbílseiginleika og meira notagildi en hefðbundinn stallbakur. Hann hentar þeim sem leita að mikilli akstursánægju og vönduðu yfirbragði í rúmgóðum bíl.',
       'Fjórhjóladrifið tryggir gott grip í vetrarfærð og drægnin dugar hæglega milli landshluta. Á ferðalögum hleður hann hraðar en flestir í sínum verðflokki, sem þýðir óvenju stutt hleðslustopp. Þá er hann sneggri og aflmeiri en flestir keppinautar hans.',
-      'Stærsti gallinn er að bíllinn má ekki draga kerru. Ef dráttargeta og meira rými skipta máli býður Porsche Cayenne S upp á mun stærra skott og 3.000 kg dráttargetu á nákvæmlega sama verði. Einnig má spara 2.000.000 kr. með því að líta á Porsche Taycan 4 Cross Turismo, sem býður upp á svipaða drægni og gefur lítið eftir í daglegum akstri.',
+      'Stærsti gallinn er að bíllinn má ekki draga kerru. Ef dráttargeta og meira rými skipta máli býður Porsche Cayenne S upp á mun stærra skott og 3.500 kg dráttargetu á nákvæmlega sama verði. Einnig má spara 2.000.000 kr. með því að líta á Porsche Taycan 4 Cross Turismo, sem býður upp á svipaða drægni og gefur lítið eftir í daglegum akstri.',
       'Þetta er magnaður ferðabíll fyrir þá sem vilja hraða og fágun, svo lengi sem kerrudráttur er ekki á óskalistanum.',
     ],
     questions: [
@@ -2791,13 +2791,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hratt hleður hann á ferðalögum?',
       'Hvernig reynist hann í vetrarfærð?',
     ],
-    facts: '0c1320a87720',
+    facts: '1ac87fa47883',
   },
   'porsche-cayenne-base': {
     paragraphs: [
       'Porsche Cayenne er stór lúxusjeppi sem sameinar mikil afköst, fjórhjóladrif og rótgróna aksturseiginleika merkisins. Hann hentar þeim sem gera strangar kröfur um rými og getu við íslenskar aðstæður, jafnt í vetrarfærð sem á langferðum.',
-      'Drægnin dugar léttilega á milli landshluta í vetrarkulda, og bíllinn er meðal þeirra allra fljótustu að hraðhlaða svo stopp á ferðalögum verða vart styttri. Hann skarar sérstaklega fram úr með risavöxnu farangursrými og getu til að draga allt að 3.000 kg, sem er fátítt meðal rafbíla og gerir hann fullkominn fyrir stór hjólhýsi eða kerrur.',
-      'Helsti veikleikinn er að miðað við aðra í sínum verðflokki eru aflið og hröðunin aðeins í meðallagi, þótt bíllinn sé vissulega snöggur. Fyrir þá sem vilja komast enn lengra á hleðslunni kemur BMW iX5 60 xDrive til greina: hann er 540.000 kr. dýrari en drífur 203 km lengra, þótt skottið sé 163 l minna og hann dragi 300 kg minna.',
+      'Drægnin dugar léttilega á milli landshluta í vetrarkulda, og bíllinn er meðal þeirra allra fljótustu að hraðhlaða svo stopp á ferðalögum verða vart styttri. Hann skarar sérstaklega fram úr með risavöxnu farangursrými og getu til að draga allt að 3.500 kg, sem er fátítt meðal rafbíla og gerir hann fullkominn fyrir stór hjólhýsi eða kerrur.',
+      'Helsti veikleikinn er að miðað við aðra í sínum verðflokki eru aflið og hröðunin aðeins í meðallagi, þótt bíllinn sé vissulega snöggur. Fyrir þá sem vilja komast enn lengra á hleðslunni kemur BMW iX5 60 xDrive til greina: hann er 540.000 kr. dýrari en drífur 203 km lengra, þótt skottið sé 163 l minna og hann dragi 800 kg minna.',
       'Cayenne er heilsteyptur og afar öflugur ferðajeppi þar sem ekkert er gefið eftir í notagildi.',
     ],
     questions: [
@@ -2812,12 +2812,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig kemst hann áfram í miklum snjó?',
       'Er hleðslutíminn í alvöru svona stuttur?',
     ],
-    facts: '9a893a572b6c',
+    facts: '963f7095342f',
   },
   'porsche-cayenne-coupe': {
     paragraphs: [
       'Porsche Cayenne Coupé er stór og veglegur lúxusjeppi með sportlegu, aflíðandi þaki. Hann sameinar akstursánægju Porsche við hagnýta eiginleika stórs ferðabíls og hentar þeim sem leita að afkastamiklum fjölskyldubíl sem sker sig úr í hópnum.',
-      'Bíllinn drífur mjög langt og dugar vel á milli landshluta jafnvel í vetrarkulda. Þegar kemur að hraðhleðslu er hann í fremstu röð og stoppar mun skemur við hleðslustöðvar en flestir keppinautar hans á ferðalögum. Fjórhjóladrifið tryggir gott grip í íslenskri færð og með 3.000 kg leyfilegri dráttargetu dregur hann nánast hvaða fellihýsi eða hestakerru sem er, sem fáir aðrir rafbílar leika eftir.',
+      'Bíllinn drífur mjög langt og dugar vel á milli landshluta jafnvel í vetrarkulda. Þegar kemur að hraðhleðslu er hann í fremstu röð og stoppar mun skemur við hleðslustöðvar en flestir keppinautar hans á ferðalögum. Fjórhjóladrifið tryggir gott grip í íslenskri færð og með 3.500 kg leyfilegri dráttargetu dregur hann nánast hvaða fellihýsi eða hestakerru sem er, sem fáir aðrir rafbílar leika eftir.',
       'Fórnarkostnaðurinn við sportlega bakið kemur hins vegar fram í skottinu. Ef plássið er í fyrirrúmi býður hefðbundinn Porsche Cayenne upp á 247 lítrum stærra farangursrými og er 500.000 kr. ódýrari. Afl og hröðun eru einnig aðeins í meðallagi í þessum verðflokki, þótt bíllinn sé vissulega snöggur.',
       'Cayenne Coupé er frábær kostur fyrir þá sem vilja kraftmikinn lúxusjeppa með hámarks dráttargetu og eldsnöggri hleðslu, og kjósa sportlegt útlit fram yfir síðustu lítrana í skottinu.',
     ],
@@ -2825,7 +2825,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju hann frekar en Porsche Cayenne?',
       'Hvernig er lofthæðin í aftursætunum?',
       'Borgar sig að taka S Coupé frekar?',
-      'Hvað gerir 3 tonna kerra við drægnina?',
+      'Hvað gerir 3,5 tonna kerra við drægnina?',
       'Er hann skemmtilegri en Lexus RZ 550e?',
       'Hleður hann miklu hraðar en BMW iX?',
       'Er hann mikið hærri en Porsche Taycan?',
@@ -2833,7 +2833,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað gefur Turbo-útfærslan umfram hann?',
       'Kemst stór barnavagn í skottið á honum?',
     ],
-    facts: '071d135ecab4',
+    facts: '7384efb8ce3a',
   },
   'porsche-cayenne-s': {
     paragraphs: [
@@ -2854,12 +2854,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er raundrægnin í vetrarfærð?',
       'Er hann lipur þrátt fyrir stærðina?',
     ],
-    facts: '1b4b02a0273c',
+    facts: 'd5e3ba210d8d',
   },
   'porsche-cayenne-s-coupe': {
     paragraphs: [
       'Porsche Cayenne S Coupé er stór og sportlegur lúxusjeppi með rennilegri þaklínu, smíðaður fyrir þá sem vilja sameina kraftmikinn akstursbíl og hagnýtan ferðabíl. Hann fer gríðarlega hratt úr sporunum og býður upp á mikla akstursánægju, en hentar jafnframt daglega sem öflugur fjölskyldubíll.',
-      'Drægnin dugar léttilega á milli landshluta á hvaða árstíma sem er. Á langferðum tekur hann styttri hleðslustopp en aðrir bílar í sínum verðflokki, sem gerir ferðalagið ótrúlega liðugt. Fjórhjóladrifið tryggir öruggt grip í snjó og hálku, auk þess sem hann má draga 3.000 kg, sem gerir hann að einum öflugasta dráttarbílnum sem völ er á.',
+      'Drægnin dugar léttilega á milli landshluta á hvaða árstíma sem er. Á langferðum tekur hann styttri hleðslustopp en aðrir bílar í sínum verðflokki, sem gerir ferðalagið ótrúlega liðugt. Fjórhjóladrifið tryggir öruggt grip í snjó og hálku, auk þess sem hann má draga 3.500 kg, sem gerir hann að einum öflugasta dráttarbílnum sem völ er á.',
       'Helsti ókosturinn er fólgin í útlitslínunni: venjulegur Porsche Cayenne S er 500.000 kr. ódýrari og býður upp á mun stærra skott með nánast sömu drægni og afli. Ef hleðsluhraðinn skiptir ekki öllu máli er BMW iX xDrive 60 Sport rúmum tveimur milljónum ódýrari, en hann tekur meira en tvöfalt lengri hleðslustopp og má draga minna.',
       'Cayenne S Coupé er því draumabíll fyrir þá sem vilja óviðjafnanlegan hraða, mikla dráttargetu og snögg stopp á ferðalögum, svo lengi sem fólk er tilbúið að fórna dálitlu farangursrými fyrir línurnar.',
     ],
@@ -2873,9 +2873,9 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er hann miðað við Porsche Taycan?',
       'Er hann betri en Range Rover Electric?',
       'Af hverju hleður hann svona hratt?',
-      'Hvernig er drægnin með 3 tonna kerru?',
+      'Hvernig er drægnin með 3,5 tonna kerru?',
     ],
-    facts: 'e432aa8c2554',
+    facts: '0450ebb456f7',
   },
   'porsche-cayenne-turbo': {
     paragraphs: [
@@ -2895,12 +2895,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað má hann draga mikla þyngd?',
       'Hvað er skottið nákvæmlega stórt?',
     ],
-    facts: '19d19e305c4c',
+    facts: 'ed6c211bf5d5',
   },
   'porsche-cayenne-turbo-coupe': {
     paragraphs: [
       'Porsche Cayenne Turbo Coupé er stór lúxusjeppi með sportlegu kúpubaki, sniðinn fyrir þá sem vilja afköst ofurbíls í bland við hversdagslegt notagildi. Hann sker sig úr með ógnarkrafti og aksturseiginleikum sem eiga fáa sína líka meðal hárra bíla.',
-      'Drægnin dugar léttilega á milli landshluta á öllum árstímum, og á langferðum hleður hann hraðar en flestir í sínum verðflokki. Hann er meðal allra sneggstu bíla götunnar og fátítt er að sjá jafn snöggan bíl sem má draga þrjú tonn, svo hann hikar hvergi við stór hjólhýsi eða hestakerrur í ófærð.',
+      'Drægnin dugar léttilega á milli landshluta á öllum árstímum, og á langferðum hleður hann hraðar en flestir í sínum verðflokki. Hann er meðal allra sneggstu bíla götunnar og fátítt er að sjá jafn snöggan bíl sem má draga þrjú og hálft tonn, svo hann hikar hvergi við stór hjólhýsi eða hestakerrur í ófærð.',
       'Rennilegt bakið kostar þó pláss. Hefðbundinn Porsche Cayenne Turbo býður upp á 213 lítrum stærra skott og er 500.000 kr. ódýrari með nákvæmlega sömu hröðun og afli.',
       'Cayenne Turbo Coupé er óhemju dýr draumabíll fyrir þá sem leita að tæknilegum fullkomleika og mikilli getu á veginum, svo lengi sem útlitið má kosta smávegis pláss.',
     ],
@@ -2911,12 +2911,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er hann við Range Rover Electric?',
       'Er Mercedes-Benz EQS 580 þægilegri bíll?',
       'Hvernig er hann við Mercedes-Benz G-class?',
-      'Hvað gerir 3 tonna kerra við drægnina?',
+      'Hvað gerir 3,5 tonna kerra við drægnina?',
       'Er hann of stífur í daglegum akstri?',
       'Hversu hratt hleður hann í raun?',
       'Er hann þess virði yfir venjulegan Coupé?',
     ],
-    facts: 'fc24df4f6d48',
+    facts: '4db234d6e13b',
   },
   'range-rover-electric-ev450': {
     paragraphs: [
@@ -2936,7 +2936,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað dregur tengivagn mikið úr drægninni?',
       'Hvernig er raunveruleg drægni á þjóðvegi?',
     ],
-    facts: '00a60a989bfe',
+    facts: '903e960d8c44',
   },
   'range-rover-electric-ev550': {
     paragraphs: [
@@ -2957,7 +2957,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er beygjuradíusinn á honum?',
       'Hvernig virkar loftfjöðrunin í ójöfnum?',
     ],
-    facts: 'e359609a986c',
+    facts: '16d36f574953',
   },
   'range-rover-sport-electric-ev450': {
     paragraphs: [
@@ -2976,7 +2976,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er raundrægnin á veturna?',
       'Hvernig er plássið í aftursætunum?',
     ],
-    facts: '9107dc80f785',
+    facts: '6b99f0fb46e9',
   },
   'range-rover-sport-electric-ev550': {
     paragraphs: [
