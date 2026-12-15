@@ -173,6 +173,22 @@ describe('suggestionsFromAnswers', () => {
     ])
   })
 
+  it('falls back to the bracket when another filter is surer of the number', () => {
+    const longTrips = buildIntentQuestions().range!.options[1]!
+    expect(
+      suggestionsFromAnswers(
+        {
+          range: choice({ none: 0.05, long_trips: 0.8, at_least_500_km: 0.15 }),
+          towing: choice({ none: 0.1, at_least_500_kg: 0.9 }),
+        },
+        withNumbers(['500']),
+      ).map(({ key, value }) => [key, value]),
+    ).toEqual([
+      ['range', longTrips.value],
+      ['towing', 500],
+    ])
+  })
+
   it('picks a number for an unordered filter like any other option', () => {
     expect(
       suggestionsFromAnswers(

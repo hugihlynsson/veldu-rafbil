@@ -3,7 +3,8 @@
  * the parser alone, and, when GOOGLE_GENERATIVE_AI_API_KEY is set, the parser
  * with the model the route asks, or with --model=<id> another Gemini decision
  * model. Each case the parser cannot finish is a real, billed request, of
- * about 2,000 input tokens: about 3 cents a run.
+ * about 2,000 input tokens: about 3 cents a run on the route's model. Another
+ * model is priced on its own, so ask before running one.
  *
  *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-filter-intent.ts [--verbose] [--model=<id>]
  */
@@ -21,6 +22,7 @@ import {
   summarize,
 } from '@/app/api/filter-suggestions/cases'
 import {
+  MODEL_TIMEOUT,
   suggestFilters,
   suggestionsModel,
   type AskModel,
@@ -152,13 +154,15 @@ const withModel = async (name: string) => {
     const ask: AskModel = async (request) => {
       const started = performance.now()
       // As the route asks it, so a run measures what visitors get
-      const result = await decide({ model, ...request, maxRetries: 0 }).catch(
-        (error: unknown) => {
-          if (verbose)
-            console.log(`  ${JSON.stringify(testCase.text)} ${error}`)
-          throw error
-        },
-      )
+      const result = await decide({
+        model,
+        ...request,
+        maxRetries: 0,
+        abortSignal: AbortSignal.timeout(MODEL_TIMEOUT),
+      }).catch((error: unknown) => {
+        if (verbose) console.log(`  ${JSON.stringify(testCase.text)} ${error}`)
+        throw error
+      })
       millis = Math.round(performance.now() - started)
       run.inputTokens += result.usage.inputTokens ?? 0
       if (verbose) {

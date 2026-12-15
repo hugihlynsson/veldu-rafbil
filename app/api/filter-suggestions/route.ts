@@ -10,12 +10,13 @@ import {
   logAfterResponse,
   readGuardedBody,
 } from '../publicEndpoint'
-import { suggestFilters, suggestionsModel, type AskModel } from './model'
+import {
+  MODEL_TIMEOUT,
+  suggestFilters,
+  suggestionsModel,
+  type AskModel,
+} from './model'
 import { suggestionsLogEvent } from './log'
-
-// Someone who has typed on has no use for the answer, so it is not waited for
-// long, and not asked twice
-const TIMEOUT = 1_000
 
 const model = process.env.GOOGLE_GENERATIVE_AI_API_KEY
   ? google.decisionModel(suggestionsModel)
@@ -47,7 +48,7 @@ export async function POST(req: Request) {
         maxRetries: 0,
         abortSignal: AbortSignal.any([
           req.signal,
-          AbortSignal.timeout(TIMEOUT),
+          AbortSignal.timeout(MODEL_TIMEOUT),
         ]),
       })
         .then((result) => {

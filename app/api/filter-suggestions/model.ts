@@ -56,10 +56,17 @@ export const conservativeIndex = (
 // vague wishes that never asked for them, where this one leans on a bracket
 // beside a number the person typed, which TYPED_SHARE allows for. Ahead of it
 // on the Artificial Analysis Decision Index too, 79 to 66, but chosen on these
-// cases. Re-run scripts/eval-filter-intent.ts before changing it. Dec 2026
-// list price: $0.10 a million input tokens, output free — about $0.0002 a
-// request, and about 3 cents for an eval run.
+// cases. Asked in Icelandic, Jev scored the same within run-to-run noise on
+// ~28% more tokens, so the questions are English, with the Icelandic words for
+// each filter glossed in them (the Icelandic set is in 48af344); not yet
+// re-measured on this model. Re-run scripts/eval-filter-intent.ts before
+// changing it. Dec 2026 list price: $0.10 a million input tokens, output free
+// — about $0.0002 a request, and about 3 cents for an eval run.
 export const suggestionsModel = 'gemini-decision-2'
+
+// Someone who has typed on has no use for the answer, so it is not waited for
+// long, and not asked twice
+export const MODEL_TIMEOUT = 1_000
 
 // The share of what applies that a number the person typed needs to win over
 // the brackets. Beside a word like "langdrægur", Gemini Decision 2 splits a
@@ -98,6 +105,15 @@ const readYes = (answer: unknown): number | null => {
 const readsAsAdvisor = (answers: Record<string, unknown>) =>
   (readYes(answers[ADVISOR_KEY]) ?? 0) >= ADVISOR_THRESHOLD
 
+interface Pick {
+  suggestion: FilterSuggestion
+  /** The number in the request it was made from */
+  number?: string
+  share: number
+  /** The bracket to fall back on, should another filter take the number */
+  fallback?: Pick
+}
+
 /**
  * The model's answers as suggestions. It can only ever pick one of the
  * options it was given, so the worst it can do is a wrong filter from our own
@@ -107,7 +123,7 @@ export const suggestionsFromAnswers = (
   answers: Record<string, unknown>,
   questions = intentQuestions,
 ): FilterSuggestion[] => {
-  const picks = Object.values(questions).flatMap((question) => {
+  const picks = Object.values(questions).flatMap((question): Pick[] => {
     const {
       key,
       options,
@@ -128,18 +144,16 @@ export const suggestionsFromAnswers = (
       option: Option<FilterKey>,
       probability: number,
       share = probability,
-    ) => [
-      {
-        suggestion: {
-          key,
-          value: option.value,
-          source: 'model',
-          probability,
-        } as FilterSuggestion,
-        number: option.number,
-        share,
-      },
-    ]
+    ): Pick => ({
+      suggestion: {
+        key,
+        value: option.value,
+        source: 'model',
+        probability,
+      } as FilterSuggestion,
+      number: option.number,
+      share,
+    })
 
     if (ordered) {
       const applies = 1 - none
@@ -152,15 +166,21 @@ export const suggestionsFromAnswers = (
       const likeliest = numbers.indexOf(Math.max(...numbers))
       const typed = stated[likeliest]
       const typedShare = numbers[likeliest]
+      const bracket =
+        options[conservativeIndex(brackets.map((share) => share / onBrackets))]
       if (
         typed &&
         typedShare !== undefined &&
         typedShare >= TYPED_SHARE * applies
-      )
-        return pick(typed, applies, typedShare)
-      const bracket =
-        options[conservativeIndex(brackets.map((share) => share / onBrackets))]
-      return bracket ? pick(bracket, applies) : []
+      ) {
+        // Only where the words ask for the filter without the number
+        const fallback =
+          bracket && onBrackets >= threshold
+            ? pick(bracket, onBrackets)
+            : undefined
+        return [{ ...pick(typed, applies, typedShare), fallback }]
+      }
+      return bracket ? [pick(bracket, applies)] : []
     }
 
     // "seven" and the 7 in the request are one answer, and count as one
@@ -177,7 +197,7 @@ export const suggestionsFromAnswers = (
     if (!likeliest || share === undefined || share < threshold) return []
     const option =
       stated.find(({ value }) => value === likeliest.value) ?? likeliest
-    return pick(option, share)
+    return [pick(option, share)]
   })
 
   // A question states no wish, so what the model reads into one is no filter;
@@ -185,16 +205,17 @@ export const suggestionsFromAnswers = (
   const asksAdvisor = readsAsAdvisor(answers)
 
   // A number says one thing, so it goes to the filter surest it is about it
-  return picks
-    .filter(
-      ({ number, share }) =>
-        (number !== undefined || !asksAdvisor) &&
-        (number === undefined ||
-          !picks.some(
-            (other) => other.number === number && other.share > share,
-          )),
-    )
-    .map(({ suggestion }) => suggestion)
+  const keeps = ({ number, share }: Pick) =>
+    (number !== undefined || !asksAdvisor) &&
+    (number === undefined ||
+      !picks.some((other) => other.number === number && other.share > share))
+
+  // A filter that loses its number to another still has the bracket its words
+  // asked for
+  return picks.flatMap(({ fallback, ...typed }) => {
+    if (keeps(typed)) return [typed.suggestion]
+    return fallback && keeps(fallback) ? [fallback.suggestion] : []
+  })
 }
 
 export type ModelStatus = 'answered' | 'not-needed' | 'unavailable' | 'failed'
