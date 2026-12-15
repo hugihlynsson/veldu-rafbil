@@ -848,14 +848,10 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'skoda-elroq-rs': [
     'volkswagen-id-4-gtx',
-    'ford-mustang-mach-e-lr-awd',
+    'hyundai-ioniq-5-long-range-awd',
     'tesla-model-y-long-range-dual-motor',
   ],
-  'skoda-enyaq-85x': [
-    'kia-ev5-awd',
-    'smart-5-pulse',
-    'ford-mustang-mach-e-lr-awd',
-  ],
+  'skoda-enyaq-85x': ['kia-ev5-awd', 'smart-5-pulse', 'nissan-ariya-e-4orce'],
   'skoda-enyaq-rs': [
     'volkswagen-id-4-gtx',
     'smart-5-brabus',
@@ -896,11 +892,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'mazda-cx-6e-78-kwh',
     'tesla-model-y-standard-range',
   ],
-  'smart-5-pulse': [
-    'skoda-enyaq-85x',
-    'ford-mustang-mach-e-lr-awd',
-    'kia-ev5-awd',
-  ],
+  'smart-5-pulse': ['skoda-enyaq-85x', 'byd-sealion-7-base', 'kia-ev5-awd'],
   'smart-5-brabus': [
     'tesla-model-y-performance',
     'skoda-enyaq-rs',
@@ -957,7 +949,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'nissan-ariya-base',
   ],
   'tesla-model-y-long-range-dual-motor': [
-    'ford-mustang-mach-e-lr-awd',
+    'byd-sealion-7-base',
     'kia-ev6-2025-long-range-awd',
     'skoda-enyaq-85x',
   ],
@@ -1074,7 +1066,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'volkswagen-id-4-gtx': [
     'volkswagen-id-tiguan-pro-4motion',
     'skoda-elroq-rs',
-    'ford-mustang-mach-e-lr-awd',
+    'kia-ev6-2025-long-range-awd',
   ],
   'volkswagen-id-4-pro-4motion': [
     'volkswagen-id-tiguan-pro-4motion',

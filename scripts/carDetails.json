@@ -289,14 +289,6 @@
     "warrantyYears": 8,
     "warrantyKm": 160000
   },
-  "ford-mustang-mach-e-lr-awd": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2279/Ford-Mustang-Mach-E-ER-AWD",
-    "body": "SUV",
-    "segment": "D - Large",
-    "cargoWithFrunk": 619
-  },
   "ford-puma-base": {
     "source": "https://ev-database.org/",
     "read": "2026-11-14",
