@@ -1,8 +1,7 @@
 import type {
-  ChoiceQuestion,
-  NoulQuestion,
-  SystemOneRequest,
-} from '@typesafe-ai/sdk'
+  Experimental_DecisionQuestion as DecisionQuestion,
+  Experimental_DecisionStatePart as DecisionStatePart,
+} from 'ai'
 
 import type { FilterKey, FilterValue } from '@/modules/list/filters'
 import cars, { type Car } from '@/modules/data/cars'
@@ -49,10 +48,11 @@ export interface IntentQuestion<Key extends FilterKey> {
 }
 
 // Read into talk of running costs or a modest price, a price per km quietly
-// narrows the list well past what was asked. Sampled in October 2026, "besta
-// drægni miðað við verð" came to 0.98 and "mikið fyrir peninginn" to 0.92,
-// while "ódýr í rekstri" came to 0.63–0.70 and "mest fyrir peninginn" to 0.75.
-// Rare and right over common and doubtful.
+// narrows the list well past what was asked. Sampled in December 2026, "besta
+// drægni miðað við verð" came to 0.98, "mest fyrir peninginn" to 0.93 and
+// "mikið fyrir peninginn" to 0.90, while "langdrægur jeppi á góðu verði" came
+// to 0.69 and "kostar 7 og kemst 400" to 0.54. Rare and right over common and
+// doubtful.
 export const VALUE_THRESHOLD = 0.8
 
 // Nearest rank, so every bracket is a value a car in the list really has
@@ -453,13 +453,21 @@ export const withNumbers = (
     }),
   )
 
-export type Questions = Record<string, ChoiceQuestion | NoulQuestion>
+type ChoiceQuestion = Extract<DecisionQuestion, { type: 'choice' }>
+type BooleanQuestion = Extract<DecisionQuestion, { type: 'boolean' }>
+
+export type Questions = Record<string, ChoiceQuestion | BooleanQuestion>
+
+export interface IntentRequest {
+  state: DecisionStatePart[]
+  questions: Questions
+}
 
 // Not a filter key, so it can sit beside them in one request
 export const ADVISOR_KEY = 'asksAdvisor'
 
-const advisorQuestion: NoulQuestion = {
-  type: 'noul',
+const advisorQuestion: BooleanQuestion = {
+  type: 'boolean',
   instructions:
     'Is `request` a question put to an advisor on electric cars, rather than a description of the car the person wants? In Icelandic, hvað, hvaða, hver, hvernig, hversu, er and get ég open a question.',
   criteria: {
@@ -501,7 +509,7 @@ export const intentRequest = (
   text: string,
   skip: ReadonlyArray<FilterKey>,
   questions = intentQuestions,
-): SystemOneRequest<Questions> => {
+): IntentRequest => {
   const filters = Object.values(questions)
     .filter((question) => !skip.includes(question.key))
     .map((question) => [
@@ -509,7 +517,7 @@ export const intentRequest = (
       toChoice(question as IntentQuestion<FilterKey>),
     ])
   return {
-    state: { request: text },
+    state: [{ type: 'json', value: { request: text } }],
     questions: Object.fromEntries(
       filters.length ? [...filters, [ADVISOR_KEY, advisorQuestion]] : [],
     ),

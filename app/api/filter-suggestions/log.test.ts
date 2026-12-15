@@ -11,7 +11,7 @@ const turn = (over: Partial<SuggestionsTurn>): SuggestionsTurn => ({
   supersedes: undefined,
   inputTokens: undefined,
   millis: 250,
-  model: 'jev-latest',
+  model: 'gemini-decision-2',
   environment: 'production',
   commit: 'd791754',
   ...over,
@@ -40,7 +40,7 @@ describe('suggestionsLogEvent', () => {
               at_least_600_km: 0.9688,
             },
           },
-          asksAdvisor: { type: 'noul', noul: 0.0712 },
+          asksAdvisor: { type: 'boolean', probability: 0.0712 },
         },
       }),
     )
