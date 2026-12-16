@@ -1,14 +1,15 @@
 /**
- * Scores the filter suggestions against app/api/filter-suggestions/cases.ts: the
- * parser alone, and, when TYPESAFE_API_KEY is set, the parser with Jev.
+ * Scores the filter suggestions against app/api/filter-suggestions/cases.ts:
+ * the parser alone, and, when GOOGLE_GENERATIVE_AI_API_KEY is set, the parser
+ * with the model the route asks, or with --model=<id> another Gemini decision
+ * model. Each case the parser cannot finish is a real, billed request, of
+ * about 2,000 input tokens: about 3 cents a run on the route's model. Another
+ * model is priced on its own, so ask before running one.
  *
- *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-filter-intent.ts [--verbose]
- *
- * Each case the parser cannot finish is a real, billed request, of about
- * 2,000 input tokens. Jev's answers vary a little from run to run, so a
- * difference of a few cases between two runs is noise rather than a result.
+ *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-filter-intent.ts [--verbose] [--model=<id>]
  */
-import { TypeSafeClient } from '@typesafe-ai/sdk'
+import { google } from '@ai-sdk/google'
+import { experimental_decide as decide } from 'ai'
 
 import type { Filters } from '@/modules/list/filters'
 import { filterDefinitions } from '@/modules/list/filters'
@@ -21,11 +22,17 @@ import {
   summarize,
 } from '@/app/api/filter-suggestions/cases'
 import {
+  MODEL_TIMEOUT,
   suggestFilters,
+  suggestionsModel,
   type AskModel,
 } from '@/app/api/filter-suggestions/model'
 
 const verbose = process.argv.includes('--verbose')
+const modelId =
+  process.argv
+    .find((arg) => arg.startsWith('--model='))
+    ?.slice('--model='.length) || suggestionsModel
 
 interface Run {
   name: string
@@ -130,9 +137,10 @@ const parserOnly = (): Run => {
   return run
 }
 
-const withModel = async (client: TypeSafeClient) => {
+const withModel = async (name: string) => {
+  const model = google.decisionModel(name)
   const run: Run = {
-    name: 'Parser + Jev',
+    name: `Parser + ${name}`,
     scores: [],
     millis: [],
     inputTokens: 0,
@@ -145,16 +153,29 @@ const withModel = async (client: TypeSafeClient) => {
     let millis: number | undefined
     const ask: AskModel = async (request) => {
       const started = performance.now()
-      const result = await client.systemOne(request)
+      // As the route asks it, so a run measures what visitors get
+      const result = await decide({
+        model,
+        ...request,
+        maxRetries: 0,
+        abortSignal: AbortSignal.timeout(MODEL_TIMEOUT),
+      }).catch((error: unknown) => {
+        if (verbose) console.log(`  ${JSON.stringify(testCase.text)} ${error}`)
+        throw error
+      })
       millis = Math.round(performance.now() - started)
-      run.inputTokens += result.usage.input_tokens ?? 0
+      run.inputTokens += result.usage.inputTokens ?? 0
       if (verbose) {
         console.log(
           `  ${JSON.stringify(testCase.text)} ${JSON.stringify(
             Object.fromEntries(
               Object.entries(result.answers).map(([key, answer]) => [
                 key,
-                'probabilities' in answer ? answer.probabilities : answer,
+                answer &&
+                typeof answer === 'object' &&
+                'probabilities' in answer
+                  ? answer.probabilities
+                  : answer,
               ]),
             ),
           )}`,
@@ -181,13 +202,11 @@ const main = async () => {
   console.log(`${intentCases.length} cases`)
   parserOnly()
 
-  if (!process.env.TYPESAFE_API_KEY) {
-    console.log('\nTYPESAFE_API_KEY is not set, so Jev was not asked.')
-    return
-  }
-
-  const client = new TypeSafeClient({ retry: { maxRetries: 0 } })
-  await withModel(client)
+  if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) await withModel(modelId)
+  else
+    console.log(
+      `\nGOOGLE_GENERATIVE_AI_API_KEY is not set, so ${modelId} was not asked.`,
+    )
 }
 
 main().catch((error) => {

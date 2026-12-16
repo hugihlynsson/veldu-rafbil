@@ -43,14 +43,13 @@ npm run dev
 ```
 
 That is all the site needs: the list, the car pages and the comparisons work
-with no configuration. Every key below is optional and turns on one feature.
-Put the ones you want in `.env.local` and leave out the rest.
+with no configuration. Every key below is optional and turns on what is beside
+it. Put the ones you want in `.env.local` and leave out the rest.
 
-| Key                            | Turns on                                    | From                                            |
-| ------------------------------ | ------------------------------------------- | ----------------------------------------------- |
-| `GOOGLE_GENERATIVE_AI_API_KEY` | The advisor chat                            | [Google AI Studio](https://aistudio.google.com) |
-| `ANTHROPIC_API_KEY`            | A comparison's written verdict              | [Anthropic](https://console.anthropic.com)      |
-| `TYPESAFE_API_KEY`             | The filter suggestions above the chat input | [TypeSafe](https://docs.typesafe.ai/go/js-sdk)  |
+| Key                            | Turns on                                                    | From                                            |
+| ------------------------------ | ----------------------------------------------------------- | ----------------------------------------------- |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | The advisor chat and the filter suggestions above its input | [Google AI Studio](https://aistudio.google.com) |
+| `ANTHROPIC_API_KEY`            | A comparison's written verdict                              | [Anthropic](https://console.anthropic.com)      |
 
 Next.js App Router, TypeScript, Tailwind v4, deployed on Vercel.
 

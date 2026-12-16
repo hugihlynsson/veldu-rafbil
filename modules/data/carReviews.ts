@@ -684,27 +684,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     facts: 'e1279e5bf8a6',
   },
-  'ford-mustang-mach-e-lr-awd': {
-    paragraphs: [
-      'Ford Mustang Mach-E LR AWD er stór jepplingur með sportlegt yfirbragð sem höfðar til þeirra sem vilja áberandi hönnun samhliða hagnýtum fjölskyldubíl. Fjórhjóladrifið veitir öryggi og gott grip í snjó og hálku á íslenskum vetrum.',
-      'Drægnin dugar vel í ferðalög milli landshluta og bíllinn drífur lengra en flestir í sínum verðflokki. Farangursrýmið er einnig stærra en gengur og gerist hjá flestum keppinautum og dráttargetan dugar ágætlega fyrir hefðbundna garðkerru eða fellihýsi.',
-      'Helsti gallinn er að hann hleður hægar en flestir á langferðum, svo reikna má með að staldra aðeins lengur við á hleðslustöðvum. Fyrir þá sem vilja hámarkshagnýtingu býður Tesla Model Y Long Range Dual Motor upp á umtalsvert stærra skott og um 30% styttri hleðslustopp á nánast sama verði.',
-      'Mach-E er engu að síður öflugur og laglegur ferðabíll sem sameinar góða drægni og persónuleika í akstri.',
-    ],
-    questions: [
-      'Af hverju hann frekar en Tesla Model Y?',
-      'Er Kia EV6 betri kostur í langferðir?',
-      'Hvernig er hann miðað við Skoda Enyaq?',
-      'Borgar sig að taka GT-útfærsluna?',
-      'Dugar afturdrifna útfærslan á veturna?',
-      'Hvað tefur hleðslan mikið á langferðum?',
-      'Hvernig reynist fjórhjóladrifið í snjó?',
-      'Er framskottið raunverulega gagnlegt?',
-      'Hvað dregur 99 kWh rafhlaðan að vetri?',
-      'Ræður hann vel við fellihýsi í reynd?',
-    ],
-    facts: '4749c8f0eec4',
-  },
   'ford-puma-base': {
     paragraphs: [
       'Ford Puma er lipur smájepplingur sem hentar sérlega vel í borgarumhverfi og dagleg erindi, en býður upp á óvænt mikið notagildi miðað við stærð. Þótt hann sé stuttur og auðveldur í þröngum stæðum nýtir hann plássið einstaklega vel.',
@@ -793,7 +772,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Hyundai INSTER er örjepplingur og einn allra minnsti rafbíllinn sem völ er á. Hann er sérsniðinn fyrir þá sem leita að nettum og liprum borgarbíl en vilja um leið njóta hækkaðrar setustöðu jepplingsins.',
       'Fyrir daglegan akstur og snatt innanbæjar reynist hann einkar hentugur, sérstaklega í þröngum bílastæðum. Þessi Long Range útgáfa hefur bæði meiri drægni og talsvert stærra skott en ódýrari útfærsla bílsins, sem gerir hann mun hagnýtari í hversdagslegri notkun. Drægnin dugar ágætlega innanbæjar allan ársins hring, þótt gera verði ráð fyrir að hún dragist saman í íslenskum vetrarkulda.',
-      'Að baki býr þó að bíllinn er mjög aflítill og með þeim hægustu í sínum verðflokki. Hann hleður einnig hægar en flestir keppinautar hans, sem kemur niður á honum á langferðum milli landshluta. Ef pláss og kraftur skipta máli er Ford Puma 100.000 kr. ódýrari og býður upp á 172 lítrum stærra skott og um 25% styttri hleðslustopp.',
+      'Að baki býr þó að bíllinn er mjög aflítill og með þeim hægustu í sínum verðflokki. Hann hleður einnig hægar en flestir keppinautar hans, sem kemur niður á honum á langferðum milli landshluta. Ef pláss og kraftur skipta máli er Ford Puma 100.000 kr. ódýrari og býður upp á 215 lítrum stærra skott og um 25% styttri hleðslustopp.',
       'INSTER Long Range er lipur og skemmtilegur kostur í þéttbýli, en hentar síður sem alhliða fjölskyldubíll eða í mikil ferðalög.',
     ],
     questions: [
@@ -801,14 +780,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Borgar ódýrari útfærslan sig frekar?',
       'Er skottið virkilega stærra í Long Range?',
       'Er Renault R5 E-Tech betri kostur?',
-      'Hvernig er hann miðað við GWM Ora 3?',
+      'Hvernig er hann miðað við ID. Polo?',
       'Er hann of máttlaus á þjóðvegum?',
       'Hversu hátt situr maður í honum?',
       'Rúmast fullorðnir í aftursætunum?',
       'Hvað tekur hraðhleðsla langan tíma?',
       'Hvernig dugar hann í vetrarkulda?',
     ],
-    facts: 'b6bf7a7f9d01',
+    facts: 'c864031a4d3b',
   },
   'hyundai-ioniq-3-standard-range': {
     paragraphs: [
@@ -1010,14 +989,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju er Long Range-útfærslan hægari?',
       'Er Volkswagen ID. Polo 37 kWh betri kostur?',
       'Hvernig er hann miðað við Hyundai INSTER?',
-      'Er GWM Ora 3 betur búinn en hann?',
+      'Er Renault R5 betur búinn en hann?',
       'Hvaða áhrif hefur kerra á drægnina?',
       'Hve lengi er hann að hlaða á ferðalögum?',
       'Hvernig er fótaplássið í aftursætunum?',
       'Kemst barnavagn fyrir í skottinu?',
       'Dugar drægnin í daglegan vetrarakstur?',
     ],
-    facts: '75b10e784b02',
+    facts: 'e590897265f0',
   },
   'kia-ev2-long-range': {
     paragraphs: [
@@ -2331,27 +2310,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     facts: 'bcdb5a861aac',
   },
-  'gwm-ora-3-48-kwh': {
-    paragraphs: [
-      'GWM Ora 3 er sérstæður smábíll með skemmtilegt retro-útlit sem sker sig vel úr í umferðinni. Hann er fyrst og fremst hannaður sem borgarbíll eða laglegur annar bíll heimilisins, lipur í þröngum bílastæðum og þægilegur í allt daglegt skutl innanbæjar.',
-      'Helsti styrkur hans er lágt kaupverð og sérstætt útlit, og í hröðun og afli er hann í meðallagi á þessu verði.',
-      'Á móti kemur að hann er meðal þeirra sem drífa styst og hlaða hægast í sínum verðflokki, skottið er eitt það minnsta og hann má ekki draga kerru. Kia EV2 Standard Range er 500.000 kr. ódýrari, hleður með um 35% styttri stoppum, er með 134 l stærra skott og má draga 750 kg.',
-      'Ora 3 er skemmtilegur kostur fyrir þá sem leita að ódýrum og sérviskulegum bíl í bæjarakstur og hlaða heima, en síður sniðinn fyrir miklar langferðir.',
-    ],
-    facts: '5419a8711e5f',
-    questions: [
-      'Af hverju hann frekar en Kia EV2?',
-      'Er hann betri en Renault R5 E-Tech?',
-      'Kemst barnavagn í skottið?',
-      'Hvernig er plássið í aftursætinu?',
-      'Hver er raundrægnin í frosti?',
-      'Kemst hann milli Reykjavíkur og Akureyrar?',
-      'Hvað tekur venjulegt hraðhleðslustopp?',
-      'Er til útgáfa með stærri rafhlöðu?',
-      'Hvaða merki er GWM eiginlega?',
-      'Dugar hann sem eini bíll heimilisins?',
-    ],
-  },
   'peugeot-e-2008-54-kwh': {
     paragraphs: [
       'Peugeot e-2008 er lítill jepplingur sem hentar vel í borgarakstur og daglega vinnusókn. Hann er lipur í þröngum götum og auðveldur í umgengni, en með framhjóladrifi einu er hann meira fyrir malbikið en erfiða vetrarfærð.',
@@ -3025,7 +2983,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Á móti kemur að hann er meðal þeirra sem drífa styst og hlaða hægast á svipuðu verði, skottið er eitt það minnsta og hann má aðeins draga 500 kg. Renault R5 E-Tech 52 kWh kostar 500.000 kr. meira og drífur 109 km lengra, og Volkswagen ID. Polo 37 kWh er 200.000 kr. ódýrari, drífur 31 km lengra og er með 115 lítrum stærra skott.',
       'R5 er sjarmerandi bæjarbíll, en flestum borgar sig stærri rafhlaðan.',
     ],
-    facts: 'b433b0cd9229',
+    facts: '684a7f179914',
     questions: [
       'Borgar sig að taka 52 kWh útfærsluna?',
       'Af hverju ekki Volkswagen ID. Polo 37 kWh?',
@@ -3153,7 +3111,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju að velja hann fram yfir 85x?',
       'Er hann betri en Volkswagen ID.4 GTX?',
       'Af hverju hann frekar en Tesla Model Y?',
-      'Hleður hann hraðar en Ford Mustang Mach-E?',
+      'Hleður Hyundai IONIQ 5 miklu hraðar?',
       'Hvaða búnaður fylgir RS-útfærslunni?',
       'Er fjöðrunin of stíf í daglega notkun?',
       'Hvað má hann draga mikla þyngd?',
@@ -3161,19 +3119,19 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Munar mikið um kraftinn miðað við 85x?',
       'Hvernig nýtist aflið í vetrarfærð?',
     ],
-    facts: '91d68af1eb7e',
+    facts: 'cd9727f9dde1',
   },
   'skoda-enyaq-85x': {
     paragraphs: [
       'Skoda Enyaq 85X er rúmgóður jepplingur með fjórhjóladrifi, 4,66 m á lengd, sem leggur áherslu á pláss og yfirvegaðan akstur, fyrir fjölskyldur sem vilja traustan ferðabíl allt árið.',
       'Skottið er stærra en hjá flestum á svipuðu verði, drægnin er í meðallagi, hann nýtir orkuna vel og má draga 1.800 kg.',
-      'Gallinn er að hann er hægari en flestir keppinautar hans. Smart #5 Pulse kostar það sama, drífur álíka langt, hleður með um 40% styttri stoppum og er með 45 l stærra skott, en má draga 200 kg minna.',
+      'Gallinn er að hann er hægari en flestir keppinautar hans. Smart #5 Pulse kostar það sama, drífur álíka langt, hleður með um 40% styttri stoppum og er með 92 l stærra skott, en má draga 200 kg minna.',
       'Enyaq 85X er traust og skynsamlegt val fyrir þá sem setja pláss og hagnýti í fyrsta sæti.',
     ],
-    facts: 'f104dbfe5e62',
+    facts: 'fde6dccd4453',
     questions: [
       'Af hverju hann frekar en Smart #5 Pulse?',
-      'Er hann betri en Ford Mustang Mach-E?',
+      'Hvernig er hann miðað við Nissan Ariya?',
       'Hvað hefur hann fram yfir Kia EV5 AWD?',
       'Borgar RS-útfærslan sig fyrir kraftinn?',
       'Er hann nógu snöggur í framúrakstur?',
@@ -3353,11 +3311,11 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'smart-5-pulse': {
     paragraphs: [
       'Smart #5 Pulse er stór og kassalaga jepplingur með fjórhjóladrifi, 4,7 m á lengd, ný stefna hjá merki sem var þekkt fyrir smábíla, með miklu rými og afli.',
-      'Hann er meðal þeirra sem hlaða hraðast og þeirra aflmestu á svipuðu verði, drífur lengra en flestir keppinautar hans og skottið er stærra en hjá flestum, með 47 l framskott að auki. Hann má draga 1.600 kg.',
+      'Hann er meðal þeirra sem hlaða hraðast og þeirra aflmestu á svipuðu verði, og skottið er stærra en hjá flestum. Drægnin er í meðallagi og hann má draga 1.600 kg.',
       'Veikleikarnir eru fáir, helst að merkið á sér styttri sögu í stærri jepplingum en rótgrónari framleiðendur. Skoda Enyaq 85X kostar það sama frá þekktara merki og má draga 200 kg meira, en hleður með um 60% lengri stoppum og er með minna skott.',
       'Smart #5 Pulse gefur mikið fyrir peninginn, fyrir þá sem vilja pláss, afl og hraða hleðslu.',
     ],
-    facts: '8f3ee05592f3',
+    facts: '436bc2596aa8',
     questions: [
       'Hvernig er hann miðað við Skoda Enyaq 85X?',
       'Hvernig er hann í snjó miðað við Kia EV5?',
@@ -3613,14 +3571,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Dugar Standard Range í daglegan akstur?',
       'Dugar afturhjóladrifið á veturna?',
       'Hvernig er hann miðað við Kia EV6?',
-      'Er hann betri en Ford Mustang Mach-E?',
+      'Hvernig er hann miðað við BYD Sealion 7?',
       'Skoda Enyaq 85X eða þessi í vetrarfærð?',
       'Er erfitt að venjast skjánum í akstri?',
       'Hvernig er plássið í aftursætunum?',
       'Hvað má hann draga þunga kerru?',
       'Hvernig er raunveruleg vetrardrægni?',
     ],
-    facts: '4ad415b4b7bd',
+    facts: 'be50a821feea',
   },
   'tesla-model-y-performance': {
     paragraphs: [
@@ -4092,14 +4050,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Mun ég sakna aflsins í Pro 4MOTION?',
       'Er Volkswagen ID. Tiguan betri kaup?',
       'Hvað réttlætir verðmun á Skoda Elroq RS?',
-      'Er hann betri en Ford Mustang Mach-E?',
+      'Hleður Kia EV6 miklu hraðar?',
       'Ræður hann vel við 1.800 kg fellihýsi?',
       'Hvernig nýtast 250 kW í daglegum akstri?',
       'Er GTX-fjöðrunin of stíf á vondum vegum?',
       'Hvernig virkar fjórhjóladrifið í snjó?',
       'Tefur hleðslutíminn mikið á langferðum?',
     ],
-    facts: 'ef17b3dd59cb',
+    facts: '32637c21195f',
   },
   'volkswagen-id-4-pro-4motion': {
     paragraphs: [

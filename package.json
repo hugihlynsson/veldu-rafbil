@@ -14,7 +14,6 @@
     "@axiomhq/js": "^2.0.0",
     "@chenglou/pretext": "^1.0.0",
     "@tailwindcss/postcss": "^4.3.5",
-    "@typesafe-ai/sdk": "^0.7.0",
     "ai": "^7.0.149",
     "clsx": "^2.1.1",
     "fathom-client": "^3.7.2",

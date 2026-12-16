@@ -16,7 +16,6 @@ import {
 const choice = (probabilities: Record<string, number>) => ({
   type: 'choice',
   choice: Object.keys(probabilities)[0],
-  confidence: 0.5,
   probabilities,
 })
 
@@ -131,22 +130,62 @@ describe('suggestionsFromAnswers', () => {
     ).toEqual([{ key: 'range', value: 600, source: 'model', probability: 0.9 }])
   })
 
-  it('falls back to the brackets when they outweigh the number', () => {
-    const decent = buildIntentQuestions().range!.options[0]!
+  it('takes a typed number over a bracket that says much the same', () => {
+    expect(
+      suggestionsFromAnswers(
+        {
+          range: choice({
+            none: 0.02,
+            decent: 0.08,
+            long_trips: 0.52,
+            longest: 0.09,
+            at_least_500_km: 0.29,
+          }),
+        },
+        withNumbers(['500']),
+      ),
+    ).toEqual([
+      { key: 'range', value: 500, source: 'model', probability: 0.98 },
+    ])
+  })
+
+  it('leaves a number the model barely gives this filter to the brackets', () => {
+    const longTrips = buildIntentQuestions().range!.options[1]!
     expect(
       suggestionsFromAnswers(
         {
           range: choice({
             none: 0.1,
-            decent: 0.4,
-            long_trips: 0.2,
-            at_least_600_km: 0.3,
+            decent: 0.05,
+            long_trips: 0.8,
+            at_least_600_km: 0.05,
           }),
         },
         withNumbers(['600']),
       ),
     ).toEqual([
-      { key: 'range', value: decent.value, source: 'model', probability: 0.9 },
+      {
+        key: 'range',
+        value: longTrips.value,
+        source: 'model',
+        probability: 0.9,
+      },
+    ])
+  })
+
+  it('falls back to the bracket when another filter is surer of the number', () => {
+    const longTrips = buildIntentQuestions().range!.options[1]!
+    expect(
+      suggestionsFromAnswers(
+        {
+          range: choice({ none: 0.05, long_trips: 0.8, at_least_500_km: 0.15 }),
+          towing: choice({ none: 0.1, at_least_500_kg: 0.9 }),
+        },
+        withNumbers(['500']),
+      ).map(({ key, value }) => [key, value]),
+    ).toEqual([
+      ['range', longTrips.value],
+      ['towing', 500],
     ])
   })
 
@@ -188,7 +227,7 @@ describe('suggestionsFromAnswers', () => {
     expect(
       suggestionsFromAnswers(
         {
-          [ADVISOR_KEY]: { type: 'noul', noul: 0.9 },
+          [ADVISOR_KEY]: { type: 'boolean', probability: 0.9 },
           drive: choice({ none: 0, all_wheel_drive: 1 }),
           range: choice({ none: 0, at_least_600_km: 1 }),
         },
@@ -284,7 +323,7 @@ describe('suggestFilters', () => {
 
   it('says a request is a question when the model reads it as one', async () => {
     const ask = vi.fn().mockResolvedValue({
-      answers: { [ADVISOR_KEY]: { type: 'noul', noul: 0.9 } },
+      answers: { [ADVISOR_KEY]: { type: 'boolean', probability: 0.9 } },
     })
     expect(
       (await suggestFilters('bestur fyrir fjölskyldu með 600 km', ask))

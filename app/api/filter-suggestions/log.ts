@@ -28,7 +28,7 @@ const round = (share: number) => Math.round(share * 100) / 100
 
 const sharesOf = (answer: unknown): Array<[string, unknown]> => {
   if (!answer || typeof answer !== 'object') return []
-  if ('noul' in answer) return [['yes', answer.noul]]
+  if ('probability' in answer) return [['yes', answer.probability]]
   if (!('probabilities' in answer)) return []
   const { probabilities } = answer
   return probabilities && typeof probabilities === 'object'

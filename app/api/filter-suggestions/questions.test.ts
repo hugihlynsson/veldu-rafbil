@@ -38,7 +38,7 @@ describe('the brackets, over the car data', () => {
 describe('intentRequest', () => {
   it('asks about every filter but the ones the text set and the name', () => {
     const { state, questions } = intentRequest('ódýr', ['price', 'seats'])
-    expect(state).toEqual({ request: 'ódýr' })
+    expect(state).toEqual([{ type: 'json', value: { request: 'ódýr' } }])
     expect(Object.keys(questions).sort()).toEqual([
       'acceleration',
       ADVISOR_KEY,
@@ -54,7 +54,7 @@ describe('intentRequest', () => {
   it('gives every filter question a way to say it does not apply', () => {
     const { questions } = intentRequest('ódýr', [])
     const { [ADVISOR_KEY]: advisor, ...filters } = questions
-    expect(advisor?.type).toBe('noul')
+    expect(advisor?.type).toBe('boolean')
     for (const question of Object.values(filters)) {
       expect(question.type).toBe('choice')
       expect(Object.keys(question.criteria ?? {})[0]).toBe('none')

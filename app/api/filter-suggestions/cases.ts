@@ -662,6 +662,42 @@ export const intentCases: IntentCase[] = [
     expect: {},
   },
 
+  // Written before a typed number could win over a bracket close to it, and
+  // first run only after
+  { text: 'langdrægur, minnst 450', kind: 'number', expect: { range: 450 } },
+  {
+    text: 'hátt undir hann, um 200',
+    kind: 'number',
+    expect: { groundClearance: 200 },
+  },
+  {
+    text: 'dregur hjólhýsi, svona 1500',
+    kind: 'number',
+    expect: { towing: 1500 },
+  },
+  {
+    text: 'nóg pláss og kemst 500',
+    kind: 'number',
+    expect: { range: 500 },
+    allow: ['seats'],
+  },
+  {
+    text: 'ódýr og kemst 400',
+    kind: 'number',
+    expect: { price: { oneOf: ['cheap', 'mid_priced'] }, range: 400 },
+  },
+  { text: 'fer langt, helst yfir 550', kind: 'number', expect: { range: 550 } },
+  {
+    text: 'snöggur og ekki dýrari en 9',
+    kind: 'number',
+    expect: { price: 9_000_000, acceleration: 'any' },
+  },
+  {
+    text: 'á viðráðanlegu verði, um 7',
+    kind: 'number',
+    expect: { price: 7_000_000 },
+  },
+
   // Written before numbers in words were offered to the model or questions
   // to the advisor were told apart, and first run only after
   { text: 'við erum átta', kind: 'number', expect: { seats: 8 } },
