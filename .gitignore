@@ -15,8 +15,11 @@ next-env.d.ts
 tsconfig.tsbuildinfo
 
 # A global gitignore often hides .claude/ wholesale, which would leave the
-# project's skills out of every commit. Track the skills, and keep the rest of
-# the directory (settings.local.json is personal) ignored.
+# project's skills and hooks out of every commit. Track those and the shared
+# settings, and keep the rest of the directory (settings.local.json is
+# personal) ignored.
 !.claude/
 .claude/*
 !.claude/skills/
+!.claude/hooks/
+!.claude/settings.json
