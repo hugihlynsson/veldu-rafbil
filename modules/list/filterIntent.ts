@@ -7,7 +7,7 @@ import {
   type Filters,
   type FilterValue,
 } from './filters'
-import { foldText, makeAliases } from './carNames'
+import { foldText, makeAliases, nameMatcher } from './carNames'
 
 // A sentence or two. Shared by the input and the route, which refuses longer.
 export const MAX_INTENT_LENGTH = 200
@@ -213,12 +213,14 @@ const negations = new Set(['ekki', 'enga', 'engin', 'ekkert', 'an'])
 const negatedBefore = (before: string) =>
   lastWords(before, 2).some((word) => negations.has(word))
 
+// The punctuation of a name is left out, as the list's name filter leaves it:
+// "id buzz" and "id 4" are how people type the ID. Buzz and the ID.4
 const namePattern = (name: string) =>
   foldText(name)
-    .split(/[\s-]+/)
+    .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean)
     .map(escapeRegExp)
-    .join(String.raw`[\s-]*`)
+    .join(String.raw`[\s.-]*`)
 
 // Teslu, Polestarinn: a make is a noun, and it inflects
 const feminineEndings = ['a', 'u', 'an', 'una', 'unni', 'unnar']
@@ -251,17 +253,30 @@ const oneSwapApart = (a: string, b: string) => {
   )
 }
 
-/** Whether two words are one letter changed, added, dropped or swapped apart */
-const oneTypoApart = (a: string, b: string) => {
-  if (a === b || Math.abs(a.length - b.length) > 1) return false
-  if (a.length === b.length) {
-    const differ = [...a].filter((letter, i) => letter !== b[i]).length
-    return differ === 1 || oneSwapApart(a, b)
+/** How many letters changed, added, dropped or swapped with a neighbour apart */
+const typoDistance = (a: string, b: string): number => {
+  const rows = Array.from({ length: a.length + 1 }, (_, i) =>
+    Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : i)),
+  )
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      let best = Math.min(
+        rows[i - 1]![j]! + 1,
+        rows[i]![j - 1]! + 1,
+        rows[i - 1]![j - 1]! + cost,
+      )
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+        best = Math.min(best, rows[i - 2]![j - 2]! + 1)
+      rows[i]![j] = best
+    }
   }
-  const [short, long] = a.length < b.length ? [a, b] : [b, a]
-  const at = [...short].findIndex((letter, i) => letter !== long[i])
-  return at === -1 || short.slice(at) === long.slice(at + 1)
+  return rows[a.length]![b.length]!
 }
+
+/** Whether two words are one letter changed, added, dropped or swapped apart */
+const oneTypoApart = (a: string, b: string) =>
+  a !== b && typoDistance(a, b) <= 1
 
 // A model called "C" or "3" would match every sentence with a letter or a
 // digit in it, so only the ones that read as a name on their own are looked for
@@ -281,6 +296,106 @@ interface NameEntry {
   makes: ReadonlySet<string>
   isModel: boolean
   source: string
+}
+
+/** A model's words as spelled, each with its folded form, ends unpunctuated */
+const wordsOfModel = (model: string) =>
+  model
+    .split(/\s+/)
+    .map((spelling) => ({
+      spelling,
+      word: foldText(spelling).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''),
+    }))
+    .filter(({ word }) => word !== '')
+
+// Words that describe a body or a trim rather than name a car, so "sport" or
+// "cross" alone is no Range Rover Sport or ID. Cross
+const describingWords = new Set(
+  `electric suv cross country touring city urban cruiser shooting brake neo
+  evo verso model e-tron e-tech gt sw`
+    .trim()
+    .split(/\s+/),
+)
+
+// Words of a model that are also everyday words, which read as the car only
+// right after its make: "Hyundai Kona" is a car, "ég er kona" is not, and
+// "Range Rover Sport" is one where "sport" alone is not
+const everydayWords = new Set(['kona', 'sport'])
+
+/**
+ * "Audi A6", "Staria" or "Buzz": a model of more than one word, named by one
+ * of its words that no other model is named by. A word several models share,
+ * like the IONIQ of the IONIQ 5 and IONIQ 9, reads as that word, which the
+ * list's name filter finds each of them by.
+ */
+const modelWordEntries = (
+  list: ReadonlyArray<Car>,
+  spellingsOf: (make: string) => string[],
+) => {
+  const models = [...new Set(list.map((car) => car.model))]
+  const wholeModels = new Set(
+    models.map((model) =>
+      wordsOfModel(model)
+        .map(({ word }) => word)
+        .join(' '),
+    ),
+  )
+  const byWord = new Map<string, { spelling: string; models: Set<string> }>()
+  for (const model of models) {
+    const words = wordsOfModel(model)
+    if (words.length < 2) continue
+    for (const { spelling, word } of words) {
+      if (
+        !isNameLike(word) ||
+        describingWords.has(word) ||
+        wholeModels.has(word)
+      )
+        continue
+      const found = byWord.get(word) ?? { spelling, models: new Set() }
+      found.models.add(model)
+      byWord.set(word, found)
+    }
+  }
+
+  return [...byWord].map(([word, { spelling, models: named }]) => {
+    // "AMG GT" finds the AMG GT SUV too, so the shorter one is the name
+    const widest = [...named].filter(
+      (model) =>
+        ![...named].some(
+          (other) => other !== model && nameMatcher(other)(model),
+        ),
+    )
+    const makes = new Set(
+      list.filter((car) => named.has(car.model)).map((car) => car.make),
+    )
+    const spellings = [...makes].flatMap(spellingsOf)
+    const makeFirst = spellings.map(makePattern).join('|')
+    const afterMake = everydayWords.has(word)
+    // Read before the model in full can be, so it takes the rest of the model
+    // with it: "Range Rover Sport Electric" leaves no "electric" unread
+    const modelParts =
+      widest.length === 1
+        ? wordsOfModel(widest[0]!).map((part) => part.word)
+        : []
+    const following = modelParts.slice(modelParts.indexOf(word) + 1).join(' ')
+    const rest = following
+      ? String.raw`(?:[\s.-]*${namePattern(following)})?`
+      : ''
+    return {
+      name: widest.length === 1 ? widest[0]! : spelling,
+      makes,
+      isModel: true,
+      source: afterMake
+        ? String.raw`${START}(?:${makeFirst})[\s-]*${namePattern(word)}${rest}${END}`
+        : `${START}${namePattern(word)}${END}`,
+      // Read before the make it follows can be read on its own
+      length: afterMake
+        ? Math.max(...spellings.map((make) => foldText(make).length)) +
+          word.length +
+          1
+        : word.length,
+    }
+  })
 }
 
 const buildNameEntries = (list: ReadonlyArray<Car>): NameEntry[] => {
@@ -316,6 +431,7 @@ const buildNameEntries = (list: ReadonlyArray<Car>): NameEntry[] => {
 
   const entries: Array<NameEntry & { length: number }> = [
     ...numbered,
+    ...modelWordEntries(list, spellingsOf),
     ...[...makesByModel].map(([model, makes]) => ({
       name: model,
       makes,
@@ -383,6 +499,114 @@ const correctMakes = (text: string) =>
     return nearest.form
   })
 
+// Every make written as one word, and each make's model words without their
+// punctuation, as a lookup's typo is compared with them
+const makeWords = [...new Set(cars.map((car) => car.make))]
+  .flatMap((make) =>
+    [make, ...(makeAliases[make] ?? [])].map((spelling) => ({
+      make,
+      word: foldText(spelling).replace(/[^\p{L}]/gu, ''),
+    })),
+  )
+  .filter(({ word }) => word.length >= 3)
+const modelWordsByMake = new Map<string, Set<string>>()
+for (const car of cars) {
+  const words = modelWordsByMake.get(car.make) ?? new Set()
+  for (const { word } of wordsOfModel(car.model)) {
+    if (isNameLike(word) && !describingWords.has(word))
+      words.add(word.replace(/[^\p{L}\p{N}]/gu, ''))
+  }
+  modelWordsByMake.set(car.make, words)
+}
+const modelWordsOf = (make: string) => modelWordsByMake.get(make) ?? new Set()
+
+const makeOfWord = (word: string) =>
+  makeWords.find((spelling) => spelling.word === word)?.make ??
+  makeForms.find(({ form }) => form === word)?.make
+const isKnown = (word: string) =>
+  knownWords.has(word) ||
+  fillerWords.has(word) ||
+  word in numberWords ||
+  makeOfWord(word) !== undefined ||
+  [...modelWordsByMake.values()].some((words) => words.has(word))
+
+// Shorter words are too often Icelandic to read as a typo of a car
+const MIN_TYPO_LENGTH = 4
+
+/**
+ * How far a lookup's word may be from a make: one letter from a six-letter
+ * one, and two from a longer one, as "Hondai" is still Hyundai, where the word
+ * keeps the make's length and its first and last letters, as "hunda" (dogs)
+ * does not. A shorter make takes none, as a word one letter from it is too
+ * often Icelandic, "minni" from Mini or "smár" from the start of Smart.
+ */
+const nearMake = (word: string, spelling: string): number | undefined => {
+  const distance = typoDistance(word, spelling)
+  if (spelling.length === 6) return distance <= 1 ? distance : undefined
+  const keepsShape =
+    spelling.length >= 7 &&
+    Math.abs(word.length - spelling.length) <= 1 &&
+    word[0] === spelling[0] &&
+    word.at(-1) === spelling.at(-1)
+  return keepsShape && distance <= 2 ? distance : undefined
+}
+
+/**
+ * The one make or model a lookup's word is nearest, if one is. A model only
+ * of a make in the lookup too: "Skoda peac" is the Peaq, while "átta" alone is
+ * eight, not an Atto, and "Mazda mx30" is no Volvo EX30.
+ */
+const lookupTypo = (
+  word: string,
+  makes: ReadonlySet<string>,
+): string | undefined => {
+  if (word.length < MIN_TYPO_LENGTH || isKnown(word) || !/\p{L}/u.test(word))
+    return undefined
+
+  const glued = makeWords.find(
+    (spelling) =>
+      word.startsWith(spelling.word) &&
+      modelWordsOf(spelling.make).has(word.slice(spelling.word.length)),
+  )
+  if (glued) return `${glued.word} ${word.slice(glued.word.length)}`
+
+  const near: Array<{ form: string; key: string; distance: number }> = []
+  for (const spelling of makeWords) {
+    const distance = nearMake(word, spelling.word)
+    if (distance !== undefined)
+      near.push({ form: spelling.word, key: spelling.make, distance })
+  }
+  for (const make of makes) {
+    for (const model of modelWordsOf(make)) {
+      const distance = typoDistance(word, model)
+      if (distance <= 1) near.push({ form: model, key: model, distance })
+    }
+  }
+  const closest = Math.min(...near.map(({ distance }) => distance))
+  const [first, ...others] = near.filter(({ distance }) => distance === closest)
+  if (!first || others.some(({ key }) => key !== first.key)) return undefined
+  return first.form
+}
+
+// Two words at most, and no question: what is typed to find one car or make
+const MAX_LOOKUP_WORDS = 2
+
+/**
+ * A lookup's words read as the make or model they are nearest. Further than
+ * correctMakes goes, as a lookup is only ever a name: "Hondai", "Skoda peac"
+ * and "bmwix5" are no Icelandic, and in a sentence the same leeway would turn
+ * plain words into cars.
+ */
+const correctLookup = (text: string) => {
+  const words = text.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+  if (words.length > MAX_LOOKUP_WORDS || text.includes('?')) return text
+  const makes = new Set(words.flatMap((word) => makeOfWord(word) ?? []))
+  return text.replace(
+    /[\p{L}\p{N}]+/gu,
+    (word) => lookupTypo(word, makes) ?? word,
+  )
+}
+
 /**
  * Words that say nothing a filter could use, so a request made of nothing
  * else needs no model. The topic words are here too: "drægni" alone asks for
@@ -415,12 +639,16 @@ export interface ParsedIntent {
 
 /**
  * The filters a request states in so many words: numbers with their units,
- * seat counts, drive, makes and models. Exact and free, so whatever it reads
- * is never asked of a model, and it never guesses — a word it does not know is
- * left in `unread`, and a number it cannot place in `numbers`, for one that can.
+ * seat counts, drive, makes and models. Free, so whatever it reads is never
+ * asked of a model, and it guesses only at a make or model misspelled — one
+ * letter off in a sentence, a little more in a lookup of a word or two. A word
+ * it does not know is left in `unread`, and a number it cannot place in
+ * `numbers`, for one that can.
  */
 export const parseFilterIntent = (text: string): ParsedIntent => {
-  let rest = correctMakes(foldText(text.slice(0, MAX_INTENT_LENGTH)))
+  let rest = correctLookup(
+    correctMakes(foldText(text.slice(0, MAX_INTENT_LENGTH))),
+  )
   const aboutTowing = towingWords.test(rest)
   const aboutClearance = clearanceWords.test(rest)
   const filters: Filters = {}
