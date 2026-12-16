@@ -409,8 +409,9 @@ it said 8.590.777 for the PV5 Passenger, which the list prices at 7.790.777.
   and `.../verdlisti-fiat/` answer with the PDF itself, not a page, so the
   built-in browser offers a download; fetch them with curl and `pdf text`.
   The Jeep list sells the Avenger as the 4xe hybrid only; the Fiat list (January 2026) prints "Leitið til sölumanna" for the 500e.
-  Both Fiats were marked gone on 2026-12-15: the list was still January's,
-  with the 500e unpriced, and ÍSBAND's showroom listed no Fiat.
+  Both Fiats were marked gone on 2026-12-15, from the last read on 2026-12-10:
+  the list was still January's, with the 500e unpriced, and ÍSBAND's showroom
+  listed no Fiat.
 - **GWM** (Hekla): `hekla.is/static/files/efni/verdlistar/ora/ora-03.pdf`, where
   the car is now the ORA 300 Pure.
   Marked gone on 2026-12-15: the list was still January's, with the old
