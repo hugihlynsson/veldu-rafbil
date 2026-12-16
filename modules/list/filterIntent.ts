@@ -275,16 +275,8 @@ const typoDistance = (a: string, b: string): number => {
 }
 
 /** Whether two words are one letter changed, added, dropped or swapped apart */
-const oneTypoApart = (a: string, b: string) => {
-  if (a === b || Math.abs(a.length - b.length) > 1) return false
-  if (a.length === b.length) {
-    const differ = [...a].filter((letter, i) => letter !== b[i]).length
-    return differ === 1 || oneSwapApart(a, b)
-  }
-  const [short, long] = a.length < b.length ? [a, b] : [b, a]
-  const at = [...short].findIndex((letter, i) => letter !== long[i])
-  return at === -1 || short.slice(at) === long.slice(at + 1)
-}
+const oneTypoApart = (a: string, b: string) =>
+  a !== b && typoDistance(a, b) <= 1
 
 // A model called "C" or "3" would match every sentence with a letter or a
 // digit in it, so only the ones that read as a name on their own are looked for
