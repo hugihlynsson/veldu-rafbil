@@ -2070,6 +2070,8 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-12","slug":"kia-pv5-base","label":"Kia PV5","price":{"from":8690777,"to":8590777}},
   {"date":"2026-12-15","slug":"ford-mustang-mach-e-lr-awd","label":"Ford Mustang Mach-E LR AWD","removed":true},
   {"date":"2026-12-15","slug":"gwm-ora-3-48-kwh","label":"GWM Ora 3 48 kWh","removed":true},
+  {"date":"2026-12-15","slug":"fiat-500e-base","label":"Fiat 500e","removed":true},
+  {"date":"2026-12-15","slug":"fiat-600e-base","label":"Fiat 600e","removed":true},
 ]
 
 export default carChanges

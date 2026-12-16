@@ -166,7 +166,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'skoda-peaq-90x',
   ],
   'citroen-e-c4-base': [
-    'fiat-600e-base',
+    'volkswagen-id-cross-base',
     'peugeot-e-308-base',
     'renault-scenic-e-tech-ev60',
   ],
@@ -261,7 +261,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'hyundai-inster-base',
   ],
   'jeep-avenger-base': [
-    'fiat-600e-base',
+    'smart-3-pulse',
     'suzuki-e-vitara-4x4-allgrip',
     'toyota-urban-cruiser-active-fwd',
   ],
@@ -584,12 +584,12 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'mini-aceman-e': [
     'volvo-ex30-single-motor-extended-range',
     'mini-cooper-se',
-    'fiat-600e-base',
+    'volkswagen-id-cross-base',
   ],
   'mini-cooper-se': [
     'mini-aceman-e',
     'renault-r5-e-tech-52-kwh',
-    'fiat-500e-base',
+    'hyundai-ioniq-3-long-range',
   ],
   'mini-countryman-e': [
     'bmw-ix1-edrive-20',
@@ -644,7 +644,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'peugeot-e-2008-54-kwh': [
     'renault-r4-e-tech-base',
     'ford-puma-base',
-    'fiat-600e-base',
+    'kia-ev2-long-range',
   ],
   'peugeot-e-308-base': [
     'volkswagen-id-3-neo-58-kwh',
@@ -1040,7 +1040,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'volkswagen-id-cross-base': [
     'peugeot-e-2008-54-kwh',
-    'fiat-600e-base',
+    'volvo-ex30-single-motor-extended-range',
     'renault-scenic-e-tech-ev60',
   ],
   'volkswagen-id-3-pro': [

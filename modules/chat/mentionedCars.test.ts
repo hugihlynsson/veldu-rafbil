@@ -72,7 +72,10 @@ describe('findMentionedCars', () => {
     expect(labels('Hyundai Kona Electric er ódýrari.')).toEqual([
       'Hyundai Kona Electric 65 kWh',
     ])
-    expect(labels('Fiat 500e er minnstur.')).toEqual(['Fiat 500e'])
+    expect(labels('Range Rover Electric er stærstur.')).toEqual([
+      'Range Rover Electric EV450',
+      'Range Rover Electric EV550',
+    ])
   })
 
   it('does not find a name inside a longer one', () => {
