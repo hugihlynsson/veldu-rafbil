@@ -247,22 +247,6 @@
     "segment": "E - Executive",
     "cargoWithFrunk": 940
   },
-  "fiat-500e-base": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/1285/Fiat-500e-Hatchback-42-kWh",
-    "body": "Hatchback",
-    "segment": "A - Mini",
-    "cargoWithFrunk": 185
-  },
-  "fiat-600e-base": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/1945/Fiat-600e",
-    "body": "SUV",
-    "segment": "B - Compact",
-    "cargoWithFrunk": 360
-  },
   "ford-capri-base": {
     "source": "https://ev-database.org/car/3453/Ford-Capri-Extended-Range-AWD",
     "read": "2026-12-09",

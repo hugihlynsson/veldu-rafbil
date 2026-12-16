@@ -166,9 +166,9 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'skoda-peaq-90x',
   ],
   'citroen-e-c4-base': [
-    'fiat-600e-base',
-    'peugeot-e-308-base',
-    'renault-scenic-e-tech-ev60',
+    'smart-1-pulse',
+    'volkswagen-id-cross-base',
+    'peugeot-e-308-sw-base',
   ],
   'fiat-500e-base': [
     'mini-aceman-e',
@@ -261,9 +261,9 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'hyundai-inster-base',
   ],
   'jeep-avenger-base': [
-    'fiat-600e-base',
     'suzuki-e-vitara-4x4-allgrip',
-    'toyota-urban-cruiser-active-fwd',
+    'mini-cooper-se',
+    'smart-1-brabus',
   ],
   'kgm-torres-evx': [
     'xpeng-l03-rwd-long-range',
@@ -582,14 +582,14 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'skoda-elroq-85x',
   ],
   'mini-aceman-e': [
-    'volvo-ex30-single-motor-extended-range',
+    'smart-1-pulse',
     'mini-cooper-se',
-    'fiat-600e-base',
+    'suzuki-e-vitara-4x4-allgrip',
   ],
   'mini-cooper-se': [
-    'mini-aceman-e',
-    'renault-r5-e-tech-52-kwh',
-    'fiat-500e-base',
+    'smart-3-pulse',
+    'suzuki-e-vitara-4x4-allgrip',
+    'renault-scenic-e-tech-ev60',
   ],
   'mini-countryman-e': [
     'bmw-ix1-edrive-20',
@@ -642,9 +642,9 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'kia-ev2-standard-range',
   ],
   'peugeot-e-2008-54-kwh': [
-    'renault-r4-e-tech-base',
-    'ford-puma-base',
-    'fiat-600e-base',
+    'byd-dolphin-base',
+    'leapmotor-b10-design',
+    'renault-r5-e-tech-52-kwh',
   ],
   'peugeot-e-308-base': [
     'volkswagen-id-3-neo-58-kwh',
@@ -1039,9 +1039,9 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'volkswagen-id-3-gti',
   ],
   'volkswagen-id-cross-base': [
-    'peugeot-e-2008-54-kwh',
-    'fiat-600e-base',
-    'renault-scenic-e-tech-ev60',
+    'peugeot-e-308-base',
+    'smart-1-pulse',
+    'xpeng-l03-awd-performance',
   ],
   'volkswagen-id-3-pro': [
     'byd-dolphin-base',

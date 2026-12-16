@@ -618,6 +618,7 @@ const newCars: Array<NewCar> = [
   {
     make: 'Fiat',
     model: '500e',
+    deprecated: '2026-12-15',
     heroImageName: 'fiat-500e',
     price: 5_890_000,
     sellerUrl: 'https://www.fiat.is/nyir-bilar/500-electric',
@@ -636,6 +637,7 @@ const newCars: Array<NewCar> = [
   {
     make: 'Fiat',
     model: '600e',
+    deprecated: '2026-12-15',
     heroImageName: 'fiat-600e',
     price: 6_290_000,
     sellerUrl: 'https://www.fiat.is/nyir-bilar/600-electric',
