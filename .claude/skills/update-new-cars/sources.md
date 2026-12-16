@@ -29,7 +29,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Fiat          | 2026-12-10 | 2026-01    | 500e unpriced; ÍSBAND's showroom lists no Fiat |
 | Ford          | 2026-12-15 | 2026-12-09 | Capri, Explorer, Puma; Mach-E no longer sold   |
 | GWM           | 2026-12-15 | 2026-01-20 | ORA 03 marked gone; none in Hekla's stock      |
-| Hongqi        | 2026-12-02 | 2026-12-01 |                                                |
+| Hongqi        | 2026-12-16 | 2026-12-16 | EHS7 Exclusive trim folded into the Premium    |
 | Hyundai       | 2026-11-20 | 2026-11-19 | STARIA in the main list again                  |
 | JAC           | 2026-11-03 | 2026-10-30 |                                                |
 | Jeep          | 2026-12-11 | 2026-10-30 | 4xe hybrid only; electric Avenger marked gone  |
