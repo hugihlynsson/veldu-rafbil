@@ -121,8 +121,8 @@ describe('parseFilterIntent', () => {
     expect(read('kemur hann snart')).toEqual({})
   })
 
-  it('leaves a word in a sentence more than one letter from any make', () => {
-    expect(read('er Polstr góður')).toEqual({})
+  it('leaves a word more than one letter from any make', () => {
+    expect(read('Polstr')).toEqual({})
     expect(read('Chervolet')).toEqual({})
   })
 
@@ -168,11 +168,19 @@ describe('parseFilterIntent', () => {
   // What the list's name filter would find typed as people type: the make,
   // then the model with spaces for its punctuation
   it('reads every car on the list as a name the list finds it by', () => {
+    // Too short or too plain a model to look for in a sentence, so the make
+    // alone is read
+    const makeOnly = new Set(['iX', 'ES', 'RZ', 'TZ', 'C', 'Electric'])
     for (const car of cars) {
       const typed = `${car.make} ${car.model.replace(/[^\p{L}\p{N}#]+/gu, ' ')}`
-      const { name } = read(typed)
-      if (!name) continue
-      expect(cars.filter(carFilter({ name })), typed).toContain(car)
+      const { filters, unread } = parseFilterIntent(typed)
+      if (makeOnly.has(car.model)) {
+        expect(filters, typed).toEqual({ make: [car.make] })
+        continue
+      }
+      expect(unread, typed).toEqual([])
+      expect(filters.name, typed).toBeDefined()
+      expect(cars.filter(carFilter(filters)), typed).toContain(car)
     }
   })
 
@@ -190,6 +198,11 @@ describe('parseFilterIntent', () => {
     expect(read('Hyundai Kona')).toEqual({ name: ['Kona Electric'] })
     expect(read('ég er kona með tvö börn')).toEqual({})
     expect(read('Range Rover Sport')).toEqual({ name: ['Sport Electric'] })
+    expect(parseFilterIntent('Range Rover Sport Electric')).toEqual({
+      filters: { name: ['Sport Electric'] },
+      unread: [],
+      numbers: [],
+    })
     expect(read('sport')).toEqual({})
   })
 
@@ -201,26 +214,34 @@ describe('parseFilterIntent', () => {
 
   // Lookups people typed into the chat bar
   it('reads a lookup misspelled further than a sentence would be', () => {
-    expect(read('Honq')).toEqual({ make: ['Hongqi'] })
-    expect(read('Xpeb')).toEqual({ make: ['XPENG'] })
     expect(read('Hondai')).toEqual({ make: ['Hyundai'] })
-    expect(read('Polstr')).toEqual({ make: ['Polestar'] })
-    expect(read('Toyo')).toEqual({ make: ['Toyota'] })
     expect(read('bmwix5')).toEqual({ name: ['iX5'] })
+    expect(read('Hondai?')).toEqual({})
   })
 
-  it('reads a misspelled model in a lookup only beside its make', () => {
+  it('reads a misspelled model in a lookup only of the make beside it', () => {
     expect(read('Skoda peac')).toEqual({ name: ['Peaq'] })
     expect(read('Leapmotor n03x')).toEqual({ name: ['B03X'] })
     expect(read('peac')).toEqual({})
+    expect(read('Mazda mx30')).toEqual({ make: ['Mazda'] })
+    expect(read('kiaex30')).toEqual({})
   })
 
   it('leaves the everyday words near a car in a lookup alone', () => {
+    for (const text of [
+      'minni bíll',
+      'smár bíll',
+      'test',
+      'rangt',
+      'port',
+      'skot',
+      'fyrir fólk',
+      'fyrir hunda',
+      'hundar',
+      'land',
+    ])
+      expect(read(text), text).toEqual({})
     expect(read('átta sæti')).toEqual({ seats: 8 })
-    expect(read('minni bíll')).toEqual({})
-    expect(read('fyrir fólk')).toEqual({})
-    expect(read('land')).toEqual({})
-    expect(read('Honq?')).toEqual({})
   })
 
   it('does not read a bare digit as a model called "3"', () => {
