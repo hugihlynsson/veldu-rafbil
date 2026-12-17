@@ -7,8 +7,11 @@
 // scripts/eval-advisor-prompt.ts: 32/32; eval-advisor-list.ts: every list
 // offered and read, none on a single car. It reads the prompt in 0.8 of
 // Gemini's tokens and writes half as many, but its uncached input costs more,
-// so the saving rests on OpenAI's cache: ~$0.006 a turn that hits it against
-// ~$0.037 for a cold one. GPT-6.1 Terra without reasoning cost half as much
+// so the saving rests on OpenAI's cache, which lasts 30 minutes from the last
+// call: ~$0.044 a turn that writes it against ~$0.007-0.012 one that reads it.
+// At the ~6 turns a day production had, ~70% would read it, ~$0.021 a turn
+// against Gemini's $0.033 from January. The 12-hour cache costs more than it
+// saves at that traffic. GPT-6.1 Terra without reasoning cost half as much
 // and read worse. Re-run those scripts and scripts/eval-advisor-models.ts on
 // questions from the logs before changing it, and say here what they found.
 // https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard

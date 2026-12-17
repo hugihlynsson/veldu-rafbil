@@ -19,7 +19,13 @@ interface Candidate {
   name: string
   call: () => Call
   /** Dollars a million tokens, Dec 2026 list prices */
-  price: { input: number; cachedInput: number; output: number }
+  price: {
+    input: number
+    cachedInput: number
+    /** What the input the cache keeps costs where writing it is billed */
+    cacheWrite: number
+    output: number
+  }
 }
 
 const candidates: Record<string, Candidate> = {
@@ -29,7 +35,9 @@ const candidates: Record<string, Candidate> = {
       model: openai(advisorModel),
       providerOptions: { openai: { reasoningEffort: advisorEffort } },
     }),
-    price: { input: 2, cachedInput: 0.1, output: 10 },
+    // OpenAI bills the prefix it writes to its 30-minute cache at 1.25 times
+    // the input price, and reads it on Sol at 0.05 times
+    price: { input: 2, cachedInput: 0.1, cacheWrite: 2.5, output: 10 },
   },
   terra: {
     name: 'gpt-6.1-terra (none)',
@@ -38,7 +46,12 @@ const candidates: Record<string, Candidate> = {
       providerOptions: { openai: { reasoningEffort: 'none' } },
     }),
     // A guess, not checked against OpenAI's price list
-    price: { input: 0.75, cachedInput: 0.075, output: 4.5 },
+    price: {
+      input: 0.75,
+      cachedInput: 0.0375,
+      cacheWrite: 0.9375,
+      output: 4.5,
+    },
   },
   // Doubles to $1.50/$0.15/$7.50 on 1 January 2027
   gemini: {
@@ -49,7 +62,8 @@ const candidates: Record<string, Candidate> = {
         google: { thinkingConfig: { thinkingLevel: 'low' } },
       },
     }),
-    price: { input: 0.75, cachedInput: 0.075, output: 3.75 },
+    // Its implicit cache bills no write
+    price: { input: 0.75, cachedInput: 0.075, cacheWrite: 0.75, output: 3.75 },
   },
 }
 
@@ -71,10 +85,12 @@ export const costOf = (
   usage: LanguageModelUsage,
 ): number => {
   const cached = usage.inputTokenDetails?.cacheReadTokens ?? 0
-  const input = (usage.inputTokens ?? 0) - cached
+  const written = usage.inputTokenDetails?.cacheWriteTokens ?? 0
+  const input = (usage.inputTokens ?? 0) - cached - written
   return (
     (input * price.input +
       cached * price.cachedInput +
+      written * price.cacheWrite +
       (usage.outputTokens ?? 0) * price.output) /
     1_000_000
   )
