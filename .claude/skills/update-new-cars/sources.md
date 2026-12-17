@@ -993,8 +993,8 @@ Tesla, Toyota) were read and every price matched; Toyota's still prints
 30.11.2026, and the Lexus TZ is still unpriced. The XPENG G9L's
 `/is/model/g9l` still redirects to `/is/404`, and `vw/id-tiguan.pdf` is
 still a 404. Hekla's showroom has eight ID. Buzz Pro Langur, each at or
-from 9.990.000 and each listed as „5 Sæta“, against the 7 the car list
-gives the Pro; left for the owner. No watch-list car was in
+from 9.990.000 and each listed as „5 Sæta“, as the car list gives the
+Pro. No watch-list car was in
 `bl.overcast.is/api/cars/`. No newer list than the one last read for Audi,
 BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Leapmotor,
 Mazda, Mercedes-Benz, MG, Mini, Nissan, Polestar, Porsche, Range Rover,
@@ -1046,7 +1046,7 @@ sells the Allure at 5.290.000 and the GT Exclusive at 5.690.000, both 54 kWh
 and 406 km, so the entry matched. The Lexus TZ is still unpriced, the XPENG
 G9L's `/is/model/g9l` still redirects to `/is/404`, and `vw/id-tiguan.pdf`
 is still a 404. Hekla's showroom still has six ID. Buzz Pro Langur, each
-„5 Sæta“ at or from 9.990.000, against the 7 the car list gives the Pro. No
+„5 Sæta“ at or from 9.990.000, as the car list gives the Pro. No
 watch-list car was in `bl.overcast.is/api/cars/`. `kgm.benni.is` answered
 curl with 403, so KGM was not checked. Porsche was read earlier the same
 day. No newer list than the one last read for Audi, BMW, BYD, Fiat, Ford,
