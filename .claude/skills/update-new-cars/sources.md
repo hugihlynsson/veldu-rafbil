@@ -36,24 +36,24 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | KGM           | 2026-12-12 | 2026-10    | Torres EVX at 80,6 kWh; list from the PDF link |
 | Kia           | 2026-12-12 | 2026-12-11 | PV5; EV2, EV3 12-01; EV9 11-12; EV5, EV6 11-10 |
 | Leapmotor     | 2026-12-09 | 2026-12-08 | ÍSBAND PDF list; prices are images             |
-| Lexus         | 2026-12-15 | —          | TZ unpriced; estimated from NL prices          |
+| Lexus         | 2026-12-17 | —          | TZ unpriced; estimated from NL prices          |
 | Mazda         | 2026-12-10 | 2026-12-10 | CX-6e; 6e 11-25                                |
 | Mercedes-Benz | 2026-12-01 | 2026-11-30 | GLC; AMG GT 11-23, unpriced; C, GLA, GLB 11-16 |
 | MG            | 2026-12-04 | 2026-12-03 | MG4 Urban 54 kWh Comfort back to 4.390.000     |
 | Mini          | 2026-12-10 | 2026-11-06 | Cooper E, Countryman SE ALL4; no Aceman        |
 | Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only    |
 | Opel          | —          | —          | No longer sold new; see 2026-12-10 note        |
-| Peugeot       | 2026-12-15 | 2026-12-14 | e-2008 PDF 12-14; e-308 11-09; rest 10-30      |
+| Peugeot       | 2026-12-17 | 2026-12-14 | e-2008 PDF 12-14; e-308 11-09; rest 10-30      |
 | Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29         |
 | Porsche       | 2026-12-15 | 2026-10-30 | Site back after the 12-14 404s; lists 102906   |
 | Range Rover   | 2026-11-06 | 2026-10-14 |                                                |
-| Renault       | 2026-12-08 | 2026-12-08 | R5, R4 and Scenic                              |
+| Renault       | 2026-12-17 | 2026-12-17 | R5, R4 and Scenic                              |
 | Škoda         | 2026-12-06 | 2026-11-24 | Elroq; Peaq and Enyaq 12-01; Epiq 11-09        |
 | Smart         | 2026-11-10 | 2026-11-02 |                                                |
 | Subaru        | 2026-11-23 | 2026-11-23 |                                                |
 | Suzuki        | 2026-11-10 | 2026-10-30 |                                                |
-| Tesla         | 2026-12-15 | —          | Design pages; no dated list                    |
-| Toyota        | 2026-12-15 | 2026-12-14 | Dated on its accessory pages                   |
+| Tesla         | 2026-12-17 | —          | Design pages; no dated list                    |
+| Toyota        | 2026-12-17 | 2026-12-14 | Dated on its accessory pages                   |
 | Volkswagen    | 2026-12-13 | 2026-12-09 | ID. Cross; Polo 12-01; ID.4, Neo 11-10         |
 | Volvo         | 2026-11-21 | 2026-11-18 | EX40 and EC40 MY27.5 11-18; EX90 11-03         |
 | XPENG         | 2026-12-03 | 2026-12-03 | No G9L in the December list                    |
@@ -1054,6 +1054,24 @@ GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Leapmotor, Mazda, Mercedes-Benz, MG,
 Mini, Nissan, Polestar, Range Rover, Renault, Škoda, Smart, Subaru, Suzuki,
 Volkswagen, Volvo and XPENG, by `Last-Modified`, the dated filename or the
 issuu `documentId`.
+
+**Read on 2026-12-17, the daily sweep**: BL re-uploaded its Renault list
+that morning (`documentId` 261217111643), along with two van lists; it sells
+the R5 at 4.990.000 (40 kWh) and 5.490.000 (52 kWh), the R4 at 5.590.000 and
+the Scenic at 6.490.000 (EV60) and 7.390.000 (EV87), so every price matched.
+It prints 415 km for the R4 and 625 km for the Scenic EV87, above the 407 and
+623 the car list keeps by the lower-of-two rule, so no range moved. The undated lists (Lexus,
+Peugeot, Tesla, Toyota) were read and every price matched; Toyota's still
+prints 14.12.2026, and the Lexus TZ is still unpriced. Porsche's page still
+links the `102906-…` and `102926-…` lists of 2026-10-30. The XPENG G9L's
+`/is/model/g9l` still redirects to `/is/404`, and `vw/id-tiguan.pdf` is
+still a 404. Hekla's showroom has seven ID. Buzz Pro Langur, each „5 Sæta“
+at or from 9.990.000. No watch-list car was in `bl.overcast.is/api/cars/`.
+`kgm.benni.is` answered curl with 403, so KGM was not checked. No newer list
+than the one last read for Audi, BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai,
+JAC, Jeep, Kia, Leapmotor, Mazda, Mercedes-Benz, MG, Mini, Nissan, Polestar,
+Porsche, Range Rover, Škoda, Smart, Subaru, Suzuki, Volkswagen, Volvo and
+XPENG, by `Last-Modified`, the dated filename or the issuu `documentId`.
 
 **Brimborg stopped selling Citroën and Opel** (its email of 2026-12-10):
 it no longer sells either make, which is why no price list was ever found,
