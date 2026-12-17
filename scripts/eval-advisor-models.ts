@@ -106,13 +106,18 @@ const main = async () => {
     (answer): answer is Answered => !('error' in answer),
   )
   const cost = done.reduce((sum, answer) => sum + answer.cost, 0)
-  console.log(
-    `\nfirst text  ${median(done.map((a) => a.firstTextMs ?? 0))} ms median`,
+  const firstTexts = done.flatMap(({ firstTextMs }) =>
+    firstTextMs === undefined ? [] : [firstTextMs],
   )
-  console.log(`done        ${median(done.map((a) => a.durationMs))} ms median`)
-  console.log(
-    `cost        $${(cost / done.length).toFixed(4)} per answer, $${cost.toFixed(2)} in all`,
-  )
+  if (done.length > 0) {
+    console.log(`\nfirst text  ${median(firstTexts)} ms median`)
+    console.log(
+      `done        ${median(done.map((a) => a.durationMs))} ms median`,
+    )
+    console.log(
+      `cost        $${(cost / done.length).toFixed(4)} per answer, $${cost.toFixed(2)} in all`,
+    )
+  }
   console.log(`failed      ${answers.length - done.length}`)
 
   if (out) await writeFile(out, JSON.stringify(answers, null, 2))

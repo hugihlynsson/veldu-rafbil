@@ -18,7 +18,13 @@ registerHooks({
       if (path.extname(aliased) !== '') throw error
       const local = aliased.startsWith('.') || aliased.startsWith('file:')
       // Next's entry points, like next/cache, are files without an exports map
-      if (!local) return nextResolve(`${aliased}.js`, context)
+      if (!local) {
+        try {
+          return nextResolve(`${aliased}.js`, context)
+        } catch {
+          throw error
+        }
+      }
       return nextResolve(`${aliased}.ts`, context)
     }
   },

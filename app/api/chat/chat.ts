@@ -184,6 +184,8 @@ export const streamChat = async ({
   })
 
   return result.toUIMessageStreamResponse<ChatMessage>({
+    // The browser shows no reasoning, and what it keeps it sends back
+    sendReasoning: false,
     // `finish` comes after every text part, so the list is complete by then
     messageMetadata: ({ part }) =>
       part.type === 'finish' ? metadataOf(markers) : undefined,

@@ -189,6 +189,22 @@ describe('splitting markers out of an answer', () => {
     }
   })
 
+  it('stops a stray follow-up with no `]` at the end of its line', () => {
+    for (const text of [
+      'Svarið.\n[qHvaða ódýrari bílar?\n[q:Fyrsta?]\n[car:kia-pv5-base]',
+      'Svarið.\n[car:kia-pv5-base]\n[q:Fyrsta?]\n[qHvaða ódýrari bílar?',
+    ]) {
+      const expected = {
+        text: 'Svarið.',
+        followUps: ['Fyrsta?'],
+        cars: ['kia-pv5-base'],
+        lists: [],
+      }
+      expect(splitMarkers(text), text).toEqual(expected)
+      expect(streamed([...text]), text).toMatchObject(expected)
+    }
+  })
+
   it('ignores an empty marker', () => {
     expect(splitMarkers('Svar [q: ] [car:] [listi: ]')).toMatchObject({
       followUps: [],
