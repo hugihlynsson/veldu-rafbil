@@ -2,6 +2,7 @@ import {
   anthropic,
   type AnthropicLanguageModelOptions,
 } from '@ai-sdk/anthropic'
+import { openai, type OpenAIResponsesProviderOptions } from '@ai-sdk/openai'
 import { streamText, type LanguageModelUsage } from 'ai'
 import { createHash } from 'node:crypto'
 import { unstable_cache } from 'next/cache'
@@ -14,7 +15,7 @@ import type { Verdict, VerdictEvent } from '@/modules/detail/verdictEvents'
 import { readCarPage } from '@/app/api/chat/tools/fetchCarDetails'
 import { deployment, logAfterResponse } from '@/app/api/publicEndpoint'
 import { readEveryPage, verdictKeys } from './keep'
-import { verdictDetails, verdictPrompt } from './prompt'
+import { fableVerdictPrompt, verdictDetails, verdictPrompt } from './prompt'
 
 class NotWritten extends Error {}
 
@@ -23,28 +24,44 @@ class NotWritten extends Error {}
 const ordered = (cars: ReadonlyArray<Car>) =>
   cars.toSorted((a, b) => carSlug(a).localeCompare(carSlug(b)))
 
-// Picked on Icelandic and on the wait, as whoever first opens a set of cars
-// waits for every token. Nov 2026, five of the most-opened sets from the same
-// prompt and pages: Fable 5.2 at low effort was done in ~5 s and read best;
-// Opus 5.5 at low took ~8 s, and 3.8 Flash and 4 Hydrogen at medium thinking
-// ~20 s. Miðeind's leaderboard has Fable 5.2 at 77.5 at low, the Geminis at
-// 63.5 and 67.1 at high. ~$0.04 a verdict, against 3.8 Flash's ~$0.01. Re-run
-// the comparison before changing it, and say here what it found.
+// Picked on Icelandic, cost and the wait, as whoever first opens a set of cars
+// waits for every token. Dec 2026, twenty of the most-shown sets: GPT-6.2 Sol
+// at low cost $0.0044 a verdict against Fable 5.2's $0.046, as its tokenizer
+// reads the Icelandic prompt in fewer tokens and it writes in fewer, and
+// showed its first words in 0.6 s, though it was done a second or two later.
+// The Astras cost $0.020 and judged worse. Miðeind's leaderboard has Sol at
+// 79.6 and Fable at 86.5; Sol's facts held, and with the rules in prompt.ts
+// its tone came close. Re-run scripts/eval-verdict-models.ts against the
+// verdicts production keeps before changing it, and say here what it found.
 // https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard
-const verdictModel = 'claude-fable-5-2'
+const verdictModel = 'gpt-6.2-sol'
 const verdictEffort = 'low'
+
+// Writes the verdict when OpenAI fails, and wrote every one kept before Sol.
+// Those are read under the key Fable wrote them to, so a set compared then is
+// not bought again until its figures or prompt change.
+const fableModel = 'claude-fable-5-2'
+const fableEffort = 'low'
 
 /**
  * Everything the model is given, hashed: a verdict lasts as long as the
  * figures, prompt and model it was written from, through any number
  * of deploys that change none of them, and no longer
  */
-const keyOf = (cars: ReadonlyArray<Car>): string => {
-  const { system, prompt } = verdictPrompt(ordered(cars))
-  return createHash('sha256')
-    .update(`${verdictModel} ${verdictEffort}\n${system}\n${prompt}`)
+const hashOf = (
+  model: string,
+  effort: string,
+  { system, prompt }: { system: string; prompt: string },
+) =>
+  createHash('sha256')
+    .update(`${model} ${effort}\n${system}\n${prompt}`)
     .digest('hex')
-}
+
+const keyOf = (cars: ReadonlyArray<Car>): string =>
+  hashOf(verdictModel, verdictEffort, verdictPrompt(ordered(cars)))
+
+const fableKeyOf = (cars: ReadonlyArray<Car>): string =>
+  hashOf(fableModel, fableEffort, fableVerdictPrompt(ordered(cars)))
 
 /**
  * The verdict kept under a key, or `written` kept there when there is none.
@@ -77,8 +94,12 @@ const peek = async (key: string): Promise<Verdict | null> => {
 export const peekVerdict = async (
   compared: ReadonlyArray<Car>,
 ): Promise<Verdict | null> => {
-  const { whole, partial } = verdictKeys(keyOf(compared))
-  return (await peek(whole)) ?? peek(partial)
+  const keys = [keyOf(compared), fableKeyOf(compared)].flatMap((key) => {
+    const { whole, partial } = verdictKeys(key)
+    return [whole, partial]
+  })
+  const found = await Promise.all(keys.map(peek))
+  return found.find((verdict) => verdict !== null) ?? null
 }
 
 // The prompts ask for some 120 words: far fewer is an answer that stopped
@@ -97,7 +118,16 @@ interface Usage {
   readEveryPage?: boolean
   /** The model that answered, another Claude model after a refusal */
   model?: string
+  /** Why Sol did not write it, when Fable did */
+  fallback?: string
 }
+
+class ModelFailed extends Error {}
+
+type Writer = Pick<
+  Parameters<typeof streamText>[0],
+  'model' | 'providerOptions'
+>
 
 const write = async (
   unordered: ReadonlyArray<Car>,
@@ -125,38 +155,77 @@ const write = async (
   usage.lookups = pages.filter((page) => page.car.evDatabaseUrl).length
   usage.readEveryPage = readEveryPage(compared, read)
 
-  const result = streamText({
-    model: anthropic(verdictModel),
-    system,
-    prompt: `${prompt}\n\n${verdictDetails(pages)}`,
+  const sol: Writer = {
+    model: openai(verdictModel),
+    providerOptions: {
+      openai: {
+        reasoningEffort: verdictEffort,
+      } satisfies OpenAIResponsesProviderOptions,
+    },
+  }
+  const fable: Writer = {
+    model: anthropic(fableModel),
     providerOptions: {
       anthropic: {
-        effort: verdictEffort,
+        effort: fableEffort,
         // A refusal is answered by another Claude model within the same call
         fallbacks: 'default',
       } satisfies AnthropicLanguageModelOptions,
     },
-    maxOutputTokens: 16_384,
-    abortSignal,
-  })
-
-  // A model that takes over from one that declined writes the verdict afresh,
-  // so it is read from the words since the last one took over
-  let text = ''
-  for await (const part of result.stream) {
-    if (part.type === 'text-delta') {
-      text += part.text
-      emit({ type: 'text', text: part.text })
-    } else if (part.type === 'custom' && part.kind === 'anthropic.fallback') {
-      text = ''
-      emit({ type: 'restart' })
-    } else if (part.type === 'error') {
-      throw part.error
-    }
   }
 
-  usage.total = await result.totalUsage
-  usage.model = (await result.response).modelId
+  let sent = false
+  const ask = async ({ model, providerOptions }: Writer) => {
+    const result = streamText({
+      model,
+      system,
+      prompt: `${prompt}\n\n${verdictDetails(pages)}`,
+      providerOptions,
+      maxOutputTokens: 16_384,
+      abortSignal,
+    })
+
+    // A model that takes over from one that declined writes the verdict
+    // afresh, so it is read from the words since the last one took over
+    let text = ''
+    try {
+      for await (const part of result.stream) {
+        if (part.type === 'text-delta') {
+          text += part.text
+          sent = true
+          emit({ type: 'text', text: part.text })
+        } else if (
+          part.type === 'custom' &&
+          part.kind === 'anthropic.fallback'
+        ) {
+          text = ''
+          emit({ type: 'restart' })
+        } else if (part.type === 'error') {
+          throw part.error
+        }
+      }
+      usage.total = await result.totalUsage
+      usage.model = (await result.response).modelId
+    } catch (error) {
+      // Out of time, there is none left to ask another
+      if (abortSignal.aborted) throw error
+      throw new ModelFailed(String(error), { cause: error })
+    }
+    return { result, text }
+  }
+
+  let answer: Awaited<ReturnType<typeof ask>>
+  try {
+    answer = await ask(sol)
+  } catch (error) {
+    if (!(error instanceof ModelFailed)) throw error
+    console.error('Sol failed to write a verdict, Fable writes it:', error)
+    usage.fallback = error.message
+    if (sent) emit({ type: 'restart' })
+    answer = await ask(fable)
+  }
+  const { result, text } = answer
+
   // Thrown rather than returned, as whatever is returned is kept: an answer
   // cut off by its token limit, an interruption or a refusal every model in
   // the fallbacks gave would be kept half written
@@ -227,6 +296,7 @@ export const writeVerdict = (compared: ReadonlyArray<Car>): Job => {
       readEveryPage: usage.readEveryPage,
       millis: Math.round(performance.now() - startedAt),
       model: usage.model ?? verdictModel,
+      fallback: usage.fallback,
       ...deployment(),
     }
   })

@@ -1,7 +1,10 @@
+import { createHash } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import cars, { type Car } from '@/modules/data/cars'
+import { carSlug } from '@/modules/data/getCarId'
 import type { VerdictEvent } from '@/modules/detail/verdictEvents'
+import { fableVerdictPrompt } from './prompt'
 
 const [a, b] = cars.filter((car) => !car.evDatabaseUrl) as [Car, Car]
 const words = Array.from({ length: 60 }, () => 'orð')
@@ -16,12 +19,12 @@ interface Answer {
   modelId?: string
 }
 
-// The model's answer, streamed as `parts` and ending with `finish`
-const answering = ({
-  finish = 'stop',
-  parts = writing(words),
-  modelId = 'claude-fable-5-2',
-}: Answer = {}) => {
+const failing = (...before: ReadonlyArray<object>): Answer => ({
+  parts: [...before, { type: 'error', error: new Error('Overloaded') }],
+})
+
+// Each model's answer in turn, streamed as `parts` and ending with `finish`
+const answering = (...answers: Answer[]) => {
   const calls: unknown[] = []
   const logged: object[] = []
   vi.resetModules()
@@ -35,8 +38,14 @@ const answering = ({
       logged.push(await event()),
   }))
   vi.doMock('@ai-sdk/anthropic', () => ({ anthropic: () => 'claude' }))
+  vi.doMock('@ai-sdk/openai', () => ({ openai: () => 'sol' }))
   vi.doMock('ai', () => ({
     streamText: (call: unknown) => {
+      const {
+        finish = 'stop',
+        parts = writing(words),
+        modelId = calls.length === 0 ? 'gpt-6.2-sol' : 'claude-fable-5-2',
+      } = answers[calls.length] ?? {}
       calls.push(call)
       return {
         stream: (async function* () {
@@ -69,6 +78,7 @@ afterEach(() => {
     'next/server',
     '@/app/api/publicEndpoint',
     '@ai-sdk/anthropic',
+    '@ai-sdk/openai',
     'ai',
   ])
     vi.doUnmock(mocked)
@@ -100,19 +110,67 @@ describe('peekVerdict', () => {
     })
     for (const key of kept.keys()) expect(key).not.toMatch(/=>|throw/)
   })
+
+  // Pinned, as a key that drifts would have every set Fable compared bought
+  // again from Sol
+  it('reads the verdict Fable kept before Sol wrote them', async () => {
+    answering()
+    const kept = keyedOnSource()
+    const { system, prompt } = fableVerdictPrompt(
+      [a, b].toSorted((x, y) => carSlug(x).localeCompare(carSlug(y))),
+    )
+    const key = createHash('sha256')
+      .update(`claude-fable-5-2 low\n${system}\n${prompt}`)
+      .digest('hex')
+    const fables = { paragraphs: ['Fable skrifaði þetta.'] }
+    kept.set(`verdict-verdict,${key}`, fables)
+    const { peekVerdict } = await import('./verdict')
+    expect(await peekVerdict([b, a])).toEqual(fables)
+  })
 })
 
 describe('writeVerdict', () => {
-  it('asks Claude once, with its fallbacks', async () => {
+  it('asks Sol once', async () => {
     const { calls, logged } = answering()
     expect(last(await finished())).toBe('verdict')
     expect(calls).toHaveLength(1)
     expect(calls[0]).toMatchObject({
+      model: 'sol',
+      providerOptions: { openai: { reasoningEffort: 'low' } },
+    })
+    await vi.waitFor(() => expect(logged).toHaveLength(1))
+    expect(logged[0]).toMatchObject({ model: 'gpt-6.2-sol' })
+  })
+
+  it('has Fable write the verdict when Sol fails', async () => {
+    const { calls, logged } = answering(failing())
+    const events = await finished()
+    expect(last(events)).toBe('verdict')
+    expect(events.some((event) => event.type === 'restart')).toBe(false)
+    expect(calls[1]).toMatchObject({
       model: 'claude',
       providerOptions: { anthropic: { fallbacks: 'default' } },
     })
     await vi.waitFor(() => expect(logged).toHaveLength(1))
-    expect(logged[0]).toMatchObject({ model: 'claude-fable-5-2' })
+    expect(logged[0]).toMatchObject({
+      model: 'claude-fable-5-2',
+      fallback: expect.stringContaining('Overloaded'),
+    })
+  })
+
+  it('starts afresh when Sol fails partway', async () => {
+    answering(failing(...writing(['Hálfskrifað'])))
+    const events = await finished()
+    expect(events[1]).toEqual({ type: 'restart' })
+    expect(events.at(-1)).toMatchObject({
+      verdict: { paragraphs: [words.join(' ')] },
+    })
+  })
+
+  it('gives up when Fable fails too', async () => {
+    const { calls } = answering(failing(), failing())
+    expect(last(await finished())).toBe('error')
+    expect(calls).toHaveLength(2)
   })
 
   // The page shows the words as they come and then swaps in the verdict, so
@@ -131,7 +189,7 @@ describe('writeVerdict', () => {
   })
 
   it('keeps only what the model that took over wrote', async () => {
-    const { logged } = answering({
+    const { logged } = answering(failing(), {
       parts: [
         ...writing(['Hálfskrifað']),
         { type: 'custom', kind: 'anthropic.fallback' },
@@ -149,8 +207,8 @@ describe('writeVerdict', () => {
     expect(logged[0]).toMatchObject({ model: 'claude-opus-5-5' })
   })
 
-  // Every model the fallbacks name has refused by then, and each call is paid
-  it('gives up on an answer every model refused', async () => {
+  // A refusal is the model's answer rather than a failure, and each call is paid
+  it('gives up on an answer the model refused', async () => {
     const { calls, logged } = answering({ finish: 'content-filter' })
     expect(last(await finished())).toBe('error')
     expect(calls).toHaveLength(1)

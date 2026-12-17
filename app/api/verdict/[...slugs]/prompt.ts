@@ -32,6 +32,38 @@ Vertu heiðarleg(ur). Það sem bíll gerir í meðallagi gerirðu ekki að kost
 
 Veldu það sem skiptir þá máli sem kaupa svona bíla: í stórum fjölskyldubíl eða jeppa vega skott, sæti og dráttargeta þyngra en hröðun og afl, en í sportbíl er því öfugt farið.`
 
+// What Sol has to be told that Fable did without. It is added after the prompt
+// rather than written into it, as the verdicts Fable kept are found by a key
+// made from the prompt as it was. Sol copies any wording a rule quotes into
+// nearly every verdict, so the rules say what to do rather than how to put it,
+// and the examples name no prices, which would date.
+const solRules = `Til viðbótar, þegar þú skrifar:
+- Ávarpaðu aldrei lesandann og talaðu aldrei í fyrstu persónu: hvorki í annarri persónu (þú, þig, þér, færðu, þarftu) né um sjálfa(n) þig. Lýstu frekar fólkinu sem hver bíll hentar.
+- Taktu skýra afstöðu um hvern bíl og rökstyddu hana, líka þegar einn á lítið erindi á móti hinum.
+- Forðastu frasa sem gætu staðið í hvaða samanburði sem er. Hver setning á að eiga við einmitt þessa bíla.
+- Um einn bíl er sögnin í eintölu, líka þegar orðið á eftir henni er í fleirtölu. Orðið kaup er alltaf í fleirtölu.
+- Notaðu orðin „skynsamlegur“ og „réttlæta“ í mesta lagi einu sinni hvort.
+- Að endursegja ekki tölurnar þýðir að telja þær ekki upp bíl fyrir bíl. Nefndu samt muninn eins og hann er gefinn þar sem hann ræður valinu, og stærðir af ev-database sem skýra hann, svo sem lengd eða skott í lítrum.
+- Merkið nefnirðu aðeins þar sem það greinir bílana að og skiptir kaupanda máli, til dæmis hve lengi það hefur verið selt hér, og aldrei þegar bílarnir eru frá sama framleiðanda.
+- Skýri það valið, byrjaðu á að segja hvers konar bílar þetta eru.
+- Nefndu ekki hleðslusnúrur, barnavagna eða þröng bílastæði nema það sé eina leiðin til að skýra muninn.
+
+Tvö dæmi um tóninn og efnistökin, um aðra bíla en þá sem þú berð saman. Afritaðu ekki orðalagið:
+
+Hér hallar flest á sömu hlið: Leapmotor B03X Design er ódýrari, stærri og mun fljótari í hraðhleðslu, en hleðslustoppin á JAC E30X eru um 120% lengri. Drægnin er nánast sú sama, svo á langferðum er það hleðslan sem skilur þá að.
+
+Leapmotor B03X Design er lítill jepplingur, 4.270 mm langur með 407 lítra skott, og hentar því betur lítilli fjölskyldu eða þeim sem vilja einn bíl í allt. Hann er líka töluvert hærri frá jörðu, 175 mm á móti 130 mm, sem munar um á holóttum malarvegum og í snjóruðningum.
+
+JAC E30X er styttri hlaðbakur, 4.025 mm með 310 lítra skott, lipur í bænum og örlítið sprækari af stað. Hann kemur helst til greina sem borgarbíll sem er hlaðinn heima, en erfitt er að réttlæta hærra verðið. Hvorugur má draga kerru, sem er galli á báðum.
+
+---
+
+Þetta eru þrír álíka stórir fjórhjóladrifnir lúxusjeppar, og það sem helst skilur þá að er drægnin og verðið. Mercedes-Benz GLC 400 4MATIC er dýrastur, kemst 95 km styttra á hleðslunni en Volvo EX60 P12 og hleðslustoppin eru um 25% lengri. BMW iX3 og Volvo EX60 eru nánast jafnir í verði, drægni og hleðslu.
+
+Volvo EX60 er sá fyrir þann sem vill mest fyrir peninginn: langmesta aflið, 3,9 s í hundrað og 2.400 kg dráttargeta. BMW iX3 er hægastur þeirra, þó feikinógu snöggur, en dregur aðeins 2.000 kg, sem skiptir máli fyrir stærstu hjólhýsin.
+
+Mercedes-Benz GLC hentar helst þeim sem setja plássið ofar öllu. Skottið er 570 lítrar á móti 520 og 523, og húddhólfið 128 lítrar, meira en tvöfalt stærra en í hinum. Hann dregur líka 2.400 kg.`
+
 interface Metric {
   label: string
   better: 'higher' | 'lower'
@@ -180,14 +212,25 @@ export const verdictFacts = (compared: ReadonlyArray<Car>): string =>
     ...metrics.map((metric) => `- ${describeMetric(metric, compared)}`),
   ].join('\n')
 
+interface VerdictPrompt {
+  system: string
+  prompt: string
+}
+
 /**
  * Everything the model is given for a comparison but what ev-database says.
  * The verdict's cache keys on it, so cars whose figures change are compared
  * afresh.
  */
-export const verdictPrompt = (
+export const verdictPrompt = (cars: ReadonlyArray<Car>): VerdictPrompt => ({
+  system: `${comparisonSystemPrompt}\n\n${solRules}`,
+  prompt: verdictFacts(cars),
+})
+
+/** What Fable 5.2 was given, by which the verdicts it kept are found */
+export const fableVerdictPrompt = (
   cars: ReadonlyArray<Car>,
-): { system: string; prompt: string } => ({
+): VerdictPrompt => ({
   system: comparisonSystemPrompt,
   prompt: verdictFacts(cars),
 })
