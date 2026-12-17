@@ -4,22 +4,22 @@
  * few of the cars; asked about one car or something general, it should write
  * none. Every answer is also checked for marker text left in what is shown.
  *
- *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-advisor-list.ts [--runs=2] [--verbose] [--dry]
+ *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-advisor-list.ts [--model=sol|terra|gemini] [--runs=2] [--verbose] [--dry]
  *
- * Every case is a real, billed Gemini request carrying the whole prompt, about
+ * Every case is a real, billed request carrying the whole prompt, about
  * 35 thousand input tokens, without tools: a run of all of them is some tens
  * of cents.
  */
-import { google } from '@ai-sdk/google'
 import { generateText } from 'ai'
 import { isDeepStrictEqual } from 'node:util'
 
 import systemPrompt from '@/app/api/chat/prompt'
 import { readListMarker, readStoredList } from '@/modules/chat/answerList'
 import { splitMarkers } from '@/modules/chat/answerMarkers'
-import { advisorModel } from '@/modules/chat/model'
+import { chosenModel, costOf } from './advisorModels'
 import type { Filters } from '@/modules/list/filters'
 
+const model = chosenModel()
 const verbose = process.argv.includes('--verbose')
 const dry = process.argv.includes('--dry')
 const runs = Number(
@@ -87,6 +87,7 @@ interface Result {
   read: Filters | undefined
   named: number
   leaked: boolean
+  cost: number
   text: string
 }
 
@@ -99,13 +100,10 @@ const namedIn = (text: string, tagged: number) =>
   )
 
 const ask = async (testCase: Case): Promise<Result> => {
-  const { text } = await generateText({
-    model: google(advisorModel),
+  const { text, usage } = await generateText({
+    ...model.call(),
     system: systemPrompt,
     prompt: testCase.question,
-    providerOptions: {
-      google: { thinkingConfig: { thinkingLevel: 'low' } },
-    },
   })
   const split = splitMarkers(text)
   const marker = split.lists[0]
@@ -116,6 +114,7 @@ const ask = async (testCase: Case): Promise<Result> => {
     read: stored ? readStoredList(stored) : undefined,
     named: namedIn(split.text, split.cars.length),
     leaked: /\[(list|listi|car|q):/.test(split.text),
+    cost: costOf(model, usage),
     text: split.text.trim(),
   }
 }
@@ -141,7 +140,7 @@ const percent = (count: number, of: number) =>
   `${count}/${of} (${Math.round((count / of) * 100)}%)`
 
 const main = async () => {
-  console.log(`${advisorModel}, ${cases.length} cases × ${runs}`)
+  console.log(`${model.name}, ${cases.length} cases × ${runs}`)
 
   if (dry) {
     for (const { question, list } of cases) {
@@ -196,6 +195,10 @@ const main = async () => {
   )
   console.log(
     `\nmarker text shown    ${done.filter((r) => r.leaked).length} of ${done.length}`,
+  )
+  const cost = done.reduce((sum, result) => sum + result.cost, 0)
+  console.log(
+    `cost                 $${(cost / done.length).toFixed(4)} per answer, $${cost.toFixed(2)} in all`,
   )
   if (done.length < all.length) {
     console.log(`failed requests      ${all.length - done.length}`)
