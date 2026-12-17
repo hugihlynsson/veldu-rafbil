@@ -21,16 +21,11 @@ export const isAwaitingText = (
   )
 }
 
-/**
- * Why the last question has no answer and none is coming, or null. A question
- * is stored as it is sent, so one whose answer never arrived — the request
- * failed, or the page closed first — is still the last message when the chat
- * is next opened, with the status back at ready rather than at error.
- */
+/** Why the last question has no answer and none is coming, or null */
 export const unansweredReason = (
-  messages: ChatMessage[],
   status: ChatStatus,
   error: Error | undefined,
+  interrupted: boolean,
 ): string | null => {
   if (status === 'error') {
     return APICallError.isInstance(error) && error.statusCode === 429
@@ -38,9 +33,5 @@ export const unansweredReason = (
       : 'Úps, eitthvað fór úrskeiðis'
   }
 
-  if (status === 'ready' && messages.at(-1)?.role === 'user') {
-    return 'Spurningunni var ekki svarað'
-  }
-
-  return null
+  return interrupted && status === 'ready' ? 'Svarið barst ekki allt' : null
 }
