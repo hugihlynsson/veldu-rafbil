@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/sync-main.sh\"",
+            "timeout": 20,
+            "statusMessage": "Syncing with origin/main"
+          }
+        ]
+      }
+    ]
+  }
+}

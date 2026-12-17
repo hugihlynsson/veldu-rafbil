@@ -85,18 +85,25 @@ const errorText = (error: unknown) =>
  * The event a turn is logged as, whichever way it ended. With no outcome the
  * response closed before the answer did, which is the visitor leaving: the
  * SDK drops an answer nobody is reading, so it neither finishes nor errors.
+ * `fallback` is why the turn's model handed a step to the fallback model.
  */
 export const chatLogEvent = (
   turn: ChatTurn,
   outcome: ChatOutcome | undefined,
   timing: ChatTiming,
+  fallback?: unknown,
 ) => {
+  const common = {
+    ...turn,
+    ...timing,
+    ...(fallback !== undefined && { fallback: errorText(fallback) }),
+  }
+
   if (!outcome) {
     return {
       type: 'chat_response_unfinished',
       reason: 'disconnected',
-      ...turn,
-      ...timing,
+      ...common,
     }
   }
 
@@ -105,16 +112,14 @@ export const chatLogEvent = (
       type: 'chat_response_unfinished',
       reason: 'error',
       error: errorText(outcome.error),
-      ...turn,
-      ...timing,
+      ...common,
     }
   }
 
   const { finish } = outcome
   return {
     type: 'chat_response_finished',
-    ...turn,
-    ...timing,
+    ...common,
     assistantResponse: finish.text,
     followUps: finish.followUps,
     // By slug, as the pages' own events name a car, so an answer can be

@@ -26,7 +26,7 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | BMW           | 2026-12-05 | 2026-12-04 | Main list, the i7 in it too; i7 at 725 km      |
 | BYD           | 2026-11-03 | 2026-10-30 |                                                |
 | Citroën       | 2026-12-09 | —          | No longer sold new; see 2026-12-10 note        |
-| Fiat          | 2026-12-10 | 2026-01    | 500e unpriced; ÍSBAND's showroom lists no Fiat |
+| Fiat          | 2026-12-10 | 2026-01    | No longer sold new; 500e and 600e marked gone  |
 | Ford          | 2026-12-15 | 2026-12-09 | Capri, Explorer, Puma; Mach-E no longer sold   |
 | GWM           | 2026-12-15 | 2026-01-20 | ORA 03 marked gone; none in Hekla's stock      |
 | Hongqi        | 2026-12-16 | 2026-12-16 | EHS7 Exclusive trim folded into the Premium    |
@@ -409,6 +409,9 @@ it said 8.590.777 for the PV5 Passenger, which the list prices at 7.790.777.
   and `.../verdlisti-fiat/` answer with the PDF itself, not a page, so the
   built-in browser offers a download; fetch them with curl and `pdf text`.
   The Jeep list sells the Avenger as the 4xe hybrid only; the Fiat list (January 2026) prints "Leitið til sölumanna" for the 500e.
+  Both Fiats were marked gone on 2026-12-15, from the last read on 2026-12-10:
+  the list was still January's, with the 500e unpriced, and ÍSBAND's showroom
+  listed no Fiat.
 - **GWM** (Hekla): `hekla.is/static/files/efni/verdlistar/ora/ora-03.pdf`, where
   the car is now the ORA 300 Pure.
   Marked gone on 2026-12-15: the list was still January's, with the old

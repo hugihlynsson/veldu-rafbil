@@ -35,8 +35,16 @@ const longestOpen = Math.max(...allOpens.map((open) => open.length))
  */
 export type AnswerMarkers = Record<Kind, string[]>
 
+// A follow-up written wrong on a line of its own, as GPT-6.2 Sol now and then
+// ends an answer with `[q]`, `[q{PLACEHOLDER}]` or `[qHvaða…]`. Taken out and
+// not kept, as what it holds is not known to be a question. Only at the start
+// of a line, so a `[q]` in the prose stays, and never `[q:`, which is a
+// follow-up written right. It ends at its line's end when no `]` comes first,
+// so it never reaches into the marker on the next line.
+const strayFollowUp = /(?<=\n[ \t]*)\[q(?=[^:])/g
+
 const nextOpening = (text: string, from: number) => {
-  let next: { kind: Kind; open: string; start: number } | undefined
+  let next: { kind: Kind | 'stray'; open: string; start: number } | undefined
   for (const kind of kindNames) {
     for (const open of kinds[kind].opens) {
       const start = text.indexOf(open, from)
@@ -45,7 +53,27 @@ const nextOpening = (text: string, from: number) => {
       }
     }
   }
+  strayFollowUp.lastIndex = from
+  const stray = strayFollowUp.exec(text)
+  if (stray && (!next || stray.index < next.start)) {
+    next = { kind: 'stray', open: '[q', start: stray.index }
+  }
   return next
+}
+
+const closingOf = (
+  text: string,
+  { kind, start }: { kind: Kind | 'stray'; start: number },
+): { at: number; length: number } | undefined => {
+  const bracket = text.indexOf(close, start)
+  if (kind !== 'stray') {
+    return bracket === -1 ? undefined : { at: bracket, length: close.length }
+  }
+  const line = text.indexOf('\n', start)
+  if (bracket !== -1 && (line === -1 || bracket < line)) {
+    return { at: bracket, length: close.length }
+  }
+  return line === -1 ? undefined : { at: line, length: 0 }
 }
 
 // A chunk can end partway into a marker's opening, and those characters
@@ -73,6 +101,7 @@ const heldOpening = (text: string): number => {
 export const createMarkerSplitter = () => {
   const found: AnswerMarkers = { followUps: [], cars: [], lists: [] }
   let pending = ''
+  let heldStray = false
 
   // Only completed markers are cut here. What is held back — an unfinished
   // marker, a possible start of one, and the whitespace before either — is
@@ -80,26 +109,30 @@ export const createMarkerSplitter = () => {
   const drain = (): string => {
     let from = 0
     let unfinished: number | undefined
+    heldStray = false
 
     for (;;) {
       const next = nextOpening(pending, from)
       if (!next) break
       const { open } = next
-      const { longest } = kinds[next.kind]
+      const { longest } = kinds[next.kind === 'stray' ? 'followUps' : next.kind]
 
-      const end = pending.indexOf(close, next.start)
-      if ((end === -1 ? pending.length : end) - next.start > longest) {
+      const closing = closingOf(pending, next)
+      if ((closing?.at ?? pending.length) - next.start > longest) {
         from = next.start + open.length
         continue
       }
-      if (end === -1) {
+      if (!closing) {
         unfinished = next.start
+        heldStray = next.kind === 'stray'
         break
       }
 
-      const value = pending.slice(next.start + open.length, end).trim()
-      if (value) found[next.kind].push(value)
-      pending = pending.slice(0, next.start) + pending.slice(end + close.length)
+      const value = pending.slice(next.start + open.length, closing.at).trim()
+      if (value && next.kind !== 'stray') found[next.kind].push(value)
+      pending =
+        pending.slice(0, next.start) +
+        pending.slice(closing.at + closing.length)
       from = next.start
     }
 
@@ -120,7 +153,7 @@ export const createMarkerSplitter = () => {
     end: (): string => {
       const visible = drain()
       const rest = pending.trimStart()
-      const cutOff = allOpens.some((open) => rest.startsWith(open))
+      const cutOff = heldStray || allOpens.some((open) => rest.startsWith(open))
       const tail = cutOff ? '' : pending.trimEnd()
       pending = ''
       return visible + tail

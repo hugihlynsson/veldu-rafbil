@@ -224,6 +224,10 @@ itself, where a dark override would never reach it.
   Axiom. An event is declared in `modules/analytics/events.ts` before a page
   can send it, and the browser imports only its type, so zod stays off the
   list's first load.
+- **Branch from `origin/main`, not `main`.** Pull requests are merged on
+  GitHub, so the local `main` lags behind. A session-start hook catches the
+  checkout up, but a merge made mid-session still needs `git fetch origin`
+  before `git checkout -b <name> origin/main`.
 - Commit messages are short and plain: `Add BMW iX3 40`, `Update Skoda lineup`,
   `Fix B05 seller link`.
 - **Leave the `nextjs-agent-rules` block at the bottom of this file alone.**
