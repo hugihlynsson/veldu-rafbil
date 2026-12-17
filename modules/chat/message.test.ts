@@ -11,6 +11,7 @@ import {
   MAX_TAGGED_CARS,
   parseStoredMessages,
   validateChatMessages,
+  withoutLastTurn,
   type ChatMessage,
 } from './message'
 
@@ -114,6 +115,16 @@ describe('parseStoredMessages', () => {
     const stored = JSON.stringify([question, answer])
 
     expect(await parseStoredMessages(stored)).toEqual([question, answer])
+  })
+
+  it('drops a question stored without its answer', async () => {
+    const answer = message([{ type: 'text', text: 'Nei.' }])
+    const unanswered: ChatMessage = { ...question, id: 'q2' }
+
+    expect(
+      await parseStoredMessages(JSON.stringify([question, answer, unanswered])),
+    ).toEqual([question, answer])
+    expect(await parseStoredMessages(JSON.stringify([question]))).toEqual([])
   })
 
   it.each([
@@ -271,5 +282,31 @@ describe('sameCarSet', () => {
   it('reads the cars in any order', () => {
     expect(sameCarSet(['a', 'b'], ['b', 'a'])).toBe(true)
     expect(sameCarSet(['a', 'b'], ['a', 'c'])).toBe(false)
+  })
+})
+
+describe('withoutLastTurn', () => {
+  const ask = (id: string): ChatMessage => ({
+    id,
+    role: 'user',
+    parts: [{ type: 'text', text: 'Hvað kostar hann?' }],
+  })
+  const reply = (id: string): ChatMessage => ({
+    ...message([{ type: 'text', text: 'Of mikið.' }]),
+    id,
+  })
+
+  it('cuts from the last question on', () => {
+    expect(withoutLastTurn([ask('q1'), reply('a1'), ask('q2')])).toEqual([
+      ask('q1'),
+      reply('a1'),
+    ])
+    expect(
+      withoutLastTurn([ask('q1'), reply('a1'), ask('q2'), reply('a2')]),
+    ).toEqual([ask('q1'), reply('a1')])
+  })
+
+  it('leaves a history with no question alone', () => {
+    expect(withoutLastTurn([reply('a1')])).toEqual([reply('a1')])
   })
 })

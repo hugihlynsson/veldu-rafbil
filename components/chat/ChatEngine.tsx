@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useChat } from '@ai-sdk/react'
 import { DefaultChatTransport, type ChatStatus } from 'ai'
-import { getMessageText, type ChatMessage } from '@/modules/chat/message'
+import {
+  getMessageText,
+  withoutLastTurn,
+  type ChatMessage,
+} from '@/modules/chat/message'
 import { trimHistory } from '@/modules/chat/request'
 import {
   clearStoredMessages,
@@ -67,13 +71,14 @@ export default function ChatEngine({ onChange, questionMetadata }: Props) {
     })
   }, [setMessages])
 
-  // Messages change on every streamed chunk, and each write serialises the
-  // whole history, so the answer is stored once it has arrived. The history
-  // as restored is not written back: that would restart its time in storage
-  // on every visit, though no one picked it up again.
+  // Only a finished turn is stored, so a question that failed, or a page
+  // closed mid-answer, never opens the chat on an error. Messages change on
+  // every streamed chunk too, and each write serialises the whole history.
+  // The history as restored is not written back: that would restart its time
+  // in storage on every visit, though no one picked it up again.
   useEffect(() => {
     if (
-      status !== 'streaming' &&
+      status === 'ready' &&
       messages.length > 0 &&
       messages.at(-1)?.id !== restoredLastId.current
     ) {
@@ -88,8 +93,11 @@ export default function ChatEngine({ onChange, questionMetadata }: Props) {
       void sendMessage(asQuestion(text, questionMetadata))
     }
 
-    // Counted here rather than in ask, so a retry is not a second question
+    // Counted here rather than in ask, so a retry is not a second question.
+    // A question asked past a failed one leaves that one out, so the failed
+    // turn is not stored with the next answer.
     const send = (text: string) => {
+      if (status === 'error') setMessages(withoutLastTurn(messages))
       ask(text)
       track({
         name: 'chat_question_sent',
@@ -103,11 +111,11 @@ export default function ChatEngine({ onChange, questionMetadata }: Props) {
       error,
       send,
       retry: () => {
-        const lastUserIndex = messages.findLastIndex((m) => m.role === 'user')
-        if (lastUserIndex === -1) return
-        const text = getMessageText(messages[lastUserIndex])
+        const text = getMessageText(
+          messages.findLast(({ role }) => role === 'user'),
+        )
         if (!text) return
-        setMessages(messages.slice(0, lastUserIndex))
+        setMessages(withoutLastTurn(messages))
         ask(text)
       },
       clear: () => {

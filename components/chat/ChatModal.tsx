@@ -177,7 +177,7 @@ const ChatModal: React.FunctionComponent<Props> = ({
   )
 
   const showLoading = isAwaitingText(messages, status)
-  const unanswered = unansweredReason(messages, status, error)
+  const unanswered = unansweredReason(status, error)
   const unansweredAlert = unanswered && (
     <div
       role="alert"

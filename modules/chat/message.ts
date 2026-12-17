@@ -72,10 +72,18 @@ export const getMessageText = (message: ChatMessage | undefined): string =>
 export const getFollowUps = (message: ChatMessage | undefined): string[] =>
   message?.role === 'assistant' ? (message.metadata?.followUps ?? []) : []
 
+/** The conversation before its last question, and without what followed it */
+export const withoutLastTurn = (messages: ChatMessage[]): ChatMessage[] => {
+  const lastQuestion = messages.findLastIndex(({ role }) => role === 'user')
+  return lastQuestion === -1 ? messages : messages.slice(0, lastQuestion)
+}
+
 /**
  * A history as localStorage holds it, or none. Anything that fails to
  * validate reads as empty: sent back with the next question, it would be
- * refused, and the chat with it.
+ * refused, and the chat with it. A question left without its answer is
+ * dropped, as only a finished turn is stored now and one stored before then
+ * would open the chat on an error.
  */
 export const parseStoredMessages = async (
   stored: string,
@@ -87,7 +95,10 @@ export const parseStoredMessages = async (
     return []
   }
 
-  return (await validateChatMessages(messages)) ?? []
+  const validated = (await validateChatMessages(messages)) ?? []
+  return validated.at(-1)?.role === 'user'
+    ? withoutLastTurn(validated)
+    : validated
 }
 
 /**
