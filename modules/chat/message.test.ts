@@ -12,6 +12,7 @@ import {
   parseStoredMessages,
   validateChatMessages,
   withoutLastTurn,
+  endsUnfinished,
   type ChatMessage,
 } from './message'
 
@@ -115,6 +116,16 @@ describe('parseStoredMessages', () => {
     const stored = JSON.stringify([question, answer])
 
     expect(await parseStoredMessages(stored)).toEqual([question, answer])
+  })
+
+  it('drops an answer that stopped while it was arriving', async () => {
+    const cutShort = message([
+      { type: 'text', text: 'Hann kostar', state: 'streaming' },
+    ])
+
+    expect(
+      await parseStoredMessages(JSON.stringify([question, cutShort])),
+    ).toEqual([])
   })
 
   it('drops a question stored without its answer', async () => {
@@ -308,5 +319,42 @@ describe('withoutLastTurn', () => {
 
   it('leaves a history with no question alone', () => {
     expect(withoutLastTurn([reply('a1')])).toEqual([reply('a1')])
+  })
+})
+
+describe('endsUnfinished', () => {
+  const question: ChatMessage = {
+    id: 'q',
+    role: 'user',
+    parts: [{ type: 'text', text: 'Er hann dýr?' }],
+  }
+
+  it('is false for a finished answer, and for no history', () => {
+    expect(
+      endsUnfinished([
+        question,
+        message([{ type: 'text', text: 'Nei.', state: 'done' }]),
+      ]),
+    ).toBe(false)
+    expect(
+      endsUnfinished([question, message([{ type: 'text', text: 'Nei.' }])]),
+    ).toBe(false)
+    expect(endsUnfinished([])).toBe(false)
+  })
+
+  it('is true for a question with no answer, or one with no text', () => {
+    expect(endsUnfinished([question])).toBe(true)
+    expect(endsUnfinished([question, message([{ type: 'step-start' }])])).toBe(
+      true,
+    )
+  })
+
+  it('is true for text that stopped while arriving', () => {
+    expect(
+      endsUnfinished([
+        question,
+        message([{ type: 'text', text: 'Hann', state: 'streaming' }]),
+      ]),
+    ).toBe(true)
   })
 })

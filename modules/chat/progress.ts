@@ -25,6 +25,7 @@ export const isAwaitingText = (
 export const unansweredReason = (
   status: ChatStatus,
   error: Error | undefined,
+  interrupted: boolean,
 ): string | null => {
   if (status === 'error') {
     return APICallError.isInstance(error) && error.statusCode === 429
@@ -32,5 +33,5 @@ export const unansweredReason = (
       : 'Úps, eitthvað fór úrskeiðis'
   }
 
-  return null
+  return interrupted && status === 'ready' ? 'Svarið barst ekki allt' : null
 }

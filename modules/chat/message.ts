@@ -79,11 +79,22 @@ export const withoutLastTurn = (messages: ChatMessage[]): ChatMessage[] => {
 }
 
 /**
+ * Whether the last question has no finished answer: none at all, one with no
+ * text, or text that stopped while it was still arriving
+ */
+export const endsUnfinished = (messages: ChatMessage[]): boolean => {
+  const last = messages.at(-1)
+  if (!last) return false
+  if (last.role === 'user') return true
+  const text = last.parts.filter((part) => part.type === 'text')
+  return text.length === 0 || text.some((part) => part.state === 'streaming')
+}
+
+/**
  * A history as localStorage holds it, or none. Anything that fails to
  * validate reads as empty: sent back with the next question, it would be
- * refused, and the chat with it. A question left without its answer is
- * dropped, as only a finished turn is stored now and one stored before then
- * would open the chat on an error.
+ * refused, and the chat with it. A last turn left unfinished is dropped, so
+ * the chat never opens on a failure.
  */
 export const parseStoredMessages = async (
   stored: string,
@@ -96,9 +107,7 @@ export const parseStoredMessages = async (
   }
 
   const validated = (await validateChatMessages(messages)) ?? []
-  return validated.at(-1)?.role === 'user'
-    ? withoutLastTurn(validated)
-    : validated
+  return endsUnfinished(validated) ? withoutLastTurn(validated) : validated
 }
 
 /**

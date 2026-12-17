@@ -39,6 +39,8 @@ export interface ChatSession {
   messages: ChatMessage[]
   status: ChatStatus
   error: Error | undefined
+  /** The last answer stopped short without an error */
+  interrupted: boolean
   send: (text: string) => void
   retry: () => void
   clear: () => void
@@ -56,48 +58,56 @@ interface Props {
  * Read through utils/useConversation, which renders it.
  */
 export default function ChatEngine({ onChange, questionMetadata }: Props) {
-  const { messages, status, error, sendMessage, setMessages } =
-    useChat<ChatMessage>({ transport })
+  // Read live by send, which may come from a render before the failure
+  const failedTurn = useRef<boolean>(false)
+  const [interrupted, setInterrupted] = useState<boolean>(false)
+
+  // Only a finished answer is stored, so a question that failed, an answer cut
+  // short, or a page closed mid-answer never opens the chat on an error. The
+  // status alone cannot tell: it is back at ready after an abort, and after a
+  // stream that closed before its finish. Stored once rather than on every
+  // streamed chunk, as each write serialises the whole history.
+  const { messages, status, error, sendMessage, setMessages, clearError } =
+    useChat<ChatMessage>({
+      transport,
+      onFinish: ({ messages, isAbort, isError, finishReason }) => {
+        const finished =
+          !isAbort &&
+          !isError &&
+          finishReason !== undefined &&
+          finishReason !== 'interrupted' &&
+          finishReason !== 'error'
+        failedTurn.current = !finished
+        setInterrupted(!finished && !isError)
+        if (finished) writeStoredMessages(messages)
+      },
+    })
   const [hasRestored, setHasRestored] = useState<boolean>(false)
-  const restoredLastId = useRef<string | undefined>(undefined)
 
   // Nothing can be sent until this is in, as the session is held back until
-  // then
+  // then. It is not written back: that would restart its time in storage on
+  // every visit, though no one picked it up again.
   useEffect(() => {
     void readStoredMessages().then((stored) => {
-      restoredLastId.current = stored.at(-1)?.id
       if (stored.length > 0) setMessages(stored)
       setHasRestored(true)
     })
   }, [setMessages])
 
-  // Only a finished turn is stored, so a question that failed, or a page
-  // closed mid-answer, never opens the chat on an error. Messages change on
-  // every streamed chunk too, and each write serialises the whole history.
-  // The history as restored is not written back: that would restart its time
-  // in storage on every visit, though no one picked it up again.
-  useEffect(() => {
-    if (
-      status === 'ready' &&
-      messages.length > 0 &&
-      messages.at(-1)?.id !== restoredLastId.current
-    ) {
-      writeStoredMessages(messages)
-    }
-  }, [messages, status])
-
   useEffect(() => {
     if (!hasRestored) return
 
-    const ask = (text: string) => {
-      void sendMessage(asQuestion(text, questionMetadata))
+    const ask = (text: string, metadata = questionMetadata) => {
+      failedTurn.current = false
+      setInterrupted(false)
+      void sendMessage(asQuestion(text, metadata))
     }
 
     // Counted here rather than in ask, so a retry is not a second question.
     // A question asked past a failed one leaves that one out, so the failed
     // turn is not stored with the next answer.
     const send = (text: string) => {
-      if (status === 'error') setMessages(withoutLastTurn(messages))
+      if (failedTurn.current) setMessages(withoutLastTurn)
       ask(text)
       track({
         name: 'chat_question_sent',
@@ -109,16 +119,21 @@ export default function ChatEngine({ onChange, questionMetadata }: Props) {
       messages,
       status,
       error,
+      interrupted,
       send,
+      // Asked again about the page it was first asked on, wherever the reader
+      // is now
       retry: () => {
-        const text = getMessageText(
-          messages.findLast(({ role }) => role === 'user'),
-        )
+        const question = messages.findLast(({ role }) => role === 'user')
+        const text = getMessageText(question)
         if (!text) return
         setMessages(withoutLastTurn(messages))
-        ask(text)
+        ask(text, question?.metadata)
       },
       clear: () => {
+        failedTurn.current = false
+        setInterrupted(false)
+        clearError()
         setMessages([])
         clearStoredMessages()
       },
@@ -128,8 +143,10 @@ export default function ChatEngine({ onChange, questionMetadata }: Props) {
     messages,
     status,
     error,
+    interrupted,
     sendMessage,
     setMessages,
+    clearError,
     onChange,
     questionMetadata,
   ])

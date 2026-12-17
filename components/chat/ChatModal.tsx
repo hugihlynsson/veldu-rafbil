@@ -117,7 +117,7 @@ const ChatModal: React.FunctionComponent<Props> = ({
   // and the car's card could not take the focus
   const picked = useRef<Picked | undefined>(undefined)
   const scrollEdges = useScrollEdges()
-  const { messages, status, error } = session
+  const { messages, status, error, interrupted } = session
   const lastMessage = messages.at(-1)
   // Reopening shows what was already said as it was left; only what arrives
   // while the chat is open animates in, over the panel's own entrance
@@ -177,7 +177,7 @@ const ChatModal: React.FunctionComponent<Props> = ({
   )
 
   const showLoading = isAwaitingText(messages, status)
-  const unanswered = unansweredReason(status, error)
+  const unanswered = unansweredReason(status, error, interrupted)
   const unansweredAlert = unanswered && (
     <div
       role="alert"

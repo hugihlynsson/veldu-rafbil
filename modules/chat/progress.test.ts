@@ -54,20 +54,29 @@ describe('isAwaitingText', () => {
 
 describe('unansweredReason', () => {
   it('is nothing unless the answer failed', () => {
-    expect(unansweredReason('ready', undefined)).toBe(null)
-    expect(unansweredReason('submitted', undefined)).toBe(null)
-    expect(unansweredReason('streaming', undefined)).toBe(null)
+    expect(unansweredReason('ready', undefined, false)).toBe(null)
+    expect(unansweredReason('submitted', undefined, false)).toBe(null)
+    expect(unansweredReason('streaming', undefined, false)).toBe(null)
+  })
+
+  it('says so when an answer stopped short without an error', () => {
+    expect(unansweredReason('ready', undefined, true)).toBe(
+      'Svarið barst ekki allt',
+    )
+    expect(unansweredReason('submitted', undefined, true)).toBe(null)
   })
 
   it('says so when the route turned the question away for the rate', () => {
-    expect(unansweredReason('error', failedWith(429))).toBe(rateLimitedText)
+    expect(unansweredReason('error', failedWith(429), false)).toBe(
+      rateLimitedText,
+    )
   })
 
   it('apologises for any other failure', () => {
-    expect(unansweredReason('error', failedWith(500))).toBe(
+    expect(unansweredReason('error', failedWith(500), false)).toBe(
       'Úps, eitthvað fór úrskeiðis',
     )
-    expect(unansweredReason('error', new Error('offline'))).toBe(
+    expect(unansweredReason('error', new Error('offline'), false)).toBe(
       'Úps, eitthvað fór úrskeiðis',
     )
   })
