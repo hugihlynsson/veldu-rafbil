@@ -35,8 +35,15 @@ const longestOpen = Math.max(...allOpens.map((open) => open.length))
  */
 export type AnswerMarkers = Record<Kind, string[]>
 
+// A follow-up written wrong on a line of its own, as GPT-6.2 Sol now and then
+// ends an answer with `[q]`, `[q{PLACEHOLDER}]` or `[qHvaða…]`. Taken out and
+// not kept, as what it holds is not known to be a question. Only at the start
+// of a line, so a `[q]` in the prose stays, and never `[q:`, which is a
+// follow-up written right.
+const strayFollowUp = /(?<=\n[ \t]*)\[q(?=[^:])/g
+
 const nextOpening = (text: string, from: number) => {
-  let next: { kind: Kind; open: string; start: number } | undefined
+  let next: { kind: Kind | 'stray'; open: string; start: number } | undefined
   for (const kind of kindNames) {
     for (const open of kinds[kind].opens) {
       const start = text.indexOf(open, from)
@@ -44,6 +51,11 @@ const nextOpening = (text: string, from: number) => {
         next = { kind, open, start }
       }
     }
+  }
+  strayFollowUp.lastIndex = from
+  const stray = strayFollowUp.exec(text)
+  if (stray && (!next || stray.index < next.start)) {
+    next = { kind: 'stray', open: '[q', start: stray.index }
   }
   return next
 }
@@ -85,7 +97,7 @@ export const createMarkerSplitter = () => {
       const next = nextOpening(pending, from)
       if (!next) break
       const { open } = next
-      const { longest } = kinds[next.kind]
+      const { longest } = kinds[next.kind === 'stray' ? 'followUps' : next.kind]
 
       const end = pending.indexOf(close, next.start)
       if ((end === -1 ? pending.length : end) - next.start > longest) {
@@ -98,7 +110,7 @@ export const createMarkerSplitter = () => {
       }
 
       const value = pending.slice(next.start + open.length, end).trim()
-      if (value) found[next.kind].push(value)
+      if (value && next.kind !== 'stray') found[next.kind].push(value)
       pending = pending.slice(0, next.start) + pending.slice(end + close.length)
       from = next.start
     }

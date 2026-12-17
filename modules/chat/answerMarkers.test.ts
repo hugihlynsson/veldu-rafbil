@@ -169,6 +169,26 @@ describe('splitting markers out of an answer', () => {
     expect(splitMarkers(list).text).toBe(list)
   })
 
+  // Each as GPT-6.2 Sol ended an answer, after its two good follow-ups
+  it('takes out a follow-up written wrong on a line of its own', () => {
+    for (const stray of [
+      '[q]',
+      '[q{PLACEHOLDER}]',
+      '[q or: Hvaða rafbílar bæta hraðast við drægni?]',
+      '[qHvaða ódýrari bílar koma líka til greina?]',
+    ]) {
+      const text = `Svarið.\n[car:kia-pv5-base]\n\n\n\n\n${stray}\n[q:Fyrsta?]\n[q:Önnur?]`
+      const expected = {
+        text: 'Svarið.',
+        followUps: ['Fyrsta?', 'Önnur?'],
+        cars: ['kia-pv5-base'],
+        lists: [],
+      }
+      expect(splitMarkers(text), stray).toEqual(expected)
+      expect(streamed([...text]), stray).toMatchObject(expected)
+    }
+  })
+
   it('ignores an empty marker', () => {
     expect(splitMarkers('Svar [q: ] [car:] [listi: ]')).toMatchObject({
       followUps: [],

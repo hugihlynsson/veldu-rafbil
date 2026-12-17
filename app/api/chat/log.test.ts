@@ -78,6 +78,21 @@ describe('chatLogEvent', () => {
     const event = chatLogEvent(turn, { error: 'x'.repeat(50_000) }, timing)
     expect('error' in event && event.error.length).toBe(1_000)
   })
+
+  // So how often the fallback answers, and why, can be read off the log
+  it('logs why the fallback model answered, however the turn ended', () => {
+    const overloaded = new Error('Server overloaded')
+    expect(chatLogEvent(turn, { finish }, timing, overloaded)).toMatchObject({
+      type: 'chat_response_finished',
+      fallback: 'Server overloaded',
+    })
+    expect(chatLogEvent(turn, undefined, timing, overloaded)).toMatchObject({
+      fallback: 'Server overloaded',
+    })
+    expect(chatLogEvent(turn, { finish }, timing)).not.toHaveProperty(
+      'fallback',
+    )
+  })
 })
 
 describe('questionSource', () => {

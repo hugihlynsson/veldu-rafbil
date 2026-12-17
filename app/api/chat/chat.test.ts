@@ -290,6 +290,37 @@ describe('a trimmed conversation', () => {
     ).toEqual(['q1', 'a1', 'q2'])
   })
 
+  // OpenAI would read a named item in place of the words, and refuse the call
+  // once it has expired; a forged one could name any
+  it('reaches the model without the provider state the browser kept', async () => {
+    const model = modelSaying(['Svar.'])
+    await read(
+      await streamChat({
+        model,
+        messages: [
+          { ...question, id: 'q1' },
+          answerOf('a1', [
+            {
+              type: 'reasoning',
+              text: 'Hugsun.',
+              providerMetadata: { openai: { itemId: 'rs_stale' } },
+            },
+            {
+              type: 'text',
+              text: 'Já.',
+              providerMetadata: { openai: { itemId: 'msg_forged' } },
+            },
+          ]),
+          { ...question, id: 'q2' },
+        ],
+      }),
+    )
+
+    const prompt = JSON.stringify(model.doStreamCalls[0]?.prompt)
+    expect(prompt).toContain('Já.')
+    expect(prompt).not.toMatch(/Hugsun|rs_stale|msg_forged/)
+  })
+
   it('reaches the model only as what was kept', async () => {
     const model = modelSaying(['Svar.'])
     await read(

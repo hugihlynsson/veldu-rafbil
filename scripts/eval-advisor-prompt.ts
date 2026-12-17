@@ -4,23 +4,23 @@
  * list for a question with a computed answer. Each case checks the figure in
  * the answer and the [car:…] markers, which are how the chat finds the cars.
  *
- *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-advisor-prompt.ts [--runs=2] [--verbose] [--dry]
+ *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-advisor-prompt.ts [--model=sol|terra|gemini] [--runs=2] [--verbose] [--dry]
  *
- * Every case is a real, billed Gemini request carrying the whole prompt, about
+ * Every case is a real, billed request carrying the whole prompt, about
  * 20-35 thousand input tokens, without tools. Run it on two checkouts to
  * compare two prompts; answers vary from run to run, so a case or two between
  * them is noise rather than a result.
  */
-import { google } from '@ai-sdk/google'
 import { generateText } from 'ai'
 
 import systemPrompt from '@/app/api/chat/prompt'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
 import { splitMarkers } from '@/modules/chat/answerMarkers'
-import { advisorModel } from '@/modules/chat/model'
+import { chosenModel, costOf } from './advisorModels'
 import { carRef, resolveCarRefs } from '@/modules/chat/cars'
 import cars, { type Car } from '@/modules/data/cars'
 
+const model = chosenModel()
 const verbose = process.argv.includes('--verbose')
 const dry = process.argv.includes('--dry')
 const runs = Number(
@@ -177,18 +177,17 @@ interface Result {
   tagged: boolean
   invalidRefs: string[]
   inputTokens: number
+  cachedTokens: number
+  cost: number
   text: string
   refs: string[]
 }
 
 const ask = async (testCase: Case): Promise<Result> => {
   const { text, usage } = await generateText({
-    model: google(advisorModel),
+    ...model.call(),
     system: systemPrompt,
     prompt: testCase.question,
-    providerOptions: {
-      google: { thinkingConfig: { thinkingLevel: 'low' } },
-    },
   })
   const { text: answer, cars: refs } = splitMarkers(text)
   return {
@@ -198,6 +197,8 @@ const ask = async (testCase: Case): Promise<Result> => {
     tagged: refs.some((ref) => testCase.expected.includes(ref)),
     invalidRefs: refs.filter((ref) => resolveCarRefs([ref]).length === 0),
     inputTokens: usage.inputTokens ?? 0,
+    cachedTokens: usage.inputTokenDetails?.cacheReadTokens ?? 0,
+    cost: costOf(model, usage),
     text: answer.trim(),
     refs,
   }
@@ -226,7 +227,7 @@ const percent = (count: number, of: number) =>
 const main = async () => {
   const lines = systemPrompt.split('\n').length
   console.log(
-    `${advisorModel}, prompt ${systemPrompt.length} characters in ${lines} lines, ${cases.length} cases × ${runs}`,
+    `${model.name}, prompt ${systemPrompt.length} characters in ${lines} lines, ${cases.length} cases × ${runs}`,
   )
 
   if (dry) {
@@ -266,12 +267,17 @@ const main = async () => {
   const refs = done.flatMap((result) => result.refs)
   const invalid = done.flatMap((result) => result.invalidRefs)
   const tokens = done.map((result) => result.inputTokens)
+  const cached = done.reduce((sum, result) => sum + result.cachedTokens, 0)
+  const cost = done.reduce((sum, result) => sum + result.cost, 0)
   console.log(
     `\nrefs that resolve  ${percent(refs.length - invalid.length, refs.length)}`,
   )
   if (invalid.length) console.log(`  invalid: ${invalid.join(', ')}`)
   console.log(
-    `input tokens       ${Math.round(tokens.reduce((a, b) => a + b, 0) / tokens.length)} per answer, ${tokens.reduce((a, b) => a + b, 0)} in all`,
+    `input tokens       ${Math.round(tokens.reduce((a, b) => a + b, 0) / tokens.length)} per answer, ${tokens.reduce((a, b) => a + b, 0)} in all, ${cached} cached`,
+  )
+  console.log(
+    `cost               $${(cost / done.length).toFixed(4)} per answer, $${cost.toFixed(2)} in all`,
   )
   if (done.length < all.length) {
     console.log(`failed requests    ${all.length - done.length}`)

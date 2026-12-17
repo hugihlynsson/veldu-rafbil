@@ -87,6 +87,30 @@ interface StreamChatOptions {
   onFirstText?: () => void
 }
 
+/**
+ * The answers as words and tool calls, without what a provider left on them to
+ * find its own state by. OpenAI reads a part that names a stored item as that
+ * item, which fails once it has expired and lets a forged history name any,
+ * and an answer is not always continued by the model that wrote it. No
+ * answer's reasoning is shown, and the next one does without it.
+ */
+export const withoutProviderState = (messages: ChatMessage[]): ChatMessage[] =>
+  messages.map((message) =>
+    message.role !== 'assistant'
+      ? message
+      : {
+          ...message,
+          parts: message.parts
+            .filter((part) => part.type !== 'reasoning')
+            .map((part) => {
+              const copy: Record<string, unknown> = { ...part }
+              delete copy.providerMetadata
+              delete copy.callProviderMetadata
+              return copy as typeof part
+            }),
+        },
+  )
+
 // The first that reads, as the prompt asks for one. Through the list's own
 // parsers here, so a filter the model was talked into never reaches the
 // browser unread.
@@ -129,7 +153,7 @@ export const streamChat = async ({
     model,
     system: systemPrompt,
     messages: await convertToModelMessages(
-      await withPageContext(trimHistory(messages)),
+      await withPageContext(withoutProviderState(trimHistory(messages))),
       {
         tools: answerTools,
       },

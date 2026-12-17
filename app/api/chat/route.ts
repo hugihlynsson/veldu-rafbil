@@ -1,4 +1,5 @@
-import { google } from '@ai-sdk/google'
+import { google, type GoogleLanguageModelOptions } from '@ai-sdk/google'
+import { openai, type OpenAIResponsesProviderOptions } from '@ai-sdk/openai'
 import { getMessageText } from '@/modules/chat/message'
 import { chatRateLimit } from '@/modules/rateLimit'
 import {
@@ -9,7 +10,12 @@ import {
 } from '../publicEndpoint'
 import { parseChatRequest, parseConversationId, streamChat } from './chat'
 import { carPage, chatLogEvent, questionSource, type ChatOutcome } from './log'
-import { advisorModel as modelName } from '@/modules/chat/model'
+import {
+  advisorEffort,
+  advisorModel,
+  fallbackModel,
+} from '@/modules/chat/model'
+import { withFallback } from './fallback'
 
 export async function POST(req: Request) {
   const startedAt = performance.now()
@@ -28,7 +34,7 @@ export async function POST(req: Request) {
     source: questionSource(messages),
     carPage: carPage(messages),
     messageCount: messages.length,
-    model: modelName,
+    model: advisorModel,
     ...deployment(),
   }
 
@@ -37,18 +43,39 @@ export async function POST(req: Request) {
   // arrive wins, as an error can still be followed by a finish.
   let outcome: ChatOutcome | undefined
   let firstTextMs: number | undefined
+  let fallback: unknown
 
   logAfterResponse(() =>
-    chatLogEvent(turn, outcome, { firstTextMs, durationMs: elapsed() }),
+    chatLogEvent(
+      turn,
+      outcome,
+      { firstTextMs, durationMs: elapsed() },
+      fallback,
+    ),
   )
 
   try {
     return await streamChat({
-      model: google(modelName),
+      model: withFallback(
+        openai(advisorModel),
+        google(fallbackModel),
+        (error) => {
+          console.error(
+            `${advisorModel} failed, ${fallbackModel} answers:`,
+            error,
+          )
+          fallback ??= error
+        },
+      ),
       messages,
       providerOptions: {
         // Every answer waits on the thinking before its first visible token
-        google: { thinkingConfig: { thinkingLevel: 'low' } },
+        openai: {
+          reasoningEffort: advisorEffort,
+        } satisfies OpenAIResponsesProviderOptions,
+        google: {
+          thinkingConfig: { thinkingLevel: 'low' },
+        } satisfies GoogleLanguageModelOptions,
       },
       onFinish: (finish) => {
         outcome ??= { finish }
