@@ -8,10 +8,10 @@
     "node": "^26"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.118",
-    "@ai-sdk/google": "^4.0.136",
+    "@ai-sdk/anthropic": "^4.0.121",
+    "@ai-sdk/google": "^4.0.141",
     "@ai-sdk/openai": "^4.0.138",
-    "@ai-sdk/react": "^4.0.198",
+    "@ai-sdk/react": "^4.0.203",
     "@axiomhq/js": "^2.0.0",
     "@chenglou/pretext": "^1.0.0",
     "@tailwindcss/postcss": "^4.3.5",
