@@ -1,6 +1,6 @@
 'use client'
 
-import React, { Suspense, useRef, useState } from 'react'
+import React, { Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { trackEvent } from 'fathom-client'
 import { CHAT_SUGGESTIONS } from '@/modules/chat/suggestions'
 import { MAX_QUESTION_LENGTH } from '@/modules/chat/questionLength'
@@ -109,6 +109,18 @@ const ChatInput: React.FunctionComponent<Props> = ({
   const formRef = useRef<HTMLFormElement>(null)
   const filterPills = useRef<ShownSuggestions | null>(null)
   useInputModality()
+
+  // The shut chat gives way to an input under the focus once its conversation
+  // is gone, as when it is cleared or fails to restore. A keyboard carries on
+  // from there rather than from the top of the page. React fires no blur for
+  // a removed element, so this outlives the button.
+  const previewHasFocus = useRef<boolean>(false)
+  useLayoutEffect(() => {
+    if (preview || !previewHasFocus.current) return
+    previewHasFocus.current = false
+    if (getInputModality() !== 'keyboard') return
+    formRef.current?.querySelector('input')?.focus({ preventScroll: true })
+  }, [preview])
 
   const ask = () => {
     // A busy chat takes no message, however it was sent
@@ -223,7 +235,13 @@ const ChatInput: React.FunctionComponent<Props> = ({
             ref={previewRef}
             type="button"
             aria-haspopup="dialog"
-            onFocus={() => onIntent?.()}
+            onFocus={() => {
+              previewHasFocus.current = true
+              onIntent?.()
+            }}
+            onBlur={() => {
+              previewHasFocus.current = false
+            }}
             onClick={onOpenChat}
             onKeyDown={handlePreviewKeyDown}
             className={clsx(

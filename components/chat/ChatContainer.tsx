@@ -1,7 +1,7 @@
 'use client'
 
 import { Suspense, useEffect, useEffectEvent, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { createPortal, flushSync } from 'react-dom'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import ChatInput, { type ChatInputQuestions } from './ChatInput'
@@ -82,12 +82,23 @@ export default function ChatContainer({
   const { session } = conversation
   const isChatOpen = wantsChatOpen && chatModal.isLoaded && session !== null
 
-  // Over a car, only to someone who has not yet started talking to the
-  // advisor, whose next question is more likely about its answer than a
-  // search
+  // Only before a conversation, as the bar is the chat itself after one
   const offersFilters =
     !isChatOpen &&
-    (about ? about.length === 1 && !conversation.hasMessages : !container)
+    !conversation.hasMessages &&
+    (about ? about.length === 1 : !container)
+
+  // Not while it waits to open, as the input it gives way to holds the focus,
+  // and on a phone the keyboard with it
+  const preview = !wantsChatOpen && conversation.hasMessages
+
+  const openChat = () => {
+    chatModal.load()
+    loadShrinkwrap().catch(() => {})
+    if (!wantsChatOpen) track({ name: 'chat_opened' })
+    setWantsChatOpen(true)
+    setHasMoved(true)
+  }
 
   // The sheet is over the list, at the car's address
   const listFrom: ListFrom | undefined = !onApplyFilters
@@ -98,8 +109,8 @@ export default function ChatContainer({
         ? 'list'
         : 'page'
 
-  // Ready before the shut chat is tapped: a phone raises its keyboard only for
-  // a focus inside the tap, which a chat still loading would miss
+  // Ready before the shut chat is opened, so it opens at once rather than
+  // through the input that stands in for it while it loads
   const { hasMessages } = conversation
   const warmChatModal = useEffectEvent(() => chatModal.load())
   useEffect(() => {
@@ -120,15 +131,15 @@ export default function ChatContainer({
         track({ name: 'chat_bar_focused' })
       }}
       onOpenChat={() => {
-        chatModal.load()
-        loadShrinkwrap().catch(() => {})
-        if (!wantsChatOpen) track({ name: 'chat_opened' })
-        setWantsChatOpen(true)
-        setHasMoved(true)
+        if (!preview) return openChat()
+        // The chat can take a moment yet, as it suspends on its first render,
+        // so the input that takes the shut chat's place takes the focus at
+        // once: a phone raises its keyboard only for a focus inside the tap,
+        // and the keys typed meanwhile land in it
+        flushSync(openChat)
+        composer.ref.current?.focus({ preventScroll: true })
       }}
-      // Not while it waits to open, as the input it would replace holds the
-      // focus, and on a phone the keyboard with it
-      preview={!wantsChatOpen && conversation.hasMessages}
+      preview={preview}
       animateIn={!hasMoved}
       lifted={Boolean(container) && !isChatOpen}
       placeTaken={placeTaken}
