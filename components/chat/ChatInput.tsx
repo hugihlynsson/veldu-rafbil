@@ -47,9 +47,10 @@ interface Props {
   /** The caller's too, as the ring has to follow the bar into the dialog */
   showFocusRing: boolean
   onFocusRingChange: (show: boolean) => void
-  /** Fired on focus, before anything is sent, so the caller can warm the
-   * chat, with where the focus came from */
-  onIntent?: (from: EventTarget | null) => void
+  /** Fired on focus, before anything is sent, so the caller can warm the chat */
+  onIntent?: () => void
+  /** Fired as the focus arrives on the bar from outside it, with where from */
+  onArrive?: (from: EventTarget | null) => void
   /** Fades the pill in as it mounts */
   animateIn?: boolean
   /** In a sheet's dialog, raised clear of the panel's bottom edge */
@@ -84,6 +85,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
   showFocusRing,
   onFocusRingChange,
   onIntent,
+  onArrive,
   animateIn = false,
   lifted = false,
   placeTaken = false,
@@ -97,6 +99,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
   const [hasTyped, setHasTyped] = useState(value !== '')
   const starterQuestions = useStarterQuestions(starters)
   const formRef = useRef<HTMLFormElement>(null)
+  const barRef = useRef<HTMLDivElement>(null)
   const opensChatHint = useId()
   const filterPills = useRef<ShownSuggestions | null>(null)
   useInputModality()
@@ -154,7 +157,12 @@ const ChatInput: React.FunctionComponent<Props> = ({
   const handleFocus = (event: React.FocusEvent<HTMLInputElement>) => {
     handleFocusRing()
     setIsFocused(true)
-    onIntent?.(event.relatedTarget)
+    onIntent?.()
+    // Back from its own button or pills, which the chat replaces, the reader
+    // is still where they came onto the bar from
+    if (!barRef.current?.contains(event.relatedTarget as Node | null)) {
+      onArrive?.(event.relatedTarget)
+    }
     if (opensChat) return onOpenChat()
     if (filterSuggestions) void importFilterSuggestions()
     if (!hasMessages) starterQuestions.redraw()
@@ -177,6 +185,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
       className="contents"
     >
       <div
+        ref={barRef}
         className={clsx(
           'fixed left-1/2 -translate-x-1/2 z-1000 pointer-events-none flex flex-col-reverse items-center gap-3 duration-300',
           // On the page only the hiding fades: a transition on the bottom drags

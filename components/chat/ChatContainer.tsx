@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useState } from 'react'
+import { Suspense, useEffect, useEffectEvent, useState } from 'react'
 import { createPortal } from 'react-dom'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
@@ -17,7 +17,8 @@ import useConversation from '@/utils/useConversation'
 import useKeyboardInset from '@/utils/useKeyboardInset'
 import { track } from '@/utils/track'
 
-// react-markdown is fetched the first time the chat opens, warmed on focus.
+// react-markdown is fetched the first time the chat opens, warmed on focus,
+// or on load while there is a conversation, as focusing the bar then opens it.
 // One import for both: written twice, each is built as a copy of its own and
 // the warm-up fetches the other, and an import() inside the component makes
 // the React Compiler skip it.
@@ -97,6 +98,14 @@ export default function ChatContainer({
         ? 'list'
         : 'page'
 
+  // Ready before the bar is focused, which would otherwise sit focused and
+  // shut while the chat loads, and open it late, after the reader moved on
+  const { hasMessages } = conversation
+  const warmChatModal = useEffectEvent(() => chatModal.load())
+  useEffect(() => {
+    if (hasMessages) warmChatModal()
+  }, [hasMessages])
+
   // Keeps the input above a phone keyboard rather than behind it
   useKeyboardInset()
 
@@ -104,11 +113,13 @@ export default function ChatContainer({
   const chatInput = (questions?: ChatInputQuestions) => (
     <ChatInput
       {...composer.inputProps}
-      onIntent={(from) => {
+      onIntent={() => {
         chatModal.load()
         loadShrinkwrap().catch(() => {})
         conversation.load()
         track({ name: 'chat_bar_focused' })
+      }}
+      onArrive={(from) => {
         if (!isChatOpen) composer.arrivedFrom(from)
       }}
       onOpenChat={() => {
