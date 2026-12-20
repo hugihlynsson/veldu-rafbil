@@ -168,7 +168,9 @@ const ChatModal: React.FunctionComponent<Props> = ({
   const questions = isAnswering
     ? []
     : [...new Set(isPending ? pageStarters : followUps)]
-  const room = useInView()
+  // A little before the room is wholly clear of the input, so they are there
+  // as the scroll comes to its end rather than only once it has
+  const room = useInView(40)
   const pendingPage = isPending && (
     <PendingPage slugs={about!} questions={questions} roomRef={room.ref} />
   )
