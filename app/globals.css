@@ -162,6 +162,8 @@
   --animate-pill-in: pill-in 0.3s ease-out backwards;
   --animate-pill-out: pill-out 0.14s ease-in forwards;
   --animate-typing: typing 1.4s infinite;
+  /* Late, so a call that returns at once never flashes a line */
+  --animate-activity-in: activity-in 0.4s var(--ease-out-cubic) 0.25s backwards;
   --animate-late-in: hero-in 0.3s ease-out 2s backwards;
   --animate-step-next: step-next 0.25s var(--ease-out-cubic) 0.08s backwards;
   --animate-step-previous: step-previous 0.25s var(--ease-out-cubic) 0.08s
@@ -280,6 +282,13 @@
   @keyframes hero-in {
     from {
       opacity: 0;
+    }
+  }
+
+  @keyframes activity-in {
+    from {
+      opacity: 0;
+      transform: translateX(-0.4em);
     }
   }
 
@@ -497,6 +506,9 @@
   /* A wait, not motion: without it the dots flash past here too */
   .animate-late-in {
     animation-delay: 2s !important;
+  }
+  .animate-activity-in {
+    animation-delay: 0.25s !important;
   }
 }
 
