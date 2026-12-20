@@ -12,28 +12,32 @@ const useComposer = () => {
   const [draft, setDraft] = useState<string>('')
   const [showFocusRing, setShowFocusRing] = useState<boolean>(false)
 
-  // The node the dialog would hand focus back to is gone by the time it
-  // closes, so the new one claims the focus as it arrives
-  const inputRef = (node: HTMLInputElement | null) => {
-    ref.current = node
-    if (node && shouldFocus.current) {
-      shouldFocus.current = false
-      node.focus()
-      // Focus handed back on close is the reader carrying on, not arriving
-      setShowFocusRing(false)
-    }
+  // The bar the chat opened from is gone by the time it closes, which is
+  // where the dialog would hand the focus back to, so the bar in its place
+  // claims it as it arrives: the chat shut, or, once the chat has been
+  // cleared, an input, which only a keyboard is handed, as it widens and
+  // offers its questions for a focus nobody asked for
+  const arrive = (node: HTMLElement | null, onlyForKeyboard: boolean) => {
+    if (!node || !shouldFocus.current) return
+    shouldFocus.current = false
+    if (onlyForKeyboard && getInputModality() !== 'keyboard') return
+    node.focus({ preventScroll: true })
   }
 
   return {
     ref,
-    /** Focuses the next input to arrive, which is the reader's way back */
-    // Not on a touch screen: a focus outside the tap raises no keyboard there,
-    // and the bar would sit widened for a focus nobody can see
-    focusOnArrival: () => {
-      shouldFocus.current = getInputModality() !== 'touch'
+    /** Hands the focus back to the bar on the page as the chat closes */
+    release: ({ returnFocus }: { returnFocus: boolean }) => {
+      // Not on a touch screen, where it raises no keyboard and shows nothing
+      shouldFocus.current = returnFocus && getInputModality() !== 'touch'
+      setShowFocusRing(false)
     },
     inputProps: {
-      inputRef,
+      inputRef: (node: HTMLInputElement | null) => {
+        ref.current = node
+        arrive(node, true)
+      },
+      previewRef: (node: HTMLButtonElement | null) => arrive(node, false),
       value: draft,
       onValueChange: setDraft,
       showFocusRing,
