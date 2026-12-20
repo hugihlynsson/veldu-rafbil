@@ -239,7 +239,9 @@ const ChatModal: React.FunctionComponent<Props> = ({
                   <div
                     key={turn[0].id}
                     className={clsx(
-                      'flex flex-col shrink-0 mb-4 last:mb-0',
+                      // Positioned for the typing dots, which are held in
+                      // place here as the answer's first words arrive
+                      'relative flex flex-col shrink-0 mb-4 last:mb-0',
                       isLastTurn && 'min-h-full',
                     )}
                   >

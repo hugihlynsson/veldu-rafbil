@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import clsx from 'clsx'
 import TypingDots from '@/components/TypingDots'
 import useHeldActivity from '@/utils/useHeldActivity'
+import useLeaveInPlace from '@/utils/useLeaveInPlace'
 
 // As long as the fade out, `duration-300` below
 const FADE_MS = 300
@@ -30,6 +31,7 @@ const TypingIndicator: React.FunctionComponent<Props> = ({
 }) => {
   const { line, showing } = useHeldActivity(activity, answerLength)
   const visible = awaitingText || showing
+  const ref = useLeaveInPlace<HTMLDivElement>(!visible)
   const [present, setPresent] = useState(visible)
   const [late, setLate] = useState(!awaitingText)
   if (visible && !present) {
@@ -46,6 +48,7 @@ const TypingIndicator: React.FunctionComponent<Props> = ({
 
   return (
     <div
+      ref={ref}
       className={clsx(
         'mb-4 scroll-mt-5 px-5 flex items-center gap-2.5 min-w-0 transition-opacity duration-300',
         late ? 'animate-activity-in' : 'animate-message-in',

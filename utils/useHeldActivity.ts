@@ -28,16 +28,19 @@ const useHeldActivity = (
     if (activity) since.current = performance.now()
   }, [activity])
 
+  // In the same render as the text, which would otherwise push the line down
+  // a line before it went
+  const textArrived = answerLength !== lengthAtStart
+
   useEffect(() => {
     if (activity || !held) return
     const seenFor = performance.now() - since.current - SHOW_AFTER_MS
-    const release =
-      answerLength !== lengthAtStart || seenFor <= 0 ? 0 : HOLD_MS - seenFor
+    const release = textArrived || seenFor <= 0 ? 0 : HOLD_MS - seenFor
     const timer = setTimeout(() => setHeld(false), release)
     return () => clearTimeout(timer)
-  }, [activity, held, answerLength, lengthAtStart])
+  }, [activity, held, textArrived])
 
-  return { line, showing: held }
+  return { line, showing: held && (activity !== null || !textArrived) }
 }
 
 export default useHeldActivity
