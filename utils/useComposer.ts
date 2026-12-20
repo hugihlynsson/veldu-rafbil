@@ -8,32 +8,34 @@ import { getInputModality } from '@/utils/inputModality'
  */
 const useComposer = () => {
   const ref = useRef<HTMLInputElement>(null)
-  const shouldFocus = useRef<boolean>(false)
+  const cameFrom = useRef<HTMLElement | null>(null)
   const [draft, setDraft] = useState<string>('')
   const [showFocusRing, setShowFocusRing] = useState<boolean>(false)
 
-  // The node the dialog would hand focus back to is gone by the time it
-  // closes, so the new one claims the focus as it arrives
-  const inputRef = (node: HTMLInputElement | null) => {
-    ref.current = node
-    if (node && shouldFocus.current) {
-      shouldFocus.current = false
-      node.focus()
-      // Focus handed back on close is the reader carrying on, not arriving
-      setShowFocusRing(false)
-    }
-  }
-
   return {
     ref,
-    /** Focuses the next input to arrive, which is the reader's way back */
-    // Not on a touch screen: a focus outside the tap raises no keyboard there,
-    // and the bar would sit widened for a focus nobody can see
-    focusOnArrival: () => {
-      shouldFocus.current = getInputModality() !== 'touch'
+    /** Notes where the focus was as it arrived on the bar on the page */
+    // Only a keyboard's: after a tap or a click it is whatever happened to
+    // be focused last, which the reader has long left
+    arrivedFrom: (from: EventTarget | null) => {
+      cameFrom.current =
+        getInputModality() === 'keyboard' && from instanceof HTMLElement
+          ? from
+          : null
+    },
+    /**
+     * Lets go of the bar as the chat closes. The bar on the page is part of
+     * the chat and never focused while it is shut, so the focus goes back to
+     * where it was before the bar, as it would to what opened a dialog.
+     */
+    release: ({ returnFocus }: { returnFocus: boolean }) => {
+      const from = cameFrom.current
+      cameFrom.current = null
+      setShowFocusRing(false)
+      if (returnFocus && from?.isConnected) from.focus()
     },
     inputProps: {
-      inputRef,
+      inputRef: ref,
       value: draft,
       onValueChange: setDraft,
       showFocusRing,

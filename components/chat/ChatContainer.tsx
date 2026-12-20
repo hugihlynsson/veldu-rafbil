@@ -104,11 +104,12 @@ export default function ChatContainer({
   const chatInput = (questions?: ChatInputQuestions) => (
     <ChatInput
       {...composer.inputProps}
-      onIntent={() => {
+      onIntent={(from) => {
         chatModal.load()
         loadShrinkwrap().catch(() => {})
         conversation.load()
         track({ name: 'chat_bar_focused' })
+        if (!isChatOpen) composer.arrivedFrom(from)
       }}
       onOpenChat={() => {
         chatModal.load()
@@ -117,6 +118,7 @@ export default function ChatContainer({
         setWantsChatOpen(true)
         setHasMoved(true)
       }}
+      opensChat={!isChatOpen && conversation.hasMessages}
       animateIn={!hasMoved}
       lifted={Boolean(container) && !isChatOpen}
       placeTaken={placeTaken}
@@ -154,9 +156,9 @@ export default function ChatContainer({
               setWantsChatOpen(false)
               // A car picked from the answer opens instead, and the list
               // asked for is shown, as each is what is looked at next
+              composer.release({ returnFocus: !picked })
               if (picked && 'car' in picked) onShowCar(picked.car)
               else if (picked) onApplyFilters?.(picked.filters, 'answer')
-              else composer.focusOnArrival()
             }}
           />
         </Suspense>

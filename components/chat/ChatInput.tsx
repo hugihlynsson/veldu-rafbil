@@ -1,6 +1,6 @@
 'use client'
 
-import React, { Suspense, useRef, useState } from 'react'
+import React, { Suspense, useId, useRef, useState } from 'react'
 import { trackEvent } from 'fathom-client'
 import { CHAT_SUGGESTIONS } from '@/modules/chat/suggestions'
 import { MAX_QUESTION_LENGTH } from '@/modules/chat/questionLength'
@@ -33,6 +33,9 @@ export interface ChatInputQuestions {
 
 interface Props {
   onOpenChat: () => void
+  /** The bar on the page while there is a conversation, which it stands for:
+   * focusing it opens the chat rather than leaving it focused and shut */
+  opensChat?: boolean
   hide?: boolean
   disabled?: boolean
   hasMessages: boolean
@@ -41,11 +44,12 @@ interface Props {
   /** Held by the caller: this input is remounted as it moves in and out */
   value: string
   onValueChange: (value: string) => void
-  /** The caller's too: only it knows a handed-back focus is not an arrival */
+  /** The caller's too, as the ring has to follow the bar into the dialog */
   showFocusRing: boolean
   onFocusRingChange: (show: boolean) => void
-  /** Fired on focus, before anything is sent, so the caller can warm the chat */
-  onIntent?: () => void
+  /** Fired on focus, before anything is sent, so the caller can warm the
+   * chat, with where the focus came from */
+  onIntent?: (from: EventTarget | null) => void
   /** Fades the pill in as it mounts */
   animateIn?: boolean
   /** In a sheet's dialog, raised clear of the panel's bottom edge */
@@ -69,6 +73,7 @@ interface Props {
 
 const ChatInput: React.FunctionComponent<Props> = ({
   onOpenChat,
+  opensChat = false,
   hide = false,
   disabled = false,
   hasMessages,
@@ -92,6 +97,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
   const [hasTyped, setHasTyped] = useState(value !== '')
   const starterQuestions = useStarterQuestions(starters)
   const formRef = useRef<HTMLFormElement>(null)
+  const opensChatHint = useId()
   const filterPills = useRef<ShownSuggestions | null>(null)
   useInputModality()
 
@@ -130,12 +136,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const text = value.trim()
-    if (text) {
-      bar.submit(text)
-    } else if (hasMessages) {
-      // Without this there is no keyboard route back into an open chat
-      onOpenChat()
-    }
+    if (text) bar.submit(text)
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -150,20 +151,13 @@ const ChatInput: React.FunctionComponent<Props> = ({
     onFocusRingChange(getInputModality() === 'keyboard')
   }
 
-  const handleFocus = () => {
+  const handleFocus = (event: React.FocusEvent<HTMLInputElement>) => {
     handleFocusRing()
     setIsFocused(true)
-    onIntent?.()
+    onIntent?.(event.relatedTarget)
+    if (opensChat) return onOpenChat()
     if (filterSuggestions) void importFilterSuggestions()
     if (!hasMessages) starterQuestions.redraw()
-  }
-
-  // Opening on focus alone made this a keyboard trap: every tab onto it
-  // reopened the modal, which put the focus back here
-  const handleClick = () => {
-    if (hasMessages) {
-      onOpenChat()
-    }
   }
 
   const handleSuggestionClick = (suggestion: string) => {
@@ -222,13 +216,18 @@ const ChatInput: React.FunctionComponent<Props> = ({
             value={value}
             onChange={handleInputChange}
             onFocus={handleFocus}
-            onClick={handleClick}
+            aria-describedby={opensChat ? opensChatHint : undefined}
             placeholder="Spurðu Veldu Rafbíl"
             // The ring lives on the form, so it wraps the whole pill. Free to
             // shrink, as a field's own width of some 20 characters would push
             // the button out of a pill that larger text has filled
             className="flex-1 min-w-0 border-0 bg-transparent py-2 text-base font-normal text-tint outline-none placeholder:text-stone disabled:opacity-60"
           />
+          {opensChat && (
+            <span id={opensChatHint} hidden>
+              Opnar spjallið
+            </span>
+          )}
           <button
             onFocus={handleFocusRing}
             aria-label={
