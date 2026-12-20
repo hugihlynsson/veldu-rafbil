@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import { getInputModality } from '@/utils/inputModality'
 
 /**
  * What the chat input holds that has to outlive it. One input stands on the
@@ -8,34 +7,30 @@ import { getInputModality } from '@/utils/inputModality'
  */
 const useComposer = () => {
   const ref = useRef<HTMLInputElement>(null)
-  const cameFrom = useRef<HTMLElement | null>(null)
+  const shouldFocus = useRef<boolean>(false)
   const [draft, setDraft] = useState<string>('')
   const [showFocusRing, setShowFocusRing] = useState<boolean>(false)
 
+  // The bar the chat opened from is gone by the time it closes, which is
+  // where the dialog would hand the focus back to, so the bar in its place
+  // claims it as it arrives
+  const previewRef = (node: HTMLButtonElement | null) => {
+    if (node && shouldFocus.current) {
+      shouldFocus.current = false
+      node.focus({ preventScroll: true })
+    }
+  }
+
   return {
     ref,
-    /** Notes where the focus was as it arrived on the bar on the page */
-    // Only a keyboard's: after a tap or a click it is whatever happened to
-    // be focused last, which the reader has long left
-    arrivedFrom: (from: EventTarget | null) => {
-      cameFrom.current =
-        getInputModality() === 'keyboard' && from instanceof HTMLElement
-          ? from
-          : null
-    },
-    /**
-     * Lets go of the bar as the chat closes. The bar on the page is part of
-     * the chat and never focused while it is shut, so the focus goes back to
-     * where it was before the bar, as it would to what opened a dialog.
-     */
+    /** Hands the focus back to the bar on the page as the chat closes */
     release: ({ returnFocus }: { returnFocus: boolean }) => {
-      const from = cameFrom.current
-      cameFrom.current = null
+      shouldFocus.current = returnFocus
       setShowFocusRing(false)
-      if (returnFocus && from?.isConnected) from.focus()
     },
     inputProps: {
       inputRef: ref,
+      previewRef,
       value: draft,
       onValueChange: setDraft,
       showFocusRing,

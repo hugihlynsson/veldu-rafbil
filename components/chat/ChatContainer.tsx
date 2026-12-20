@@ -18,7 +18,7 @@ import useKeyboardInset from '@/utils/useKeyboardInset'
 import { track } from '@/utils/track'
 
 // react-markdown is fetched the first time the chat opens, warmed on focus,
-// or on load while there is a conversation, as focusing the bar then opens it.
+// or on load while there is a conversation to go back to.
 // One import for both: written twice, each is built as a copy of its own and
 // the warm-up fetches the other, and an import() inside the component makes
 // the React Compiler skip it.
@@ -98,8 +98,8 @@ export default function ChatContainer({
         ? 'list'
         : 'page'
 
-  // Ready before the bar is focused, which would otherwise sit focused and
-  // shut while the chat loads, and open it late, after the reader moved on
+  // Ready before the shut chat is tapped: a phone raises its keyboard only for
+  // a focus inside the tap, which a chat still loading would miss
   const { hasMessages } = conversation
   const warmChatModal = useEffectEvent(() => chatModal.load())
   useEffect(() => {
@@ -119,9 +119,6 @@ export default function ChatContainer({
         conversation.load()
         track({ name: 'chat_bar_focused' })
       }}
-      onArrive={(from) => {
-        if (!isChatOpen) composer.arrivedFrom(from)
-      }}
       onOpenChat={() => {
         chatModal.load()
         loadShrinkwrap().catch(() => {})
@@ -129,7 +126,9 @@ export default function ChatContainer({
         setWantsChatOpen(true)
         setHasMoved(true)
       }}
-      opensChat={!isChatOpen && conversation.hasMessages}
+      // Not while it waits to open, as the input it would replace holds the
+      // focus, and on a phone the keyboard with it
+      preview={!wantsChatOpen && conversation.hasMessages}
       animateIn={!hasMoved}
       lifted={Boolean(container) && !isChatOpen}
       placeTaken={placeTaken}
