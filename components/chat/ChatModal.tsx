@@ -200,7 +200,7 @@ const ChatModal: React.FunctionComponent<Props> = ({
       initialFocusRef={composerRef}
       className="items-start data-[state=visible]:backdrop:bg-backdrop"
     >
-      {({ close }) => (
+      {({ close, leaving }) => (
         <>
           <section
             className={clsx(
@@ -334,7 +334,9 @@ const ChatModal: React.FunctionComponent<Props> = ({
           </section>
 
           {composer({
-            list: questions,
+            // Taken away as the panel goes, so they play their exit with it
+            // rather than vanishing as the dialog unmounts
+            list: leaving ? [] : questions,
             onPick: session.send,
             concealed: !room.inView,
           })}

@@ -53,6 +53,8 @@ const closeDialog = (
 interface Modal {
   /** Animates out, then closes and unmounts */
   close: () => void
+  /** From close until it unmounts, so what stands inside can leave with it */
+  leaving: boolean
 }
 
 interface Props {
@@ -158,7 +160,7 @@ const Modal: React.FunctionComponent<Props> = ({
         if (event.target === event.currentTarget) close()
       }}
     >
-      {children({ close })}
+      {children({ close, leaving: state === 'leaving' })}
     </dialog>
   )
 }

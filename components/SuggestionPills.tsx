@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useState } from 'react'
+import React, { useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 
 import { arrive, depart, type Presence } from '@/modules/presence'
@@ -98,9 +98,45 @@ const PillButton: React.FunctionComponent<{
     if (leaving && concealed) onLeft()
   }, [leaving, concealed, onLeft])
 
+  // One that goes while still rising, or waiting to, sinks back from where it
+  // is: the exit starts from full, and would flash it up first
+  const elementRef = useRef<HTMLButtonElement | null>(null)
+  const [risen, setRisen] = useState(false)
+  const sinking = leaving && !concealed && !risen
+  const leave = useEffectEvent(onLeft)
+  useLayoutEffect(() => {
+    if (!sinking) return
+    const rise = elementRef.current
+      ?.getAnimations()
+      .find(
+        (animation) =>
+          animation instanceof CSSAnimation &&
+          animation.animationName === 'pill-in',
+      )
+    if (!rise) {
+      leave()
+      return
+    }
+    let left = false
+    // Not reverse(), which rewinds one still at its start to its end, full
+    rise.playbackRate = -1
+    rise.finished.then(
+      () => {
+        left = true
+        leave()
+      },
+      () => {},
+    )
+    // Back before it has sunk: it rises again from there
+    return () => {
+      if (!left) rise.playbackRate = 1
+    }
+  }, [sinking])
+
   return (
     <button
       ref={(element) => {
+        elementRef.current = element
         shrinkwrapRef.current = element
         return ref(element)
       }}
@@ -120,17 +156,19 @@ const PillButton: React.FunctionComponent<{
           : 'whitespace-nowrap',
         'hover:bg-raised/90 hover:text-tint hover:-translate-y-0.5 hover:shadow-(--shadow-chip-hover)',
         'active:translate-y-0',
-        leaving
-          ? 'pointer-events-none animate-pill-out'
-          : concealed
-            ? clsx(
-                hasShown ? 'animate-pill-out' : 'opacity-0',
-                'group-focus-within/pills:animate-none group-focus-within/pills:opacity-100',
-              )
-            : 'animate-pill-in',
+        sinking
+          ? 'pointer-events-none animate-pill-in'
+          : leaving
+            ? 'pointer-events-none animate-pill-out'
+            : concealed
+              ? clsx(
+                  hasShown ? 'animate-pill-out' : 'opacity-0',
+                  'group-focus-within/pills:animate-none group-focus-within/pills:opacity-100',
+                )
+              : 'animate-pill-in',
       )}
       style={
-        leaving || concealed
+        (leaving && !sinking) || concealed
           ? undefined
           : { animationDelay: `${pill.enterDelay ?? 0}s` }
       }
@@ -139,6 +177,8 @@ const PillButton: React.FunctionComponent<{
       onMouseDown={(event) => event.preventDefault()}
       onClick={pill.onClick}
       onAnimationEnd={(event) => {
+        // A sunk one ends its rise too, at the start, and is not risen
+        if (!leaving && event.animationName === 'pill-in') setRisen(true)
         if (leaving && event.animationName === 'pill-out') onLeft()
       }}
     >
