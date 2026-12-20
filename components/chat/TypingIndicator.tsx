@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import clsx from 'clsx'
 import TypingDots from '@/components/TypingDots'
+import useHeldActivity from '@/utils/useHeldActivity'
 
 // As long as the fade out, `duration-300` below
 const FADE_MS = 300
@@ -12,6 +13,8 @@ interface Props {
   awaitingText: boolean
   /** What the answer is waiting on, from chat/activity, if anything */
   activity: string | null
+  /** How much of the answer's text has arrived, which ends a held line */
+  answerLength: number
 }
 
 /**
@@ -23,18 +26,16 @@ interface Props {
 const TypingIndicator: React.FunctionComponent<Props> = ({
   awaitingText,
   activity,
+  answerLength,
 }) => {
-  const visible = awaitingText || activity !== null
+  const { line, showing } = useHeldActivity(activity, answerLength)
+  const visible = awaitingText || showing
   const [present, setPresent] = useState(visible)
   const [late, setLate] = useState(!awaitingText)
   if (visible && !present) {
     setPresent(true)
     setLate(!awaitingText)
   }
-  // Held after the activity ends, so its line can fade out rather than vanish
-  const [shown, setShown] = useState(activity)
-  if (activity && activity !== shown) setShown(activity)
-
   useEffect(() => {
     if (visible) return
     const timer = setTimeout(() => setPresent(false), FADE_MS)
@@ -52,17 +53,17 @@ const TypingIndicator: React.FunctionComponent<Props> = ({
       )}
     >
       <TypingDots label={activity ?? 'Skrifar svar'} />
-      {shown && (
+      {line && (
         // Keyed by its text, so each new activity comes in as its own line
         <span
-          key={shown}
+          key={line}
           aria-hidden
           className={clsx(
             'animate-activity-in min-w-0 truncate text-sm text-stone transition-opacity duration-300',
-            !activity && 'opacity-0',
+            !showing && 'opacity-0',
           )}
         >
-          {shown}
+          {line}
         </span>
       )}
     </div>

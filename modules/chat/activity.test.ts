@@ -48,7 +48,7 @@ describe('answerActivity', () => {
       answer(call(CAR_DETAILS_TOOL, carRef(first), 'input-available')),
     ]
     expect(answerActivity(messages, 'streaming')).toBe(
-      `Skoðar ${nameOf(first)}`,
+      `Fletti upp ${nameOf(first)}`,
     )
   })
 
@@ -60,7 +60,7 @@ describe('answerActivity', () => {
       ),
     ]
     expect(answerActivity(messages, 'streaming')).toBe(
-      `Skoðar ${nameOf(first)}`,
+      `Fletti upp ${nameOf(first)}`,
     )
   })
 
@@ -70,14 +70,27 @@ describe('answerActivity', () => {
       call(CAR_DETAILS_TOOL, carRef(second), 'input-available'),
     )
     expect(answerActivity([question, two], 'streaming')).toBe(
-      `Skoðar ${nameOf(first)} og ${nameOf(second)}`,
+      `Fletti upp ${nameOf(first)} og ${nameOf(second)}`,
     )
 
     const three = answer(
       ...two.parts,
       call(CAR_DETAILS_TOOL, 'no-such-car', 'input-available'),
     )
-    expect(answerActivity([question, three], 'streaming')).toBe('Skoðar 3 bíla')
+    expect(answerActivity([question, three], 'streaming')).toBe(
+      'Fletti upp 3 bílum',
+    )
+  })
+
+  it('agrees with the count of cars', () => {
+    const many = answer(
+      ...Array.from({ length: 21 }, (_, n) =>
+        call(CAR_DETAILS_TOOL, `car-${n}`, 'input-available', n),
+      ),
+    )
+    expect(answerActivity([question, many], 'streaming')).toBe(
+      'Fletti upp 21 bíl',
+    )
   })
 
   it('names a model once for several of its trims', () => {
@@ -90,7 +103,7 @@ describe('answerActivity', () => {
       ),
     ]
     expect(answerActivity(messages, 'streaming')).toBe(
-      `Skoðar ${nameOf(first)}`,
+      `Fletti upp ${nameOf(first)}`,
     )
   })
 
@@ -99,7 +112,7 @@ describe('answerActivity', () => {
       question,
       answer(call(CAR_DETAILS_TOOL, 'no-such-car', 'input-available')),
     ]
-    expect(answerActivity(messages, 'streaming')).toBe('Skoðar bíl')
+    expect(answerActivity(messages, 'streaming')).toBe('Fletti upp bíl')
   })
 
   it('waits for a call to finish writing its input', () => {
@@ -130,7 +143,7 @@ describe('answerActivity', () => {
       ),
     ]
     expect(answerActivity(messages, 'streaming')).toBe(
-      `Skoðar ${nameOf(second)}`,
+      `Fletti upp ${nameOf(second)}`,
     )
   })
 
@@ -143,7 +156,7 @@ describe('answerActivity', () => {
       ),
     ]
     expect(answerActivity(messages, 'streaming')).toBe(
-      'Sækir tengil á síðu seljandans',
+      'Sæki tengil á síðu seljandans',
     )
   })
 
@@ -156,7 +169,7 @@ describe('answerActivity', () => {
       ),
     ]
     expect(answerActivity(messages, 'streaming')).toBe(
-      `Skoðar ${nameOf(second)}`,
+      `Fletti upp ${nameOf(second)}`,
     )
   })
 

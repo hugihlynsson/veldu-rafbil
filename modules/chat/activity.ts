@@ -47,14 +47,14 @@ export const answerActivity = (
     // Trims of one model are the same car to the reader
     const names = [...new Set(details.map(carOf))]
     if (names.length <= 2 && names.every(Boolean)) {
-      return `Skoðar ${names.join(' og ')}`
+      return `Fletti upp ${names.join(' og ')}`
     }
     return details.length === 1
-      ? 'Skoðar bíl'
-      : `Skoðar ${details.length} ${agree(details.length, 'bíl', 'bíla')}`
+      ? 'Fletti upp bíl'
+      : `Fletti upp ${details.length} ${agree(details.length, 'bíl', 'bílum')}`
   }
 
   return last.parts.some((part) => isRunning(part, SELLER_LINK_TOOL))
-    ? 'Sækir tengil á síðu seljandans'
+    ? 'Sæki tengil á síðu seljandans'
     : null
 }

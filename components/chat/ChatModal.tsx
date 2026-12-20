@@ -268,6 +268,7 @@ const ChatModal: React.FunctionComponent<Props> = ({
                           <TypingIndicator
                             awaitingText={isAwaitingText(messages, status)}
                             activity={answerActivity(messages, status)}
+                            answerLength={lastAssistantText.length}
                           />
                         )}
                         {unansweredAlert}
