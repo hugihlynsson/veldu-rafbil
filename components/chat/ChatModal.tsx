@@ -14,6 +14,7 @@ import {
   groupIntoTurns,
 } from '@/modules/chat/message'
 import { isAwaitingText, unansweredReason } from '@/modules/chat/progress'
+import { answerActivity } from '@/modules/chat/activity'
 import { getAnswerCars, getAnswerComparison } from '@/modules/chat/cars'
 import { getAnswerList, listHolds } from '@/modules/chat/answerList'
 import type { Filters } from '@/modules/list/filters'
@@ -163,10 +164,10 @@ const ChatModal: React.FunctionComponent<Props> = ({
   // chat takes no question then, and each once, as a pill is keyed by its
   // text and a model can repeat itself.
   const isPending = isNewPage(messages, about)
-  const questions =
-    status === 'streaming' || status === 'submitted'
-      ? []
-      : [...new Set(isPending ? pageStarters : followUps)]
+  const isAnswering = status === 'submitted' || status === 'streaming'
+  const questions = isAnswering
+    ? []
+    : [...new Set(isPending ? pageStarters : followUps)]
   const room = useInView()
   const pendingPage = isPending && (
     <PendingPage slugs={about!} questions={questions} roomRef={room.ref} />
@@ -176,7 +177,6 @@ const ChatModal: React.FunctionComponent<Props> = ({
     messages.filter((message) => getMessageText(message)),
   )
 
-  const showLoading = isAwaitingText(messages, status)
   const unanswered = unansweredReason(status, error, interrupted)
   const unansweredAlert = unanswered && (
     <div
@@ -239,7 +239,9 @@ const ChatModal: React.FunctionComponent<Props> = ({
                   <div
                     key={turn[0].id}
                     className={clsx(
-                      'flex flex-col shrink-0 mb-4 last:mb-0',
+                      // Positioned for the typing dots, which are held in
+                      // place here as the answer's first words arrive
+                      'relative flex flex-col shrink-0 mb-4 last:mb-0',
                       isLastTurn && 'min-h-full',
                     )}
                   >
@@ -262,7 +264,15 @@ const ChatModal: React.FunctionComponent<Props> = ({
 
                     {isLastTurn && (
                       <>
-                        {showLoading && <TypingIndicator />}
+                        {isAnswering && (
+                          // An answer can pause after its first words too,
+                          // for a tool it calls then
+                          <TypingIndicator
+                            awaitingText={isAwaitingText(messages, status)}
+                            activity={answerActivity(messages, status)}
+                            answerLength={lastAssistantText.length}
+                          />
+                        )}
                         {unansweredAlert}
                         {status !== 'streaming' && lastMessage && (
                           <MentionedCars

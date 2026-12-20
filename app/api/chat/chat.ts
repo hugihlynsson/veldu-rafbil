@@ -23,10 +23,11 @@ import { readListMarker } from '@/modules/chat/answerList'
 import { createFetchCarDetailsTool } from './tools/fetchCarDetails'
 import { getSellerLinkTool } from './tools/getSellerLink'
 import { SELLER_LINK_TOOL } from '@/modules/chat/answerLinks'
+import { CAR_DETAILS_TOOL } from '@/modules/chat/activity'
 import { withPageContext } from './pageContext'
 
 const createTools = () => ({
-  fetchCarDetails: createFetchCarDetailsTool(),
+  [CAR_DETAILS_TOOL]: createFetchCarDetailsTool(),
   [SELLER_LINK_TOOL]: getSellerLinkTool,
 })
 
