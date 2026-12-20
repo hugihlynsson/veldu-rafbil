@@ -1,6 +1,6 @@
 'use client'
 
-import React, { Suspense, useRef, useState } from 'react'
+import React, { Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { trackEvent } from 'fathom-client'
 import { CHAT_SUGGESTIONS } from '@/modules/chat/suggestions'
 import { MAX_QUESTION_LENGTH } from '@/modules/chat/questionLength'
@@ -24,6 +24,12 @@ const importFilterSuggestions = () =>
   import('@/components/filters/FilterSuggestions')
 const FilterSuggestions = dynamic(importFilterSuggestions)
 
+// The pill the bar is drawn in, as an input or as the chat it stands for
+const pill =
+  'pointer-events-auto flex items-center gap-2 p-2 pl-5 bg-veil/70 backdrop-blur-xl rounded-full shadow-(--shadow-pill) w-80 max-w-[90vw] transition-[width,scale] duration-300 ease-in-out border border-edge'
+
+const PLACEHOLDER = 'Spurðu Veldu Rafbíl'
+
 export interface ChatInputQuestions {
   list: ReadonlyArray<string>
   onPick: (question: string) => void
@@ -33,6 +39,13 @@ export interface ChatInputQuestions {
 
 interface Props {
   onOpenChat: () => void
+  /**
+   * The chat itself, shut, while there is a conversation: a button rather
+   * than an input. Opening on focus would make it a stop that can never be
+   * tabbed past, as closing has to hand the focus back beside it.
+   */
+  preview?: boolean
+  previewRef?: React.Ref<HTMLButtonElement>
   hide?: boolean
   disabled?: boolean
   hasMessages: boolean
@@ -41,7 +54,7 @@ interface Props {
   /** Held by the caller: this input is remounted as it moves in and out */
   value: string
   onValueChange: (value: string) => void
-  /** The caller's too: only it knows a handed-back focus is not an arrival */
+  /** The caller's too, as the ring has to follow the bar into the dialog */
   showFocusRing: boolean
   onFocusRingChange: (show: boolean) => void
   /** Fired on focus, before anything is sent, so the caller can warm the chat */
@@ -69,6 +82,8 @@ interface Props {
 
 const ChatInput: React.FunctionComponent<Props> = ({
   onOpenChat,
+  preview = false,
+  previewRef,
   hide = false,
   disabled = false,
   hasMessages,
@@ -94,6 +109,18 @@ const ChatInput: React.FunctionComponent<Props> = ({
   const formRef = useRef<HTMLFormElement>(null)
   const filterPills = useRef<ShownSuggestions | null>(null)
   useInputModality()
+
+  // The shut chat gives way to an input under the focus once its conversation
+  // is gone, as when it is cleared or fails to restore. A keyboard carries on
+  // from there rather than from the top of the page. React fires no blur for
+  // a removed element, so this outlives the button.
+  const previewHasFocus = useRef<boolean>(false)
+  useLayoutEffect(() => {
+    if (preview || !previewHasFocus.current) return
+    previewHasFocus.current = false
+    if (getInputModality() !== 'keyboard') return
+    formRef.current?.querySelector('input')?.focus({ preventScroll: true })
+  }, [preview])
 
   const ask = () => {
     // A busy chat takes no message, however it was sent
@@ -132,9 +159,6 @@ const ChatInput: React.FunctionComponent<Props> = ({
     const text = value.trim()
     if (text) {
       bar.submit(text)
-    } else if (hasMessages) {
-      // Without this there is no keyboard route back into an open chat
-      onOpenChat()
     }
   }
 
@@ -158,12 +182,13 @@ const ChatInput: React.FunctionComponent<Props> = ({
     if (!hasMessages) starterQuestions.redraw()
   }
 
-  // Opening on focus alone made this a keyboard trap: every tab onto it
-  // reopened the modal, which put the focus back here
-  const handleClick = () => {
-    if (hasMessages) {
-      onOpenChat()
-    }
+  // Typing on the shut chat is typing into it
+  const handlePreviewKeyDown = (event: React.KeyboardEvent) => {
+    const { key, metaKey, ctrlKey, altKey } = event
+    if (key.length !== 1 || key === ' ' || metaKey || ctrlKey || altKey) return
+    event.preventDefault()
+    onValueChange(value + key)
+    onOpenChat()
   }
 
   const handleSuggestionClick = (suggestion: string) => {
@@ -205,56 +230,97 @@ const ChatInput: React.FunctionComponent<Props> = ({
           }
         }}
       >
-        <form
-          ref={formRef}
-          onSubmit={onSubmit}
-          className={clsx(
-            'pointer-events-auto flex items-center gap-2 p-2 pl-5 bg-veil/70 backdrop-blur-xl rounded-full shadow-(--shadow-pill) w-80 max-w-[90vw] transition-[width,scale] duration-300 ease-in-out border border-edge',
-            showFocusRing && 'outline-2 outline-offset-2 outline-focus',
-            isFocused ? 'w-bar scale-100' : 'scale-[0.98] hover:scale-100',
-            animateIn && 'animate-bar-in',
-          )}
-        >
-          <input
-            ref={inputRef}
-            type="text"
-            maxLength={MAX_QUESTION_LENGTH}
-            value={value}
-            onChange={handleInputChange}
-            onFocus={handleFocus}
-            onClick={handleClick}
-            placeholder="Spurðu Veldu Rafbíl"
-            // The ring lives on the form, so it wraps the whole pill. Free to
-            // shrink, as a field's own width of some 20 characters would push
-            // the button out of a pill that larger text has filled
-            className="flex-1 min-w-0 border-0 bg-transparent py-2 text-base font-normal text-tint outline-none placeholder:text-stone disabled:opacity-60"
-          />
+        {preview ? (
           <button
-            onFocus={handleFocusRing}
-            aria-label={
-              carsLeft ? `Sía listann: ${carsLeft}` : 'Senda skilaboð'
-            }
-            type="submit"
-            // A busy chat takes no message, but the list still takes a filter
-            disabled={(disabled && !filter) || !value.trim()}
-            // Keeps the input's blur from clearing the suggestions before the
-            // click lands; Safari does not focus buttons on click
-            onMouseDown={(event) => event.preventDefault()}
+            ref={previewRef}
+            type="button"
+            aria-haspopup="dialog"
+            onFocus={() => {
+              previewHasFocus.current = true
+              onIntent?.()
+            }}
+            onBlur={() => {
+              previewHasFocus.current = false
+            }}
+            onClick={onOpenChat}
+            onKeyDown={handlePreviewKeyDown}
             className={clsx(
-              'appearance-none h-9 flex items-center justify-center gap-1.5 bg-sky border-0 rounded-full text-on-sky cursor-pointer transition duration-200 shrink-0 hover:enabled:bg-sky-hover disabled:opacity-40 disabled:cursor-not-allowed',
-              filter ? 'px-3.5 text-sm font-semibold whitespace-nowrap' : 'w-9',
+              pill,
+              'scale-[0.98] hover:scale-100 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+              animateIn && 'animate-bar-in',
             )}
           >
-            {carsLeft ? (
-              <>
-                <SearchIcon size={15} />
-                {carsLeft}
-              </>
-            ) : (
+            <span
+              className={clsx(
+                'flex-1 min-w-0 truncate py-2 text-base',
+                value ? 'text-tint' : 'text-stone',
+              )}
+            >
+              {value || PLACEHOLDER}
+            </span>
+            <span
+              aria-hidden
+              className={clsx(
+                'size-9 flex items-center justify-center bg-sky rounded-full text-on-sky shrink-0',
+                !value.trim() && 'opacity-40',
+              )}
+            >
               <SendIcon size={20} />
-            )}
+            </span>
           </button>
-        </form>
+        ) : (
+          <form
+            ref={formRef}
+            onSubmit={onSubmit}
+            className={clsx(
+              pill,
+              showFocusRing && 'outline-2 outline-offset-2 outline-focus',
+              isFocused ? 'w-bar scale-100' : 'scale-[0.98] hover:scale-100',
+              animateIn && 'animate-bar-in',
+            )}
+          >
+            <input
+              ref={inputRef}
+              type="text"
+              maxLength={MAX_QUESTION_LENGTH}
+              value={value}
+              onChange={handleInputChange}
+              onFocus={handleFocus}
+              placeholder={PLACEHOLDER}
+              // The ring lives on the form, so it wraps the whole pill. Free to
+              // shrink, as a field's own width of some 20 characters would push
+              // the button out of a pill that larger text has filled
+              className="flex-1 min-w-0 border-0 bg-transparent py-2 text-base font-normal text-tint outline-none placeholder:text-stone disabled:opacity-60"
+            />
+            <button
+              onFocus={handleFocusRing}
+              aria-label={
+                carsLeft ? `Sía listann: ${carsLeft}` : 'Senda skilaboð'
+              }
+              type="submit"
+              // A busy chat takes no message, but the list still takes a filter
+              disabled={(disabled && !filter) || !value.trim()}
+              // Keeps the input's blur from clearing the suggestions before the
+              // click lands; Safari does not focus buttons on click
+              onMouseDown={(event) => event.preventDefault()}
+              className={clsx(
+                'appearance-none h-9 flex items-center justify-center gap-1.5 bg-sky border-0 rounded-full text-on-sky cursor-pointer transition duration-200 shrink-0 hover:enabled:bg-sky-hover disabled:opacity-40 disabled:cursor-not-allowed',
+                filter
+                  ? 'px-3.5 text-sm font-semibold whitespace-nowrap'
+                  : 'w-9',
+              )}
+            >
+              {carsLeft ? (
+                <>
+                  <SearchIcon size={15} />
+                  {carsLeft}
+                </>
+              ) : (
+                <SendIcon size={20} />
+              )}
+            </button>
+          </form>
+        )}
 
         {filterSuggestions && hasTyped && (
           // Its own boundary: suspending on the chunk would otherwise swap out

@@ -16,17 +16,19 @@ const HIDE_PAST = 16
 /**
  * Whether an element is in view in the scroller it sits in. The scroller's
  * bottom padding is left for what stands over its foot, like the chat's
- * input, so what is under that is not in view. Returns a ref callback for the
- * element along with it.
+ * input, so what is under that is not in view. All but `lead` pixels of it:
+ * the element counts as in view that much before it is wholly clear. Returns
+ * a ref callback for the element along with it.
  */
-const useInView = () => {
+const useInView = (lead = 0) => {
   const [element, setElement] = useState<HTMLElement | null>(null)
   const [inView, setInView] = useState(false)
 
   useEffect(() => {
     if (!element) return
     const root = scrollerOf(element)
-    const covered = root ? parseFloat(getComputedStyle(root).paddingBottom) : 0
+    const padding = root ? parseFloat(getComputedStyle(root).paddingBottom) : 0
+    const covered = Math.max(0, padding - lead)
     let first = true
     const observer = new IntersectionObserver(
       (entries) => {
@@ -65,7 +67,7 @@ const useInView = () => {
       observer.disconnect()
       setInView(false)
     }
-  }, [element])
+  }, [element, lead])
 
   return { ref: setElement, inView }
 }

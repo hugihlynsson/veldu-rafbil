@@ -1,7 +1,7 @@
 'use client'
 
-import { Suspense, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { Suspense, useEffect, useEffectEvent, useState } from 'react'
+import { createPortal, flushSync } from 'react-dom'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import ChatInput, { type ChatInputQuestions } from './ChatInput'
@@ -17,7 +17,8 @@ import useConversation from '@/utils/useConversation'
 import useKeyboardInset from '@/utils/useKeyboardInset'
 import { track } from '@/utils/track'
 
-// react-markdown is fetched the first time the chat opens, warmed on focus.
+// react-markdown is fetched the first time the chat opens, warmed on focus,
+// or on load while there is a conversation to go back to.
 // One import for both: written twice, each is built as a copy of its own and
 // the warm-up fetches the other, and an import() inside the component makes
 // the React Compiler skip it.
@@ -81,12 +82,23 @@ export default function ChatContainer({
   const { session } = conversation
   const isChatOpen = wantsChatOpen && chatModal.isLoaded && session !== null
 
-  // Over a car, only to someone who has not yet started talking to the
-  // advisor, whose next question is more likely about its answer than a
-  // search
+  // Only before a conversation, as the bar is the chat itself after one
   const offersFilters =
     !isChatOpen &&
-    (about ? about.length === 1 && !conversation.hasMessages : !container)
+    !conversation.hasMessages &&
+    (about ? about.length === 1 : !container)
+
+  // Not while it waits to open, as the input it gives way to holds the focus,
+  // and on a phone the keyboard with it
+  const preview = !wantsChatOpen && conversation.hasMessages
+
+  const openChat = () => {
+    chatModal.load()
+    loadShrinkwrap().catch(() => {})
+    if (!wantsChatOpen) track({ name: 'chat_opened' })
+    setWantsChatOpen(true)
+    setHasMoved(true)
+  }
 
   // The sheet is over the list, at the car's address
   const listFrom: ListFrom | undefined = !onApplyFilters
@@ -96,6 +108,14 @@ export default function ChatContainer({
       : pathname === '/'
         ? 'list'
         : 'page'
+
+  // Ready before the shut chat is opened, so it opens at once rather than
+  // through the input that stands in for it while it loads
+  const { hasMessages } = conversation
+  const warmChatModal = useEffectEvent(() => chatModal.load())
+  useEffect(() => {
+    if (hasMessages) warmChatModal()
+  }, [hasMessages])
 
   // Keeps the input above a phone keyboard rather than behind it
   useKeyboardInset()
@@ -111,12 +131,15 @@ export default function ChatContainer({
         track({ name: 'chat_bar_focused' })
       }}
       onOpenChat={() => {
-        chatModal.load()
-        loadShrinkwrap().catch(() => {})
-        if (!wantsChatOpen) track({ name: 'chat_opened' })
-        setWantsChatOpen(true)
-        setHasMoved(true)
+        if (!preview) return openChat()
+        // The chat can take a moment yet, as it suspends on its first render,
+        // so the input that takes the shut chat's place takes the focus at
+        // once: a phone raises its keyboard only for a focus inside the tap,
+        // and the keys typed meanwhile land in it
+        flushSync(openChat)
+        composer.ref.current?.focus({ preventScroll: true })
       }}
+      preview={preview}
       animateIn={!hasMoved}
       lifted={Boolean(container) && !isChatOpen}
       placeTaken={placeTaken}
@@ -154,9 +177,9 @@ export default function ChatContainer({
               setWantsChatOpen(false)
               // A car picked from the answer opens instead, and the list
               // asked for is shown, as each is what is looked at next
+              composer.release({ returnFocus: !picked })
               if (picked && 'car' in picked) onShowCar(picked.car)
               else if (picked) onApplyFilters?.(picked.filters, 'answer')
-              else composer.focusOnArrival()
             }}
           />
         </Suspense>
