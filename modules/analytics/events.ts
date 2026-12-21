@@ -96,6 +96,14 @@ export const productEventSchema = z.discriminatedUnion('name', [
   event('car_opened', { car: slug, position: z.int().min(0).max(10_000) }),
   // From the sheet to the car's own page
   event('car_sheet_expanded', { car: slug }),
+  // The similar cars on a car's page, in view for a second. Once a view of the
+  // page, and `cars` the ones offered, so the page opened next says whether
+  // one of them was taken up.
+  event('similar_seen', {
+    car: slug,
+    cars: z.array(slug).min(1).max(10),
+    sheet: z.literal(true).optional(),
+  }),
   // To the car beside it in the list, `car` being the one stepped to
   event('car_sheet_stepped', {
     car: slug,
