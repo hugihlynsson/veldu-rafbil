@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 import type { Car } from '@/modules/data/cars'
 import type { CarReview } from '@/modules/data/carReviews'
-import { carName } from '@/modules/data/getCarId'
+import { carName, carSlug } from '@/modules/data/getCarId'
 import {
   carPathOf,
   comparisonLinkRel,
@@ -22,6 +22,7 @@ import EvDatabaseLink from '@/components/EvDatabaseLink'
 import CompareIcon from '@/components/CompareIcon'
 import ShareButton from '@/components/ShareButton'
 import { pageColumn } from '@/components/pageColumn'
+import SimilarSeen from './SimilarSeen'
 import SuggestedCarCard, { suggestedCarList } from './SuggestedCarCard'
 
 export interface CarDetailsProps {
@@ -227,7 +228,11 @@ const CarDetails: FunctionComponent<Props> = ({
               </Link>
             )}
           </div>
-          <ul className={suggestedCarList}>
+          <SimilarSeen
+            car={carSlug(car)}
+            offered={similar.map(carSlug)}
+            className={suggestedCarList}
+          >
             {similar.map((other) => (
               <SuggestedCarCard
                 key={other.id}
@@ -244,7 +249,7 @@ const CarDetails: FunctionComponent<Props> = ({
                 }
               />
             ))}
-          </ul>
+          </SimilarSeen>
         </section>
 
         {history.length > 0 && (
