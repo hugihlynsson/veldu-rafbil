@@ -15,6 +15,9 @@ const countryOf = (request: Request): string | undefined => {
   return country && /^[A-Z]{2}$/.test(country) ? country : undefined
 }
 
+// One value in every route here, see maxDuration.test.ts
+export const maxDuration = 120
+
 /**
  * How the pages are used, a few events at a time. A beacon reads no answer,
  * so there is nothing to send back but whether the batch was taken.

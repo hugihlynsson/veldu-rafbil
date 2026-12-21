@@ -7,6 +7,7 @@ import { rateLimited } from '@/app/api/publicEndpoint'
 import { peekVerdict, writeVerdict } from './verdict'
 
 // The model thinks, looks each car up and then writes, which takes a while
+// One value in every route here, see maxDuration.test.ts
 export const maxDuration = 120
 
 const headers = {

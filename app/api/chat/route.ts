@@ -17,6 +17,9 @@ import {
 } from '@/modules/chat/model'
 import { withFallback } from './fallback'
 
+// One value in every route here, see maxDuration.test.ts
+export const maxDuration = 120
+
 export async function POST(req: Request) {
   const startedAt = performance.now()
   const elapsed = () => Math.round(performance.now() - startedAt)
