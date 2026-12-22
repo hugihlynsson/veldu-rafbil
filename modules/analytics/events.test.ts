@@ -45,6 +45,12 @@ const tracked = {
   },
   car_opened: { name: 'car_opened', car: 'kia-ev3', position: 4 },
   car_sheet_expanded: { name: 'car_sheet_expanded', car: 'kia-ev3' },
+  similar_seen: {
+    name: 'similar_seen',
+    car: 'kia-ev3',
+    cars: ['skoda-elroq', 'hyundai-kona'],
+    sheet: true,
+  },
   car_sheet_stepped: {
     name: 'car_sheet_stepped',
     car: 'kia-ev3',

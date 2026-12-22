@@ -18,6 +18,9 @@ import {
 } from './model'
 import { suggestionsLogEvent } from './log'
 
+// One value in every route here, see maxDuration.test.ts
+export const maxDuration = 120
+
 const model = process.env.GOOGLE_GENERATIVE_AI_API_KEY
   ? google.decisionModel(suggestionsModel)
   : undefined
