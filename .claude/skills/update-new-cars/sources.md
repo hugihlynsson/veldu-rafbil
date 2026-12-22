@@ -29,31 +29,31 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Fiat          | 2026-12-10 | 2026-01    | No longer sold new; 500e and 600e marked gone  |
 | Ford          | 2026-12-15 | 2026-12-09 | Capri, Explorer, Puma; Mach-E no longer sold   |
 | GWM           | 2026-12-15 | 2026-01-20 | ORA 03 marked gone; none in Hekla's stock      |
-| Hongqi        | 2026-12-02 | 2026-12-01 |                                                |
+| Hongqi        | 2026-12-16 | 2026-12-16 | EHS7 Exclusive trim folded into the Premium    |
 | Hyundai       | 2026-11-20 | 2026-11-19 | STARIA in the main list again                  |
 | JAC           | 2026-11-03 | 2026-10-30 |                                                |
 | Jeep          | 2026-12-11 | 2026-10-30 | 4xe hybrid only; electric Avenger marked gone  |
 | KGM           | 2026-12-12 | 2026-10    | Torres EVX at 80,6 kWh; list from the PDF link |
 | Kia           | 2026-12-12 | 2026-12-11 | PV5; EV2, EV3 12-01; EV9 11-12; EV5, EV6 11-10 |
 | Leapmotor     | 2026-12-09 | 2026-12-08 | ÍSBAND PDF list; prices are images             |
-| Lexus         | 2026-12-14 | —          | TZ unpriced; estimated from NL prices          |
+| Lexus         | 2026-12-22 | —          | TZ unpriced; estimated from NL prices          |
 | Mazda         | 2026-12-10 | 2026-12-10 | CX-6e; 6e 11-25                                |
 | Mercedes-Benz | 2026-12-01 | 2026-11-30 | GLC; AMG GT 11-23, unpriced; C, GLA, GLB 11-16 |
 | MG            | 2026-12-04 | 2026-12-03 | MG4 Urban 54 kWh Comfort back to 4.390.000     |
-| Mini          | 2026-12-10 | 2026-11-06 | Cooper E, Countryman SE ALL4; no Aceman        |
+| Mini          | 2026-12-22 | 2026-12-22 | Countryman SE ALL4 at 7.390.000; no Aceman     |
 | Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only    |
 | Opel          | —          | —          | No longer sold new; see 2026-12-10 note        |
-| Peugeot       | 2026-12-14 | 2026-11-05 | e-308 and SW from their PDF; rest 12-14 pages  |
+| Peugeot       | 2026-12-22 | 2026-12-14 | e-2008 PDF 12-14; e-308 11-09; rest 10-30      |
 | Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29         |
 | Porsche       | 2026-12-15 | 2026-10-30 | Site back after the 12-14 404s; lists 102906   |
 | Range Rover   | 2026-11-06 | 2026-10-14 |                                                |
-| Renault       | 2026-12-08 | 2026-12-08 | R5, R4 and Scenic                              |
+| Renault       | 2026-12-17 | 2026-12-17 | R5, R4 and Scenic                              |
 | Škoda         | 2026-12-06 | 2026-11-24 | Elroq; Peaq and Enyaq 12-01; Epiq 11-09        |
 | Smart         | 2026-11-10 | 2026-11-02 |                                                |
 | Subaru        | 2026-11-23 | 2026-11-23 |                                                |
 | Suzuki        | 2026-11-10 | 2026-10-30 |                                                |
-| Tesla         | 2026-12-14 | —          | Design pages; no dated list                    |
-| Toyota        | 2026-12-14 | 2026-11-30 | Dated on its accessory pages                   |
+| Tesla         | 2026-12-22 | —          | Design pages; no dated list                    |
+| Toyota        | 2026-12-22 | 2026-12-14 | Dated on its accessory pages                   |
 | Volkswagen    | 2026-12-13 | 2026-12-09 | ID. Cross; Polo 12-01; ID.4, Neo 11-10         |
 | Volvo         | 2026-11-21 | 2026-11-18 | EX40 and EC40 MY27.5 11-18; EX90 11-03         |
 | XPENG         | 2026-12-03 | 2026-12-03 | No G9L in the December list                    |
@@ -280,7 +280,7 @@ comes off too.
 | Subaru        | https://www.subaru.is/verdlisti/                         | **Read.** One combined list on BL's issuu, `hallih/docs/subaru_ver__listi_sept2015lr` (the slug's date is not the list's), run through `scripts/issuu-pages.sh`: ten pages, two per model, the electric three first. "Verð kr." is the price; "M. styrk Orkusjóðs" has the grant off.                                                                                                                                                                                                                                                           |
 | Tesla         | https://www.tesla.com/is_is                              | **Read.** 403 to WebFetch. The built-in browser reads every trim's "Staðgreiðsla" on `/is_is/model3/design` and `/is_is/modely/design`; see the notes of 2026-11-03, 11-10 and 11-22 below.                                                                                                                                                                                                                                                                                                                                                     |
 | Toyota        | https://www.toyota.is/new-cars/kynningarefni             | **Read.** The list is an iPaper flipbook at `kynningarefni.toyota.is/verdlisti`; run `scripts/ipaper-text.py` on it and search for `RAFMAGN`. One unlabelled "VERÐ": the pre-grant price. It also holds the vans, crew cabs and both Hilux pickups, mild-hybrid and electric; none is in the car list, being N1, but the Proace Verso and Proace City Verso are. The built-in browser refuses this domain.                                                                                                                                      |
-| Volkswagen    | https://www.volkswagen.is/is/kaup-tilbod/verdlistar.html | **Read.** PDFs on `www.hekla.is/static/files/efni/verdlistar/vw/` (`id3`, `neo`, `id4`, `id7`, `id-cross`, `id-polo`), and the ID. Buzz Pro langur on `vw-atvinnubilar/idbuzz_langur.pdf`, whose equipment says "5 sæta útfærslu" with no seat option, so the Pro is a 5; the GTX's `idbuzz-people.pdf` offers 6 or 7. Same route as Audi.                                                                                                                                                                                                      |
+| Volkswagen    | https://www.volkswagen.is/is/kaup-tilbod/verdlistar.html | **Read.** PDFs on `www.hekla.is/static/files/efni/verdlistar/vw/` (`id3`, `neo`, `id4`, `id7`, `id-cross`, `id-polo`), and the ID. Buzz Pro langur on `vw-atvinnubilar/idbuzz_langur.pdf`, whose equipment says "5 sæta útfærslu" with no seat option, so the Pro is a 5; the GTX's `vw-atvinnubilar/idbuzz-people.pdf` offers 6 or 7. Same route as Audi.                                                                                                                                                                                      |
 
 Hekla is the importer behind Audi, Škoda and Volkswagen, and its static PDFs
 have not needed a browser.
@@ -993,8 +993,8 @@ Tesla, Toyota) were read and every price matched; Toyota's still prints
 30.11.2026, and the Lexus TZ is still unpriced. The XPENG G9L's
 `/is/model/g9l` still redirects to `/is/404`, and `vw/id-tiguan.pdf` is
 still a 404. Hekla's showroom has eight ID. Buzz Pro Langur, each at or
-from 9.990.000 and each listed as „5 Sæta“, against the 7 the car list
-gives the Pro; left for the owner. No watch-list car was in
+from 9.990.000 and each listed as „5 Sæta“, as the car list gives the
+Pro. No watch-list car was in
 `bl.overcast.is/api/cars/`. No newer list than the one last read for Audi,
 BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Leapmotor,
 Mazda, Mercedes-Benz, MG, Mini, Nissan, Polestar, Porsche, Range Rover,
@@ -1037,6 +1037,123 @@ Fiat, Ford, GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Leapmotor, Mazda,
 Mercedes-Benz, MG, Mini, Nissan, Polestar, Range Rover, Renault, Škoda,
 Smart, Subaru, Suzuki, Volkswagen, Volvo and XPENG, by `Last-Modified`, the
 dated filename or the issuu `documentId`.
+
+**Read on 2026-12-15, the daily sweep**: the undated lists (Lexus, Peugeot,
+Tesla, Toyota) were read and every price matched. Toyota's list now prints
+14.12.2026 on its accessory pages, with every price and range as before.
+Peugeot's `E-2008.pdf` carries a `Last-Modified` of 2026-12-14 16:06; it
+sells the Allure at 5.290.000 and the GT Exclusive at 5.690.000, both 54 kWh
+and 406 km, so the entry matched. The Lexus TZ is still unpriced, the XPENG
+G9L's `/is/model/g9l` still redirects to `/is/404`, and `vw/id-tiguan.pdf`
+is still a 404. Hekla's showroom still has six ID. Buzz Pro Langur, each
+„5 Sæta“ at or from 9.990.000, as the car list gives the Pro. No
+watch-list car was in `bl.overcast.is/api/cars/`. `kgm.benni.is` answered
+curl with 403, so KGM was not checked. Porsche was read earlier the same
+day. No newer list than the one last read for Audi, BMW, BYD, Fiat, Ford,
+GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Leapmotor, Mazda, Mercedes-Benz, MG,
+Mini, Nissan, Polestar, Range Rover, Renault, Škoda, Smart, Subaru, Suzuki,
+Volkswagen, Volvo and XPENG, by `Last-Modified`, the dated filename or the
+issuu `documentId`.
+
+**Read on 2026-12-17, the daily sweep**: BL re-uploaded its Renault list
+that morning (`documentId` 261217111643), along with two van lists; it sells
+the R5 at 4.990.000 (40 kWh) and 5.490.000 (52 kWh), the R4 at 5.590.000 and
+the Scenic at 6.490.000 (EV60) and 7.390.000 (EV87), so every price matched.
+It prints 415 km for the R4 and 625 km for the Scenic EV87, above the 407 and
+623 the car list keeps by the lower-of-two rule, so no range moved. The undated lists (Lexus,
+Peugeot, Tesla, Toyota) were read and every price matched; Toyota's still
+prints 14.12.2026, and the Lexus TZ is still unpriced. Porsche's page still
+links the `102906-…` and `102926-…` lists of 2026-10-30. The XPENG G9L's
+`/is/model/g9l` still redirects to `/is/404`, and `vw/id-tiguan.pdf` is
+still a 404. Hekla's showroom has seven ID. Buzz Pro Langur, each „5 Sæta“
+at or from 9.990.000. No watch-list car was in `bl.overcast.is/api/cars/`.
+`kgm.benni.is` answered curl with 403, so KGM was not checked. No newer list
+than the one last read for Audi, BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai,
+JAC, Jeep, Kia, Leapmotor, Mazda, Mercedes-Benz, MG, Mini, Nissan, Polestar,
+Porsche, Range Rover, Škoda, Smart, Subaru, Suzuki, Volkswagen, Volvo and
+XPENG, by `Last-Modified`, the dated filename or the issuu `documentId`.
+
+**Read on 2026-12-18, the daily sweep**: the undated lists (Lexus, Peugeot,
+Tesla, Toyota) were read and every price matched; Toyota's still prints
+14.12.2026, and the Lexus TZ is still unpriced. The ID. Buzz GTX list is
+`vw-atvinnubilar/idbuzz-people.pdf` (2026-11-04), as volkswagen.is's
+verdlistar page links it; `vw/idbuzz-people.pdf` is a 404. Hekla's showroom
+has seven ID. Buzz Pro Langur, each „5 Sæta“ at or from 9.990.000, and two
+configured GTX stock cars. The XPENG G9L's `/is/model/g9l` still redirects
+to `/is/404`, and `vw/id-tiguan.pdf` is still a 404. No watch-list car was
+in `bl.overcast.is/api/cars/`. `kgm.benni.is` answered curl with 403, so
+KGM was not checked. No newer list than the one last read for Audi, BMW,
+BYD, Fiat, Ford, GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Leapmotor, Mazda,
+Mercedes-Benz, MG, Mini, Nissan, Polestar, Porsche, Range Rover, Renault,
+Škoda, Smart, Subaru, Suzuki, Volkswagen, Volvo and XPENG, by
+`Last-Modified`, the dated filename or the issuu `documentId`.
+
+**Read on 2026-12-19, the daily sweep**: the undated lists (Lexus, Peugeot,
+Tesla, Toyota) were read and every price matched; Toyota's still prints
+14.12.2026, the Lexus TZ is still unpriced, and Tesla's Model 3 Performance
+still reads 8.167.502 once the page settles. Peugeot's PDFs keep their
+`Last-Modified` (`E-2008` 2026-12-14, `E-308` 2026-11-09, the rest
+2026-10-30). The XPENG G9L's `/is/model/g9l` still redirects to `/is/404`
+with no word on `bilaumbodiduna.is/frettir`, and `vw/id-tiguan.pdf` is still
+a 404. Hekla's showroom has seven ID. Buzz Pro Langur, each „5 Sæta“ at or
+from 9.990.000. No watch-list car was among the 305 in
+`bl.overcast.is/api/cars/`. `kgm.benni.is` answered curl with 403 and showed
+the built-in browser a Cloudflare challenge, so KGM was not checked. No newer
+list than the one last read for Audi, BMW, BYD, Fiat, Ford, GWM, Hongqi,
+Hyundai, JAC, Jeep, Kia, Leapmotor, Mazda, Mercedes-Benz, MG, Mini, Nissan,
+Polestar, Porsche, Range Rover, Renault, Škoda, Smart, Subaru, Suzuki,
+Volkswagen, Volvo and XPENG, by `Last-Modified`, the dated filename or the
+issuu `documentId`.
+
+**Read on 2026-12-20, the daily sweep**: the undated lists (Lexus, Peugeot,
+Tesla, Toyota) were read and every price matched; Toyota's still prints
+14.12.2026, the Lexus TZ is still unpriced, and Peugeot's PDFs keep their
+`Last-Modified`. The XPENG G9L's `/is/model/g9l` still redirects to
+`/is/404`, and `vw/id-tiguan.pdf` is still a 404. Hekla's showroom has seven
+ID. Buzz Pro Langur, each „5 Sæta“ at or from 9.990.000. No watch-list car
+was among the 304 in `bl.overcast.is/api/cars/`, nor on `askja.is/rafdrifnir-bilar`.
+`kgm.benni.is` answered curl with 403, so KGM was not checked. No newer list
+than the one last read for Audi, BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai,
+JAC, Jeep, Kia, Leapmotor, Mazda, Mercedes-Benz, MG, Mini, Nissan, Polestar,
+Porsche, Range Rover, Renault, Škoda, Smart, Subaru, Suzuki, Volkswagen,
+Volvo and XPENG, by `Last-Modified`, the dated filename or the issuu
+`documentId`.
+
+**Read on 2026-12-21, the daily sweep**: the undated lists (Lexus, Peugeot,
+Tesla, Toyota) were read and every price matched; Toyota's still prints
+14.12.2026, the Lexus TZ is still unpriced, and Peugeot's PDFs keep their
+`Last-Modified`. The newest issuu uploads are still Askja's of 2026-12-11 and
+BL's of 2026-12-17, both read. The XPENG G9L's `/is/model/g9l` still
+redirects to `/is/404`, and `vw/id-tiguan.pdf` is still a 404. Hekla's
+showroom has seven ID. Buzz Pro Langur, each „5 Sæta“ at or from 9.990.000.
+No watch-list car was among the 304 in `bl.overcast.is/api/cars/`, nor on
+`askja.is/rafdrifnir-bilar`. `kgm.benni.is` answered curl with 403, so KGM
+was not checked. No newer list than the one last read for Audi, BMW, BYD,
+Fiat, Ford, GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Leapmotor, Mazda,
+Mercedes-Benz, MG, Mini, Nissan, Polestar, Porsche, Range Rover, Renault,
+Škoda, Smart, Subaru, Suzuki, Volkswagen, Volvo and XPENG, by
+`Last-Modified`, the dated filename or the issuu `documentId`.
+
+**Read on 2026-12-22, the daily sweep**: BL re-uploaded its Mini list that
+morning (`documentId` 261222113340, six pages). The Countryman SE ALL4 is now
+7.390.000 (6.990.000 with the grant), where it was 7.990.000, so the entry
+dropped 600.000 kr.; its 399–432 km and five seats matched. The Cooper E
+(6.490.000, 377–402 km, four seats), the car list's Cooper SE, matched too,
+and there is still no Aceman. The list prints the Countryman's towing as
+750 kg braked and 1.200 kg unbraked, most likely the two labels swapped, so
+the entry keeps 1.200. The undated lists (Lexus, Peugeot, Tesla, Toyota) were
+read and every price matched; Toyota's still prints 14.12.2026, the Lexus TZ
+is still unpriced, and Peugeot's PDFs keep their `Last-Modified`. The XPENG
+G9L's `/is/model/g9l` still redirects to `/is/404`, and `vw/id-tiguan.pdf` is
+still a 404. Hekla's showroom has six ID. Buzz Pro Langur, each „5 Sæta“ at or
+from 9.990.000. No watch-list car was among the 295 in
+`bl.overcast.is/api/cars/`, nor on `askja.is/rafdrifnir-bilar`. ev-database
+answered the first car page with 429, so none was read. `kgm.benni.is`
+answered curl with 403, so KGM was not checked. No newer list than the one
+last read for Audi, BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai, JAC, Jeep,
+Kia, Leapmotor, Mazda, Mercedes-Benz, MG, Nissan, Polestar, Porsche, Range
+Rover, Renault, Škoda, Smart, Subaru, Suzuki, Volkswagen, Volvo and XPENG, by
+`Last-Modified`, the dated filename or the issuu `documentId`.
 
 **Brimborg stopped selling Citroën and Opel** (its email of 2026-12-10):
 it no longer sells either make, which is why no price list was ever found,

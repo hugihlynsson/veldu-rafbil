@@ -2209,7 +2209,7 @@ const newCars: Array<NewCar> = [
     model: 'Countryman',
     subModel: 'SE 4x4',
     heroImageName: 'mini-countryman-se',
-    price: 7_990_000,
+    price: 7_390_000,
     sellerUrl:
       'https://www.mini.is/is_IS/home/model-range/all-electric-mini-countryman.html',
     acceleration: 5.6,
