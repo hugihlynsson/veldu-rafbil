@@ -47,9 +47,7 @@ const verdictEffort = 'low'
 const solModel = 'gpt-6.2-sol'
 const solEffort = 'low'
 
-// Wrote every verdict kept before Sol. Those are read under the key Fable wrote
-// them to, so a set compared then is not bought again until its figures or
-// prompt change. Sol's are left behind, for Opus to write afresh.
+// Wrote every verdict kept before Sol
 const fableModel = 'claude-fable-5-2'
 const fableEffort = 'low'
 
@@ -70,8 +68,15 @@ const hashOf = (
 const keyOf = (cars: ReadonlyArray<Car>): string =>
   hashOf(verdictModel, verdictEffort, verdictPrompt(ordered(cars)))
 
+const solKeyOf = (cars: ReadonlyArray<Car>): string =>
+  hashOf(solModel, solEffort, solVerdictPrompt(ordered(cars)))
+
 const fableKeyOf = (cars: ReadonlyArray<Car>): string =>
   hashOf(fableModel, fableEffort, fableVerdictPrompt(ordered(cars)))
+
+// Whose kept verdicts are shown, the first found. Take a model's key out to
+// have Opus write each of its sets afresh, the next time someone opens it.
+const shownKeys = [keyOf, solKeyOf, fableKeyOf]
 
 /**
  * The verdict kept under a key, or `written` kept there when there is none.
@@ -104,8 +109,8 @@ const peek = async (key: string): Promise<Verdict | null> => {
 export const peekVerdict = async (
   compared: ReadonlyArray<Car>,
 ): Promise<Verdict | null> => {
-  const keys = [keyOf(compared), fableKeyOf(compared)].flatMap((key) => {
-    const { whole, partial } = verdictKeys(key)
+  const keys = shownKeys.flatMap((keyFor) => {
+    const { whole, partial } = verdictKeys(keyFor(compared))
     return [whole, partial]
   })
   const found = await Promise.all(keys.map(peek))
@@ -280,12 +285,12 @@ export const writeVerdict = (compared: ReadonlyArray<Car>): Job => {
   const startedAt = performance.now()
   const usage: Usage = { lookups: 0 }
   let failure: string | undefined
-  const keys = verdictKeys(id)
-
   const done = write(compared, emit, usage)
-    .then((verdict) =>
-      kept(usage.readEveryPage ? keys.whole : keys.partial, verdict),
-    )
+    .then((verdict) => {
+      // Under the key of whoever wrote it, so Sol's go with the rest of Sol's
+      const keys = verdictKeys(usage.fallback ? solKeyOf(compared) : id)
+      return kept(usage.readEveryPage ? keys.whole : keys.partial, verdict)
+    })
     .then((verdict) => emit({ type: 'verdict', verdict }))
     .catch((error) => {
       console.error('Writing a verdict failed:', error)

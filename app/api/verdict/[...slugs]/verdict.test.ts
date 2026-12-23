@@ -111,21 +111,37 @@ describe('peekVerdict', () => {
     for (const key of kept.keys()) expect(key).not.toMatch(/=>|throw/)
   })
 
-  // Pinned, as a key that drifts would have every set Fable compared bought
+  // Pinned, as a key that drifts would have every set they compared bought
   // again
-  it('reads the verdict Fable kept before Sol wrote them', async () => {
+  it.each([
+    ['Sol', 'gpt-6.2-sol low', solVerdictPrompt],
+    ['Fable', 'claude-fable-5-2 low', fableVerdictPrompt],
+  ])('reads the verdict %s kept before Opus', async (_, model, promptFor) => {
     answering()
     const kept = keyedOnSource()
-    const { system, prompt } = fableVerdictPrompt(
+    const { system, prompt } = promptFor(
       [a, b].toSorted((x, y) => carSlug(x).localeCompare(carSlug(y))),
     )
     const key = createHash('sha256')
-      .update(`claude-fable-5-2 low\n${system}\n${prompt}`)
+      .update(`${model}\n${system}\n${prompt}`)
       .digest('hex')
-    const fables = { paragraphs: ['Fable skrifaði þetta.'] }
-    kept.set(`verdict-verdict,${key}`, fables)
+    const earlier = { paragraphs: ['Þetta var skrifað áður.'] }
+    kept.set(`verdict-verdict,${key}`, earlier)
     const { peekVerdict } = await import('./verdict')
-    expect(await peekVerdict([b, a])).toEqual(fables)
+    expect(await peekVerdict([b, a])).toEqual(earlier)
+  })
+
+  it('keeps what Sol wrote in place of Opus under the key of Sol', async () => {
+    answering(failing())
+    const kept = keyedOnSource()
+    expect(last(await finished())).toBe('verdict')
+    const { system, prompt } = solVerdictPrompt(
+      [a, b].toSorted((x, y) => carSlug(x).localeCompare(carSlug(y))),
+    )
+    const key = createHash('sha256')
+      .update(`gpt-6.2-sol low\n${system}\n${prompt}`)
+      .digest('hex')
+    expect([...kept.keys()]).toEqual([`verdict-verdict,${key}`])
   })
 })
 
