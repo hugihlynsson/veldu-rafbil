@@ -328,7 +328,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'kia-pv5-base': [
     'toyota-proace-city-verso-base',
-    'mercedes-benz-eqt-200',
+    'hyundai-staria-electric-base',
     'peugeot-e-5008-dual-motor',
   ],
   'leapmotor-t03-base': [
@@ -532,7 +532,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'volkswagen-id-buzz-gtx',
   ],
   'mercedes-benz-vle-300': [
-    'mercedes-benz-eqv-300',
+    'xpeng-x9-awd-performance',
     'volkswagen-id-buzz-gtx',
     'kia-ev9-gt',
   ],
@@ -547,7 +547,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'mercedes-benz-eqs-suv-580-4matic',
   ],
   'mercedes-benz-evito-tourer': [
-    'mercedes-benz-eqv-300',
+    'mercedes-benz-vle-300',
     'hyundai-staria-electric-base',
     'toyota-proace-verso-base',
   ],
@@ -679,7 +679,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'peugeot-e-rifter-base': [
     'toyota-proace-city-verso-base',
     'peugeot-e-5008-base',
-    'mercedes-benz-eqt-200',
+    'kia-pv5-base',
   ],
   'peugeot-e-traveller-base': [
     'toyota-proace-verso-base',
@@ -994,14 +994,14 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'nissan-ariya-e-4orce',
   ],
   'toyota-proace-city-verso-base': [
-    'mercedes-benz-eqt-200',
+    'peugeot-e-5008-base',
     'kia-pv5-base',
     'hyundai-staria-electric-base',
   ],
   'toyota-proace-verso-base': [
     'hyundai-staria-electric-base',
     'volkswagen-id-buzz-pro',
-    'mercedes-benz-eqv-300',
+    'mercedes-benz-evito-tourer',
   ],
   'toyota-urban-cruiser-active-fwd': [
     'suzuki-e-vitara-4x4-allgrip',

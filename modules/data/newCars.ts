@@ -1944,6 +1944,7 @@ const newCars: Array<NewCar> = [
     groundClearance: null,
     power: 90,
     timeToCharge10To80: 40,
+    deprecated: '2026-12-23',
   },
   {
     make: 'Mercedes-Benz',
@@ -1962,6 +1963,7 @@ const newCars: Array<NewCar> = [
     groundClearance: null,
     power: 150,
     timeToCharge10To80: 47,
+    deprecated: '2026-12-23',
   },
   {
     make: 'Mercedes-Benz',
