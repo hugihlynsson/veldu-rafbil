@@ -32,13 +32,17 @@ Vertu heiðarleg(ur). Það sem bíll gerir í meðallagi gerirðu ekki að kost
 
 Veldu það sem skiptir þá máli sem kaupa svona bíla: í stórum fjölskyldubíl eða jeppa vega skott, sæti og dráttargeta þyngra en hröðun og afl, en í sportbíl er því öfugt farið.`
 
-// What Sol has to be told that Fable did without. It is added after the prompt
-// rather than written into it, as the verdicts Fable kept are found by a key
-// made from the prompt as it was. Sol copies any wording a rule quotes into
-// nearly every verdict, so the rules say what to do rather than how to put it,
-// and the examples name no prices, which would date.
-const solRules = `Til viðbótar, þegar þú skrifar:
-- Ávarpaðu aldrei lesandann og talaðu aldrei í fyrstu persónu: hvorki í annarri persónu (þú, þig, þér, færðu, þarftu) né um sjálfa(n) þig. Lýstu frekar fólkinu sem hver bíll hentar.
+// What the models since Fable have to be told that it did without: Opus says
+// "þú" or "ég" in most verdicts otherwise. It is added after the prompt rather
+// than written into it, as the verdicts Fable kept are found by a key made from
+// the prompt as it was.
+const addressRule = `Til viðbótar, þegar þú skrifar:
+- Ávarpaðu aldrei lesandann og talaðu aldrei í fyrstu persónu: hvorki í annarri persónu (þú, þig, þér, færðu, þarftu) né um sjálfa(n) þig. Lýstu frekar fólkinu sem hver bíll hentar.`
+
+// Sol copies any wording a rule quotes into nearly every verdict, so the rules
+// say what to do rather than how to put it, and the examples name no prices,
+// which would date.
+const solRules = `${addressRule}
 - Taktu skýra afstöðu um hvern bíl og rökstyddu hana, líka þegar einn á lítið erindi á móti hinum.
 - Forðastu frasa sem gætu staðið í hvaða samanburði sem er. Hver setning á að eiga við einmitt þessa bíla.
 - Um einn bíl er sögnin í eintölu, líka þegar orðið á eftir henni er í fleirtölu. Orðið kaup er alltaf í fleirtölu.
@@ -223,6 +227,12 @@ interface VerdictPrompt {
  * afresh.
  */
 export const verdictPrompt = (cars: ReadonlyArray<Car>): VerdictPrompt => ({
+  system: `${comparisonSystemPrompt}\n\n${addressRule}`,
+  prompt: verdictFacts(cars),
+})
+
+/** What Sol is given when it writes in Opus's place */
+export const solVerdictPrompt = (cars: ReadonlyArray<Car>): VerdictPrompt => ({
   system: `${comparisonSystemPrompt}\n\n${solRules}`,
   prompt: verdictFacts(cars),
 })
