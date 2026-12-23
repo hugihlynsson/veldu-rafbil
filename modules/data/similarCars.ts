@@ -27,7 +27,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'audi-a6-e-tron-sportback-quattro': [
     'mercedes-benz-cla-350-4matic',
-    'bmw-i4-40-xdrive',
+    'bmw-i3-50-xdrive',
     'polestar-4-long-range-dual-motor',
   ],
   'audi-a6-e-tron-avant-quattro': [
@@ -62,7 +62,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'audi-sq6-e-tron-base': [
     'porsche-macan-4s-electric',
-    'bmw-ix-xdrive-60-sport',
+    'bmw-ix-xdrive-45-sport',
     'porsche-cayenne-base',
   ],
   'bmw-i3-40-xdrive': [
@@ -71,7 +71,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'audi-a6-e-tron-sportback-quattro',
   ],
   'bmw-i3-50-xdrive': [
-    'bmw-i4-40-xdrive',
+    'audi-a6-e-tron-sportback-quattro',
     'mercedes-benz-c-400-4matic',
     'mercedes-benz-cla-shooting-brake-350-4matic',
   ],
@@ -131,7 +131,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'audi-q6-e-tron-base',
   ],
   'bmw-ix5-60-xdrive': [
-    'bmw-ix-xdrive-60-sport',
+    'bmw-ix-xdrive-45-sport',
     'porsche-cayenne-base',
     'mercedes-benz-eqe-suv-350-4matic',
   ],
@@ -382,13 +382,13 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'xpeng-g6-rwd-standard-range',
   ],
   'lexus-es-350e': [
-    'bmw-i4-40-xdrive',
+    'audi-a6-e-tron-sportback-quattro',
     'volvo-es90-twin-motor',
     'mercedes-benz-c-400-4matic',
   ],
   'lexus-es-500e': [
     'volvo-es90-twin-motor-performance',
-    'bmw-i4-m60-xdrive',
+    'mercedes-benz-c-400-4matic',
     'porsche-taycan-plus',
   ],
   'lexus-rz-350e': [
@@ -437,7 +437,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'peugeot-e-3008-base',
   ],
   'mercedes-benz-c-400-4matic': [
-    'bmw-i4-40-xdrive',
+    'bmw-i3-50-xdrive',
     'audi-a6-e-tron-sportback-quattro',
     'volvo-es90-twin-motor',
   ],
@@ -447,7 +447,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'tesla-model-3-long-range-fjorhjoladrif',
   ],
   'mercedes-benz-cla-350-4matic': [
-    'bmw-i4-40-xdrive',
+    'bmw-i3-40-xdrive',
     'audi-a6-e-tron-sportback-quattro',
     'tesla-model-3-performance',
   ],
@@ -457,7 +457,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'volvo-ex60-p10',
   ],
   'mercedes-benz-cla-amg-45-4matic': [
-    'bmw-i4-m60-xdrive',
+    'bmw-i3-50-xdrive',
     'porsche-taycan-plus',
     'volvo-es90-twin-motor-performance',
   ],
@@ -733,13 +733,13 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'porsche-taycan-plus': [
     'mercedes-benz-cla-amg-45-4matic',
-    'bmw-i4-m60-xdrive',
+    'volvo-es90-twin-motor-performance',
     'lexus-es-500e',
   ],
   'porsche-taycan-4-plus': [
     'polestar-5-performance',
     'porsche-cayenne-base',
-    'bmw-i4-m60-xdrive',
+    'mercedes-benz-cla-amg-45-4matic',
   ],
   'porsche-taycan-4s-plus': [
     'mercedes-benz-amg-gt-53-4matic',
@@ -749,11 +749,11 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'porsche-taycan-4-cross-turismo': [
     'audi-a6-e-tron-avant-quattro',
     'porsche-cayenne-coupe',
-    'bmw-ix-xdrive-60-sport',
+    'bmw-ix-xdrive-45-sport',
   ],
   'porsche-taycan-4s-cross-turismo': [
     'porsche-cayenne-s',
-    'bmw-ix-xdrive-60-sport',
+    'bmw-ix5-60-xdrive',
     'audi-a6-e-tron-avant-quattro',
   ],
   'porsche-cayenne-base': [
@@ -762,17 +762,17 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'porsche-macan-4s-electric',
   ],
   'porsche-cayenne-coupe': [
-    'bmw-ix-xdrive-60-sport',
+    'bmw-ix5-60-xdrive',
     'porsche-taycan-4-cross-turismo',
     'lexus-rz-550e-f-sport',
   ],
   'porsche-cayenne-s': [
-    'bmw-ix-xdrive-60-sport',
+    'bmw-ix5-60-xdrive',
     'range-rover-sport-electric-ev450',
     'mercedes-benz-amg-gt-suv-53-4matic',
   ],
   'porsche-cayenne-s-coupe': [
-    'bmw-ix-xdrive-60-sport',
+    'mercedes-benz-amg-gt-suv-53-4matic',
     'porsche-taycan-4s-cross-turismo',
     'range-rover-electric-ev450',
   ],
@@ -798,7 +798,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'range-rover-sport-electric-ev450': [
     'porsche-cayenne-s',
-    'bmw-ix-xdrive-60-sport',
+    'bmw-ix5-60-xdrive',
     'range-rover-electric-ev450',
   ],
   'range-rover-sport-electric-ev550': [
@@ -1100,7 +1100,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'volvo-es90-twin-motor-performance': [
     'mercedes-benz-cla-amg-45-4matic',
-    'bmw-i4-m60-xdrive',
+    'porsche-taycan-plus',
     'lexus-es-500e',
   ],
   'volvo-ex40-recharge-twin': [

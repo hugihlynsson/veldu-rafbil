@@ -2073,6 +2073,9 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-15","slug":"fiat-500e-base","label":"Fiat 500e","removed":true},
   {"date":"2026-12-15","slug":"fiat-600e-base","label":"Fiat 600e","removed":true},
   {"date":"2026-12-22","slug":"mini-countryman-se-4x4","label":"Mini Countryman SE 4x4","price":{"from":7990000,"to":7390000}},
+  {"date":"2026-12-23","slug":"bmw-i4-40-xdrive","label":"BMW i4 40 xDrive","removed":true},
+  {"date":"2026-12-23","slug":"bmw-i4-m60-xdrive","label":"BMW i4 M60 xDrive","removed":true},
+  {"date":"2026-12-23","slug":"bmw-ix-xdrive-60-sport","label":"BMW iX xDrive 60 Sport","removed":true},
 ]
 
 export default carChanges

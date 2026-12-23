@@ -115,22 +115,6 @@
     "segment": "D - Large",
     "cargoWithFrunk": 451
   },
-  "bmw-i4-40-xdrive": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3206/BMW-i4-xDrive40",
-    "body": "Liftback Sedan",
-    "segment": "D - Large",
-    "cargoWithFrunk": 470
-  },
-  "bmw-i4-m60-xdrive": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3207/BMW-i4-M60-xDrive",
-    "body": "Liftback Sedan",
-    "segment": "D - Large",
-    "cargoWithFrunk": 470
-  },
   "bmw-i7-60-xdrive": {
     "source": "https://ev-database.org/car/3557/BMW-i7-60-xDrive",
     "read": "2026-12-05",
@@ -147,14 +131,6 @@
     "source": "https://ev-database.org/",
     "read": "2026-11-14",
     "evDatabaseUrl": "https://ev-database.org/car/3109/BMW-iX-xDrive45",
-    "body": "SUV",
-    "segment": "E - Executive",
-    "cargoWithFrunk": 500
-  },
-  "bmw-ix-xdrive-60-sport": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3110/BMW-iX-xDrive60",
     "body": "SUV",
     "segment": "E - Executive",
     "cargoWithFrunk": 500

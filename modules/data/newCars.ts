@@ -273,6 +273,7 @@ const newCars: Array<NewCar> = [
     make: 'BMW',
     model: 'i4',
     subModel: '40 xDrive',
+    deprecated: '2026-12-23',
     heroImageName: 'bmw-i4',
     price: 11_990_000,
     sellerUrl:
@@ -292,6 +293,7 @@ const newCars: Array<NewCar> = [
     make: 'BMW',
     model: 'i4',
     subModel: 'M60 xDrive',
+    deprecated: '2026-12-23',
     heroImageName: 'bmw-i4-m60',
     price: 13_990_000,
     sellerUrl:
@@ -387,6 +389,7 @@ const newCars: Array<NewCar> = [
     make: 'BMW',
     model: 'iX',
     subModel: 'xDrive 60 Sport',
+    deprecated: '2026-12-23',
     heroImageName: 'bmw-ix-alt',
     price: 17_290_000,
     sellerUrl: 'https://www.bmw.is/is/all-models/bmw-i/ix/bmw-ix.html',
