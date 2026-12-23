@@ -106,7 +106,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     questions: [
       'Af hverju frekar hann en Avant-gerðin?',
       'Hve mikið munar á plássi og í Avant?',
-      'Hvernig er hann miðað við BMW i4?',
+      'Hvernig er hann miðað við BMW i3?',
       'Af hverju er hann dýrari en Polestar 4?',
       'Er Mercedes-Benz CLA með betri drægni?',
       'Er Polestar 4 með mun stærra skott?',
@@ -115,7 +115,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig reynist quattro-drifið í snjó?',
       'Hve hratt hleður hann á ferðalögum?',
     ],
-    facts: 'be14aa763ef5',
+    facts: 'c3b696ef30a5',
   },
   'audi-a6-e-tron-avant-quattro': {
     paragraphs: [
@@ -234,7 +234,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er Volkswagen ID.7 GTX betri fjölskyldubíll?',
       'Af hverju hann frekar en Mercedes-Benz CLA?',
       'Er Audi A6 e-tron Sportback betri kaup?',
-      'Hvernig er hann í akstri miðað við BMW i4?',
+      'Er hann arftaki BMW i4?',
       'Kemst barnavagn fyrir í skottinu?',
       'Er pláss fyrir fullorðna aftur í?',
       'Er lág veghæðin vandamál í snjó?',
@@ -252,7 +252,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     questions: [
       'Dugar 40 xDrive mér ekki alveg eins vel?',
-      'Af hverju hann frekar en BMW i4?',
+      'Hvað hefur Audi A6 e-tron fram yfir hann?',
       'Hentar Mercedes-Benz CLA skutbíllinn betur?',
       'Er Mercedes-Benz C 400 betri kaup?',
       'Kemst hann hringinn með einu stoppi?',
@@ -262,49 +262,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig fer hann með 1.800 kg kerru?',
       'Er hann of snöggur fyrir hálkuna?',
     ],
-    facts: 'fd8a00bb05f8',
-  },
-  'bmw-i4-40-xdrive': {
-    paragraphs: [
-      'BMW i4 40 xDrive er lágur og rennilegur fólksbíll með afturhlera og fjórhjóladrifi, ætlaður þeim sem meta hefðbundna akstursánægju BMW og vilja sitja neðar en í jepplingi. Afturhlerinn gerir farangursrýmið aðgengilegt og innréttingin ber vott um vandaðan frágang.',
-      'Hann liggur vel á vegi, er stöðugur í beygjum og má draga 1.600 kg. Drægnin og hleðslan eru í meðallagi miðað við rafbíla almennt.',
-      'Í sínum verðflokki drífur hann þó styttra og hleður hægar en flestir, og skottið er minna en hjá flestum keppinautunum. Mercedes-Benz CLA 350 4MATIC er 1.700.000 kr. ódýrari, drífur 224 km lengra og hleður með um 40% styttri stoppum, og Audi A6 e-tron Sportback quattro er 1.500.000 kr. ódýrari, drífur 166 km lengra og er með 32 l stærra skott.',
-      'i4 40 xDrive er fyrir þá sem kjósa akstursánægju og fólksbílalag fram yfir drægni og pláss.',
-    ],
-    facts: '30d50f6a4d20',
-    questions: [
-      'Kemst hann til Akureyrar án þess að hlaða?',
-      'Hvað tapar hann mikilli drægni að vetri?',
-      'Er lág veghæðin vandamál í vetrarfærð?',
-      'Borgar sig að taka M60-útfærsluna frekar?',
-      'Af hverju hann frekar en Audi A6 e-tron?',
-      'Af hverju hann frekar en Mercedes-Benz CLA?',
-      'Hvernig er fótaplássið í aftursætunum?',
-      'Kemst barnavagn fyrir í skottinu?',
-      'Hvernig hefur kerrudráttur áhrif á drægni?',
-      'Finnst manni hann eins og hefðbundinn BMW?',
-    ],
-  },
-  'bmw-i4-m60-xdrive': {
-    paragraphs: [
-      'BMW i4 M60 xDrive er stór fólksbíll með afturhlera, sportlegur í útliti og með M-merkið aftan á. Hann er fyrir fólk sem vill kraftmikinn bíl sem er samt nógu praktískur fyrir hversdaginn.',
-      'Aflið og hröðunin eru aðalatriðið: hann er meðal þeirra sneggstu og aflmestu á svipuðu verði. Afturhlerinn gerir skottið aðgengilegra en í stallbak, og hann má draga léttan vagn.',
-      'Á móti kemur að drægnin er bara í meðallagi og styttri en hjá flestum keppinautum hans, hann hleður hægar og skottið er með þeim minnstu. Volvo ES90 Twin Motor Performance er 1.200.000 kr. ódýrari, drífur 128 km lengra og hleðslustoppin eru um 35% styttri, þótt hann sé 0,3 s hægari í 0–100 km/klst. Og ef aflið má vera minna fæst BMW i4 40 xDrive fyrir 2.000.000 kr. minna með nánast sömu drægni.',
-      'i4 M60 er bíllinn fyrir þá sem vilja kraftinn fyrst og praktíkina svo.',
-    ],
-    questions: [
-      'Mun ég finna muninn á 40 xDrive?',
-      'Hvernig er hann miðað við Volvo ES90?',
-      'Er hann sneggri en Porsche Taycan Plus?',
-      'Er Mercedes-Benz CLA betri kostur?',
-      'Er skottið of lítið fyrir fjölskyldu?',
-      'Hve mikið munar um stóra afturhlerann?',
-      'Er hann of stífur í daglegum akstri?',
-      'Er aftursætið nógu rúmgott?',
-      'Hver er raundrægnin á þjóðveginum?',
-      'Hvað má hann draga þungan vagn?',
-    ],
-    facts: 'a606f23a5543',
+    facts: '4318d2191dc5',
   },
   'bmw-i7-60-xdrive': {
     paragraphs: [
@@ -338,7 +296,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er Porsche Macan 4 Electric betri kaup?',
       'Er Polestar 3 Performance sportlegri?',
       'Er hann betri en Mercedes-Benz EQE SUV?',
-      'Borgar xDrive 60 útfærslan sig?',
+      'Af hverju ekki frekar BMW iX5?',
       'Hvað má hann draga mikla þyngd?',
       'Af hverju er skottið svona lítið?',
       'Hversu hægur er hann í hraðhleðslu?',
@@ -347,27 +305,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann með fjórhjólastýringu?',
     ],
     facts: 'b5054d97e43a',
-  },
-  'bmw-ix-xdrive-60-sport': {
-    paragraphs: [
-      'BMW iX xDrive 60 Sport er stór lúxusjeppi sem einkennist af miklum afköstum og háum þægindastaðli. Hann hentar þeim sem gera strangar kröfur um gæði og vilja geta ferðast um landið óháð veðri og færð.',
-      'Drægnin er hans helsti styrkur, enda er hann meðal þeirra allra langdrægustu miðað við aðra í sínum verðflokki. Það þýðir að hann fer létt með akstur á milli landshluta án hleðslustopps, jafnvel í vetrarkulda. Að auki dregur hann meira en flestir keppinautar, eða allt að 2.500 kg, sem nýtist frábærlega fyrir þunga hestakerru eða stórt hjólhýsi.',
-      'Stærsti ókosturinn er farangursrýmið, sem er minna en gengur og gerist í jafn stórum bílum. Ef plássið skiptir mestu máli býður Porsche Cayenne upp á mun stærra skott og um helmingi styttri hleðslustopp á lægra verði. Þá má einnig skoða iX xDrive 45 Sport, sem sparar 2.300.000 kr. ef fólki nægir aðeins minni drægni.',
-      'Þetta er afbragðs ferðabíll fyrir þá sem leita að lúxus og áhyggjulausri drægni, svo lengi sem skottið dugar fjölskyldunni.',
-    ],
-    questions: [
-      'Er munurinn á xDrive 45 þess virði?',
-      'Er skottið í Porsche Cayenne miklu stærra?',
-      'Hleður Porsche Cayenne miklu hraðar?',
-      'Er Porsche Macan 4S betri kostur?',
-      'Er hann betri en Mercedes-Benz EQE SUV?',
-      'Er mikill aflmunur á honum og xDrive 45?',
-      'Hversu lítið er skottið í rauninni?',
-      'Hvað gerir 2.500 kg dráttur við drægnina?',
-      'Dettur drægnin mikið niður í vetrarkulda?',
-      'Hvernig eru þægindin á lélegum vegum?',
-    ],
-    facts: '94f743b7649b',
   },
   'bmw-ix1-edrive-20': {
     paragraphs: [
@@ -472,7 +409,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann of stór fyrir bílastæði í bænum?',
       'Hvernig reynist hann í djúpum snjó?',
     ],
-    facts: 'a232498534dd',
+    facts: 'db7cee336211',
   },
   'byd-atto-3-evo-base': {
     paragraphs: [
@@ -1318,7 +1255,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     questions: [
       'Dugar framhjóladrifið í vetrarfærð?',
       'Borgar sig að taka 500e-útfærsluna?',
-      'Af hverju hann frekar en BMW i4?',
+      'Af hverju hann frekar en Audi A6 e-tron?',
       'Hvað hefur hann fram yfir Volvo ES90?',
       'Hvernig virkar milljón km ábyrgðin?',
       'Finnst manni hann vera kraftlítill?',
@@ -1327,7 +1264,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Má setja hjólagrind á hann?',
       'Hvernig er fótarýmið í aftursætunum?',
     ],
-    facts: '6984e7a7fbce',
+    facts: 'f14eb5ef769e',
   },
   'lexus-es-500e': {
     paragraphs: [
@@ -1338,7 +1275,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     questions: [
       'Af hverju hann frekar en Volvo ES90?',
-      'Er BMW i4 M60 xDrive betri kaup?',
+      'Er Mercedes-Benz C 400 betri kaup?',
       'Hvernig er hann miðað við Porsche Taycan?',
       'Borgar ES 350e útfærslan sig frekar?',
       'Hvers vegna má ekki setja krók á hann?',
@@ -1348,7 +1285,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig virkar fjórhjóladrifið í snjó?',
       'Hversu mikið pláss er í skottinu?',
     ],
-    facts: 'ec9f0be7206b',
+    facts: 'a0f6dcb2447e',
   },
   'lexus-rz-350e': {
     paragraphs: [
@@ -1525,12 +1462,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Helsti ókosturinn er að skottið er minna en hjá flestum keppinautum hans. Audi A6 e-tron Sportback quattro er 1.500.000 kr. ódýrari, með 32 l stærra skott og má draga 300 kg meira, þótt hann drífi 50 km styttra.',
       'C 400 er sterkur kostur fyrir þá sem vilja snöggan og langdrægan lúxusfólksbíl.',
     ],
-    facts: 'f4129dba5770',
+    facts: 'cd070d238492',
     questions: [
       'Kemst hann milli Reykjavíkur og Akureyrar?',
       'Hver er raunveruleg vetrardrægni hans?',
       'Er hann rúmbetri en Audi A6 e-tron?',
-      'Af hverju að velja hann frekar en BMW i4?',
+      'Af hverju hann frekar en BMW i3 50 xDrive?',
       'Er skottið of lítið fyrir barnavagn?',
       'Hvað kemst mikið í framskottið?',
       'Hvað tekur venjulegt hleðslustopp?',
@@ -1569,7 +1506,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     questions: [
       'Er skottið í Audi A6 e-tron miklu betra?',
-      'Hleður hann miklu hraðar en BMW i4?',
+      'Af hverju hann frekar en BMW i3?',
       'Býður hann meiri lúxus en Tesla Model 3?',
       'Borgar sig að spara og taka CLA 200?',
       'Er AMG-útfærslan bara fjögurra sæta?',
@@ -1579,7 +1516,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hver er raundrægni hans að vetrarlagi?',
       'Hvað tekur dæmigert hraðhleðslustopp?',
     ],
-    facts: 'd3bb1ab1a607',
+    facts: '0817388f9b5d',
   },
   'mercedes-benz-cla-shooting-brake-350-4matic': {
     paragraphs: [
@@ -1611,7 +1548,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     questions: [
       'Af hverju frekar hann en CLA 350 4MATIC?',
-      'Er hann betri en BMW i4 M60 xDrive?',
+      'Er BMW i3 50 xDrive skynsamlegri kaup?',
       'Hvernig er hann við Porsche Taycan?',
       'Hvernig er hann miðað við Volvo ES90?',
       'Hvers vegna eru bara fjögur sæti í honum?',
@@ -1621,7 +1558,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig nýtast öll þessi 500 kW hérlendis?',
       'Hversu hratt hleður hann í reynd?',
     ],
-    facts: '8060f97ff518',
+    facts: '2615c776c0be',
   },
   'mercedes-benz-amg-gt-53-4matic': {
     paragraphs: [
@@ -2610,14 +2547,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Porsche Taycan Plus er stór lúxusfólksbíll með skottloki, sniðinn fyrir þá sem leita að sportlegum aksturseiginleikum og mikilli fágun. Þetta er lágur og rennilegur bíll sem leggur meiri áherslu á akstursánægju en hefðbundið nytjagildi.',
       'Helsti styrkur hans er afbragðs samspil drægni og hleðsluhraða. Hann drífur lengra en flestir á svipuðu verði, sem þýðir að ferðalög milli landshluta eru auðveld jafnvel í vetrarkulda. Á lengri ferðum hleður hann jafnframt meðal þeirra allra hröðustu, sem gerir hleðslustopp óvenju stutt.',
-      'Stærstu málamiðlanirnar snúa að íslenskum aðstæðum. Hann er eingöngu afturhjóladrifinn, sem gefur eftir í snjó og hálku, skottið er minna en hjá flestum keppinautum og hann má alls ekki draga kerru. Ef dráttargeta er mikilvæg má nefna BMW i4 M60 xDrive sem býður upp á fjórhjóladrif og 1.600 kg dráttargetu, þótt hann fórni mikilli drægni og hlaði mun hægar. Sé óskað eftir betra vetrargripi í sama yfirbragði leysir útfærslan Taycan 4 Plus það með fjórhjóladrifi.',
+      'Stærstu málamiðlanirnar snúa að íslenskum aðstæðum. Hann er eingöngu afturhjóladrifinn, sem gefur eftir í snjó og hálku, skottið er minna en hjá flestum keppinautum og hann má alls ekki draga kerru. Volvo ES90 Twin Motor Performance bætir úr þessu öllu nema skottinu: hann er fjórhjóladrifinn, má draga 2.000 kg og kostar 1.200.000 kr. minna, en hleðslustoppin eru um 35% lengri. Sé óskað eftir betra vetrargripi í sama yfirbragði leysir útfærslan Taycan 4 Plus það með fjórhjóladrifi.',
       'Taycan Plus er glæsilegur ferðabíll fyrir þá sem vilja hámarksdrægni og sneggstu hleðsluna, svo lengi sem afturhjóladrifið og kerrubannið eru engin fyrirstaða.',
     ],
     questions: [
       'Borgar sig að taka Taycan 4 Plus?',
       'Hvað græði ég á Cross Turismo?',
       'Mun ég sakna aflsins í 4S Plus?',
-      'Er BMW i4 M60 xDrive betri kostur?',
+      'Er Volvo ES90 betri kostur?',
       'Hvernig er hann miðað við Lexus ES 500e?',
       'Er Mercedes-Benz CLA mun sneggri?',
       'Er afturhjóladrifið vesen á veturna?',
@@ -2625,7 +2562,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Rúmar skottið nóg fyrir fjölskyldu?',
       'Hversu hratt hleður hann á ferðalagi?',
     ],
-    facts: 'facfd65d4120',
+    facts: '9e41cbaf3ccb',
   },
   'porsche-taycan-4-plus': {
     paragraphs: [
@@ -2639,14 +2576,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Borgar sig að uppfæra í 4S Plus?',
       'Fæ ég miklu meira pláss í Cross Turismo?',
       'Er Polestar 5 betri ef draga þarf kerru?',
-      'Vinnur hann BMW i4 M60 xDrive í akstri?',
+      'Er Mercedes-Benz CLA AMG 45 sportlegri?',
       'Er hægt að setja hjólagrind á hann?',
       'Kemst stór barnavagn í farangursrýmið?',
       'Er hann of lágur fyrir íslenska vetur?',
       'Hvernig fer um fullorðna í aftursætinu?',
       'Hvaða hleðslustöðvar nýta hámarkshraðann?',
     ],
-    facts: '00bd834329ad',
+    facts: 'bcd1e48d57a8',
   },
   'porsche-taycan-4s-plus': {
     paragraphs: [
@@ -2673,14 +2610,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Porsche Taycan 4 Cross Turismo er stór lúxusskutbíll sem sameinar aksturseiginleika sportbíls við meira notagildi og aðgengilegra rými. Hann hentar þeim sem leita að hágæða akstursbíl en vilja um leið geta pakkað fyrir ferðalagið án mikilla málamiðlana.',
       'Bíllinn drífur lengra en flestir í sínum verðflokki, svo drægnin dugar hæglega milli landshluta á öllum árstímum. Hann sker sig sérstaklega úr í hraðhleðslu, þar sem hann hleður hraðar en flestir aðrir og hleðslustoppin verða óvenju stutt á langferðum. Fjórhjóladrifið veitir svo gott öryggi og stöðugleika í vetrarfærð.',
-      'Stærsti gallinn er að bíllinn má alls ekki draga kerru, sem er talsvert frávik fyrir skutbíl á Íslandi, auk þess sem hann er aflminni en keppinautarnir. Ef dráttargeta og verðmiðinn skipta miklu máli kemur Audi A6 e-tron Avant quattro sterklega til greina, en hann er mun ódýrari skutbíll sem má draga rúm tvö tonn og drífur enn lengra.',
+      'Stærsti gallinn er að bíllinn má alls ekki draga kerru, sem er talsvert frávik fyrir skutbíl á Íslandi. Ef dráttargeta og verðmiðinn skipta miklu máli kemur Audi A6 e-tron Avant quattro sterklega til greina, en hann er mun ódýrari skutbíll sem má draga rúm tvö tonn og drífur enn lengra.',
       'Taycan Cross Turismo er engu að síður glæsilegur ferðabíll fyrir þá sem vilja ósvikna Porsche-tilfinningu í hversdagslegra formi.',
     ],
     questions: [
       'Borgar 4S Cross Turismo sig?',
       'Er skottið mikið stærra en í 4 Plus?',
       'Er hann betri en Audi A6 e-tron Avant?',
-      'Hvernig er hann við BMW iX xDrive 60?',
+      'Hvernig er hann miðað við BMW iX?',
       'Er Porsche Cayenne Coupé betri kostur?',
       'Er hægt að setja hjólagrind á hann?',
       'Nýtist hraðhleðslan vel á Íslandi?',
@@ -2688,7 +2625,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig dugar veghæðin í vetrarsnjó?',
       'Er miðsætið aftur í raun nothæft?',
     ],
-    facts: 'a1cba86125a3',
+    facts: '37d593391964',
   },
   'porsche-taycan-4s-cross-turismo': {
     paragraphs: [
@@ -2701,7 +2638,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju ekki frekar Porsche Cayenne S?',
       'Er 4 Cross Turismo nógu kraftmikill?',
       'Hver er munurinn á honum og 4S Plus?',
-      'Hvernig er hann við BMW iX xDrive 60?',
+      'Hvernig er hann miðað við BMW iX5?',
       'Af hverju ekki Audi A6 e-tron Avant?',
       'Má setja reiðhjólafestingu á hann?',
       'Er hann hærri undir en venjulegur Taycan?',
@@ -2709,7 +2646,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hratt hleður hann á ferðalögum?',
       'Hvernig reynist hann í vetrarfærð?',
     ],
-    facts: '1ac87fa47883',
+    facts: 'aab434ffbb40',
   },
   'porsche-cayenne-base': {
     paragraphs: [
@@ -2745,13 +2682,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Borgar sig að taka S Coupé frekar?',
       'Hvað gerir 3,5 tonna kerra við drægnina?',
       'Er hann skemmtilegri en Lexus RZ 550e?',
-      'Hleður hann miklu hraðar en BMW iX?',
+      'Af hverju hann frekar en BMW iX5?',
       'Er hann mikið hærri en Porsche Taycan?',
       'Er hann nógu snöggur miðað við verðið?',
       'Hvað gefur Turbo-útfærslan umfram hann?',
       'Kemst stór barnavagn í skottið á honum?',
     ],
-    facts: '7384efb8ce3a',
+    facts: '77d119ed3906',
   },
   'porsche-cayenne-s': {
     paragraphs: [
@@ -2764,7 +2701,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann betri kostur en grunnútgáfan?',
       'Er Turbo útfærslan sex milljóna virði?',
       'Hvað tapast mikið pláss í Coupé?',
-      'Hleður hann mun hraðar en BMW iX?',
+      'Er BMW iX5 skynsamlegri kaup?',
       'Hvernig er hann miðað við Porsche Taycan?',
       'Er hann betri en Mercedes-AMG GT SUV?',
       'Hversu miklu má hann draga?',
@@ -2772,13 +2709,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvernig er raundrægnin í vetrarfærð?',
       'Er hann lipur þrátt fyrir stærðina?',
     ],
-    facts: 'd5e3ba210d8d',
+    facts: '1672f1af3324',
   },
   'porsche-cayenne-s-coupe': {
     paragraphs: [
       'Porsche Cayenne S Coupé er stór og sportlegur lúxusjeppi með rennilegri þaklínu, smíðaður fyrir þá sem vilja sameina kraftmikinn akstursbíl og hagnýtan ferðabíl. Hann fer gríðarlega hratt úr sporunum og býður upp á mikla akstursánægju, en hentar jafnframt daglega sem öflugur fjölskyldubíll.',
-      'Drægnin dugar léttilega á milli landshluta á hvaða árstíma sem er. Á langferðum tekur hann styttri hleðslustopp en aðrir bílar í sínum verðflokki, sem gerir ferðalagið ótrúlega liðugt. Fjórhjóladrifið tryggir öruggt grip í snjó og hálku, auk þess sem hann má draga 3.500 kg, sem gerir hann að einum öflugasta dráttarbílnum sem völ er á.',
-      'Helsti ókosturinn er fólgin í útlitslínunni: venjulegur Porsche Cayenne S er 500.000 kr. ódýrari og býður upp á mun stærra skott með nánast sömu drægni og afli. Ef hleðsluhraðinn skiptir ekki öllu máli er BMW iX xDrive 60 Sport rúmum tveimur milljónum ódýrari, en hann tekur meira en tvöfalt lengri hleðslustopp og má draga minna.',
+      'Drægnin dugar léttilega á milli landshluta á hvaða árstíma sem er. Á langferðum tekur hann styttri hleðslustopp en flestir bílar í sínum verðflokki, sem gerir ferðalagið ótrúlega liðugt. Fjórhjóladrifið tryggir öruggt grip í snjó og hálku, auk þess sem hann má draga 3.500 kg, sem gerir hann að einum öflugasta dráttarbílnum sem völ er á.',
+      'Helsti ókosturinn er fólgin í útlitslínunni: venjulegur Porsche Cayenne S er 500.000 kr. ódýrari og býður upp á mun stærra skott með nánast sömu drægni og afli. Og ef aflið má vera minna sparar Porsche Cayenne Coupé 3.000.000 kr. með sömu þaklínu, sama skotti og sömu dráttargetu, en hann er 1 s hægari í 0–100 km/klst.',
       'Cayenne S Coupé er því draumabíll fyrir þá sem vilja óviðjafnanlegan hraða, mikla dráttargetu og snögg stopp á ferðalögum, svo lengi sem fólk er tilbúið að fórna dálitlu farangursrými fyrir línurnar.',
     ],
     questions: [
@@ -2787,13 +2724,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju drífur Coupé lengra en S?',
       'Er hann þess virði umfram Cayenne Coupé?',
       'Þarf maður Turbo Coupé útfærsluna?',
-      'Er hann betri en BMW iX xDrive 60 Sport?',
+      'Er hann betri en Mercedes-AMG GT SUV?',
       'Hvernig er hann miðað við Porsche Taycan?',
       'Er hann betri en Range Rover Electric?',
       'Af hverju hleður hann svona hratt?',
       'Hvernig er drægnin með 3,5 tonna kerru?',
     ],
-    facts: '0450ebb456f7',
+    facts: '72337c83ce9f',
   },
   'porsche-cayenne-turbo': {
     paragraphs: [
@@ -2887,14 +2824,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     questions: [
       'Er EV550 þess virði fyrir meiri snerpu?',
       'Af hverju hann frekar en Porsche Cayenne S?',
-      'Hvernig er hann miðað við BMW iX?',
+      'Hvernig er hann miðað við BMW iX5?',
       'Hver er munurinn á honum og Range Rover?',
       'Hvernig dugar hann í torfærum?',
       'Hvað dregur hjólhýsi mikið úr drægninni?',
       'Hvernig er raundrægnin á veturna?',
       'Hvernig er plássið í aftursætunum?',
     ],
-    facts: '6b99f0fb46e9',
+    facts: 'da9af6330e49',
   },
   'range-rover-sport-electric-ev550': {
     paragraphs: [
@@ -4151,7 +4088,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     questions: [
       'Mun ég finna mun á Performance-útgáfunni?',
-      'Af hverju hann frekar en BMW i4 M60 xDrive?',
+      'Af hverju hann frekar en Porsche Taycan?',
       'Er hann betri á langferð en Lexus ES 500e?',
       'Kemst barnavagn eða golfsett í skottið?',
       'Hvernig er fótaplássið í aftursætunum?',
@@ -4161,7 +4098,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hve hratt hleður hann frá 10 í 80%?',
       'Er erfitt að leggja honum í bílastæði?',
     ],
-    facts: 'f728b02f365b',
+    facts: '0ed8befa8ac7',
   },
   'volvo-ex40-recharge-twin': {
     paragraphs: [

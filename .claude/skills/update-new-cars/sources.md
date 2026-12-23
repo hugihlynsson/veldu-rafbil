@@ -65,6 +65,16 @@ says. The script prints the line to put here.
 
 Checked up to id 3912 on 2026-12-11; not yet listed: 3743–3782, 3828–3829, 3833–3837, 3849–3851, 3858–3859, 3862–3865, 3871–3874, 3883–3899, 3902–3904, 3908–3909.
 
+## Out of production
+
+Cars still on the list whose maker has stopped building them, each kept only
+until the seller's stock runs out. What to do with it is in the skill, under
+the same heading. News last searched: BMW on 2026-12-23, the other makes not yet.
+
+| Car                    | Ended   | Stock read at                                                                                                         | Last seen                              |
+| ---------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| BMW iX xDrive 45 Sport | 2026-12 | `bmw.is/is-is/sl/nyir-bmw-bilar/results`, model filter "BMW iX", in the browser; `bl.overcast.is/api/cars/?limit=500` | 2026-12-23: 3 on bmw.is, 1 in the feed |
+
 ## Importers with one page for several makes
 
 Two importers publish nearly everything on issuu. Their profile pages list the
@@ -1195,3 +1205,16 @@ as 2.000 kg for the Macan and 3.500 kg for the Cayenne, which replaced the
 2.500 and 3.000 taken from ev-database. The Cayenne Coupé sheet lists "4
 sæti" as standard; it stays at 5 until a list says the 2+1 bench is not
 offered here.
+
+**Checked on 2026-12-23, BMW i4 and iX**: BMW told BMWBlog that production of
+the i4 ended in December 2026, and ev-database marks both iX pages
+discontinued the same month, though it still has the i4 as orderable. BL's
+list of 2026-12-04 still prices all four, so the list alone would not have
+shown it. The owner's rule: a car out of production stays only while BL has
+one in stock.
+
+- **Marked `deprecated`**: both i4 (none in `bl.overcast.is/api/cars/` nor
+  among the new cars on bmw.is, and `bl.is/nyir-bilar/BMW/i4` says "Bíll
+  fannst ekki") and the iX xDrive 60 Sport (none in either stock).
+- **Kept**: the iX xDrive 45 Sport, with three on bmw.is that day. It is
+  under "Out of production" above until they are sold.
