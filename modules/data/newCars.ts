@@ -817,7 +817,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 146 },
     power: 108,
     timeToCharge10To80: 30,
-    expectedDelivery: 'lok 2026',
+    expectedDelivery: 'fyrri hluta 2027',
   },
   {
     make: 'Hyundai',
@@ -3846,7 +3846,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 147 },
     power: 99,
     timeToCharge10To80: 24,
-    expectedDelivery: 'lok 2026',
+    expectedDelivery: 'fyrri hluta 2027',
   },
   {
     make: 'Volkswagen',
@@ -3866,14 +3866,14 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 147 },
     power: 155,
     timeToCharge10To80: 24,
-    expectedDelivery: 'lok 2026',
+    expectedDelivery: 'fyrri hluta 2027',
   },
   {
     make: 'Volkswagen',
     model: 'ID. Polo',
     subModel: 'GTI',
     heroImageName: 'vw-id-polo-gti',
-    price: 7_610_000,
+    price: 6_790_000,
     sellerUrl: 'https://www.volkswagen.is/is/bilar/id-polo.html',
     acceleration: 6.8,
     capacity: 52,
@@ -3885,7 +3885,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 132 },
     power: 166,
     timeToCharge10To80: 24,
-    expectedDelivery: '2027',
+    expectedDelivery: 'fyrri hluta 2027',
   },
   {
     make: 'Volkswagen',
@@ -3941,7 +3941,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 150 },
     power: 140,
     timeToCharge10To80: 26,
-    expectedDelivery: 'lok 2026',
+    expectedDelivery: 'fyrri hluta 2027',
   },
   {
     make: 'Volkswagen',
@@ -3961,7 +3961,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 150 },
     power: 170,
     timeToCharge10To80: 26,
-    expectedDelivery: 'lok 2026',
+    expectedDelivery: 'fyrri hluta 2027',
   },
   {
     make: 'Volkswagen',

@@ -2078,6 +2078,12 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-23","slug":"bmw-ix-xdrive-60-sport","label":"BMW iX xDrive 60 Sport","removed":true},
   {"date":"2026-12-23","slug":"mercedes-benz-eqt-200","label":"Mercedes-Benz EQT 200","removed":true},
   {"date":"2026-12-23","slug":"mercedes-benz-eqv-300","label":"Mercedes-Benz EQV 300","removed":true},
+  {"date":"2026-12-23","slug":"hyundai-ioniq-3-standard-range","label":"Hyundai IONIQ 3 Standard Range","delivery":{"from":"lok 2026","to":"fyrri hluta 2027"}},
+  {"date":"2026-12-23","slug":"volkswagen-id-polo-37-kwh","label":"Volkswagen ID. Polo 37 kWh","delivery":{"from":"lok 2026","to":"fyrri hluta 2027"}},
+  {"date":"2026-12-23","slug":"volkswagen-id-polo-52-kwh","label":"Volkswagen ID. Polo 52 kWh","delivery":{"from":"lok 2026","to":"fyrri hluta 2027"}},
+  {"date":"2026-12-23","slug":"volkswagen-id-polo-gti","label":"Volkswagen ID. Polo GTI","price":{"from":7610000,"to":6790000},"delivery":{"from":"2027","to":"fyrri hluta 2027"}},
+  {"date":"2026-12-23","slug":"volkswagen-id-3-neo-58-kwh","label":"Volkswagen ID.3 Neo 58 kWh","delivery":{"from":"lok 2026","to":"fyrri hluta 2027"}},
+  {"date":"2026-12-23","slug":"volkswagen-id-3-neo-79-kwh","label":"Volkswagen ID.3 Neo 79 kWh","delivery":{"from":"lok 2026","to":"fyrri hluta 2027"}},
 ]
 
 export default carChanges
