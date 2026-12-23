@@ -1103,7 +1103,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'kia-pv5-base': {
     paragraphs: [
       'Kia PV5 er stór fjölnotabíll, byggður á sendibíl, sem fæst bæði fimm og sjö sæta. Hann er sérsniðinn fyrir þá sem þurfa fyrst og fremst á gríðarlegu flutningsrými og hagnýtu innanrými að halda, hvort sem er fyrir fjölskylduna, áhugamálin eða vinnuna.',
-      'Mesti styrkur bílsins liggur í plássinu, en hann er með stærsta farangursrýmið í sínum verðflokki og tekur ótrúlegt magn af farangri jafnvel með fullan bíl. Að auki má hann draga allt að 1.500 kg kerru, sem er kærkomið fyrir þá sem ferðast með tjaldvagn eða annan búnað.',
+      'Mesti styrkur bílsins liggur í plássinu, en hann er með eitt stærsta farangursrýmið í sínum verðflokki og tekur ótrúlegt magn af farangri jafnvel með fullan bíl. Að auki má hann draga allt að 1.500 kg kerru, sem er kærkomið fyrir þá sem ferðast með tjaldvagn eða annan búnað.',
       'Á móti kemur að bíllinn drífur fremur stutt og er meðal þeirra sem drífa styst miðað við verð, auk þess sem hraðhleðslustoppin á langferðum verða lengri en hjá flestum keppinautum. Hann er eingöngu framhjóladrifinn og mjög aflítill. Ef fólki dugar aðeins minna en samt rausnarlegt skott býður jepplingurinn Peugeot e-5008 Dual Motor upp á fjórhjóladrif í vetrarfærðina, meira afl og lengri drægni á lægra verði.',
       'Kia PV5 er því fyrst og fremst vinnuhestur þar sem pláss og notagildi eru tekin fram yfir snerpu og langdrægni.',
     ],
@@ -1111,7 +1111,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann miklu stærri en Peugeot e-5008?',
       'Af hverju hann frekar en Peugeot e-5008?',
       'Er hann betri en Toyota Proace City Verso?',
-      'Er hann betri en Mercedes-Benz EQT 200?',
+      'Er Hyundai STARIA Electric betri kostur?',
       'Hvað má sjö sæta útfærslan draga?',
       'Hentar hann sem ferðabíll til að gista í?',
       'Finnur maður mikið fyrir aflleysinu?',
@@ -1119,7 +1119,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Ræður hann vel við 1.500 kg kerru?',
       'Tefur hæg hraðhleðsla á ferðalögum?',
     ],
-    facts: 'cdc66c43d715',
+    facts: '325402f39dcd',
   },
   'leapmotor-t03-base': {
     paragraphs: [
@@ -1375,14 +1375,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Lexus TZ 450e Long Range er stór lúxusjeppi með sæti fyrir allt að sex manns og fjórhjóladrifi. Hann höfðar til þeirra sem vilja fágað yfirbragð, mikil þægindi og rótgróin gæði Lexus í rúmgóðum bíl.',
       'Helstu kostirnir felast í sveigjanlegu rými fyrir sex og fjórhjóladrifinu sem veitir gott grip í snjó og hálku. Drægnin dugar vel í daglegan akstur og hefðbundnar ferðir milli landshluta að sumarlagi, þótt reikna verði með töluverðri rýrnun í íslenskum vetrarkulda.',
-      'Á móti kemur að bíllinn gefur mikið eftir miðað við háan verðmiðann. Hann drífur styttra en flestir á svipuðu verði, er meðal þeirra sem hlaða hægast og dregur aðeins 1.500 kg. Til samanburðar býður Volvo EX90 Twin Motor upp á sjö sæti, 76 km meiri drægni, um 45% styttri hleðslustopp og 700 kg meiri dráttargetu, auk þess að vera 3.900.000 kr. ódýrari.',
+      'Á móti kemur að bíllinn gefur mikið eftir miðað við háan verðmiðann. Hann er meðal þeirra sem drífa styst og hlaða hægast á svipuðu verði og dregur aðeins 1.500 kg. Til samanburðar býður Volvo EX90 Twin Motor upp á sjö sæti, 76 km meiri drægni, um 45% styttri hleðslustopp og 700 kg meiri dráttargetu, auk þess að vera 3.900.000 kr. ódýrari.',
       'Bíllinn höfðar einkum til þeirra sem setja vörumerkið og lúxusinn í fyrsta sæti, en þeir sem horfa fremur í drægni, hraðhleðslu og alhliða nytsemi fá meira fyrir peninginn annars staðar.',
     ],
     questions: [
       'Af hverju hann frekar en Volvo EX90?',
       'Borgar TZ 550e sig fyrir meira afl?',
       'Dugar Standard Range útfærslan?',
-      'Er Mercedes-Benz EQS SUV mun betri?',
+      'Er Kia EV9 GT skynsamlegri kaup?',
       'Af hverju er Volvo EX90 ódýrari?',
       'Hvað réttlætir þetta háa verð?',
       'Hvernig virka sex sætin í honum?',
@@ -1390,7 +1390,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju dregur hann bara 1.500 kg?',
       'Er hann nógu snöggur fyrir verðið?',
     ],
-    facts: '0914628f7388',
+    facts: 'f0bca7f8e558',
   },
   'lexus-tz-550e': {
     paragraphs: [
@@ -1404,14 +1404,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Borgar sig að taka hann fram yfir 450e?',
       'Af hverju er hann dýrari en Volvo EX90?',
       'Hvað hefur hann fram yfir Kia EV9 GT?',
-      'Er Mercedes-Benz EQS SUV betri kaup?',
+      'Er Hyundai IONIQ 9 betri kaup?',
       'Er hann hljóðlátari en aðrir lúxusjeppar?',
       'Hvernig nýtist sex sæta uppsetningin?',
       'Af hverju má hann ekki draga meira?',
       'Hversu hæg er hleðslan miðað við aðra?',
       'Er plássið í öftustu röðinni nothæft?',
     ],
-    facts: 'a4c5016fa1d4',
+    facts: 'f2944bf255bd',
   },
   'mazda-6e-long-range': {
     paragraphs: [
@@ -1790,68 +1790,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     facts: 'ad730c589c50',
   },
-  'mercedes-benz-eqs-suv-580-4matic': {
-    paragraphs: [
-      'Mercedes-Benz EQS SUV 580 4MATIC er stór og veglegur lúxusjeppi sem býður upp á mikil þægindi og sæti fyrir allt að sjö manns. Hann hentar vel efnuðum fjölskyldum og þeim sem gera miklar kröfur um hljóðvist, vönduð efnistök og vilja ferðast áreynslulaust á milli landshluta.',
-      'Stærsti kosturinn er drægnin, en hann drífur lengra en flestir í sínum verðflokki og kemst langar leiðir án þess að þurfa að stoppa, jafnvel í íslenskum vetrarkulda. Fjórhjóladrifið veitir öryggi í snjó og hálku, auk þess sem skottið er mjög rúmgott fyrir allan farangur.',
-      'Á móti kemur að hann hleður hægar en flestir keppinautar og dráttargetan mætti vera meiri fyrir svo stóran bíl. Porsche Cayenne Turbo kostar til dæmis nánast það sama en býður upp á um helmingi styttri hleðslustopp og má draga 3.500 kg, þótt hann rúmi aðeins fimm. Fyrir þá sem setja sjö sæti, mýkt og sem lengsta drægni í fyrsta sæti er EQS SUV engu að síður einkar glæsilegur ferðabíll.',
-    ],
-    questions: [
-      'Er hann mýkri en Porsche Cayenne Turbo?',
-      'Er hann mun þægilegri en Volvo EX90?',
-      'Er hann miklu betri en Lexus TZ 550e?',
-      'Dugar 450 útfærslan ekki nógu vel?',
-      'Af hverju má hann aðeins draga 1.800 kg?',
-      'Er hæg hleðsla truflandi á ferðalögum?',
-      'Duga öftustu sætin fyrir fullorðna?',
-      'Kemst farangur fyrir með öll 7 sætin?',
-      'Er hægt að hækka hann upp í snjó?',
-      'Hver er raunveruleg vetrardrægni hans?',
-    ],
-    facts: '4672ad429313',
-  },
-  'mercedes-benz-eqt-200': {
-    paragraphs: [
-      'Mercedes-Benz EQT 200 er fjölnotabíll byggður á sendibíl sem býður upp á allt að sjö sæti. Hann sameinar rými og hagnýta hönnun við þægindi sem henta stórum fjölskyldum sem leita að rúmgóðum farkosti í hversdagsamstrið.',
-      'Stærstu kostirnir snúa að nytseminni. Skottið er stórt og bíllinn má draga allt að 1.500 kg, sem er meira en flestir keppinautar á svipuðu verði ráða við. Fyrir vikið leysir hann auðveldlega flutninga á miklum farangri eða ferðalög með hefðbundna kerru.',
-      'Mesti gallinn liggur hins vegar í rafdrifinu. Drægnin er mjög stutt og rýrnar enn frekar í íslenskum vetrarkulda. Bíllinn hleður einnig afar hægt á langferðum og er býsna aflítill í framúrakstri. Ef stefnan er sett á regluleg ferðalög milli landshluta býður Toyota Proace City Verso upp á 63 km meiri drægni og um 40% styttri hleðslustopp, þótt hann megi draga mun minna.',
-      'EQT hentar því fyrst og fremst þeim sem þurfa mörg sæti og mikið pláss innanbæjar og geta hlaðið heima á hverri nóttu.',
-    ],
-    questions: [
-      'Dregur Toyota Proace City Verso minna?',
-      'Borgar sig að velja heldur Kia PV5?',
-      'Er Hyundai STARIA Electric miklu stærri?',
-      'Er pláss fyrir farangur með 7 í bílnum?',
-      'Kemst fullorðinn í öftustu sætin?',
-      'Er hann of aflítill í framúrakstri?',
-      'Hversu mikið minnkar drægnin með kerru?',
-      'Er vonlaust að fara hringveginn á honum?',
-      'Hvað kemst hann langt í vetrarkulda?',
-      'Er hann þægilegri en vinnusendibíll?',
-    ],
-    facts: '47e188a07bfa',
-  },
-  'mercedes-benz-eqv-300': {
-    paragraphs: [
-      'Mercedes-Benz EQV 300 er stór, lúxusfjölnotabíll með sæti fyrir allt að átta manns. Hann er sniðinn fyrir stórar fjölskyldur eða fólksflutninga þar sem farþegarými og þægindi skipta meira máli en lipurð í akstri.',
-      'Helsti kostur bílsins er ríkulegt pláss og sveigjanleiki sætanna, ásamt vönduðu yfirbragði sem einkennir stærri sendibíla framleiðandans.',
-      'Tæknilega gefur bíllinn hins vegar mikið eftir. Hann drífur mjög stutt, hleður hægt á langferðum og er aðeins framhjóladrifinn, sem kemur niður á gripi í íslenskri vetrarfærð. Erfitt er að réttlæta kaupin þegar Mercedes-Benz VLE 300 er aðeins 100.000 kr. dýrari en býður upp á 347 km meiri drægni og um 70% styttri hleðslustopp. Ef sjö sæti duga kemur Volkswagen ID. Buzz GTX einnig sterklega til greina, en hann býður upp á fjórhjóladrif og er 3.100.000 kr. ódýrari.',
-      'EQV 300 rúmar vissulega marga, en drægnin og hleðslutíminn standast vart samanburð miðað við það sem hann kostar.',
-    ],
-    questions: [
-      'Er Mercedes-Benz VLE 300 betri kostur?',
-      'Er hann stærri en Volkswagen ID. Buzz GTX?',
-      'Hvað skilur hann frá Mercedes-Benz eVito?',
-      'Hvernig er framhjóladrifið í vetrarfærð?',
-      'Er auðvelt að taka sætin úr honum?',
-      'Er hægt að snúa sætunum á móti hvort öðru?',
-      'Hversu mikið skott er með öllum 8 sætunum?',
-      'Er hann ekki mjög kraftlaus fullhlaðinn?',
-      'Hentar hann í fólksflutninga á Íslandi?',
-      'Hvað tekur langferðahleðsla langan tíma?',
-    ],
-    facts: '7bb4ed17128f',
-  },
   'mercedes-benz-vle-300': {
     paragraphs: [
       'Mercedes-Benz VLE 300 er stór, lúxusgerður fjölnotabíll með sæti fyrir allt að sjö manns. Hann er sérsniðinn fyrir stórar fjölskyldur eða fyrirtæki í fólksflutningum sem vilja fágaðan ferðabíl með óvenju miklu rými fyrir farþega.',
@@ -1862,7 +1800,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     questions: [
       'Borgar sig að taka frekar 400 4MATIC?',
       'Munar miklu um aflið í 400 4MATIC?',
-      'Er hann betri en Mercedes-Benz EQV 300?',
+      'Er hann betri en XPENG X9?',
       'Er hann betri en Volkswagen ID. Buzz GTX?',
       'Af hverju hann en ekki Kia EV9 GT?',
       'Hvernig ræður framhjóladrifið við bílinn?',
@@ -1871,7 +1809,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst mikill farangur með 7 sætum?',
       'Hentar hann vel í fólksflutninga?',
     ],
-    facts: '967309aac917',
+    facts: '1269bd668507',
   },
   'mercedes-benz-vle-400-4matic': {
     paragraphs: [
@@ -1897,12 +1835,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Mercedes-Benz G-class 580 EQ er stór lúxusjeppi sem færir eina þekktustu jeppagoðsögn sögunnar yfir á rafmagn. Hann heldur sínu sígilda kassalaga útliti, miklu torfæruafli og sterkri nærveru á götunni, og höfðar til þeirra sem vilja lúxus með ósviknum jeppakarakter.',
       'Stærsti kostur bílsins er dráttargetan, en hann dregur 3.500 kg, og enginn rafbíll á Íslandi má draga meira. Aflið er mjög mikið og fjórhjóladrifið sér til þess að djúpur snjór, ófærir vegir eða þungir hestakerrur verða honum ekki að falli.',
-      'Kassalaga lagið hefur þó sín áhrif. Hann drífur fremur stutt og er meðal þeirra sem drífa styst í sínum verðflokki, auk þess að vera meðal þeirra sem hlaða hægast. Skottið er einnig með þeim minnstu miðað við verðið. Sá sem horfir á langferðir og meira pláss gæti frekar skoðað Range Rover Electric EV450, sem býður upp á 127 km meiri drægni, um 50% styttri hleðslustopp og 178 l stærra skott.',
+      'Kassalaga lagið hefur þó sín áhrif. Hann drífur fremur stutt og er meðal þeirra sem drífa styst í sínum verðflokki, auk þess að vera meðal þeirra sem hlaða hægast. Skottið er einnig minna en hjá flestum keppinautum hans. Sá sem horfir á langferðir og meira pláss gæti frekar skoðað Range Rover Electric EV450, sem býður upp á 127 km meiri drægni, um 50% styttri hleðslustopp og 178 l stærra skott.',
       'G-bíllinn er fyrst og fremst val hjartans: konungur dráttargetu og persónuleika, en krefst meiri þolinmæði við hraðhleðslustöðvar á langferðum.',
     ],
     questions: [
       'Er Range Rover Electric EV450 betri?',
-      'Er Mercedes-Benz EQS SUV betri á þjóðvegi?',
+      'Hleður Range Rover Electric mun hraðar?',
       'Er Porsche Cayenne Turbo betri á vegi?',
       'Getur hann snúist í hring á punktinum?',
       'Hvernig reynist hann í miklum snjó?',
@@ -1912,7 +1850,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju er skottið svona lítið?',
       'Er hann þægilegri en bensín-G-bíllinn?',
     ],
-    facts: 'fdaed75d4867',
+    facts: '83c8af24b9e2',
   },
   'mercedes-benz-evito-tourer': {
     paragraphs: [
@@ -1922,7 +1860,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'eVito Tourer hentar vel sem sérhæfður fólksflutningabíll innanbæjar, en hæg hleðsla og engin dráttargeta gera hann erfiðari í alhliða notkun.',
     ],
     questions: [
-      'Hver er munurinn á honum og EQV 300?',
+      'Er Mercedes-Benz VLE 300 þess virði?',
       'Af hverju ekki Hyundai STARIA Electric?',
       'Er Toyota Proace Verso betri kostur?',
       'Má alls ekki setja dráttarkrók á hann?',
@@ -1933,7 +1871,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann nógu aflmikill með níu í bílnum?',
       'Hentar hann í ferðaþjónustu út á land?',
     ],
-    facts: '21fb1316facf',
+    facts: '1e09a21986a8',
   },
   'mg-cyberster-gt': {
     paragraphs: [
@@ -2742,7 +2680,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Borgar sig að velja hann fram yfir S?',
       'Hver er munurinn á honum og Turbo Coupé?',
       'Dugar ódýrasti Cayenne ekki flestum?',
-      'Er hann betri en Mercedes-Benz EQS SUV?',
+      'Hann eða Range Rover Sport Electric?',
       'Hann eða Range Rover Electric?',
       'Hann eða Mercedes-Benz G-class?',
       'Nýtast 850 kW í venjulegum akstri?',
@@ -2750,7 +2688,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað má hann draga mikla þyngd?',
       'Hvað er skottið nákvæmlega stórt?',
     ],
-    facts: 'ed6c211bf5d5',
+    facts: '141947f5b0a8',
   },
   'porsche-cayenne-turbo-coupe': {
     paragraphs: [
@@ -2785,13 +2723,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann of seinn miðað við verðið?',
       'Hvað hefur hann fram yfir Sport Electric?',
       'Er hann þýðari en Porsche Cayenne Turbo?',
-      'Er Mercedes-Benz EQS SUV betri ferðabíll?',
+      'Er Mercedes-Benz G-class betri í torfærum?',
       'Hvernig er vaðdýptin og torfærargetan?',
       'Er hljóðvistin eins góð og í bensínbílnum?',
       'Hvað dregur tengivagn mikið úr drægninni?',
       'Hvernig er raunveruleg drægni á þjóðvegi?',
     ],
-    facts: '903e960d8c44',
+    facts: '5df4c02b0485',
   },
   'range-rover-electric-ev550': {
     paragraphs: [
@@ -2836,21 +2774,21 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'range-rover-sport-electric-ev550': {
     paragraphs: [
       'Range Rover Sport Electric EV550 er aflmeiri útgáfa rafmagnaða Sportsins, stór lúxusjeppi sem er lægri og sportlegri en stóri Range Roverinn. Hann hentar þeim sem vilja virðulegan jeppa sem á líka nóg inni þegar stigið er á gjöfina.',
-      'Skottið er stærra og krókurinn ber meira en hjá flestum á svipuðu verði, svo kerran eða hjólhýsið fylgir með. Hann er fremur snöggur, þótt flestir keppinautar hans séu enn sneggri.',
-      'Gallarnir eru að hann drífur styttra og hleður hægar en flestir þeirra. Væntanlegur Mercedes-AMG GT SUV verður líklega aðeins dýrari, en drífur 68 km lengra og hleðslustoppin eru um 50% styttri, sem munar miklu á langferðum, þótt hann dragi 290 kg minna. Og ef snerpan skiptir ekki öllu sparar Range Rover Sport Electric EV450 3.000.000 kr. með sömu drægni og sama skotti.',
+      'Skottið er stærra og krókurinn ber meira en hjá flestum á svipuðu verði, svo kerran eða hjólhýsið fylgir með. Hann er líka fremur snöggur, þótt snerpan sé ekki meiri en gengur og gerist hjá keppinautum hans.',
+      'Helsti gallinn er að drægnin og hleðslan eru bara í meðallagi fyrir svona dýran bíl. Væntanlegur Mercedes-AMG GT SUV verður líklega aðeins dýrari, en drífur 68 km lengra og hleðslustoppin eru um 50% styttri, sem munar miklu á langferðum, þótt hann dragi 290 kg minna. Og ef snerpan skiptir ekki öllu sparar Range Rover Sport Electric EV450 3.000.000 kr. með sömu drægni og sama skotti.',
       'EV550 er fyrir þann sem vill Range Rover með aukakrafti, en EV450 gefur flestum það sem skiptir máli.',
     ],
     questions: [
       'Munar miklu á honum og EV450?',
       'Hleður Mercedes-AMG GT SUV miklu hraðar?',
-      'Er Mercedes-Benz EQS SUV betri ferðabíll?',
+      'Er Porsche Cayenne Turbo mikið sneggri?',
       'Hver er munurinn á honum og Range Rover?',
       'Hvernig dugar hann í torfærum?',
       'Hvað má hann draga þungt hjólhýsi?',
       'Hvernig er raundrægnin á veturna?',
       'Hvað tekur hraðhleðsla langan tíma?',
     ],
-    facts: 'ad57f93de151',
+    facts: 'ee4a342c2160',
   },
   'renault-r4-e-tech-base': {
     paragraphs: [
@@ -3653,7 +3591,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     questions: [
       'Borgar sig að velja frekar Kia PV5?',
-      'Er hann betri en Mercedes-Benz EQT 200?',
+      'Er Peugeot e-5008 betri fjölskyldubíll?',
       'Er Hyundai STARIA Electric miklu stærri?',
       'Hve mikið skott er eftir með öll 7 sætin?',
       'Rúma öftustu sætin fullorðna?',
@@ -3663,7 +3601,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað kemst hann langt að vetrarlagi?',
       'Hversu hratt hleður hann á ferðalögum?',
     ],
-    facts: 'd19c4bd47249',
+    facts: 'aa83ac31536f',
   },
   'toyota-proace-verso-base': {
     paragraphs: [
@@ -3675,7 +3613,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     questions: [
       'Er Hyundai STARIA Electric betri kostur?',
       'Er Volkswagen ID. Buzz Pro betri kaup?',
-      'Er Mercedes-Benz EQV 300 verðsins virði?',
+      'Er Mercedes-Benz eVito Tourer betri?',
       'Er hann of aflítill með fullan bíl?',
       'Hve mikið skott er eftir með 9 sætum?',
       'Dugar hann í ferðaþjónustu hérlendis?',
@@ -3684,7 +3622,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er mikill sendibílsbragur á akstrinum?',
       'Hvernig er framhjóladrifið í vetrarfærð?',
     ],
-    facts: '7de0871a68c2',
+    facts: '935d3a5dff02',
   },
   'toyota-urban-cruiser-active-fwd': {
     paragraphs: [

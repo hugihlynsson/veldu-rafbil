@@ -328,7 +328,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'kia-pv5-base': [
     'toyota-proace-city-verso-base',
-    'mercedes-benz-eqt-200',
+    'hyundai-staria-electric-base',
     'peugeot-e-5008-dual-motor',
   ],
   'leapmotor-t03-base': [
@@ -414,10 +414,10 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'lexus-tz-450e-long-range': [
     'volvo-ex90-twin-motor-performance',
     'volvo-ex90-twin-motor',
-    'mercedes-benz-eqs-suv-580-4matic',
+    'kia-ev9-gt',
   ],
   'lexus-tz-550e': [
-    'mercedes-benz-eqs-suv-580-4matic',
+    'hyundai-ioniq-9-long-range-performance-awd',
     'volvo-ex90-twin-motor-performance',
     'kia-ev9-gt',
   ],
@@ -532,7 +532,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'volkswagen-id-buzz-gtx',
   ],
   'mercedes-benz-vle-300': [
-    'mercedes-benz-eqv-300',
+    'xpeng-x9-awd-performance',
     'volkswagen-id-buzz-gtx',
     'kia-ev9-gt',
   ],
@@ -544,10 +544,10 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'mercedes-benz-g-class-580-eq': [
     'range-rover-electric-ev450',
     'porsche-cayenne-turbo',
-    'mercedes-benz-eqs-suv-580-4matic',
+    'range-rover-sport-electric-ev550',
   ],
   'mercedes-benz-evito-tourer': [
-    'mercedes-benz-eqv-300',
+    'mercedes-benz-vle-300',
     'hyundai-staria-electric-base',
     'toyota-proace-verso-base',
   ],
@@ -679,7 +679,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'peugeot-e-rifter-base': [
     'toyota-proace-city-verso-base',
     'peugeot-e-5008-base',
-    'mercedes-benz-eqt-200',
+    'kia-pv5-base',
   ],
   'peugeot-e-traveller-base': [
     'toyota-proace-verso-base',
@@ -779,7 +779,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'porsche-cayenne-turbo': [
     'range-rover-electric-ev450',
     'mercedes-benz-g-class-580-eq',
-    'mercedes-benz-eqs-suv-580-4matic',
+    'range-rover-sport-electric-ev550',
   ],
   'porsche-cayenne-turbo-coupe': [
     'range-rover-electric-ev550',
@@ -787,7 +787,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'mercedes-benz-amg-gt-63-4matic',
   ],
   'range-rover-electric-ev450': [
-    'mercedes-benz-eqs-suv-580-4matic',
+    'mercedes-benz-g-class-580-eq',
     'range-rover-sport-electric-ev550',
     'porsche-cayenne-turbo',
   ],
@@ -803,7 +803,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'range-rover-sport-electric-ev550': [
     'mercedes-benz-amg-gt-suv-53-4matic',
-    'mercedes-benz-eqs-suv-580-4matic',
+    'porsche-cayenne-turbo',
     'range-rover-electric-ev550',
   ],
   'renault-r4-e-tech-base': [
@@ -994,14 +994,14 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'nissan-ariya-e-4orce',
   ],
   'toyota-proace-city-verso-base': [
-    'mercedes-benz-eqt-200',
+    'peugeot-e-5008-base',
     'kia-pv5-base',
     'hyundai-staria-electric-base',
   ],
   'toyota-proace-verso-base': [
     'hyundai-staria-electric-base',
     'volkswagen-id-buzz-pro',
-    'mercedes-benz-eqv-300',
+    'mercedes-benz-evito-tourer',
   ],
   'toyota-urban-cruiser-active-fwd': [
     'suzuki-e-vitara-4x4-allgrip',

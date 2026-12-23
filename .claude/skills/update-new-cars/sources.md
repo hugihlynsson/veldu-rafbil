@@ -69,11 +69,23 @@ Checked up to id 3912 on 2026-12-11; not yet listed: 3743–3782, 3828–3829, 3
 
 Cars still on the list whose maker has stopped building them, each kept only
 until the seller's stock runs out. What to do with it is in the skill, under
-the same heading. News last searched: BMW on 2026-12-23, the other makes not yet.
+the same heading. News last searched on 2026-12-23: BMW, Mercedes-Benz, Polestar,
+Volkswagen, Ford, Nissan, Mini, smart and the Porsche Taycan; the other makes
+not yet.
 
-| Car                    | Ended   | Stock read at                                                                                                         | Last seen                              |
-| ---------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| BMW iX xDrive 45 Sport | 2026-12 | `bmw.is/is-is/sl/nyir-bmw-bilar/results`, model filter "BMW iX", in the browser; `bl.overcast.is/api/cars/?limit=500` | 2026-12-23: 3 on bmw.is, 1 in the feed |
+Askja's stock pages print each car twice, so count the links to a car, not the
+"Til á lager" badges.
+
+| Car                               | Ended                | Stock read at                                                                                                         | Last seen                                                                      |
+| --------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| BMW iX xDrive 45 Sport            | 2026-12              | `bmw.is/is-is/sl/nyir-bmw-bilar/results`, model filter "BMW iX", in the browser; `bl.overcast.is/api/cars/?limit=500` | 2026-12-23: 3 on bmw.is, 1 in the feed                                         |
+| Mercedes-Benz EQE SUV 350 4MATIC  | 2026-11, orders      | `syningarsalur.askja.is/mercedes-benz/eqe-suv`                                                                        | 2026-12-23: 1                                                                  |
+| Mercedes-Benz EQA SUV 300 4MATIC  | 2026-06, reported    | `syningarsalur.askja.is/mercedes-benz/eqa`                                                                            | 2026-12-23: 4                                                                  |
+| Polestar 2 Long Range Dual Motor  | 2026-09, reported    | `nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2&page=N`                                                               | 2026-12-23: 8, 5 of them reserved                                              |
+| Polestar 2 Long Range Performance | 2026-09, reported    | `nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2&page=N`; the price list, `polestar2_my26_verdlisti_20261029.pdf`      | 2026-12-23: 0, kept by the owner while the price list has the Performance pack |
+| Volkswagen ID.4 GTX               | 2026-11, reported    | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-23: 7                                                                  |
+| Volkswagen ID.4 Pro 4MOTION       | 2026-11, reported    | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-23: 7                                                                  |
+| Volkswagen ID.3 Pro               | 2026-04, ev-database | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-23: 2                                                                  |
 
 ## Importers with one page for several makes
 
@@ -1182,7 +1194,8 @@ the importers' sites, lists and stock rather than in a sweep:
   Countryman E (BL's list has only the SE ALL4, at less than the E was
   listed for); and the front-wheel-drive Kia EV5 (Askja's showroom and list
   have only the AWD; only kia.com's lineup "Frá" still gives its price).
-- **Held back by the owner**: the Mercedes-Benz EQT and EQV, whose issuu
+- **Held back by the owner** (the EQT and EQV until 2026-12-23, when they
+  were marked with the EQS SUV): the Mercedes-Benz EQT and EQV, whose issuu
   lists have been an "Verðlistar í vinnslu" page since their upload of
   2025-12-30, whose model pages say "Verð í vinnslu", and which Askja's
   showroom and EV page leave out, the VLE in the EQV's place; and the Volvo

@@ -734,30 +734,6 @@
     "segment": "F - Luxury",
     "cargoWithFrunk": 610
   },
-  "mercedes-benz-eqs-suv-580-4matic": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/2090/Mercedes-Benz-EQS-SUV-580-4MATIC",
-    "body": "SUV",
-    "segment": "F - Luxury",
-    "cargoWithFrunk": 645
-  },
-  "mercedes-benz-eqt-200": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/1908/Mercedes-Benz-EQT-200-Standard",
-    "body": "Small Passenger Van",
-    "segment": "N - Passenger Van",
-    "cargoWithFrunk": 551
-  },
-  "mercedes-benz-eqv-300": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/1240/Mercedes-EQV-300-Long",
-    "body": "Small Passenger Van",
-    "segment": "N - Passenger Van",
-    "cargoWithFrunk": 1030
-  },
   "mercedes-benz-vle-300": {
     "source": "https://ev-database.org/",
     "read": "2026-11-14",
