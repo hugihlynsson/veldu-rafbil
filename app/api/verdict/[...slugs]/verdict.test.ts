@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import cars, { type Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
 import type { VerdictEvent } from '@/modules/detail/verdictEvents'
-import { fableVerdictPrompt } from './prompt'
+import { fableVerdictPrompt, solVerdictPrompt, verdictPrompt } from './prompt'
 
 const [a, b] = cars.filter((car) => !car.evDatabaseUrl) as [Car, Car]
 const words = Array.from({ length: 60 }, () => 'orð')
@@ -44,7 +44,7 @@ const answering = (...answers: Answer[]) => {
       const {
         finish = 'stop',
         parts = writing(words),
-        modelId = calls.length === 0 ? 'gpt-6.2-sol' : 'claude-fable-5-2',
+        modelId = calls.length === 0 ? 'claude-opus-5-6' : 'gpt-6.2-sol',
       } = answers[calls.length] ?? {}
       calls.push(call)
       return {
@@ -112,7 +112,7 @@ describe('peekVerdict', () => {
   })
 
   // Pinned, as a key that drifts would have every set Fable compared bought
-  // again from Sol
+  // again
   it('reads the verdict Fable kept before Sol wrote them', async () => {
     answering()
     const kept = keyedOnSource()
@@ -130,35 +130,37 @@ describe('peekVerdict', () => {
 })
 
 describe('writeVerdict', () => {
-  it('asks Sol once', async () => {
+  it('asks Opus once', async () => {
     const { calls, logged } = answering()
     expect(last(await finished())).toBe('verdict')
     expect(calls).toHaveLength(1)
     expect(calls[0]).toMatchObject({
-      model: 'sol',
-      providerOptions: { openai: { reasoningEffort: 'low' } },
+      model: 'claude',
+      system: verdictPrompt([a, b]).system,
+      providerOptions: { anthropic: { effort: 'low', fallbacks: 'default' } },
     })
     await vi.waitFor(() => expect(logged).toHaveLength(1))
-    expect(logged[0]).toMatchObject({ model: 'gpt-6.2-sol' })
+    expect(logged[0]).toMatchObject({ model: 'claude-opus-5-6' })
   })
 
-  it('has Fable write the verdict when Sol fails', async () => {
+  it('has Sol write the verdict, by its own rules, when Opus fails', async () => {
     const { calls, logged } = answering(failing())
     const events = await finished()
     expect(last(events)).toBe('verdict')
     expect(events.some((event) => event.type === 'restart')).toBe(false)
     expect(calls[1]).toMatchObject({
-      model: 'claude',
-      providerOptions: { anthropic: { fallbacks: 'default' } },
+      model: 'sol',
+      system: solVerdictPrompt([a, b]).system,
+      providerOptions: { openai: { reasoningEffort: 'low' } },
     })
     await vi.waitFor(() => expect(logged).toHaveLength(1))
     expect(logged[0]).toMatchObject({
-      model: 'claude-fable-5-2',
+      model: 'gpt-6.2-sol',
       fallback: expect.stringContaining('Overloaded'),
     })
   })
 
-  it('starts afresh when Sol fails partway', async () => {
+  it('starts afresh when Opus fails partway', async () => {
     answering(failing(...writing(['Hálfskrifað'])))
     const events = await finished()
     expect(events[1]).toEqual({ type: 'restart' })
@@ -167,7 +169,7 @@ describe('writeVerdict', () => {
     })
   })
 
-  it('gives up when Fable fails too', async () => {
+  it('gives up when Sol fails too', async () => {
     const { calls } = answering(failing(), failing())
     expect(last(await finished())).toBe('error')
     expect(calls).toHaveLength(2)
@@ -189,7 +191,7 @@ describe('writeVerdict', () => {
   })
 
   it('keeps only what the model that took over wrote', async () => {
-    const { logged } = answering(failing(), {
+    const { calls, logged } = answering({
       parts: [
         ...writing(['Hálfskrifað']),
         { type: 'custom', kind: 'anthropic.fallback' },
@@ -203,6 +205,7 @@ describe('writeVerdict', () => {
     expect(events.at(-1)).toMatchObject({
       verdict: { paragraphs: [words.join(' ')] },
     })
+    expect(calls).toHaveLength(1)
     await vi.waitFor(() => expect(logged).toHaveLength(1))
     expect(logged[0]).toMatchObject({ model: 'claude-opus-5-5' })
   })

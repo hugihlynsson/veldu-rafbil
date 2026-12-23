@@ -3,7 +3,12 @@ import { describe, expect, it } from 'vitest'
 import { groundClearanceText } from '@/modules/copy/groundClearanceCopy'
 import cars from '@/modules/data/cars'
 import { writingRules } from '@/modules/detail/writingRules'
-import { fableVerdictPrompt, verdictFacts, verdictPrompt } from './prompt'
+import {
+  fableVerdictPrompt,
+  solVerdictPrompt,
+  verdictFacts,
+  verdictPrompt,
+} from './prompt'
 
 const kia = cars.find((car) => car.label === 'Kia EV3 Long Range')!
 const tesla = cars.find((car) => car.label === 'Tesla Model Y Standard Range')!
@@ -44,12 +49,23 @@ describe('verdictPrompt', () => {
   })
 
   // Fable's kept verdicts are found by a key made from what it was given
-  it('gives Sol what Fable was given, and its own rules after', () => {
-    const sol = verdictPrompt([kia, tesla])
+  it('gives Opus and Sol what Fable was given, and their own rules after', () => {
+    const opus = verdictPrompt([kia, tesla])
+    const sol = solVerdictPrompt([kia, tesla])
     const fable = fableVerdictPrompt([kia, tesla])
+    expect(opus.prompt).toBe(fable.prompt)
     expect(sol.prompt).toBe(fable.prompt)
-    expect(sol.system.startsWith(`${fable.system}\n\n`)).toBe(true)
-    expect(sol.system.length).toBeGreaterThan(fable.system.length + 100)
+    expect(opus.system.startsWith(`${fable.system}\n\n`)).toBe(true)
+    expect(sol.system.startsWith(`${opus.system}\n`)).toBe(true)
+  })
+
+  it('tells both never to address the reader', () => {
+    for (const { system } of [
+      verdictPrompt([kia, tesla]),
+      solVerdictPrompt([kia, tesla]),
+    ]) {
+      expect(system).toContain('Ávarpaðu aldrei lesandann')
+    }
   })
 
   // So a correction made for the reviews reaches the verdicts too

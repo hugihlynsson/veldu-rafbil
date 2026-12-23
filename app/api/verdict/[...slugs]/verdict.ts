@@ -15,7 +15,12 @@ import type { Verdict, VerdictEvent } from '@/modules/detail/verdictEvents'
 import { readCarPage } from '@/app/api/chat/tools/fetchCarDetails'
 import { deployment, logAfterResponse } from '@/app/api/publicEndpoint'
 import { readEveryPage, verdictKeys } from './keep'
-import { fableVerdictPrompt, verdictDetails, verdictPrompt } from './prompt'
+import {
+  fableVerdictPrompt,
+  solVerdictPrompt,
+  verdictDetails,
+  verdictPrompt,
+} from './prompt'
 
 class NotWritten extends Error {}
 
@@ -25,21 +30,26 @@ const ordered = (cars: ReadonlyArray<Car>) =>
   cars.toSorted((a, b) => carSlug(a).localeCompare(carSlug(b)))
 
 // Picked on Icelandic, cost and the wait, as whoever first opens a set of cars
-// waits for every token. Dec 2026, twenty of the most-shown sets: GPT-6.2 Sol
-// at low cost $0.0044 a verdict against Fable 5.2's $0.046, as its tokenizer
-// reads the Icelandic prompt in fewer tokens and it writes in fewer, and
-// showed its first words in 0.6 s, though it was done a second or two later.
-// The Astras cost $0.020 and judged worse. Miðeind's leaderboard has Sol at
-// 79.6 and Fable at 86.5; Sol's facts held, and with the rules in prompt.ts
-// its tone came close. Re-run scripts/eval-verdict-models.ts against the
-// verdicts production keeps before changing it, and say here what it found.
+// waits for every token. Dec 2026, twenty of the most-shown sets at low: Opus
+// 5.6 showed its first words in 0.6 s and was done in 4 s, for $0.020 a verdict
+// against GPT-6.2 Sol's $0.004, 0.7 s and 7.6 s, and Fable 5.2's $0.046. Its
+// figures held and it takes a side where Sol was thinner, and with the rule in
+// prompt.ts it never addressed the reader. Sonnet 5.6 cost $0.013, but reasoned
+// for 2.7 s before a word and opened most verdicts alike. Miðeind's leaderboard
+// has Opus at 85.7, Sonnet at 85.2, Sol at 79.6 and Fable at 86.5. Re-run
+// scripts/eval-verdict-models.ts against the verdicts production keeps before
+// changing it, and say here what it found.
 // https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard
-const verdictModel = 'gpt-6.2-sol'
+const verdictModel = 'claude-opus-5-6'
 const verdictEffort = 'low'
 
-// Writes the verdict when OpenAI fails, and wrote every one kept before Sol.
-// Those are read under the key Fable wrote them to, so a set compared then is
-// not bought again until its figures or prompt change.
+// Writes the verdict when Anthropic fails, so it is another provider's
+const solModel = 'gpt-6.2-sol'
+const solEffort = 'low'
+
+// Wrote every verdict kept before Sol. Those are read under the key Fable wrote
+// them to, so a set compared then is not bought again until its figures or
+// prompt change. Sol's are left behind, for Opus to write afresh.
 const fableModel = 'claude-fable-5-2'
 const fableEffort = 'low'
 
@@ -118,7 +128,7 @@ interface Usage {
   readEveryPage?: boolean
   /** The model that answered, another Claude model after a refusal */
   model?: string
-  /** Why Sol did not write it, when Fable did */
+  /** Why Opus did not write it, when Sol did */
   fallback?: string
 }
 
@@ -127,7 +137,7 @@ class ModelFailed extends Error {}
 type Writer = Pick<
   Parameters<typeof streamText>[0],
   'model' | 'providerOptions'
->
+> & { system: string; prompt: string }
 
 const write = async (
   unordered: ReadonlyArray<Car>,
@@ -135,7 +145,6 @@ const write = async (
   usage: Usage,
 ): Promise<Verdict> => {
   const compared = ordered(unordered)
-  const { system, prompt } = verdictPrompt(compared)
   const abortSignal = AbortSignal.timeout(TIMEOUT_MS)
 
   // Read here rather than left to the model as a tool: every car's page is
@@ -155,27 +164,29 @@ const write = async (
   usage.lookups = pages.filter((page) => page.car.evDatabaseUrl).length
   usage.readEveryPage = readEveryPage(compared, read)
 
-  const sol: Writer = {
-    model: openai(verdictModel),
-    providerOptions: {
-      openai: {
-        reasoningEffort: verdictEffort,
-      } satisfies OpenAIResponsesProviderOptions,
-    },
-  }
-  const fable: Writer = {
-    model: anthropic(fableModel),
+  const opus: Writer = {
+    ...verdictPrompt(compared),
+    model: anthropic(verdictModel),
     providerOptions: {
       anthropic: {
-        effort: fableEffort,
+        effort: verdictEffort,
         // A refusal is answered by another Claude model within the same call
         fallbacks: 'default',
       } satisfies AnthropicLanguageModelOptions,
     },
   }
+  const sol: Writer = {
+    ...solVerdictPrompt(compared),
+    model: openai(solModel),
+    providerOptions: {
+      openai: {
+        reasoningEffort: solEffort,
+      } satisfies OpenAIResponsesProviderOptions,
+    },
+  }
 
   let sent = false
-  const ask = async ({ model, providerOptions }: Writer) => {
+  const ask = async ({ model, providerOptions, system, prompt }: Writer) => {
     const result = streamText({
       model,
       system,
@@ -216,13 +227,13 @@ const write = async (
 
   let answer: Awaited<ReturnType<typeof ask>>
   try {
-    answer = await ask(sol)
+    answer = await ask(opus)
   } catch (error) {
     if (!(error instanceof ModelFailed)) throw error
-    console.error('Sol failed to write a verdict, Fable writes it:', error)
+    console.error('Opus failed to write a verdict, Sol writes it:', error)
     usage.fallback = error.message
     if (sent) emit({ type: 'restart' })
-    answer = await ask(fable)
+    answer = await ask(sol)
   }
   const { result, text } = answer
 

@@ -5,10 +5,10 @@
  * tokens and cost. Read the verdicts, not just the table: what decides it is
  * the Icelandic and whether the figures hold.
  *
- *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-verdict-models.ts [--models=a,b] [--sets=file.json] [--system-extra=file.txt] [--out=file.md] [--dry]
+ *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-verdict-models.ts [--models=a,b] [--sets=file.json] [--system-extra=file.txt] [--out=file.md] [--details-file] [--dry]
  *
- * Every call is billed: twenty sets cost about 9 cents on Sol and about a
- * dollar on Fable or an Astra, so ask before running any but Sol. --dry reads
+ * Every call is billed: twenty sets cost about 9 cents on Sol, 40 on Opus 5.6
+ * and a dollar on Fable, so ask before running any. --dry reads
  * the pages and the kept verdicts and calls no model. --system-extra adds
  * rules to try after the route's system prompt. The kept verdicts are read
  * as a crawler, which the route answers only from its cache, so reading them
@@ -29,6 +29,8 @@ import { readVerdict } from '@/modules/detail/readVerdict'
 import { SITE_URL } from '@/modules/siteUrl'
 import { readCarPage } from '@/app/api/chat/tools/fetchCarDetails'
 import {
+  fableVerdictPrompt,
+  solVerdictPrompt,
   verdictDetails,
   verdictPrompt,
 } from '@/app/api/verdict/[...slugs]/prompt'
@@ -83,7 +85,26 @@ interface Candidate {
   providerOptions: Parameters<typeof streamText>[0]['providerOptions']
   /** USD per million tokens */
   price: { input: number; cachedInput: number; output: number }
+  /** The rules it is given, the route's for the models it uses */
+  prompt: typeof verdictPrompt
 }
+
+const claude = (
+  id: string,
+  price: Candidate['price'],
+  prompt = verdictPrompt,
+): Candidate => ({
+  name: `${id}-low`,
+  model: () => anthropic(id),
+  providerOptions: {
+    anthropic: {
+      effort: 'low',
+      fallbacks: 'default',
+    } satisfies AnthropicLanguageModelOptions,
+  },
+  price,
+  prompt,
+})
 
 const gpt = (id: string, price: Candidate['price']): Candidate => ({
   name: `${id}-low`,
@@ -92,29 +113,28 @@ const gpt = (id: string, price: Candidate['price']): Candidate => ({
     openai: { reasoningEffort: 'low' } satisfies OpenAIResponsesProviderOptions,
   },
   price,
+  prompt: solVerdictPrompt,
 })
 
 const candidates: Candidate[] = [
   gpt('gpt-6.2-sol', { input: 2, cachedInput: 0.1, output: 10 }),
   gpt('gpt-6.2-astra', { input: 8, cachedInput: 0.4, output: 40 }),
   gpt('gpt-6.3-astra', { input: 8, cachedInput: 0.4, output: 40 }),
-  {
-    name: 'claude-fable-5-2-low',
-    model: () => anthropic('claude-fable-5-2'),
-    providerOptions: {
-      anthropic: {
-        effort: 'low',
-        fallbacks: 'default',
-      } satisfies AnthropicLanguageModelOptions,
-    },
-    price: { input: 8, cachedInput: 0.2, output: 40 },
-  },
+  claude(
+    'claude-fable-5-2',
+    { input: 8, cachedInput: 0.2, output: 40 },
+    fableVerdictPrompt,
+  ),
+  claude('claude-opus-5-6', { input: 4, cachedInput: 0.2, output: 20 }),
+  claude('claude-sonnet-5-6', { input: 2, cachedInput: 0.1, output: 10 }),
+  claude('claude-opus-5-5', { input: 4, cachedInput: 0.2, output: 20 }),
+  claude('claude-sonnet-5-5', { input: 2, cachedInput: 0.1, output: 10 }),
 ]
 
 const arg = (name: string) =>
   process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3)
 const dry = process.argv.includes('--dry')
-const chosenNames = arg('models')?.split(',') ?? ['gpt-6.2-sol-low']
+const chosenNames = arg('models')?.split(',') ?? ['claude-opus-5-6-low']
 const chosen = candidates.filter((c) => chosenNames.includes(c.name))
 if (chosen.length !== chosenNames.length) {
   throw new Error(`Models are ${candidates.map((c) => c.name).join(', ')}`)
@@ -124,6 +144,32 @@ const setsFile = arg('sets')
 const sets: string[][] = setsFile
   ? JSON.parse(readFileSync(setsFile, 'utf8'))
   : shownMost
+// ev-database answers 429 to some machines for days at a time; this reads
+// each car's committed details instead, which are thinner than its page
+const fromDetails = process.argv.includes('--details-file')
+const committedDetails: Record<string, Record<string, unknown>> = fromDetails
+  ? JSON.parse(readFileSync('scripts/carDetails.json', 'utf8'))
+  : {}
+const detailLabels: Record<string, string> = {
+  body: 'Body',
+  segment: 'Segment',
+  length: 'Length (mm)',
+  cargo: 'Cargo volume (l)',
+  cargoWithFrunk: 'Cargo volume incl. frunk (l)',
+  cargoMax: 'Cargo volume, seats folded (l)',
+  frunk: 'Frunk (l)',
+  warrantyYears: 'Battery warranty (years)',
+  warrantyKm: 'Battery warranty (km)',
+}
+const pageFromDetails = (car: Car) => {
+  const entry = committedDetails[carSlug(car)]
+  if (!entry) return { car }
+  const specifications = Object.entries(detailLabels)
+    .filter(([key]) => entry[key] !== undefined)
+    .map(([key, label]) => `${label}: ${String(entry[key])}`)
+    .join('\n')
+  return { car, specifications, found: true as const }
+}
 const extraFile = arg('system-extra')
 const systemExtra = extraFile
   ? `\n\n${readFileSync(extraFile, 'utf8').trim()}`
@@ -181,21 +227,22 @@ const prompts = (
       const readStarted = performance.now()
       const pages = await Promise.all(
         compared.map(async (car) =>
-          car.evDatabaseUrl
-            ? { car, ...(await readCarPage(car.evDatabaseUrl)) }
-            : { car },
+          fromDetails
+            ? pageFromDetails(car)
+            : car.evDatabaseUrl
+              ? { car, ...(await readCarPage(car.evDatabaseUrl)) }
+              : { car },
         ),
       )
       const readMs = Math.round(performance.now() - readStarted)
-      const { system, prompt } = verdictPrompt(compared)
       return [
         {
           set: compared.map((car) => car.label).join(' · '),
           read: pages.filter((p) => 'found' in p && p.found).length,
           readMs,
           kept: await keptVerdict(compared),
-          system: system + systemExtra,
-          prompt: `${prompt}\n\n${verdictDetails(pages)}`,
+          compared,
+          details: verdictDetails(pages),
         },
       ]
     }),
@@ -212,6 +259,7 @@ if (dry) process.exit(0)
 const runs: Run[] = []
 for (const p of prompts) {
   for (const candidate of chosen) {
+    const { system, prompt } = candidate.prompt(p.compared)
     const started = performance.now()
     let firstTextMs: number | undefined
     let text = ''
@@ -220,8 +268,8 @@ for (const p of prompts) {
     try {
       const result = streamText({
         model: candidate.model(),
-        system: p.system,
-        prompt: p.prompt,
+        system: system + systemExtra,
+        prompt: `${prompt}\n\n${p.details}`,
         providerOptions: candidate.providerOptions,
         maxOutputTokens: 16_384,
         abortSignal: AbortSignal.timeout(100_000),
