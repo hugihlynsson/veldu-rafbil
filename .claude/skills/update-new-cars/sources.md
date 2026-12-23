@@ -36,14 +36,14 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | KGM           | 2026-12-12 | 2026-10    | Torres EVX at 80,6 kWh; list from the PDF link |
 | Kia           | 2026-12-12 | 2026-12-11 | PV5; EV2, EV3 12-01; EV9 11-12; EV5, EV6 11-10 |
 | Leapmotor     | 2026-12-09 | 2026-12-08 | ÍSBAND PDF list; prices are images             |
-| Lexus         | 2026-12-22 | —          | TZ unpriced; estimated from NL prices          |
+| Lexus         | 2026-12-23 | —          | TZ unpriced; estimated from NL prices          |
 | Mazda         | 2026-12-10 | 2026-12-10 | CX-6e; 6e 11-25                                |
 | Mercedes-Benz | 2026-12-01 | 2026-11-30 | GLC; AMG GT 11-23, unpriced; C, GLA, GLB 11-16 |
 | MG            | 2026-12-04 | 2026-12-03 | MG4 Urban 54 kWh Comfort back to 4.390.000     |
 | Mini          | 2026-12-22 | 2026-12-22 | Countryman SE ALL4 at 7.390.000; no Aceman     |
 | Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only    |
 | Opel          | —          | —          | No longer sold new; see 2026-12-10 note        |
-| Peugeot       | 2026-12-22 | 2026-12-14 | e-2008 PDF 12-14; e-308 11-09; rest 10-30      |
+| Peugeot       | 2026-12-23 | 2026-12-14 | e-2008 PDF 12-14; e-308 11-09; rest 10-30      |
 | Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29         |
 | Porsche       | 2026-12-15 | 2026-10-30 | Site back after the 12-14 404s; lists 102906   |
 | Range Rover   | 2026-11-06 | 2026-10-14 |                                                |
@@ -52,8 +52,8 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Smart         | 2026-11-10 | 2026-11-02 |                                                |
 | Subaru        | 2026-11-23 | 2026-11-23 |                                                |
 | Suzuki        | 2026-11-10 | 2026-10-30 |                                                |
-| Tesla         | 2026-12-22 | —          | Design pages; no dated list                    |
-| Toyota        | 2026-12-22 | 2026-12-14 | Dated on its accessory pages                   |
+| Tesla         | 2026-12-23 | —          | Design pages; no dated list                    |
+| Toyota        | 2026-12-23 | 2026-12-14 | Dated on its accessory pages                   |
 | Volkswagen    | 2026-12-13 | 2026-12-09 | ID. Cross; Polo 12-01; ID.4, Neo 11-10         |
 | Volvo         | 2026-11-21 | 2026-11-18 | EX40 and EC40 MY27.5 11-18; EX90 11-03         |
 | XPENG         | 2026-12-03 | 2026-12-03 | No G9L in the December list                    |
@@ -1154,6 +1154,21 @@ last read for Audi, BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai, JAC, Jeep,
 Kia, Leapmotor, Mazda, Mercedes-Benz, MG, Nissan, Polestar, Porsche, Range
 Rover, Renault, Škoda, Smart, Subaru, Suzuki, Volkswagen, Volvo and XPENG, by
 `Last-Modified`, the dated filename or the issuu `documentId`.
+
+**Read on 2026-12-23, the daily sweep**: the undated lists (Lexus, Peugeot,
+Tesla, Toyota) were read and every price matched; Toyota's still prints
+14.12.2026, the Lexus TZ is still unpriced, and Peugeot's PDFs keep their
+`Last-Modified`. Askja's one new upload (`documentId` 261222141130) is a GLE
+list, plug-in hybrids and AMG only. The XPENG G9L's `/is/model/g9l` still
+redirects to `/is/404`, and `vw/id-tiguan.pdf` is still a 404. Hekla's showroom
+has six ID. Buzz Pro Langur, each „5 Sæta“ at or from 9.990.000. No watch-list
+car was among the 292 in `bl.overcast.is/api/cars/`, nor on
+`askja.is/rafdrifnir-bilar`. `kgm.benni.is` answered curl with 403, so KGM was
+not checked. No newer list than the one last read for Audi, BMW, BYD, Fiat,
+Ford, GWM, Hongqi, Hyundai, JAC, Jeep, Kia, Leapmotor, Mazda, Mercedes-Benz,
+MG, Mini, Nissan, Polestar, Porsche, Range Rover, Renault, Škoda, Smart,
+Subaru, Suzuki, Volkswagen, Volvo and XPENG, by `Last-Modified`, the dated
+filename or the issuu `documentId`.
 
 **Brimborg stopped selling Citroën and Opel** (its email of 2026-12-10):
 it no longer sells either make, which is why no price list was ever found,
