@@ -2076,7 +2076,6 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-23","slug":"bmw-i4-40-xdrive","label":"BMW i4 40 xDrive","removed":true},
   {"date":"2026-12-23","slug":"bmw-i4-m60-xdrive","label":"BMW i4 M60 xDrive","removed":true},
   {"date":"2026-12-23","slug":"bmw-ix-xdrive-60-sport","label":"BMW iX xDrive 60 Sport","removed":true},
-  {"date":"2026-12-23","slug":"mercedes-benz-eqs-suv-580-4matic","label":"Mercedes-Benz EQS SUV 580 4MATIC","removed":true},
   {"date":"2026-12-23","slug":"mercedes-benz-eqt-200","label":"Mercedes-Benz EQT 200","removed":true},
   {"date":"2026-12-23","slug":"mercedes-benz-eqv-300","label":"Mercedes-Benz EQV 300","removed":true},
 ]

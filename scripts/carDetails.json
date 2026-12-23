@@ -734,6 +734,14 @@
     "segment": "F - Luxury",
     "cargoWithFrunk": 610
   },
+  "mercedes-benz-eqs-suv-580-4matic": {
+    "source": "https://ev-database.org/",
+    "read": "2026-11-14",
+    "evDatabaseUrl": "https://ev-database.org/car/2090/Mercedes-Benz-EQS-SUV-580-4MATIC",
+    "body": "SUV",
+    "segment": "F - Luxury",
+    "cargoWithFrunk": 645
+  },
   "mercedes-benz-vle-300": {
     "source": "https://ev-database.org/",
     "read": "2026-11-14",

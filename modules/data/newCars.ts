@@ -1925,7 +1925,6 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 200, adjustable: true },
     power: 400,
     timeToCharge10To80: 33,
-    deprecated: '2026-12-23',
   },
   {
     make: 'Mercedes-Benz',

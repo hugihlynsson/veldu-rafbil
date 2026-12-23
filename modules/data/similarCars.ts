@@ -414,10 +414,10 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'lexus-tz-450e-long-range': [
     'volvo-ex90-twin-motor-performance',
     'volvo-ex90-twin-motor',
-    'kia-ev9-gt',
+    'mercedes-benz-eqs-suv-580-4matic',
   ],
   'lexus-tz-550e': [
-    'hyundai-ioniq-9-long-range-performance-awd',
+    'mercedes-benz-eqs-suv-580-4matic',
     'volvo-ex90-twin-motor-performance',
     'kia-ev9-gt',
   ],
@@ -544,7 +544,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'mercedes-benz-g-class-580-eq': [
     'range-rover-electric-ev450',
     'porsche-cayenne-turbo',
-    'range-rover-sport-electric-ev550',
+    'mercedes-benz-eqs-suv-580-4matic',
   ],
   'mercedes-benz-evito-tourer': [
     'mercedes-benz-vle-300',
@@ -779,7 +779,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'porsche-cayenne-turbo': [
     'range-rover-electric-ev450',
     'mercedes-benz-g-class-580-eq',
-    'range-rover-sport-electric-ev550',
+    'mercedes-benz-eqs-suv-580-4matic',
   ],
   'porsche-cayenne-turbo-coupe': [
     'range-rover-electric-ev550',
@@ -787,7 +787,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'mercedes-benz-amg-gt-63-4matic',
   ],
   'range-rover-electric-ev450': [
-    'mercedes-benz-g-class-580-eq',
+    'mercedes-benz-eqs-suv-580-4matic',
     'range-rover-sport-electric-ev550',
     'porsche-cayenne-turbo',
   ],
@@ -803,7 +803,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   ],
   'range-rover-sport-electric-ev550': [
     'mercedes-benz-amg-gt-suv-53-4matic',
-    'porsche-cayenne-turbo',
+    'mercedes-benz-eqs-suv-580-4matic',
     'range-rover-electric-ev550',
   ],
   'renault-r4-e-tech-base': [

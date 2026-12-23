@@ -1375,14 +1375,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Lexus TZ 450e Long Range er stór lúxusjeppi með sæti fyrir allt að sex manns og fjórhjóladrifi. Hann höfðar til þeirra sem vilja fágað yfirbragð, mikil þægindi og rótgróin gæði Lexus í rúmgóðum bíl.',
       'Helstu kostirnir felast í sveigjanlegu rými fyrir sex og fjórhjóladrifinu sem veitir gott grip í snjó og hálku. Drægnin dugar vel í daglegan akstur og hefðbundnar ferðir milli landshluta að sumarlagi, þótt reikna verði með töluverðri rýrnun í íslenskum vetrarkulda.',
-      'Á móti kemur að bíllinn gefur mikið eftir miðað við háan verðmiðann. Hann er meðal þeirra sem drífa styst og hlaða hægast á svipuðu verði og dregur aðeins 1.500 kg. Til samanburðar býður Volvo EX90 Twin Motor upp á sjö sæti, 76 km meiri drægni, um 45% styttri hleðslustopp og 700 kg meiri dráttargetu, auk þess að vera 3.900.000 kr. ódýrari.',
+      'Á móti kemur að bíllinn gefur mikið eftir miðað við háan verðmiðann. Hann drífur styttra en flestir á svipuðu verði, er meðal þeirra sem hlaða hægast og dregur aðeins 1.500 kg. Til samanburðar býður Volvo EX90 Twin Motor upp á sjö sæti, 76 km meiri drægni, um 45% styttri hleðslustopp og 700 kg meiri dráttargetu, auk þess að vera 3.900.000 kr. ódýrari.',
       'Bíllinn höfðar einkum til þeirra sem setja vörumerkið og lúxusinn í fyrsta sæti, en þeir sem horfa fremur í drægni, hraðhleðslu og alhliða nytsemi fá meira fyrir peninginn annars staðar.',
     ],
     questions: [
       'Af hverju hann frekar en Volvo EX90?',
       'Borgar TZ 550e sig fyrir meira afl?',
       'Dugar Standard Range útfærslan?',
-      'Er Kia EV9 GT skynsamlegri kaup?',
+      'Er Mercedes-Benz EQS SUV mun betri?',
       'Af hverju er Volvo EX90 ódýrari?',
       'Hvað réttlætir þetta háa verð?',
       'Hvernig virka sex sætin í honum?',
@@ -1390,7 +1390,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju dregur hann bara 1.500 kg?',
       'Er hann nógu snöggur fyrir verðið?',
     ],
-    facts: 'f0bca7f8e558',
+    facts: '0914628f7388',
   },
   'lexus-tz-550e': {
     paragraphs: [
@@ -1404,14 +1404,14 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Borgar sig að taka hann fram yfir 450e?',
       'Af hverju er hann dýrari en Volvo EX90?',
       'Hvað hefur hann fram yfir Kia EV9 GT?',
-      'Er Hyundai IONIQ 9 betri kaup?',
+      'Er Mercedes-Benz EQS SUV betri kaup?',
       'Er hann hljóðlátari en aðrir lúxusjeppar?',
       'Hvernig nýtist sex sæta uppsetningin?',
       'Af hverju má hann ekki draga meira?',
       'Hversu hæg er hleðslan miðað við aðra?',
       'Er plássið í öftustu röðinni nothæft?',
     ],
-    facts: 'f2944bf255bd',
+    facts: 'a4c5016fa1d4',
   },
   'mazda-6e-long-range': {
     paragraphs: [
@@ -1790,6 +1790,26 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     facts: 'ad730c589c50',
   },
+  'mercedes-benz-eqs-suv-580-4matic': {
+    paragraphs: [
+      'Mercedes-Benz EQS SUV 580 4MATIC er stór og veglegur lúxusjeppi sem býður upp á mikil þægindi og sæti fyrir allt að sjö manns. Hann hentar vel efnuðum fjölskyldum og þeim sem gera miklar kröfur um hljóðvist, vönduð efnistök og vilja ferðast áreynslulaust á milli landshluta.',
+      'Stærsti kosturinn er drægnin, en hann drífur lengra en flestir í sínum verðflokki og kemst langar leiðir án þess að þurfa að stoppa, jafnvel í íslenskum vetrarkulda. Fjórhjóladrifið veitir öryggi í snjó og hálku, auk þess sem skottið er mjög rúmgott fyrir allan farangur.',
+      'Á móti kemur að hann hleður hægar en flestir keppinautar og dráttargetan mætti vera meiri fyrir svo stóran bíl. Porsche Cayenne Turbo kostar til dæmis nánast það sama en býður upp á um helmingi styttri hleðslustopp og má draga 3.500 kg, þótt hann rúmi aðeins fimm. Fyrir þá sem setja sjö sæti, mýkt og sem lengsta drægni í fyrsta sæti er EQS SUV engu að síður einkar glæsilegur ferðabíll.',
+    ],
+    questions: [
+      'Er hann mýkri en Porsche Cayenne Turbo?',
+      'Er hann mun þægilegri en Volvo EX90?',
+      'Er hann miklu betri en Lexus TZ 550e?',
+      'Dugar 450 útfærslan ekki nógu vel?',
+      'Af hverju má hann aðeins draga 1.800 kg?',
+      'Er hæg hleðsla truflandi á ferðalögum?',
+      'Duga öftustu sætin fyrir fullorðna?',
+      'Kemst farangur fyrir með öll 7 sætin?',
+      'Er hægt að hækka hann upp í snjó?',
+      'Hver er raunveruleg vetrardrægni hans?',
+    ],
+    facts: '4672ad429313',
+  },
   'mercedes-benz-vle-300': {
     paragraphs: [
       'Mercedes-Benz VLE 300 er stór, lúxusgerður fjölnotabíll með sæti fyrir allt að sjö manns. Hann er sérsniðinn fyrir stórar fjölskyldur eða fyrirtæki í fólksflutningum sem vilja fágaðan ferðabíl með óvenju miklu rými fyrir farþega.',
@@ -1835,12 +1855,12 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     paragraphs: [
       'Mercedes-Benz G-class 580 EQ er stór lúxusjeppi sem færir eina þekktustu jeppagoðsögn sögunnar yfir á rafmagn. Hann heldur sínu sígilda kassalaga útliti, miklu torfæruafli og sterkri nærveru á götunni, og höfðar til þeirra sem vilja lúxus með ósviknum jeppakarakter.',
       'Stærsti kostur bílsins er dráttargetan, en hann dregur 3.500 kg, og enginn rafbíll á Íslandi má draga meira. Aflið er mjög mikið og fjórhjóladrifið sér til þess að djúpur snjór, ófærir vegir eða þungir hestakerrur verða honum ekki að falli.',
-      'Kassalaga lagið hefur þó sín áhrif. Hann drífur fremur stutt og er meðal þeirra sem drífa styst í sínum verðflokki, auk þess að vera meðal þeirra sem hlaða hægast. Skottið er einnig minna en hjá flestum keppinautum hans. Sá sem horfir á langferðir og meira pláss gæti frekar skoðað Range Rover Electric EV450, sem býður upp á 127 km meiri drægni, um 50% styttri hleðslustopp og 178 l stærra skott.',
+      'Kassalaga lagið hefur þó sín áhrif. Hann drífur fremur stutt og er meðal þeirra sem drífa styst í sínum verðflokki, auk þess að vera meðal þeirra sem hlaða hægast. Skottið er einnig með þeim minnstu miðað við verðið. Sá sem horfir á langferðir og meira pláss gæti frekar skoðað Range Rover Electric EV450, sem býður upp á 127 km meiri drægni, um 50% styttri hleðslustopp og 178 l stærra skott.',
       'G-bíllinn er fyrst og fremst val hjartans: konungur dráttargetu og persónuleika, en krefst meiri þolinmæði við hraðhleðslustöðvar á langferðum.',
     ],
     questions: [
       'Er Range Rover Electric EV450 betri?',
-      'Hleður Range Rover Electric mun hraðar?',
+      'Er Mercedes-Benz EQS SUV betri á þjóðvegi?',
       'Er Porsche Cayenne Turbo betri á vegi?',
       'Getur hann snúist í hring á punktinum?',
       'Hvernig reynist hann í miklum snjó?',
@@ -1850,7 +1870,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Af hverju er skottið svona lítið?',
       'Er hann þægilegri en bensín-G-bíllinn?',
     ],
-    facts: '83c8af24b9e2',
+    facts: 'fdaed75d4867',
   },
   'mercedes-benz-evito-tourer': {
     paragraphs: [
@@ -2680,7 +2700,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Borgar sig að velja hann fram yfir S?',
       'Hver er munurinn á honum og Turbo Coupé?',
       'Dugar ódýrasti Cayenne ekki flestum?',
-      'Hann eða Range Rover Sport Electric?',
+      'Er hann betri en Mercedes-Benz EQS SUV?',
       'Hann eða Range Rover Electric?',
       'Hann eða Mercedes-Benz G-class?',
       'Nýtast 850 kW í venjulegum akstri?',
@@ -2688,7 +2708,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað má hann draga mikla þyngd?',
       'Hvað er skottið nákvæmlega stórt?',
     ],
-    facts: '141947f5b0a8',
+    facts: 'ed6c211bf5d5',
   },
   'porsche-cayenne-turbo-coupe': {
     paragraphs: [
@@ -2723,13 +2743,13 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er hann of seinn miðað við verðið?',
       'Hvað hefur hann fram yfir Sport Electric?',
       'Er hann þýðari en Porsche Cayenne Turbo?',
-      'Er Mercedes-Benz G-class betri í torfærum?',
+      'Er Mercedes-Benz EQS SUV betri ferðabíll?',
       'Hvernig er vaðdýptin og torfærargetan?',
       'Er hljóðvistin eins góð og í bensínbílnum?',
       'Hvað dregur tengivagn mikið úr drægninni?',
       'Hvernig er raunveruleg drægni á þjóðvegi?',
     ],
-    facts: '5df4c02b0485',
+    facts: '903e960d8c44',
   },
   'range-rover-electric-ev550': {
     paragraphs: [
@@ -2774,21 +2794,21 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   'range-rover-sport-electric-ev550': {
     paragraphs: [
       'Range Rover Sport Electric EV550 er aflmeiri útgáfa rafmagnaða Sportsins, stór lúxusjeppi sem er lægri og sportlegri en stóri Range Roverinn. Hann hentar þeim sem vilja virðulegan jeppa sem á líka nóg inni þegar stigið er á gjöfina.',
-      'Skottið er stærra og krókurinn ber meira en hjá flestum á svipuðu verði, svo kerran eða hjólhýsið fylgir með. Hann er líka fremur snöggur, þótt snerpan sé ekki meiri en gengur og gerist hjá keppinautum hans.',
-      'Helsti gallinn er að drægnin og hleðslan eru bara í meðallagi fyrir svona dýran bíl. Væntanlegur Mercedes-AMG GT SUV verður líklega aðeins dýrari, en drífur 68 km lengra og hleðslustoppin eru um 50% styttri, sem munar miklu á langferðum, þótt hann dragi 290 kg minna. Og ef snerpan skiptir ekki öllu sparar Range Rover Sport Electric EV450 3.000.000 kr. með sömu drægni og sama skotti.',
+      'Skottið er stærra og krókurinn ber meira en hjá flestum á svipuðu verði, svo kerran eða hjólhýsið fylgir með. Hann er fremur snöggur, þótt flestir keppinautar hans séu enn sneggri.',
+      'Gallarnir eru að hann drífur styttra og hleður hægar en flestir þeirra. Væntanlegur Mercedes-AMG GT SUV verður líklega aðeins dýrari, en drífur 68 km lengra og hleðslustoppin eru um 50% styttri, sem munar miklu á langferðum, þótt hann dragi 290 kg minna. Og ef snerpan skiptir ekki öllu sparar Range Rover Sport Electric EV450 3.000.000 kr. með sömu drægni og sama skotti.',
       'EV550 er fyrir þann sem vill Range Rover með aukakrafti, en EV450 gefur flestum það sem skiptir máli.',
     ],
     questions: [
       'Munar miklu á honum og EV450?',
       'Hleður Mercedes-AMG GT SUV miklu hraðar?',
-      'Er Porsche Cayenne Turbo mikið sneggri?',
+      'Er Mercedes-Benz EQS SUV betri ferðabíll?',
       'Hver er munurinn á honum og Range Rover?',
       'Hvernig dugar hann í torfærum?',
       'Hvað má hann draga þungt hjólhýsi?',
       'Hvernig er raundrægnin á veturna?',
       'Hvað tekur hraðhleðsla langan tíma?',
     ],
-    facts: 'ee4a342c2160',
+    facts: 'ad57f93de151',
   },
   'renault-r4-e-tech-base': {
     paragraphs: [
