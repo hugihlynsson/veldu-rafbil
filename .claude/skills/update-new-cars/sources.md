@@ -1178,6 +1178,16 @@ Kia, Leapmotor, Mazda, Mercedes-Benz, MG, Nissan, Polestar, Porsche, Range
 Rover, Renault, Škoda, Smart, Subaru, Suzuki, Volkswagen, Volvo and XPENG, by
 `Last-Modified`, the dated filename or the issuu `documentId`.
 
+**Read on 2026-12-23, the cars due „lok 2026“**: none was in stock. Hekla's
+showroom had eight ID. Polo 52 kWh, all „Væntanlegur“, and no ID. Polo 37 kWh
+or ID.3 Neo; `bl.overcast.is/api/cars/` had the IONIQ 3 in the 61 kWh only.
+All five moved to „fyrri hluta 2027“, as did the ID. Polo GTI, which has one
+„Væntanlegur“ at Hekla. No importer gave a date, so look again in the new
+year. The GTI has no price list; its showroom card asks 7.420.000 with
+630.000 of options, so its price is 6.790.000, in place of the estimate. A
+showroom price includes the options under „Innifalinn aukabúnaður“ on the
+car's own page: take them off before comparing it with a list price.
+
 **Brimborg stopped selling Citroën and Opel** (its email of 2026-12-10):
 it no longer sells either make, which is why no price list was ever found,
 and keeps servicing them. The ë-C4, Frontera and both Grandlands are marked
