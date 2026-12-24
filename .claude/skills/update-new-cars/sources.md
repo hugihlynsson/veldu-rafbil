@@ -65,6 +65,29 @@ says. The script prints the line to put here.
 
 Checked up to id 3912 on 2026-12-11; not yet listed: 3743–3782, 3828–3829, 3833–3837, 3849–3851, 3858–3859, 3862–3865, 3871–3874, 3883–3899, 3902–3904, 3908–3909.
 
+## Out of production
+
+Cars still on the list whose maker has stopped building them, each kept only
+until the seller's stock runs out. What to do with it is in the skill, under
+the same heading. News last searched on 2026-12-23: BMW, Mercedes-Benz, Polestar,
+Volkswagen, Ford, Nissan, Mini, smart and the Porsche Taycan; the other makes
+not yet.
+
+Askja's stock pages print each car twice, so count the links to a car, not the
+"Til á lager" badges.
+
+| Car                               | Ended                | Stock read at                                                                                                         | Last seen                                                                         |
+| --------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| BMW iX xDrive 45 Sport            | 2026-12              | `bmw.is/is-is/sl/nyir-bmw-bilar/results`, model filter "BMW iX", in the browser; `bl.overcast.is/api/cars/?limit=500` | 2026-12-23: 3 on bmw.is, 1 in the feed                                            |
+| Mercedes-Benz EQS SUV 580 4MATIC  | 2026-11, orders      | `syningarsalur.askja.is/mercedes-benz/eqs-suv`; the price list, issuu `eqs_suv_verdlisti`, uploaded 2026-08-21        | 2026-12-23: 0, kept by the owner until Askja says whether it can still be ordered |
+| Mercedes-Benz EQE SUV 350 4MATIC  | 2026-11, orders      | `syningarsalur.askja.is/mercedes-benz/eqe-suv`                                                                        | 2026-12-23: 1                                                                     |
+| Mercedes-Benz EQA SUV 300 4MATIC  | 2026-06, reported    | `syningarsalur.askja.is/mercedes-benz/eqa`                                                                            | 2026-12-23: 4                                                                     |
+| Polestar 2 Long Range Dual Motor  | 2026-09, reported    | `nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2&page=N`                                                               | 2026-12-23: 8, 5 of them reserved                                                 |
+| Polestar 2 Long Range Performance | 2026-09, reported    | `nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2&page=N`; the price list, `polestar2_my26_verdlisti_20261029.pdf`      | 2026-12-23: 0, kept by the owner while the price list has the Performance pack    |
+| Volkswagen ID.4 GTX               | 2026-11, reported    | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-23: 7                                                                     |
+| Volkswagen ID.4 Pro 4MOTION       | 2026-11, reported    | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-23: 7                                                                     |
+| Volkswagen ID.3 Pro               | 2026-04, ev-database | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-23: 2                                                                     |
+
 ## Importers with one page for several makes
 
 Two importers publish nearly everything on issuu. Their profile pages list the
@@ -1170,6 +1193,16 @@ MG, Mini, Nissan, Polestar, Porsche, Range Rover, Renault, Škoda, Smart,
 Subaru, Suzuki, Volkswagen, Volvo and XPENG, by `Last-Modified`, the dated
 filename or the issuu `documentId`.
 
+**Read on 2026-12-23, the cars due „lok 2026“**: none was in stock. Hekla's
+showroom had eight ID. Polo 52 kWh, all „Væntanlegur“, and no ID. Polo 37 kWh
+or ID.3 Neo; `bl.overcast.is/api/cars/` had the IONIQ 3 in the 61 kWh only.
+All five moved to „fyrri hluta 2027“, as did the ID. Polo GTI, which has one
+„Væntanlegur“ at Hekla. No importer gave a date, so look again in the new
+year. The GTI has no price list; its showroom card asks 7.420.000 with
+630.000 of options, so its price is 6.790.000, in place of the estimate. A
+showroom price includes the options under „Innifalinn aukabúnaður“ on the
+car's own page: take them off before comparing it with a list price.
+
 **Brimborg stopped selling Citroën and Opel** (its email of 2026-12-10):
 it no longer sells either make, which is why no price list was ever found,
 and keeps servicing them. The ë-C4, Frontera and both Grandlands are marked
@@ -1187,7 +1220,8 @@ the importers' sites, lists and stock rather than in a sweep:
   Countryman E (BL's list has only the SE ALL4, at less than the E was
   listed for); and the front-wheel-drive Kia EV5 (Askja's showroom and list
   have only the AWD; only kia.com's lineup "Frá" still gives its price).
-- **Held back by the owner**: the Mercedes-Benz EQT and EQV, whose issuu
+- **Held back by the owner** (the EQT and EQV until 2026-12-23, when they
+  were marked): the Mercedes-Benz EQT and EQV, whose issuu
   lists have been an "Verðlistar í vinnslu" page since their upload of
   2025-12-30, whose model pages say "Verð í vinnslu", and which Askja's
   showroom and EV page leave out, the VLE in the EQV's place; and the Volvo
@@ -1210,3 +1244,16 @@ as 2.000 kg for the Macan and 3.500 kg for the Cayenne, which replaced the
 2.500 and 3.000 taken from ev-database. The Cayenne Coupé sheet lists "4
 sæti" as standard; it stays at 5 until a list says the 2+1 bench is not
 offered here.
+
+**Checked on 2026-12-23, BMW i4 and iX**: BMW told BMWBlog that production of
+the i4 ended in December 2026, and ev-database marks both iX pages
+discontinued the same month, though it still has the i4 as orderable. BL's
+list of 2026-12-04 still prices all four, so the list alone would not have
+shown it. The owner's rule: a car out of production stays only while BL has
+one in stock.
+
+- **Marked `deprecated`**: both i4 (none in `bl.overcast.is/api/cars/` nor
+  among the new cars on bmw.is, and `bl.is/nyir-bilar/BMW/i4` says "Bíll
+  fannst ekki") and the iX xDrive 60 Sport (none in either stock).
+- **Kept**: the iX xDrive 45 Sport, with three on bmw.is that day. It is
+  under "Out of production" above until they are sold.

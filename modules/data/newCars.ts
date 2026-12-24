@@ -273,6 +273,7 @@ const newCars: Array<NewCar> = [
     make: 'BMW',
     model: 'i4',
     subModel: '40 xDrive',
+    deprecated: '2026-12-23',
     heroImageName: 'bmw-i4',
     price: 11_990_000,
     sellerUrl:
@@ -292,6 +293,7 @@ const newCars: Array<NewCar> = [
     make: 'BMW',
     model: 'i4',
     subModel: 'M60 xDrive',
+    deprecated: '2026-12-23',
     heroImageName: 'bmw-i4-m60',
     price: 13_990_000,
     sellerUrl:
@@ -387,6 +389,7 @@ const newCars: Array<NewCar> = [
     make: 'BMW',
     model: 'iX',
     subModel: 'xDrive 60 Sport',
+    deprecated: '2026-12-23',
     heroImageName: 'bmw-ix-alt',
     price: 17_290_000,
     sellerUrl: 'https://www.bmw.is/is/all-models/bmw-i/ix/bmw-ix.html',
@@ -814,7 +817,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 146 },
     power: 108,
     timeToCharge10To80: 30,
-    expectedDelivery: 'lok 2026',
+    expectedDelivery: 'fyrri hluta 2027',
   },
   {
     make: 'Hyundai',
@@ -1941,6 +1944,7 @@ const newCars: Array<NewCar> = [
     groundClearance: null,
     power: 90,
     timeToCharge10To80: 40,
+    deprecated: '2026-12-23',
   },
   {
     make: 'Mercedes-Benz',
@@ -1959,6 +1963,7 @@ const newCars: Array<NewCar> = [
     groundClearance: null,
     power: 150,
     timeToCharge10To80: 47,
+    deprecated: '2026-12-23',
   },
   {
     make: 'Mercedes-Benz',
@@ -3841,7 +3846,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 147 },
     power: 99,
     timeToCharge10To80: 24,
-    expectedDelivery: 'lok 2026',
+    expectedDelivery: 'fyrri hluta 2027',
   },
   {
     make: 'Volkswagen',
@@ -3861,14 +3866,14 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 147 },
     power: 155,
     timeToCharge10To80: 24,
-    expectedDelivery: 'lok 2026',
+    expectedDelivery: 'fyrri hluta 2027',
   },
   {
     make: 'Volkswagen',
     model: 'ID. Polo',
     subModel: 'GTI',
     heroImageName: 'vw-id-polo-gti',
-    price: 7_610_000,
+    price: 6_790_000,
     sellerUrl: 'https://www.volkswagen.is/is/bilar/id-polo.html',
     acceleration: 6.8,
     capacity: 52,
@@ -3880,7 +3885,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 132 },
     power: 166,
     timeToCharge10To80: 24,
-    expectedDelivery: '2027',
+    expectedDelivery: 'fyrri hluta 2027',
   },
   {
     make: 'Volkswagen',
@@ -3936,7 +3941,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 150 },
     power: 140,
     timeToCharge10To80: 26,
-    expectedDelivery: 'lok 2026',
+    expectedDelivery: 'fyrri hluta 2027',
   },
   {
     make: 'Volkswagen',
@@ -3956,7 +3961,7 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 150 },
     power: 170,
     timeToCharge10To80: 26,
-    expectedDelivery: 'lok 2026',
+    expectedDelivery: 'fyrri hluta 2027',
   },
   {
     make: 'Volkswagen',

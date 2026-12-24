@@ -821,6 +821,32 @@ id, the line keeps the ids under it that the site had not published yet, so a
 car published late is still caught. Go through every car the script lists
 before moving it, or leave it where it was and say how far the run got.
 
+## Out of production
+
+A price list can go on naming a car for weeks after the factory stops: BL's
+list still priced the BMW i4 and iX when BMW had ended both in December 2026.
+So a sweep also looks for cars on their way out, in three steps:
+
+1. **ev-database, every sweep.** Run `scripts/ev-database-new.ts` and take
+   the cars whose link is marked discontinued this month or last. Leave out
+   any with a "same name, still sold" page, which is a link to move instead,
+   and any already under "Out of production" in [sources.md](sources.md).
+   Older ones are the known backlog, not a finding. It misses some, the i4
+   among them, hence the next step.
+2. **The news, once a week.** Search each make on the list for models whose
+   production or European orders have ended. Drop a story about the US alone,
+   and look for the maker's own word behind it. The date of the last search is
+   under "Out of production"; search again when it is a week old.
+3. **The seller's stock, only for a car the first two turned up.** Stock on
+   its own says nothing: a car sold to order, like the new i3, has none either.
+   Read the seller's stock as sources.md says, then add the car to "Out of
+   production" with what was found and where its stock is read.
+
+Every sweep then reads the stock of each car listed there. When none is left,
+report it as **Likely gone** and ask the owner, who decides whether to mark it.
+A stock page that did not load is not an empty one: say it was not checked.
+Take the car off that list once it is marked.
+
 ## The report
 
 End with what the user needs to act on, not with the diff:
