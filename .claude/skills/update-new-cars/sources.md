@@ -34,16 +34,16 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | JAC           | 2026-11-03 | 2026-10-30 |                                                |
 | Jeep          | 2026-12-11 | 2026-10-30 | 4xe hybrid only; electric Avenger marked gone  |
 | KGM           | 2026-12-12 | 2026-10    | Torres EVX at 80,6 kWh; list from the PDF link |
-| Kia           | 2026-12-12 | 2026-12-11 | PV5; EV2, EV3 12-01; EV9 11-12; EV5, EV6 11-10 |
+| Kia           | 2026-12-24 | 2026-12-11 | PV5; EV2, EV3 12-01; EV9 11-12; EV5, EV6 11-10 |
 | Leapmotor     | 2026-12-09 | 2026-12-08 | ÍSBAND PDF list; prices are images             |
-| Lexus         | 2026-12-23 | —          | TZ unpriced; estimated from NL prices          |
+| Lexus         | 2026-12-24 | —          | TZ unpriced; estimated from NL prices          |
 | Mazda         | 2026-12-10 | 2026-12-10 | CX-6e; 6e 11-25                                |
 | Mercedes-Benz | 2026-12-01 | 2026-11-30 | GLC; AMG GT 11-23, unpriced; C, GLA, GLB 11-16 |
 | MG            | 2026-12-04 | 2026-12-03 | MG4 Urban 54 kWh Comfort back to 4.390.000     |
 | Mini          | 2026-12-22 | 2026-12-22 | Countryman SE ALL4 at 7.390.000; no Aceman     |
 | Nissan        | 2026-11-30 | 2026-11-30 | List has the Ariya Evolve 4WD and Leaf only    |
 | Opel          | —          | —          | No longer sold new; see 2026-12-10 note        |
-| Peugeot       | 2026-12-23 | 2026-12-14 | e-2008 PDF 12-14; e-308 11-09; rest 10-30      |
+| Peugeot       | 2026-12-24 | 2026-12-14 | e-2008 PDF 12-14; e-308 11-09; rest 10-30      |
 | Polestar      | 2026-11-12 | 2026-11-05 | Polestar 5; 2, 3 and 4 from 2026-10-29         |
 | Porsche       | 2026-12-15 | 2026-10-30 | Site back after the 12-14 404s; lists 102906   |
 | Range Rover   | 2026-11-06 | 2026-10-14 |                                                |
@@ -52,8 +52,8 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 | Smart         | 2026-11-10 | 2026-11-02 |                                                |
 | Subaru        | 2026-11-23 | 2026-11-23 |                                                |
 | Suzuki        | 2026-11-10 | 2026-10-30 |                                                |
-| Tesla         | 2026-12-23 | —          | Design pages; no dated list                    |
-| Toyota        | 2026-12-23 | 2026-12-14 | Dated on its accessory pages                   |
+| Tesla         | 2026-12-24 | —          | Design pages; no dated list                    |
+| Toyota        | 2026-12-24 | 2026-12-14 | Dated on its accessory pages                   |
 | Volkswagen    | 2026-12-13 | 2026-12-09 | ID. Cross; Polo 12-01; ID.4, Neo 11-10         |
 | Volvo         | 2026-11-21 | 2026-11-18 | EX40 and EC40 MY27.5 11-18; EX90 11-03         |
 | XPENG         | 2026-12-03 | 2026-12-03 | No G9L in the December list                    |
@@ -63,30 +63,34 @@ commits and the notes below, so a "—" means nothing recorded, not never.
 Where `scripts/ev-database-new.ts` starts, as "New on ev-database" in SKILL.md
 says. The script prints the line to put here.
 
-Checked up to id 3912 on 2026-12-11; not yet listed: 3743–3782, 3828–3829, 3833–3837, 3849–3851, 3858–3859, 3862–3865, 3871–3874, 3883–3899, 3902–3904, 3908–3909.
+Checked up to id 3914 on 2026-12-24; not yet listed: 3743–3782, 3828–3829, 3833–3837, 3849–3851, 3858–3859, 3862–3865, 3871–3874, 3883–3899, 3902–3904, 3908–3909.
 
 ## Out of production
 
 Cars still on the list whose maker has stopped building them, each kept only
 until the seller's stock runs out. What to do with it is in the skill, under
 the same heading. News last searched on 2026-12-23: BMW, Mercedes-Benz, Polestar,
-Volkswagen, Ford, Nissan, Mini, smart and the Porsche Taycan; the other makes
-not yet.
+Volkswagen, Ford, Nissan, Mini, smart and the Porsche Taycan. The rest were
+searched on 2026-12-24, several makes to a search, which found nothing ended
+in Europe; JAC not yet. Two leads were not added. The electric BYD Seal U left
+BYD's German and Polish line-ups by October 2026, but ev-database still has
+the 87 kWh on sale, byd.is still offers it, and Vatt has no stock page. Ford
+stops building the Capri and Explorer in June 2028.
 
 Askja's stock pages print each car twice, so count the links to a car, not the
 "Til á lager" badges.
 
 | Car                               | Ended                | Stock read at                                                                                                         | Last seen                                                                         |
 | --------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| BMW iX xDrive 45 Sport            | 2026-12              | `bmw.is/is-is/sl/nyir-bmw-bilar/results`, model filter "BMW iX", in the browser; `bl.overcast.is/api/cars/?limit=500` | 2026-12-23: 3 on bmw.is, 1 in the feed                                            |
-| Mercedes-Benz EQS SUV 580 4MATIC  | 2026-11, orders      | `syningarsalur.askja.is/mercedes-benz/eqs-suv`; the price list, issuu `eqs_suv_verdlisti`, uploaded 2026-08-21        | 2026-12-23: 0, kept by the owner until Askja says whether it can still be ordered |
-| Mercedes-Benz EQE SUV 350 4MATIC  | 2026-11, orders      | `syningarsalur.askja.is/mercedes-benz/eqe-suv`                                                                        | 2026-12-23: 1                                                                     |
-| Mercedes-Benz EQA SUV 300 4MATIC  | 2026-06, reported    | `syningarsalur.askja.is/mercedes-benz/eqa`                                                                            | 2026-12-23: 4                                                                     |
-| Polestar 2 Long Range Dual Motor  | 2026-09, reported    | `nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2&page=N`                                                               | 2026-12-23: 8, 5 of them reserved                                                 |
-| Polestar 2 Long Range Performance | 2026-09, reported    | `nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2&page=N`; the price list, `polestar2_my26_verdlisti_20261029.pdf`      | 2026-12-23: 0, kept by the owner while the price list has the Performance pack    |
-| Volkswagen ID.4 GTX               | 2026-11, reported    | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-23: 7                                                                     |
-| Volkswagen ID.4 Pro 4MOTION       | 2026-11, reported    | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-23: 7                                                                     |
-| Volkswagen ID.3 Pro               | 2026-04, ev-database | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-23: 2                                                                     |
+| BMW iX xDrive 45 Sport            | 2026-12              | `bmw.is/is-is/sl/nyir-bmw-bilar/results`, model filter "BMW iX", in the browser; `bl.overcast.is/api/cars/?limit=500` | 2026-12-24: 3 on bmw.is, 1 in the feed                                            |
+| Mercedes-Benz EQS SUV 580 4MATIC  | 2026-11, orders      | `syningarsalur.askja.is/mercedes-benz/eqs-suv`; the price list, issuu `eqs_suv_verdlisti`, uploaded 2026-08-21        | 2026-12-24: 0, kept by the owner until Askja says whether it can still be ordered |
+| Mercedes-Benz EQE SUV 350 4MATIC  | 2026-11, orders      | `syningarsalur.askja.is/mercedes-benz/eqe-suv`                                                                        | 2026-12-24: 1                                                                     |
+| Mercedes-Benz EQA SUV 300 4MATIC  | 2026-06, reported    | `syningarsalur.askja.is/mercedes-benz/eqa`                                                                            | 2026-12-24: 4                                                                     |
+| Polestar 2 Long Range Dual Motor  | 2026-09, reported    | `nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2&page=N`                                                               | 2026-12-24: 6, 3 of them reserved                                                 |
+| Polestar 2 Long Range Performance | 2026-09, reported    | `nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2&page=N`; the price list, `polestar2_my26_verdlisti_20261029.pdf`      | 2026-12-24: 0, kept by the owner while the price list has the Performance pack    |
+| Volkswagen ID.4 GTX               | 2026-11, reported    | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-24: 7                                                                     |
+| Volkswagen ID.4 Pro 4MOTION       | 2026-11, reported    | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-24: 7                                                                     |
+| Volkswagen ID.3 Pro               | 2026-04, ev-database | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-24: 2                                                                     |
 
 ## Importers with one page for several makes
 
@@ -247,7 +251,12 @@ comes off too.
   the C 53's step over the C 400 (about 20 %), it would land near
   15.000.000 above the GLC 400's 12.390.000. mercedes-benz.is and Askja
   had no page for it on 2026-12-16. Look where the C 53 is looked for, and
-  in the electric GLC list, `n_r_glc_ver_listi`.
+  in the electric GLC list, `n_r_glc_ver_listi`. ev-database (id 3914) has
+  it to order in Germany from January 2027 at an expected €87.346.
+- **GWM ORA 5** (compact SUV, 58 kWh), added 2026-12-24 from ev-database
+  (id 3913): to order in Germany from March 2027 at an expected €32.990.
+  Hekla sold the ORA 03 until December 2026 and has no ORA in its showroom;
+  look there and on its price list page.
 - **BMW iX4** (Neue Klasse SUV coupé, built in Debrecen), added 2026-12-11.
   On sale in Europe from March 2027 as the 40 xDrive (275 kW, up to 638 km
   WLTP) and 50 xDrive (345 kW, up to 828 km), from €70.900 in Germany; the
@@ -1202,6 +1211,24 @@ year. The GTI has no price list; its showroom card asks 7.420.000 with
 630.000 of options, so its price is 6.790.000, in place of the estimate. A
 showroom price includes the options under „Innifalinn aukabúnaður“ on the
 car's own page: take them off before comparing it with a list price.
+
+**Read on 2026-12-24, the daily sweep**: the undated lists (Lexus, Peugeot,
+Tesla, Toyota) were read and every price matched; Toyota's still prints
+14.12.2026, the Lexus TZ is still unpriced, and Peugeot's PDFs keep their
+`Last-Modified`. Askja's EV page has the PV5 Passenger from 8.690.777, the
+price before its list of 2026-12-11, which has it at 8.590.777; the list was
+kept. The XPENG G9L's `/is/model/g9l` still redirects to `/is/404`, and
+`vw/id-tiguan.pdf` is still a 404. Hekla's showroom has 154 cars, six of them
+ID. Buzz Pro Langur, each „5 Sæta“ at or from 9.990.000, and every ID. Polo
+still „Væntanlegur“. Its shortest card names are about ten characters
+(„VW ID.4 GTX“), so do not filter cards by length. No watch-list car was
+among the 292 in `bl.overcast.is/api/cars/`, nor on
+`askja.is/rafdrifnir-bilar`. `scripts/issuu-pages.sh` works with curl again.
+`kgm.benni.is` answered 403, so KGM was not checked. No newer list than the
+one last read for Audi, BMW, BYD, Fiat, Ford, GWM, Hongqi, Hyundai, JAC, Jeep,
+Kia, Leapmotor, Mazda, Mercedes-Benz, MG, Mini, Nissan, Polestar, Porsche,
+Range Rover, Renault, Škoda, Smart, Subaru, Suzuki, Volkswagen, Volvo and
+XPENG, by `Last-Modified`, the dated filename or the issuu `documentId`.
 
 **Brimborg stopped selling Citroën and Opel** (its email of 2026-12-10):
 it no longer sells either make, which is why no price list was ever found,
