@@ -130,7 +130,8 @@ sets is what it has to stop, which is what its hourly budget is for.
   only ever answers in Icelandic, so one that tops the English leaderboards and
   stumbles here is no use; the trade-off is score against cost and speed. The
   comment on each model constant says what the last comparison found and how to
-  re-run it — do that before changing the model, and update the comment.
+  re-run it — do that before changing the model, and update the comment. The
+  `compare-models` skill is the way through it.
 - **Keep anything per-request out of the chat's system prompt.** It inlines the
   whole car list, and the provider's prompt caching only hits on an identical
   prefix.
