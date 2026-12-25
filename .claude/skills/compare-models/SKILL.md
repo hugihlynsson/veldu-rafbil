@@ -21,9 +21,10 @@ provider's own page.
 
 ## 2. Ask, with a cost
 
-The pills' eval needs no asking. Every other run is a real bill: work out roughly what it will cost, say so, and wait for a
-yes; an earlier yes does not cover another run. `--dry`, where a script has it,
-calls no model.
+The pills' eval needs no asking on the model the pills run on now. Every other
+run, another pills model with `--model` included, is a real bill: work out
+roughly what it will cost, say so, and wait for a yes; an earlier yes does not
+cover another run. `--dry`, where a script has it, calls no model.
 
 ## 3. Run it on what people really ask
 
@@ -33,15 +34,18 @@ calls no model.
 - **Verdicts:** `eval-verdict-models.ts`, on the most-shown sets it holds. Use
   `--details-file` when ev-database answers 429.
 
-Each script's header has its flags. Compare only runs made on the same prompt
-and car list. The questions are visitors' own words: keep them and the answers
-outside the repo with `--out`, and out of commits and pull requests.
+Each script's header has its flags. Run today's model beside the candidate, on
+the same checkout, questions and flags, and count it in the cost: a logged
+answer or a kept verdict may be from an older prompt, car list or model, or from
+fuller pages than `--details-file` gives. The questions are visitors' own words:
+keep them and the answers outside the repo with `--out`, and out of commits and
+pull requests.
 
 ## 4. Read the answers, then the table
 
-Read them all beside production's. Twenty can rule a model out, but not rank
-two close ones, so put a close call to the user with a few answers side by side.
-Look for:
+Read them all beside today's model's from the same run, with production's own as
+background. Twenty can rule a model out, but not rank two close ones, so put a
+close call to the user with a few answers side by side. Look for:
 
 - figures and price gaps that do not match the car data, and an "enda" or "því"
   joining two things that do not follow
@@ -71,6 +75,13 @@ abstractly: a model tends to copy an Icelandic phrase in a rule into its answers
 - Rewrite the comment on the constant: what was compared, on how many, what it
   found, and what would change the answer.
 - Keep the fallback on another provider.
+- For the verdicts, a new model or prompt changes the key they are kept under.
+  Give the outgoing model and its prompt a key of their own in `shownKeys`, as
+  the ones before it have, or every set it wrote is written and billed again
+  when next opened. Leave it out only if the user wants them rewritten.
+- For the chat, the default in `scripts/advisorModels.ts` takes its id from
+  `advisorModel` but its provider and price are written out: change those, and
+  keep the outgoing model as an entry with its id written out.
 - In Axiom, add the model's price to every query on the dashboards that works
   out a cost, and mark the switch with a `model-change` annotation.
 - After about a week, compare cost per answer, cache hits, speed and fallbacks
