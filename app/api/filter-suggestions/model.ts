@@ -59,9 +59,15 @@ export const conservativeIndex = (
 // cases. Asked in Icelandic, Jev scored the same within run-to-run noise on
 // ~28% more tokens, so the questions are English, with the Icelandic words for
 // each filter glossed in them (the Icelandic set is in 48af344); not yet
-// re-measured on this model. Re-run scripts/eval-filter-intent.ts before
-// changing it. Dec 2026 list price: $0.10 a million input tokens, output free
-// — about $0.0002 a request, and about 3 cents for an eval run.
+// re-measured on this model. Jev 1.16 (jev-1.16.0, December 2026) is closer,
+// 180–182 over three runs to 187 beside it, but reads four-wheel drive into
+// wishes like "snöggur og ódýr" and misses seven seats in "stór
+// fjölskyldubíll". No faster, no other cutoffs closed the gap, and at half the
+// cost a request it saves about $0.0001. Worth another look if the drive and
+// seats questions are reworded, as they were last tuned on this model. Re-run
+// scripts/eval-filter-intent.ts before changing it. Dec 2026 list price: $0.10
+// a million input tokens, output free — about $0.0002 a request, and about 3
+// cents for an eval run.
 export const suggestionsModel = 'gemini-decision-2'
 
 // Someone who has typed on has no use for the answer, so it is not waited for
