@@ -211,8 +211,9 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
             {progress === 'invalid'
               ? 'Athugaðu hvort netfangið sé rétt eða'
               : 'Reyndu aftur eða'}{' '}
+            sendu póst á{' '}
             <a href={mailtoOf(fields)} className="font-medium text-alarm">
-              sendu tölvupóst
+              {CONTACT_EMAIL}
             </a>
             .
           </p>
