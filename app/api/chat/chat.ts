@@ -21,14 +21,17 @@ import {
 import { resolveCarRefs } from '@/modules/chat/cars'
 import { readListMarker } from '@/modules/chat/answerList'
 import { createFetchCarDetailsTool } from './tools/fetchCarDetails'
+import { draftFeedbackTool } from './tools/draftFeedback'
 import { getSellerLinkTool } from './tools/getSellerLink'
 import { SELLER_LINK_TOOL } from '@/modules/chat/answerLinks'
+import { FEEDBACK_TOOL } from '@/modules/chat/feedback'
 import { CAR_DETAILS_TOOL } from '@/modules/chat/activity'
 import { withPageContext } from './pageContext'
 
 const createTools = () => ({
   [CAR_DETAILS_TOOL]: createFetchCarDetailsTool(),
   [SELLER_LINK_TOOL]: getSellerLinkTool,
+  [FEEDBACK_TOOL]: draftFeedbackTool,
 })
 
 // Reading a conversation asks only for the tools' schemas; an answer is given

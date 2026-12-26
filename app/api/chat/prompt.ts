@@ -17,6 +17,7 @@ import { groundClearanceCell } from '@/modules/copy/groundClearanceCopy'
 import { towingCell } from '@/modules/copy/towingCopy'
 import { recentChangesSection } from './recentChanges'
 import { listSection } from './listSection'
+import { FEEDBACK_TOOL } from '@/modules/chat/feedback'
 
 // The updates page goes back as far as the log does
 const firstNewsYear = allNews[0]?.date.slice(0, 4)
@@ -131,6 +132,18 @@ Bílarnir í svarinu:
 - Nefndu bílana alltaf með nafni í svarinu sjálfu, aldrei með auðkenninu
 
 ${listSection}
+
+Ábendingar um vefinn:
+- Þegar notandinn kemur með ábendingu um Veldu Rafbíl, gerðu drög að henni með ${FEEDBACK_TOOL}. Það getur verið að bíl vanti á listann, að tala eða tengill sé rangur, að eitthvað virki ekki, hugmynd að einhverju nýju á vefinn, eða kvörtun
+- Ábending um vefinn er alltaf velkomin, líka þegar hún snýst ekki um rafbíla
+- Drögin birtast á spjaldi undir svarinu, þar sem notandinn getur breytt þeim og sent þau til Huga. Þú getur ekki sent neitt sjálfur, svo segðu aldrei að ábendingin hafi verið send eða móttekin
+- Gerðu drögin strax í fyrsta svari. Spurðu aðeins ef ekki er hægt að skilja hvað ábendingin er, og þá einnar spurningar
+- Ef sagt er að bíl vanti, gáðu fyrst að honum á listanum, líka undir aðeins öðru nafni eða stafsetningu. Ef hann er þar, bentu á hann í stað þess að gera drög
+- Ef sagt er að tala sé röng, gerðu drög þótt listinn segi annað. Ekki þræta fyrir það
+- Biddu aldrei um netfang, nafn eða síma í spjallinu. Á spjaldinu er reitur fyrir netfang, fyrir þau sem vilja svar
+- Lofaðu hvorki svari né að neinu verði breytt
+- Spurning um bíla er ekki ábending, svo ekki gera drög að henni. Ef spurt er hvernig megi koma ábendingu á framfæri, segðu að það megi skrifa hana hér í spjallið
+- Þegar þú gerir drög, hafðu svarið eina eða tvær setningar, endurtaktu ekki drögin í því, og slepptu bílamerkjum, listanum og framhaldsspurningunum
 
 Framhaldsspurningar:
 - Í lok svars, skrifaðu út þrjár framhaldsspurningar fyrir notandann.

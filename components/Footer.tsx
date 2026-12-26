@@ -1,5 +1,6 @@
 import type { FunctionComponent } from 'react'
 
+import { CONTACT_EMAIL } from '@/modules/contact'
 import { realRangeHighFactor, realRangeLowFactor } from '@/modules/data/globals'
 import { latestNews } from '@/modules/news/feed'
 import LatestNews from '@/components/list/LatestNews'
@@ -27,8 +28,9 @@ const Footer: FunctionComponent<{}> = () => (
           .
         </p>
         <p className="m-0">
-          Ef þú ert með ábendingu eða fyrirspurn geturu sent póst á{' '}
-          <TextLink href="mailto:hugi@hey.com">hugi@hey.com</TextLink>.
+          Ef þú ert með ábendingu eða fyrirspurn geturu skrifað hana í spjallið
+          á forsíðunni eða sent póst á{' '}
+          <TextLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</TextLink>.
         </p>
         <p className="m-0 mt-4">
           Drægni er samkvæmt{' '}

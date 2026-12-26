@@ -49,6 +49,7 @@ it. Put the ones you want in `.env.local` and leave out the rest.
 | Key                            | Turns on                                                    | From                                            |
 | ------------------------------ | ----------------------------------------------------------- | ----------------------------------------------- |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | The advisor chat and the filter suggestions above its input | [Google AI Studio](https://aistudio.google.com) |
+| `RESEND_API_KEY`               | Sending the feedback the advisor drafts, by email           | [Resend](https://resend.com)                    |
 | `ANTHROPIC_API_KEY`            | A comparison's written verdict                              | [Anthropic](https://console.anthropic.com)      |
 
 Next.js App Router, TypeScript, Tailwind v4, deployed on Vercel.

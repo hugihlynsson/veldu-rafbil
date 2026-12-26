@@ -1,4 +1,5 @@
 import type { ChatMessage } from '@/modules/chat/message'
+import { clearFeedback } from './feedbackStorage'
 import { isStoredChatFresh, readsAsCurrent } from '@/modules/chat/storedChat'
 
 const CHAT_STORAGE_KEY = 'veldu-rafbil-chat-messages'
@@ -80,6 +81,7 @@ export const getConversationId = (): string | undefined => {
 
 export const clearStoredMessages = (): void => {
   unstoredConversationId = undefined
+  clearFeedback()
   try {
     localStorage.removeItem(CHAT_STORAGE_KEY)
     localStorage.removeItem(SAVED_AT_KEY)

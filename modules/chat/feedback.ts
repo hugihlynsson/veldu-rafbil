@@ -1,0 +1,68 @@
+// Read by the card in the browser as well as the route, so without zod
+
+import type { ChatMessage } from './message'
+
+/** The advisor's tool that puts a feedback draft in front of the visitor */
+export const FEEDBACK_TOOL = 'draftFeedback'
+
+/** Where the card sends what the visitor has read over */
+export const FEEDBACK_ENDPOINT = '/api/abending'
+
+/** What feedback is about, in the order the card offers it */
+export const feedbackKinds = {
+  missingCar: 'Bíl vantar',
+  error: 'Villa',
+  idea: 'Hugmynd',
+  other: 'Annað',
+} as const
+
+export type FeedbackKind = keyof typeof feedbackKinds
+
+export const isFeedbackKind = (kind: unknown): kind is FeedbackKind =>
+  typeof kind === 'string' && Object.hasOwn(feedbackKinds, kind)
+
+export const MAX_FEEDBACK_LENGTH = 2_000
+
+export interface FeedbackDraft {
+  /** The tool call's id, which tells one draft from the next */
+  id: string
+  kind: FeedbackKind
+  message: string
+}
+
+/**
+ * The draft an answer holds, once it is whole. The last, should the model
+ * write more than one. Read from what the browser stored, so not trusted to
+ * be in shape.
+ */
+export const feedbackDraft = (
+  message: ChatMessage,
+): FeedbackDraft | undefined => {
+  if (message.role !== 'assistant') return undefined
+  return message.parts.reduce<FeedbackDraft | undefined>((found, part) => {
+    if (
+      part.type !== `tool-${FEEDBACK_TOOL}` ||
+      !('state' in part) ||
+      part.state !== 'output-available' ||
+      !('toolCallId' in part)
+    ) {
+      return found
+    }
+    const input = part.input as Partial<FeedbackDraft> | null | undefined
+    return isFeedbackKind(input?.kind) && typeof input.message === 'string'
+      ? { id: part.toolCallId, kind: input.kind, message: input.message }
+      : found
+  }, undefined)
+}
+
+/**
+ * The newest draft in the conversation. An older one was either sent or
+ * redrafted, so only this one is still open to send.
+ */
+export const openDraftId = (
+  messages: ReadonlyArray<ChatMessage>,
+): string | undefined =>
+  messages.reduce<string | undefined>(
+    (newest, message) => feedbackDraft(message)?.id ?? newest,
+    undefined,
+  )
