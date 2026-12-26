@@ -4167,7 +4167,6 @@ const newCars: Array<NewCar> = [
     groundClearance: { mm: 175 },
     power: 300,
     timeToCharge10To80: 28,
-    expectedDelivery: 'snemma 2027',
   },
   {
     make: 'Volvo',
