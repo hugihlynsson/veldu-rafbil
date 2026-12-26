@@ -12,6 +12,7 @@ import {
   sameCarSet,
   getMessageText,
   groupIntoTurns,
+  withoutLastTurn,
 } from '@/modules/chat/message'
 import { isAwaitingText, unansweredReason } from '@/modules/chat/progress'
 import { answerActivity } from '@/modules/chat/activity'
@@ -182,9 +183,14 @@ const ChatModal: React.FunctionComponent<Props> = ({
       (message) => getMessageText(message) || feedbackDraft(message),
     ),
   )
-  const openDraft = openDraftId(messages)
-
   const unanswered = unansweredReason(status, error, interrupted)
+  // Trying again drops a failed turn, card and all
+  const holdsLastDraft = isAnswering || unanswered !== null
+  // Nor does a draft not yet shown fold away the one being written in
+  const openDraft = openDraftId(
+    holdsLastDraft ? withoutLastTurn(messages) : messages,
+  )
+
   const unansweredAlert = unanswered && (
     <div
       role="alert"
@@ -254,8 +260,7 @@ const ChatModal: React.FunctionComponent<Props> = ({
                   >
                     {turn.map((message) => {
                       const draft =
-                        // Trying again drops a failed turn, card and all
-                        isLastTurn && (isAnswering || unanswered)
+                        isLastTurn && holdsLastDraft
                           ? undefined
                           : feedbackDraft(message)
                       return (

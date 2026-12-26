@@ -44,10 +44,12 @@ interface Props {
 const mailtoOf = ({ kind, message }: FeedbackFields) =>
   `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Veldu Rafbíl: ${feedbackKinds[kind]}`)}&body=${encodeURIComponent(message)}`
 
-// The button that folds or unfolds a card goes as it does, and the focus with
-// it. The card takes it rather than a field, which would bring up a phone's
-// keyboard.
-const takeFocus = (element: HTMLElement | null) => element?.focus()
+// The button that folds, unfolds or sends a card goes as it does, and the focus
+// with it. What comes instead takes it, unless it has moved on elsewhere, and
+// not a field, which would bring up a phone's keyboard.
+const takeFocus = (element: HTMLElement | null) => {
+  if (document.activeElement === document.body) element?.focus()
+}
 
 /**
  * Feedback the advisor drafted, for the visitor to read over, change and send.
@@ -64,7 +66,7 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
   const sent = useSentFeedback(draft.id)
   const progress = useFeedbackProgress(draft.id)
   const isFolded = useFeedbackFolded(draft.id) ?? !isOpen
-  const [hasToggled, setHasToggled] = useState(false)
+  const [hasActed, setHasActed] = useState(false)
   const [fields, setFields] = useState<FeedbackFields>(
     () =>
       readFeedbackEdit(draft.id) ?? {
@@ -74,14 +76,20 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
       },
   )
 
+  const isSending = progress === 'sending'
+
   const card = clsx(
-    'mx-5 mb-4 rounded-2xl bg-tile p-4 shadow-(--shadow-chip)',
+    'mx-5 mb-4 rounded-2xl bg-tile p-4 shadow-(--shadow-chip) outline-none',
     animate && 'animate-follow-up-in',
   )
 
   if (sent) {
     return (
-      <output className={clsx(card, 'block')}>
+      <output
+        ref={hasActed ? takeFocus : undefined}
+        tabIndex={-1}
+        className={clsx(card, 'block')}
+      >
         <span className="block text-sm font-semibold text-tint">
           Ábendingin er komin til skila
         </span>
@@ -95,14 +103,15 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
   }
 
   const fold = (folded: boolean) => {
-    setHasToggled(true)
+    if (isSending) return
+    setHasActed(true)
     foldFeedback(draft.id, folded)
   }
 
   if (isFolded) {
     return (
       <button
-        ref={hasToggled ? takeFocus : undefined}
+        ref={hasActed ? takeFocus : undefined}
         type="button"
         onClick={() => fold(false)}
         className="mx-5 mb-4 cursor-pointer self-start text-left text-sm font-medium text-stone underline"
@@ -112,7 +121,9 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
     )
   }
 
+  // Held still while it sends rather than disabled, which would drop the focus
   const change = (changed: Partial<FeedbackFields>) => {
+    if (isSending) return
     const next = { ...fields, ...changed }
     setFields(next)
     keepFeedbackEdit(draft.id, next)
@@ -120,6 +131,7 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
   }
 
   const send = async () => {
+    setHasActed(true)
     setFeedbackProgress(draft.id, 'sending')
     const message = fields.message.trim()
     const email = fields.email.trim()
@@ -158,21 +170,19 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
     })
   }
 
-  const isSending = progress === 'sending'
-
   return (
     <form
       aria-label="Ábending til Veldu Rafbíls"
-      ref={hasToggled ? takeFocus : undefined}
+      ref={hasActed ? takeFocus : undefined}
       tabIndex={-1}
-      className={clsx(card, 'outline-none')}
+      className={card}
       onSubmit={(event) => {
         event.preventDefault()
         if (!isSending) void send()
       }}
     >
       <fieldset
-        disabled={isSending}
+        aria-busy={isSending}
         // Scrolled to as they are focused, clear of the input over the panel
         className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0 **:scroll-mb-28"
       >
@@ -235,15 +245,17 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
         <div className="flex items-center justify-end gap-2">
           <button
             type="button"
+            aria-disabled={isSending}
             onClick={() => fold(true)}
-            className="shrink-0 cursor-pointer rounded-full px-4 py-2.5 text-sm font-medium text-stone transition-colors hover:text-tint disabled:cursor-default disabled:opacity-60"
+            className="shrink-0 cursor-pointer rounded-full px-4 py-2.5 text-sm font-medium text-stone transition-colors hover:text-tint aria-disabled:cursor-default aria-disabled:opacity-60"
           >
             Hætta við
           </button>
           <button
             type="submit"
             disabled={!fields.message.trim()}
-            className="shrink-0 cursor-pointer rounded-full bg-sky px-5 py-2.5 text-sm font-semibold text-on-sky transition-colors hover:bg-sky-hover disabled:cursor-default disabled:opacity-60"
+            aria-disabled={isSending}
+            className="shrink-0 cursor-pointer rounded-full bg-sky px-5 py-2.5 text-sm font-semibold text-on-sky transition-colors hover:bg-sky-hover disabled:cursor-default disabled:opacity-60 aria-disabled:cursor-default aria-disabled:opacity-60"
           >
             {isSending ? 'Sendi…' : 'Senda'}
           </button>
