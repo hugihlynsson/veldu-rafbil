@@ -254,7 +254,8 @@ const ChatModal: React.FunctionComponent<Props> = ({
                   >
                     {turn.map((message) => {
                       const draft =
-                        isLastTurn && isAnswering
+                        // Trying again drops a failed turn, card and all
+                        isLastTurn && (isAnswering || unanswered)
                           ? undefined
                           : feedbackDraft(message)
                       return (

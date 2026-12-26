@@ -22,6 +22,13 @@ export const isFeedbackKind = (kind: unknown): kind is FeedbackKind =>
   typeof kind === 'string' && Object.hasOwn(feedbackKinds, kind)
 
 export const MAX_FEEDBACK_LENGTH = 2_000
+export const MAX_FEEDBACK_PAGE_LENGTH = 1_000
+
+/** The page it is sent from, without a query too long for the route to take */
+export const feedbackPage = (pathname: string, search: string): string =>
+  pathname.length + search.length > MAX_FEEDBACK_PAGE_LENGTH
+    ? pathname
+    : pathname + search
 
 export interface FeedbackDraft {
   /** The tool call's id, which tells one draft from the next */
@@ -56,8 +63,8 @@ export const feedbackDraft = (
 }
 
 /**
- * The newest draft in the conversation. An older one was either sent or
- * redrafted, so only this one is still open to send.
+ * The newest draft in the conversation, which stands open. An older one may
+ * have been redrafted in it or be about something else, so it is folded away.
  */
 export const openDraftId = (
   messages: ReadonlyArray<ChatMessage>,

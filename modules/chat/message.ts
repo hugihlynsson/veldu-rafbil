@@ -2,6 +2,7 @@ import { safeValidateUIMessages, type UIMessage } from 'ai'
 import { z } from 'zod'
 
 import { MAX_LIST_QUERY } from './answerMarkers'
+import { feedbackDraft } from './feedback'
 import { MAX_COMPARED } from '@/modules/detail/comparison'
 
 // The most cars an answer tags. The route sends no more than this, as a
@@ -79,15 +80,17 @@ export const withoutLastTurn = (messages: ChatMessage[]): ChatMessage[] => {
 }
 
 /**
- * Whether the last question has no finished answer: none at all, one with no
- * text, or text that stopped while it was still arriving
+ * Whether the last question has no finished answer: none at all, one with
+ * neither text nor a feedback draft, or text that stopped while it was still
+ * arriving
  */
 export const endsUnfinished = (messages: ChatMessage[]): boolean => {
   const last = messages.at(-1)
   if (!last) return false
   if (last.role === 'user') return true
   const text = last.parts.filter((part) => part.type === 'text')
-  return text.length === 0 || text.some((part) => part.state === 'streaming')
+  if (text.length === 0) return !feedbackDraft(last)
+  return text.some((part) => part.state === 'streaming')
 }
 
 /**

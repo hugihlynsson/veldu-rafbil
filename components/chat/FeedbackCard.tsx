@@ -12,6 +12,7 @@ import {
 import {
   FEEDBACK_ENDPOINT,
   feedbackKinds,
+  feedbackPage,
   isFeedbackKind,
   MAX_FEEDBACK_LENGTH,
   type FeedbackDraft,
@@ -22,24 +23,28 @@ import {
   keepFeedbackEdit,
   markFeedbackSent,
   readFeedbackEdit,
-  readSentFeedback,
+  setFeedbackProgress,
+  useFeedbackProgress,
+  useSentFeedback,
   type FeedbackFields,
 } from '@/utils/feedbackStorage'
 import { track } from '@/utils/track'
 
 interface Props {
   draft: FeedbackDraft
-  /** The newest draft. One before it shows only if it was sent. */
+  /** The newest draft. One before it is folded away until it is asked for. */
   isOpen: boolean
   /** The slugs of the cars on the page the feedback was given on */
   about?: string[]
   animate: boolean
 }
 
-type Status = 'editing' | 'sending' | 'invalid' | 'failed'
-
 const mailtoOf = ({ kind, message }: FeedbackFields) =>
   `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Veldu Rafbíl: ${feedbackKinds[kind]}`)}&body=${encodeURIComponent(message)}`
+
+// The button that unfolds a card goes as it does, and the focus with it. The
+// card takes it rather than a field, which would bring up a phone's keyboard.
+const takeFocus = (form: HTMLFormElement | null) => form?.focus()
 
 /**
  * Feedback the advisor drafted, for the visitor to read over, change and send.
@@ -53,8 +58,9 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
   animate,
 }) => {
   const id = useId()
-  const [sent, setSent] = useState(() => readSentFeedback(draft.id))
-  const [status, setStatus] = useState<Status>('editing')
+  const sent = useSentFeedback(draft.id)
+  const progress = useFeedbackProgress(draft.id)
+  const [isUnfolded, setIsUnfolded] = useState(false)
   const [fields, setFields] = useState<FeedbackFields>(
     () =>
       readFeedbackEdit(draft.id) ?? {
@@ -63,8 +69,6 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
         email: '',
       },
   )
-
-  if (!sent && !isOpen) return null
 
   const card = clsx(
     'mx-5 mb-4 rounded-2xl bg-tile p-4 shadow-(--shadow-chip)',
@@ -86,15 +90,27 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
     )
   }
 
+  if (!isOpen && !isUnfolded) {
+    return (
+      <button
+        type="button"
+        onClick={() => setIsUnfolded(true)}
+        className="mx-5 mb-4 cursor-pointer self-start text-left text-sm font-medium text-stone underline"
+      >
+        Opna fyrri ábendingu sem var ekki send
+      </button>
+    )
+  }
+
   const change = (changed: Partial<FeedbackFields>) => {
     const next = { ...fields, ...changed }
     setFields(next)
     keepFeedbackEdit(draft.id, next)
-    if (status !== 'sending') setStatus('editing')
+    if (progress) setFeedbackProgress(draft.id, undefined)
   }
 
   const send = async () => {
-    setStatus('sending')
+    setFeedbackProgress(draft.id, 'sending')
     const message = fields.message.trim()
     const email = fields.email.trim()
     const conversationId = getConversationId()
@@ -106,20 +122,22 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
         kind: fields.kind,
         message,
         ...(email && { email }),
-        page: window.location.pathname + window.location.search,
+        page: feedbackPage(window.location.pathname, window.location.search),
         about,
         conversationId,
       }),
     }).catch(() => undefined)
 
     if (!response?.ok) {
-      setStatus(response?.status === 400 ? 'invalid' : 'failed')
+      setFeedbackProgress(
+        draft.id,
+        response?.status === 400 && email ? 'invalid' : 'failed',
+      )
       return
     }
 
     const how = { hasEmail: email !== '' }
     markFeedbackSent(draft.id, how)
-    setSent(how)
     trackEvent('Feedback sent')
     track({
       name: 'feedback_sent',
@@ -130,12 +148,14 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
     })
   }
 
-  const isSending = status === 'sending'
+  const isSending = progress === 'sending'
 
   return (
     <form
       aria-label="Ábending til Veldu Rafbíls"
-      className={card}
+      ref={isUnfolded ? takeFocus : undefined}
+      tabIndex={-1}
+      className={clsx(card, 'outline-none')}
       onSubmit={(event) => {
         event.preventDefault()
         if (!isSending) void send()
@@ -185,19 +205,16 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
           />
         </Field>
 
-        {(status === 'failed' || status === 'invalid') && (
+        {(progress === 'failed' || progress === 'invalid') && (
           <p role="alert" className="m-0 text-sm text-pretty text-alarm">
-            {status === 'invalid' ? (
-              'Ekki tókst að senda. Er netfangið rétt skrifað?'
-            ) : (
-              <>
-                Ekki tókst að senda. Reyndu aftur eða{' '}
-                <a href={mailtoOf(fields)} className="font-medium text-alarm">
-                  sendu tölvupóst
-                </a>
-                .
-              </>
-            )}
+            Ekki tókst að senda.{' '}
+            {progress === 'invalid'
+              ? 'Athugaðu hvort netfangið sé rétt eða'
+              : 'Reyndu aftur eða'}{' '}
+            <a href={mailtoOf(fields)} className="font-medium text-alarm">
+              sendu tölvupóst
+            </a>
+            .
           </p>
         )}
 
@@ -207,6 +224,7 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
           </p>
           <button
             type="submit"
+            disabled={!fields.message.trim()}
             className="shrink-0 cursor-pointer rounded-full bg-sky px-5 py-2.5 text-sm font-semibold text-on-sky transition-colors hover:bg-sky-hover disabled:cursor-default disabled:opacity-60"
           >
             {isSending ? 'Sendi…' : 'Senda'}

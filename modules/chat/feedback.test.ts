@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
-import { FEEDBACK_TOOL, feedbackDraft, openDraftId } from './feedback'
+import {
+  FEEDBACK_TOOL,
+  feedbackDraft,
+  feedbackPage,
+  MAX_FEEDBACK_PAGE_LENGTH,
+  openDraftId,
+} from './feedback'
 import type { ChatMessage } from './message'
 
 const answer = (
@@ -40,6 +46,14 @@ describe('feedbackDraft', () => {
     ]) {
       expect(feedbackDraft(answer('c1', input))).toBeUndefined()
     }
+  })
+})
+
+describe('feedbackPage', () => {
+  it('keeps the query, unless the route would refuse it for its length', () => {
+    expect(feedbackPage('/', '?rod=verd')).toBe('/?rod=verd')
+    const long = `?leit=${'a'.repeat(MAX_FEEDBACK_PAGE_LENGTH)}`
+    expect(feedbackPage('/samanburdur', long)).toBe('/samanburdur')
   })
 })
 

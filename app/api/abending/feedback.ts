@@ -4,6 +4,7 @@ import { z } from 'zod'
 import {
   feedbackKinds,
   MAX_FEEDBACK_LENGTH,
+  MAX_FEEDBACK_PAGE_LENGTH,
   type FeedbackKind,
 } from '@/modules/chat/feedback'
 import { CONTACT_EMAIL } from '@/modules/contact'
@@ -25,7 +26,7 @@ const feedbackSchema = z.strictObject({
   /** The path and query it was sent from */
   page: z
     .string()
-    .max(1_000)
+    .max(MAX_FEEDBACK_PAGE_LENGTH)
     .regex(/^\/\S*$/),
   /** The slugs of the cars it was written about, looked up before use */
   about: z.array(z.string().min(1).max(100)).max(MAX_COMPARED).optional(),
