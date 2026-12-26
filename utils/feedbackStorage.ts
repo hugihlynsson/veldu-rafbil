@@ -10,6 +10,7 @@ export interface FeedbackFields {
 }
 
 const SENT_KEY = 'veldu-rafbil-feedback-sent'
+const FOLDED_KEY = 'veldu-rafbil-feedback-folded'
 
 // In memory only, so closing the chat halfway keeps what was typed, and an
 // address is never left behind on the device
@@ -48,20 +49,29 @@ const subscribe = (listener: () => void) => {
   }
 }
 
-const readAllSent = (): Record<string, SentFeedback> => {
+const readAll = <Value>(key: string): Record<string, Value> => {
   try {
-    const stored: unknown = JSON.parse(localStorage.getItem(SENT_KEY) ?? '{}')
+    const stored: unknown = JSON.parse(localStorage.getItem(key) ?? '{}')
     return typeof stored === 'object' && stored !== null
-      ? (stored as Record<string, SentFeedback>)
+      ? (stored as Record<string, Value>)
       : {}
   } catch {
     return {}
   }
 }
 
+const store = <Value>(key: string, id: string, value: Value): void => {
+  try {
+    localStorage.setItem(
+      key,
+      JSON.stringify({ ...readAll<Value>(key), [id]: value }),
+    )
+  } catch {}
+}
+
 /** How a draft was sent, or undefined while it has not been */
 const readSentFeedback = (id: string): SentFeedback | undefined => {
-  const known = sentHere.get(id) ?? readAllSent()[id]
+  const known = sentHere.get(id) ?? readAll<SentFeedback>(SENT_KEY)[id]
   if (known) sentHere.set(id, known)
   return known
 }
@@ -93,12 +103,24 @@ export const markFeedbackSent = (id: string, sent: SentFeedback): void => {
   edits.delete(id)
   progress.delete(id)
   sentHere.set(id, sent)
-  try {
-    localStorage.setItem(
-      SENT_KEY,
-      JSON.stringify({ ...readAllSent(), [id]: sent }),
-    )
-  } catch {}
+  store(SENT_KEY, id, sent)
+  notify()
+}
+
+// Stored too, so a draft the visitor put away stays away after a reload
+const foldedHere = new Map<string, boolean>()
+
+/** Whether the visitor folded a draft away or opened it, if they did either */
+export const useFeedbackFolded = (id: string): boolean | undefined =>
+  useSyncExternalStore(
+    subscribe,
+    () => foldedHere.get(id) ?? readAll<boolean>(FOLDED_KEY)[id],
+    () => undefined,
+  )
+
+export const foldFeedback = (id: string, folded: boolean): void => {
+  foldedHere.set(id, folded)
+  store(FOLDED_KEY, id, folded)
   notify()
 }
 
@@ -107,7 +129,9 @@ export const clearFeedback = (): void => {
   edits.clear()
   progress.clear()
   sentHere.clear()
+  foldedHere.clear()
   try {
     localStorage.removeItem(SENT_KEY)
+    localStorage.removeItem(FOLDED_KEY)
   } catch {}
 }

@@ -15,7 +15,7 @@ import {
  */
 export const draftFeedbackTool = tool({
   description:
-    'Show the visitor a draft of their feedback about the Veldu Rafbíl website, on a card where they can edit it, add their email address and send it to the person who runs the site. It sends nothing. Call it at most once in an answer, with everything they brought up in the one draft.',
+    'Show the visitor a draft of their feedback about the Veldu Rafbíl website, on a card where they can edit it, add their email address and send it to the person who runs the site. It sends nothing. Call it only once they want to report it: they accepted your offer of a draft, answered what you asked about it, or asked for it to be sent. Call it at most once in an answer, with everything they brought up in the one draft.',
   inputSchema: z.object({
     kind: z
       .enum(Object.keys(feedbackKinds) as [FeedbackKind, ...FeedbackKind[]])

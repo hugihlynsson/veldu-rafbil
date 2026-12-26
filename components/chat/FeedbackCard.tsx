@@ -20,10 +20,12 @@ import {
 import { CONTACT_EMAIL } from '@/modules/contact'
 import { getConversationId } from '@/utils/chatStorage'
 import {
+  foldFeedback,
   keepFeedbackEdit,
   markFeedbackSent,
   readFeedbackEdit,
   setFeedbackProgress,
+  useFeedbackFolded,
   useFeedbackProgress,
   useSentFeedback,
   type FeedbackFields,
@@ -32,7 +34,7 @@ import { track } from '@/utils/track'
 
 interface Props {
   draft: FeedbackDraft
-  /** The newest draft. One before it is folded away until it is asked for. */
+  /** The newest draft. One before it starts folded away. */
   isOpen: boolean
   /** The slugs of the cars on the page the feedback was given on */
   about?: string[]
@@ -42,9 +44,10 @@ interface Props {
 const mailtoOf = ({ kind, message }: FeedbackFields) =>
   `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Veldu Rafbíl: ${feedbackKinds[kind]}`)}&body=${encodeURIComponent(message)}`
 
-// The button that unfolds a card goes as it does, and the focus with it. The
-// card takes it rather than a field, which would bring up a phone's keyboard.
-const takeFocus = (form: HTMLFormElement | null) => form?.focus()
+// The button that folds or unfolds a card goes as it does, and the focus with
+// it. The card takes it rather than a field, which would bring up a phone's
+// keyboard.
+const takeFocus = (element: HTMLElement | null) => element?.focus()
 
 /**
  * Feedback the advisor drafted, for the visitor to read over, change and send.
@@ -60,7 +63,8 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
   const id = useId()
   const sent = useSentFeedback(draft.id)
   const progress = useFeedbackProgress(draft.id)
-  const [isUnfolded, setIsUnfolded] = useState(false)
+  const isFolded = useFeedbackFolded(draft.id) ?? !isOpen
+  const [hasToggled, setHasToggled] = useState(false)
   const [fields, setFields] = useState<FeedbackFields>(
     () =>
       readFeedbackEdit(draft.id) ?? {
@@ -90,14 +94,20 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
     )
   }
 
-  if (!isOpen && !isUnfolded) {
+  const fold = (folded: boolean) => {
+    setHasToggled(true)
+    foldFeedback(draft.id, folded)
+  }
+
+  if (isFolded) {
     return (
       <button
+        ref={hasToggled ? takeFocus : undefined}
         type="button"
-        onClick={() => setIsUnfolded(true)}
+        onClick={() => fold(false)}
         className="mx-5 mb-4 cursor-pointer self-start text-left text-sm font-medium text-stone underline"
       >
-        Opna fyrri ábendingu sem var ekki send
+        Opna ábendingu sem var ekki send
       </button>
     )
   }
@@ -153,7 +163,7 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
   return (
     <form
       aria-label="Ábending til Veldu Rafbíls"
-      ref={isUnfolded ? takeFocus : undefined}
+      ref={hasToggled ? takeFocus : undefined}
       tabIndex={-1}
       className={clsx(card, 'outline-none')}
       onSubmit={(event) => {
@@ -219,10 +229,17 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
           </p>
         )}
 
-        <div className="flex items-center justify-between gap-4">
-          <p className="m-0 text-xs text-pretty text-stone">
-            Slóð síðunnar og númer spjallsins fylgja með.
-          </p>
+        <p className="m-0 text-xs text-pretty text-stone">
+          Slóð síðunnar og númer spjallsins fylgja með.
+        </p>
+        <div className="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => fold(true)}
+            className="shrink-0 cursor-pointer rounded-full px-4 py-2.5 text-sm font-medium text-stone transition-colors hover:text-tint disabled:cursor-default disabled:opacity-60"
+          >
+            Hætta við
+          </button>
           <button
             type="submit"
             disabled={!fields.message.trim()}

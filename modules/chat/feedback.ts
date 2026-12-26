@@ -5,6 +5,12 @@ import type { ChatMessage } from './message'
 /** The advisor's tool that puts a feedback draft in front of the visitor */
 export const FEEDBACK_TOOL = 'draftFeedback'
 
+/**
+ * The follow-up that takes the advisor up on its offer of a draft, so saying
+ * yes is a tap like any other question
+ */
+export const ACCEPT_FEEDBACK = 'Já, gerðu drög að ábendingu'
+
 /** Where the card sends what the visitor has read over */
 export const FEEDBACK_ENDPOINT = '/api/abending'
 

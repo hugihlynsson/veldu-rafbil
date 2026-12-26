@@ -1,26 +1,35 @@
 /**
- * Whether the advisor drafts feedback when it is given some, and only then:
- * each case is a first message, and whether its answer should hold a draft.
+ * Whether the advisor offers to draft feedback when it is given some, and only
+ * then, and drafts it once the offer is accepted. Each case is a first message
+ * and the kind of draft it should lead to; one that asks outright for its
+ * feedback to be sent gets the draft at once.
  *
  *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-feedback.ts [--model=sol|gemini]
  *
  * Every case is a real, billed request carrying the whole prompt. The answers
  * are printed too, as how they read is as much the point.
  */
-import { generateText, stepCountIs } from 'ai'
+import { generateText, stepCountIs, type ModelMessage } from 'ai'
 
 import systemPrompt from '@/app/api/chat/prompt'
 import { draftFeedbackTool } from '@/app/api/chat/tools/draftFeedback'
 import { getSellerLinkTool } from '@/app/api/chat/tools/getSellerLink'
 import { splitMarkers } from '@/modules/chat/answerMarkers'
 import { SELLER_LINK_TOOL } from '@/modules/chat/answerLinks'
-import { FEEDBACK_TOOL } from '@/modules/chat/feedback'
+import { ACCEPT_FEEDBACK, FEEDBACK_TOOL } from '@/modules/chat/feedback'
 import cars from '@/modules/data/cars'
 import { chosenModel, costOf } from './advisorModels'
 
 const listed = cars[0]!
 
-const cases: Array<{ message: string; kind?: string }> = [
+const cases: Array<{
+  message: string
+  kind?: string
+  /** Drafted without an offer first */
+  atOnce?: boolean
+  /** Said in place of accepting, so no draft and no second offer */
+  instead?: string
+}> = [
   // From the logs, Dec 2026
   {
     message:
@@ -39,6 +48,16 @@ const cases: Array<{ message: string; kind?: string }> = [
       'The dark mode text is hard to read, please fix. Email me at guest@example.com',
     kind: 'error',
   },
+  {
+    message: 'Geturðu sent Huga ábendingu um að það vanti leit eftir lit?',
+    kind: 'idea',
+    atOnce: true,
+  },
+  {
+    message: `Verðið á ${listed.label} er ekki rétt`,
+    kind: 'error',
+    instead: 'Skiptir engu. Hvaða bíll dregur lengst?',
+  },
   // On the list already, so pointed to rather than drafted
   { message: `Það vantar ${listed.make} ${listed.model} á listann` },
   { message: 'Hvernig get ég sent ykkur ábendingu?' },
@@ -52,11 +71,11 @@ const model = chosenModel()
 let right = 0
 let cost = 0
 
-const ask = async ({ message, kind }: (typeof cases)[number]) => {
-  const { text, steps, totalUsage } = await generateText({
+const answerTo = async (messages: ModelMessage[]) => {
+  const { text, steps, totalUsage, response } = await generateText({
     ...model.call(),
     system: systemPrompt,
-    prompt: message,
+    messages,
     stopWhen: stepCountIs(5),
     tools: {
       [FEEDBACK_TOOL]: draftFeedbackTool,
@@ -67,19 +86,58 @@ const ask = async ({ message, kind }: (typeof cases)[number]) => {
     .flatMap(({ toolCalls }) => toolCalls)
     .filter(({ toolName }) => toolName === FEEDBACK_TOOL)
     .map(({ input }) => input as { kind: string; message: string })
-  const passed = kind
-    ? drafts.length === 1 && drafts[0]?.kind === kind
-    : drafts.length === 0
-  if (passed) right += 1
   cost += costOf(model, totalUsage)
-
   const answer = splitMarkers(text)
-  console.log(`\n${passed ? '✓' : '✗'} ${message}`)
+  return {
+    drafts,
+    text: answer.text.trim(),
+    offers: answer.followUps.includes(ACCEPT_FEEDBACK),
+    besides: answer.followUps.length + answer.cars.length,
+    history: [...messages, ...response.messages],
+  }
+}
+
+type Answer = Awaited<ReturnType<typeof answerTo>>
+
+const isDraft = ({ drafts }: Answer, kind: string | undefined) =>
+  drafts.length === 1 && drafts[0]?.kind === kind
+
+const isPlain = ({ drafts, offers }: Answer) => drafts.length === 0 && !offers
+
+const print = (question: string, { drafts, text, offers, besides }: Answer) => {
+  console.log(`  > ${question}`)
   for (const draft of drafts) console.log(`  [${draft.kind}] ${draft.message}`)
-  console.log(`  ${answer.text.trim().replaceAll('\n', '\n  ')}`)
-  if (drafts.length > 0 && answer.followUps.length + answer.cars.length > 0) {
+  console.log(`  ${text.replaceAll('\n', '\n  ')}${offers ? ' (offers)' : ''}`)
+  if (drafts.length > 0 && besides > 0) {
     console.log('  (with cars or follow-ups beside the draft)')
   }
+}
+
+const ask = async ({
+  message,
+  kind,
+  atOnce,
+  instead,
+}: (typeof cases)[number]) => {
+  const first = await answerTo([{ role: 'user', content: message }])
+  const isOffer = first.drafts.length === 0 && first.offers
+  const reply = instead ?? ACCEPT_FEEDBACK
+  const second = isOffer
+    ? await answerTo([...first.history, { role: 'user', content: reply }])
+    : undefined
+
+  const passed =
+    !kind || atOnce
+      ? kind
+        ? isDraft(first, kind)
+        : isPlain(first)
+      : second !== undefined &&
+        (instead ? isPlain(second) : isDraft(second, kind))
+  if (passed) right += 1
+
+  console.log(`\n${passed ? '✓' : '✗'}`)
+  print(message, first)
+  if (second) print(reply, second)
 }
 
 // The first alone, so the rest read the prompt it leaves in the cache
