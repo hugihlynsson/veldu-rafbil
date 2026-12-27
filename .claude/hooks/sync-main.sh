@@ -4,6 +4,12 @@
 # from whatever the local main last saw. Whatever it prints is read by the agent.
 
 cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
+
+# Every worktree shares this setting, and an install on a branch from before
+# the hook was tracked points it at husky's folder, which git skips in silence
+# where it is missing
+[ -x .husky/pre-commit ] && git config core.hooksPath .husky
+
 git fetch --quiet origin main 2>/dev/null || {
   echo "Could not fetch origin/main; run git fetch before branching."
   exit 0
