@@ -13,6 +13,7 @@ import {
   FEEDBACK_ENDPOINT,
   feedbackKinds,
   feedbackPage,
+  feedbackSubject,
   isFeedbackKind,
   MAX_FEEDBACK_LENGTH,
   type FeedbackDraft,
@@ -41,8 +42,11 @@ interface Props {
   animate: boolean
 }
 
-const mailtoOf = ({ kind, message }: FeedbackFields) =>
-  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Veldu Rafbíl: ${feedbackKinds[kind]}`)}&body=${encodeURIComponent(message)}`
+const mailtoOf = (
+  { title }: FeedbackDraft,
+  { kind, message }: FeedbackFields,
+) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(feedbackSubject({ kind, title }))}&body=${encodeURIComponent(message)}`
 
 // The button that folds, unfolds or sends a card goes as it does, and the focus
 // with it. What comes instead takes it, unless it has moved on elsewhere, and
@@ -142,6 +146,7 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         kind: fields.kind,
+        title: draft.title,
         message,
         ...(email && { email }),
         page: feedbackPage(window.location.pathname, window.location.search),
@@ -186,6 +191,11 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
         // Scrolled to as they are focused, clear of the input over the panel
         className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0 **:scroll-mb-28"
       >
+        {draft.title && (
+          <p className="m-0 text-base font-semibold text-balance text-tint">
+            {draft.title}
+          </p>
+        )}
         <FilterSelect
           id={`${id}-kind`}
           label="Um hvað er ábendingin?"
@@ -232,7 +242,10 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
               ? 'Athugaðu hvort netfangið sé rétt eða'
               : 'Reyndu aftur eða'}{' '}
             sendu póst á{' '}
-            <a href={mailtoOf(fields)} className="font-medium text-alarm">
+            <a
+              href={mailtoOf(draft, fields)}
+              className="font-medium text-alarm"
+            >
               {CONTACT_EMAIL}
             </a>
             .

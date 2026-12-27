@@ -4,6 +4,7 @@ import { z } from 'zod'
 import {
   feedbackKinds,
   MAX_FEEDBACK_LENGTH,
+  MAX_FEEDBACK_TITLE_LENGTH,
   type FeedbackKind,
 } from '@/modules/chat/feedback'
 
@@ -21,6 +22,13 @@ export const draftFeedbackTool = tool({
       .enum(Object.keys(feedbackKinds) as [FeedbackKind, ...FeedbackKind[]])
       .describe(
         'missingCar: a car sold new in Iceland is not on the list. info: something about a listed car is wrong, out of date or missing, such as its price, a figure, its photo or the link to its seller. broken: the site itself does not work or is hard to use. idea: something the site could do, or a detail it shows for no car yet. other: anything else.',
+      ),
+    title: z
+      .string()
+      .min(1)
+      .max(MAX_FEEDBACK_TITLE_LENGTH)
+      .describe(
+        'What the feedback is about in two to six words, as the subject of an email, in the language of the feedback: „Veghæð á Leapmotor T03“, „Sían frýs í símanum“. Name the thing rather than say that it is feedback or wrong, with no full stop.',
       ),
     message: z
       .string()

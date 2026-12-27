@@ -5,6 +5,7 @@ import { CONTACT_EMAIL } from '@/modules/contact'
 
 const feedback = {
   kind: 'missingCar',
+  title: 'BYD Sealion 7',
   message: 'Það vantar BYD Sealion 7 á listann.',
   email: 'gestur@example.com',
   page: '/bill/kia-ev3?rod=verd',
@@ -48,9 +49,10 @@ describe('POST /api/abending', () => {
     expect(sent()).toMatchObject({
       to: [CONTACT_EMAIL],
       reply_to: feedback.email,
-      subject: `Bíl vantar: ${feedback.message}`,
+      subject: 'Ábending: BYD Sealion 7',
     })
     expect(sent().text).toContain(feedback.message)
+    expect(sent().text).toContain('Tegund: Bíl vantar')
     expect(sent().text).toContain(`https://veldurafbil.is${feedback.page}`)
     expect(sent().text).toContain(feedback.conversationId)
   })
@@ -79,6 +81,7 @@ describe('POST /api/abending', () => {
     ['not json', 'not json'],
     ['no words', { ...feedback, message: '  ' }],
     ['too many', { ...feedback, message: 'a'.repeat(MAX_FEEDBACK_LENGTH + 1) }],
+    ['too long a title', { ...feedback, title: 'a'.repeat(101) }],
     ['a kind there is none of', { ...feedback, kind: 'spam' }],
     [
       'an address that is not one',
@@ -91,10 +94,16 @@ describe('POST /api/abending', () => {
     expect(resend).not.toHaveBeenCalled()
   })
 
-  it('keeps the subject on one short line', async () => {
+  it('keeps the subject on one line', async () => {
     const { post, sent } = await load()
-    await post({ ...feedback, message: `Fyrsta\nönnur ${'löng '.repeat(50)}` })
-    expect(sent().subject).toMatch(/^Bíl vantar: Fyrsta önnur .{1,80}…$/)
+    await post({ ...feedback, title: ' Fyrsta\nönnur ' })
+    expect(sent().subject).toBe('Ábending: Fyrsta önnur')
+  })
+
+  it('names the kind in the subject of feedback with no title', async () => {
+    const { post, sent } = await load()
+    await post({ ...feedback, title: undefined })
+    expect(sent().subject).toBe('Ábending: Bíl vantar')
   })
 
   // The card thanks the visitor on a 204, so a failure is never one
