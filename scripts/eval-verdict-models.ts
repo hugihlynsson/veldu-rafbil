@@ -268,7 +268,7 @@ for (const p of prompts) {
     try {
       const result = streamText({
         model: candidate.model(),
-        system: system + systemExtra,
+        instructions: system + systemExtra,
         prompt: `${prompt}\n\n${p.details}`,
         providerOptions: candidate.providerOptions,
         maxOutputTokens: 16_384,
@@ -287,7 +287,7 @@ for (const p of prompts) {
           throw part.error
         }
       }
-      usage = await result.totalUsage
+      usage = await result.usage
       const finish = await result.finishReason
       if (finish !== 'stop') error = `finished with ${finish}`
     } catch (caught) {

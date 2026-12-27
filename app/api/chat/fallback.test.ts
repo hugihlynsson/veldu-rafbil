@@ -55,7 +55,7 @@ const answer = async (
   let text = ''
   let error: unknown
   try {
-    for await (const part of result.fullStream) {
+    for await (const part of result.stream) {
       if (part.type === 'text-delta') text += part.text
       if (part.type === 'error') error = part.error
     }

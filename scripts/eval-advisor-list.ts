@@ -102,7 +102,7 @@ const namedIn = (text: string, tagged: number) =>
 const ask = async (testCase: Case): Promise<Result> => {
   const { text, usage } = await generateText({
     ...model.call(),
-    system: systemPrompt,
+    instructions: systemPrompt,
     prompt: testCase.question,
   })
   const split = splitMarkers(text)
