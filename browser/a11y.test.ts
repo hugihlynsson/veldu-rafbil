@@ -28,7 +28,7 @@ let browser: Browser
 beforeAll(async () => {
   // The Chrome already on the machine, as it is on GitHub's, so none is
   // downloaded
-  browser = await chromium.launch({ channel: 'chrome' })
+  browser = await chromium.launch({ channel: 'chrome', timeout: 60_000 })
 })
 afterAll(() => browser.close())
 
