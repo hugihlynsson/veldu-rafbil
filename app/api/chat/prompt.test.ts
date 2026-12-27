@@ -203,6 +203,11 @@ describe('the assistant system prompt', () => {
     expect(systemPrompt).toContain(`[q:${ACCEPT_FEEDBACK}]`)
   })
 
+  it("leaves the visitor's gender out of how it is addressed", () => {
+    expect(systemPrompt).toContain('Þú veist ekki kyn notandans')
+    expect(systemPrompt).not.toContain('sendir sjálfur')
+  })
+
   // A group is offered as the list, never written out in full
   it('asks for a group of cars as a list marker, named in brief', () => {
     expect(systemPrompt).toContain(listSection)

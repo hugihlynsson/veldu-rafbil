@@ -27,6 +27,8 @@ const cases: Array<{
   kind?: string
   /** Drafted without an offer first */
   atOnce?: boolean
+  /** Answers the advisor's question rather than the offer, which accepts it */
+  answering?: string
   /** Said in place of accepting, so no draft and no second offer */
   instead?: string
 }> = [
@@ -42,6 +44,11 @@ const cases: Array<{
     kind: 'error',
   },
   { message: 'Síðan frýs alltaf þegar ég opna síuna í símanum', kind: 'error' },
+  {
+    message: 'Síðan hrynur þegar ég ber saman bíla',
+    kind: 'error',
+    answering: 'Það er á iPhone 15 í Safari, þegar ég bæti við fjórða bílnum',
+  },
   { message: 'væri næs að geta séð líka notaða bíla', kind: 'idea' },
   {
     message:
@@ -117,11 +124,12 @@ const ask = async ({
   message,
   kind,
   atOnce,
+  answering,
   instead,
 }: (typeof cases)[number]) => {
   const first = await answerTo([{ role: 'user', content: message }])
   const isOffer = first.drafts.length === 0 && first.offers
-  const reply = instead ?? ACCEPT_FEEDBACK
+  const reply = instead ?? answering ?? ACCEPT_FEEDBACK
   const second = isOffer
     ? await answerTo([...first.history, { role: 'user', content: reply }])
     : undefined
@@ -144,7 +152,7 @@ const ask = async ({
 const waiting = cases.values()
 await ask(waiting.next().value!)
 await Promise.all(
-  Array.from({ length: 4 }, async () => {
+  Array.from({ length: 7 }, async () => {
     for (const next of waiting) await ask(next)
   }),
 )
