@@ -1,4 +1,8 @@
-import { type MouseEvent, useEffect } from 'react'
+import {
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
+  useEffect,
+} from 'react'
 
 type Modality = 'pointer' | 'touch' | 'keyboard'
 
@@ -14,7 +18,16 @@ export const getInputModality = (): Modality => modality
  * the click, as VoiceOver presses with ctrl and alt held, which are passed over
  * below.
  */
-export const isPressedByKey = (event: MouseEvent): boolean => event.detail === 0
+export const isPressedByKey = (event: ReactMouseEvent): boolean =>
+  event.detail === 0
+
+/**
+ * For a button that hands the focus to the next one like it as it goes: Enter
+ * held down would press that one too, and so on through them all
+ */
+export const ignoreHeldKey = (event: ReactKeyboardEvent): void => {
+  if (event.repeat) event.preventDefault()
+}
 
 const handlePointerDown = (event: PointerEvent) => {
   modality = event.pointerType === 'touch' ? 'touch' : 'pointer'

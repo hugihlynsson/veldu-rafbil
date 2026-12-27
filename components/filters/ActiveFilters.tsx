@@ -4,7 +4,7 @@ import type { Filters } from '@/modules/list/filters'
 import { activeChips, removeChipLabel } from '@/modules/list/filterChips'
 import { agree } from '@/modules/copy/plural'
 import SearchIcon from '@/components/SearchIcon'
-import { isPressedByKey } from '@/utils/inputModality'
+import { ignoreHeldKey, isPressedByKey } from '@/utils/inputModality'
 import { chipOff, chipOn } from './chipTone'
 
 // Stone rather than clay for the label and the cross, which on the fill of a
@@ -14,6 +14,9 @@ const filterClasses = clsx(
   chipOn,
   'text-stone',
 )
+
+/** Always on the list, for the focus of what goes from it */
+export const SEARCH_BUTTON_ID = 'leita'
 
 interface FilterButtonsProps {
   filters: Filters
@@ -46,6 +49,7 @@ const ActiveFilters = ({
             key={name}
             aria-label={removeChipLabel({ label, value })}
             className={filterClasses}
+            onKeyDown={ignoreHeldKey}
             onClick={(event) => {
               // The chip goes, and would take a keyboard's place on the page
               // with it. There is always a next one: Leita comes last.
@@ -60,6 +64,7 @@ const ActiveFilters = ({
           </button>
         ))}
         <button
+          id={SEARCH_BUTTON_ID}
           className={clsx(
             'flex justify-center items-center shrink-0 gap-1.5 py-2 pr-4 pl-3 border-0 rounded-full text-control font-semibold cursor-pointer text-center text-tint transition duration-150 active:scale-96 active:duration-75',
             chipOff,

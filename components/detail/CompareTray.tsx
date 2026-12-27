@@ -14,8 +14,13 @@ import type { Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
 import { comparisonPathOf } from '@/modules/detail/paths'
 import { MAX_COMPARED, MIN_COMPARED } from '@/modules/detail/comparison'
-import { getInputModality, isPressedByKey } from '@/utils/inputModality'
+import {
+  getInputModality,
+  ignoreHeldKey,
+  isPressedByKey,
+} from '@/utils/inputModality'
 import { rememberListSearch } from '@/utils/listReturn'
+import { SEARCH_BUTTON_ID } from '@/components/filters/ActiveFilters'
 import CrossIcon from '@/components/CrossIcon'
 import PlusIcon from '@/components/PlusIcon'
 import RollingNumber from './RollingNumber'
@@ -58,14 +63,18 @@ const CompareTray: FunctionComponent<Props> = ({ cars, onRemove, onAdd }) => {
     onAdd(car)
   }
   // Nor does taking a car out by key: on to the next one's button, or back to
-  // the card of the last, as the tray goes with it
+  // the card of the last, as the tray goes with it. A filter can have that
+  // card off the list.
   const buttons = useRef<HTMLUListElement>(null)
   const remove = (car: Car, event: MouseEvent) => {
     if (isPressedByKey(event)) {
       const all = buttons.current?.querySelectorAll('button') ?? []
       const index = cars.indexOf(car)
       const next =
-        all[index + 1] ?? all[index - 1] ?? document.getElementById(car.id)
+        all[index + 1] ??
+        all[index - 1] ??
+        document.getElementById(car.id) ??
+        document.getElementById(SEARCH_BUTTON_ID)
       next?.focus()
     }
     onRemove(car)
@@ -144,6 +153,7 @@ const CompareTray: FunctionComponent<Props> = ({ cars, onRemove, onAdd }) => {
                 <button
                   type="button"
                   aria-label={`Taka ${car.label} úr samanburði`}
+                  onKeyDown={ignoreHeldKey}
                   onClick={(event) => remove(car, event)}
                   // A hit area past the small badge it draws
                   className="absolute -top-2.5 -right-2.5 p-1 border-0 bg-transparent cursor-pointer group"
