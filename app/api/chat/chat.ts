@@ -1,7 +1,9 @@
 import {
   convertToModelMessages,
+  createUIMessageStreamResponse,
   stepCountIs,
   streamText,
+  toUIMessageStream,
   type LanguageModel,
   type LanguageModelUsage,
 } from 'ai'
@@ -155,7 +157,7 @@ export const streamChat = async ({
 
   const result = streamText({
     model,
-    system: systemPrompt,
+    instructions: systemPrompt,
     messages: await convertToModelMessages(
       await withPageContext(withoutProviderState(trimHistory(messages))),
       {
@@ -174,24 +176,28 @@ export const streamChat = async ({
       hasText = true
       onFirstText?.()
     },
-    onFinish: ({ text, totalUsage, steps }) =>
+    onEnd: ({ text, usage, steps }) =>
       onFinish?.({
         text,
         followUps: markers.followUps,
         cars: resolveCarRefs(markers.cars),
         list: listOf(markers.lists),
-        usage: totalUsage,
+        usage,
         toolCalls: steps.flatMap((step) =>
           step.toolCalls.map(({ toolName, input }) => ({ toolName, input })),
         ),
       }),
   })
 
-  return result.toUIMessageStreamResponse<ChatMessage>({
-    // The browser shows no reasoning, and what it keeps it sends back
-    sendReasoning: false,
-    // `finish` comes after every text part, so the list is complete by then
-    messageMetadata: ({ part }) =>
-      part.type === 'finish' ? metadataOf(markers) : undefined,
+  return createUIMessageStreamResponse({
+    stream: toUIMessageStream<typeof answerTools, ChatMessage>({
+      stream: result.stream,
+      tools: answerTools,
+      // The browser shows no reasoning, and what it keeps it sends back
+      sendReasoning: false,
+      // `finish` comes after every text part, so the list is complete by then
+      messageMetadata: ({ part }) =>
+        part.type === 'finish' ? metadataOf(markers) : undefined,
+    }),
   })
 }

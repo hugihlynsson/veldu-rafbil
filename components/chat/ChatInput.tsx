@@ -154,7 +154,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
   const carsLeft =
     filter && `${filter.count} ${agree(filter.count, 'bíll', 'bílar')}`
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     const text = value.trim()
     if (text) {

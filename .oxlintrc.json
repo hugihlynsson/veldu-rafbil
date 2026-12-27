@@ -24,6 +24,7 @@
     "eslint/prefer-const": "error",
     "eslint/no-var": "error",
     "import/no-cycle": "error",
+    "typescript/no-deprecated": "error",
     "typescript/no-unnecessary-type-assertion": "error",
     "typescript/consistent-type-imports": [
       "error",

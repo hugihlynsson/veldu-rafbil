@@ -38,7 +38,7 @@ export const Field: React.FunctionComponent<LabelProps> = ({
   </div>
 )
 
-type ControlEvent = React.FormEvent<HTMLInputElement | HTMLSelectElement>
+type ControlEvent = React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
 type ControlKeyEvent = React.KeyboardEvent<HTMLInputElement | HTMLSelectElement>
 
 interface InputProps {

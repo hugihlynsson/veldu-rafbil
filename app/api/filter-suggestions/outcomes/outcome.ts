@@ -11,8 +11,7 @@ import type { Deployment } from '../../publicEndpoint'
 
 // Anything else a caller sends would only be written to the logs as it came
 const pillSchema = z
-  .object({ count: z.int().min(0).max(cars.length) })
-  .passthrough()
+  .looseObject({ count: z.int().min(0).max(cars.length) })
   .transform((item, context) => {
     const suggestion = readSuggestion(item)
     if (suggestion) return { ...suggestion, count: item.count }
