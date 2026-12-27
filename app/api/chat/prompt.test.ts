@@ -15,6 +15,7 @@ import { realRangeHighFactor, realRangeLowFactor } from '@/modules/data/globals'
 import { allNews } from '@/modules/news/history'
 import { recentChangesSection } from './recentChanges'
 import { listFilterHelp, listSection } from './listSection'
+import { ACCEPT_FEEDBACK, FEEDBACK_TOOL } from '@/modules/chat/feedback'
 import { readListMarker } from '@/modules/chat/answerList'
 import { filterKeys, filterUrlKeys } from '@/modules/list/filters'
 import { carSlug } from '@/modules/data/getCarId'
@@ -187,6 +188,30 @@ describe('the assistant system prompt', () => {
   it('gives the seller link whenever it points to the seller', () => {
     expect(systemPrompt).toContain('Hvenær sem þú bendir á seljanda bíls')
     expect(systemPrompt).toContain('sæktu tengil hvers bíls')
+  })
+
+  // The card sends it, so an advisor saying it has would be wrong
+  it('drafts feedback, and never says it was sent or asks for an address', () => {
+    expect(systemPrompt).toContain(`Gerðu drögin með ${FEEDBACK_TOOL} þegar`)
+    expect(systemPrompt).toContain('segðu aldrei að ábendingin hafi verið send')
+    expect(systemPrompt).toContain('Biddu aldrei um netfang')
+  })
+
+  // Mentioning a mistake is not asking to report it
+  it('offers a draft before making one, with a tap to accept', () => {
+    expect(systemPrompt).toContain('ekki gera drögin óumbeðið')
+    expect(systemPrompt).toContain(`[q:${ACCEPT_FEEDBACK}]`)
+  })
+
+  // Few visitors know the name, and feedback to a stranger feels personal
+  it('does not say who gets the feedback unless asked', () => {
+    expect(systemPrompt).toContain('Nefndu ekki hver fær ábendinguna')
+    expect(systemPrompt).not.toContain('til Huga')
+  })
+
+  it("leaves the visitor's gender out of how it is addressed", () => {
+    expect(systemPrompt).toContain('Þú veist ekki kyn notandans')
+    expect(systemPrompt).not.toContain('sendir sjálfur')
   })
 
   // A group is offered as the list, never written out in full

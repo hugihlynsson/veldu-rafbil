@@ -349,6 +349,19 @@ describe('endsUnfinished', () => {
     )
   })
 
+  it('is false for a feedback draft with no text, which has its card', () => {
+    const draft = message([
+      {
+        type: 'tool-draftFeedback',
+        toolCallId: 'c1',
+        state: 'output-available',
+        input: { kind: 'idea', message: 'Meira um hleðslu.' },
+        output: {},
+      },
+    ])
+    expect(endsUnfinished([question, draft])).toBe(false)
+  })
+
   it('is true for text that stopped while arriving', () => {
     expect(
       endsUnfinished([

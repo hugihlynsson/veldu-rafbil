@@ -105,6 +105,12 @@ const tracked = {
     from: 'page',
     conversationId,
   },
+  feedback_sent: {
+    name: 'feedback_sent',
+    kind: 'idea',
+    edited: true,
+    hasEmail: false,
+  },
   suggestions_shown: {
     name: 'suggestions_shown',
     requestId: conversationId,

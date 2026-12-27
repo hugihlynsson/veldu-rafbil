@@ -65,6 +65,13 @@ export const verdictRateLimit = createRateLimit(10)
 // limit above rests on a header a script can vary from one request to the next
 export const verdictBudget = createRateLimit(60, 60 * 60_000)
 
+// A visitor sends one, or a few after a mistake; each is an email to us
+export const feedbackRateLimit = createRateLimit(5)
+
+// However many callers send, the emails an instance will pass on in an hour,
+// as the limit above rests on that same header
+export const feedbackBudget = createRateLimit(30, 60 * 60_000)
+
 // x-forwarded-for is spoofable, so this buys politeness, not identity
 export const clientKey = (request: Pick<Request, 'headers'>): string =>
   request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||

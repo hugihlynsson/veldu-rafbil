@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, { Fragment, useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import type { Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
@@ -12,9 +12,11 @@ import {
   sameCarSet,
   getMessageText,
   groupIntoTurns,
+  withoutLastTurn,
 } from '@/modules/chat/message'
 import { isAwaitingText, unansweredReason } from '@/modules/chat/progress'
 import { answerActivity } from '@/modules/chat/activity'
+import { feedbackDraft, openDraftId } from '@/modules/chat/feedback'
 import { getAnswerCars, getAnswerComparison } from '@/modules/chat/cars'
 import { getAnswerList, listHolds } from '@/modules/chat/answerList'
 import type { Filters } from '@/modules/list/filters'
@@ -27,6 +29,7 @@ import PageMarker from './PageMarker'
 import MentionedCars from './MentionedCars'
 import CompareAnswerCars from './CompareAnswerCars'
 import ListAnswerCars from './ListAnswerCars'
+import FeedbackCard from './FeedbackCard'
 import TypingIndicator from './TypingIndicator'
 import { getConversationId } from '@/utils/chatStorage'
 import { track } from '@/utils/track'
@@ -176,10 +179,18 @@ const ChatModal: React.FunctionComponent<Props> = ({
   )
 
   const turns = groupIntoTurns(
-    messages.filter((message) => getMessageText(message)),
+    messages.filter(
+      (message) => getMessageText(message) || feedbackDraft(message),
+    ),
+  )
+  const unanswered = unansweredReason(status, error, interrupted)
+  // Trying again drops a failed turn, card and all
+  const holdsLastDraft = isAnswering || unanswered !== null
+  // Nor does a draft not yet shown fold away the one being written in
+  const openDraft = openDraftId(
+    holdsLastDraft ? withoutLastTurn(messages) : messages,
   )
 
-  const unanswered = unansweredReason(status, error, interrupted)
   const unansweredAlert = unanswered && (
     <div
       role="alert"
@@ -247,22 +258,38 @@ const ChatModal: React.FunctionComponent<Props> = ({
                       isLastTurn && 'min-h-full',
                     )}
                   >
-                    {turn.map((message) => (
-                      <ChatMessage
-                        key={message.id}
-                        message={message}
-                        isLastUserMessage={message.id === lastUserMessageId}
-                        animate={!idsOnOpen.has(message.id)}
-                        leadIn={
-                          pages.has(message.id) && (
-                            <PageMarker
-                              slugs={pages.get(message.id)!}
-                              current={isCurrent(pages.get(message.id)!)}
+                    {turn.map((message) => {
+                      const draft =
+                        isLastTurn && holdsLastDraft
+                          ? undefined
+                          : feedbackDraft(message)
+                      return (
+                        <Fragment key={message.id}>
+                          <ChatMessage
+                            message={message}
+                            isLastUserMessage={message.id === lastUserMessageId}
+                            animate={!idsOnOpen.has(message.id)}
+                            leadIn={
+                              pages.has(message.id) && (
+                                <PageMarker
+                                  slugs={pages.get(message.id)!}
+                                  current={isCurrent(pages.get(message.id)!)}
+                                />
+                              )
+                            }
+                          />
+                          {draft && (
+                            <FeedbackCard
+                              key={draft.id}
+                              draft={draft}
+                              isOpen={draft.id === openDraft}
+                              about={turn[0].metadata?.about}
+                              animate={!idsOnOpen.has(message.id)}
                             />
-                          )
-                        }
-                      />
-                    ))}
+                          )}
+                        </Fragment>
+                      )
+                    })}
 
                     {isLastTurn && (
                       <>

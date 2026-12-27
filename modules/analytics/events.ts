@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { feedbackKinds, type FeedbackKind } from '@/modules/chat/feedback'
 import { MAX_COMPARED } from '@/modules/detail/comparison'
 import { filterKeys, type FilterKey } from '@/modules/list/filters'
 import { sortings, type Sorting } from '@/modules/list/sorting'
@@ -172,6 +173,16 @@ export const productEventSchema = z.discriminatedUnion('name', [
     filters: filterList,
     count: carCount,
     from: z.enum(['list', 'sheet', 'page']),
+    conversationId,
+  }),
+  // From the card the advisor drafted. The words and the address go only in
+  // the email: `edited` is whether the draft was changed before it went.
+  event('feedback_sent', {
+    kind: z.enum(
+      Object.keys(feedbackKinds) as [FeedbackKind, ...FeedbackKind[]],
+    ),
+    edited: z.boolean(),
+    hasEmail: z.boolean(),
     conversationId,
   }),
   // Joined by requestId to the route's filter_suggestions event, and to the

@@ -6,7 +6,7 @@ import ChevronIcon from '@/components/ChevronIcon'
 const controlClasses =
   'block w-full border border-line-field rounded-xl bg-surface p-2.75 text-base font-normal text-tint transition-[border-color] duration-200 hover:border-line-strong'
 
-const inputClasses = `${controlClasses} placeholder:text-clay`
+export const inputClasses = `${controlClasses} placeholder:text-clay`
 
 const selectClasses = `${controlClasses} appearance-none pr-10 cursor-pointer`
 
@@ -19,7 +19,8 @@ interface LabelProps {
   children: ReactNode
 }
 
-const Field: React.FunctionComponent<LabelProps> = ({
+/** A label over its control, for the ones that are neither below */
+export const Field: React.FunctionComponent<LabelProps> = ({
   id,
   label,
   hint,
@@ -86,7 +87,7 @@ interface SelectProps {
   options: Array<[string, string]>
   value: string
   onChange: (event: ControlEvent) => void
-  onKeyDown: (event: ControlKeyEvent) => void
+  onKeyDown?: (event: ControlKeyEvent) => void
 }
 
 /** An option with the value "" is the one that means no filter */
