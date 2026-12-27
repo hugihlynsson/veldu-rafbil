@@ -10,6 +10,7 @@ export default defineConfig({
     // Chrome can take a while to start on a fresh runner. Longer than its own
     // limit in the test, so a launch that hangs says why
     hookTimeout: 90_000,
+    expect: { poll: { timeout: 10_000 } },
     // Each test loads a page of its own; more at once starve each other
     maxConcurrency: 4,
   },

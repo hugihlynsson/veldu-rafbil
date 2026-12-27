@@ -6,7 +6,8 @@ import {
   type BrowserContextOptions,
   type Page,
 } from 'playwright-core'
-import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest'
+// `expect` comes from each test, as those run at once cannot share one
+import { afterAll, beforeAll, describe, inject, it } from 'vitest'
 
 import cars from '@/modules/data/cars'
 import { carPathOf, comparisonPathOf } from '@/modules/detail/paths'
@@ -109,12 +110,12 @@ const pages = {
 
 describe.concurrent('axe finds nothing on', () => {
   for (const [name, path] of Object.entries(pages)) {
-    it(`${name}, on a desktop in light`, () =>
+    it(`${name}, on a desktop in light`, ({ expect }) =>
       onPage(path, async (page) => {
         expect(await violations(page)).toEqual([])
       }))
 
-    it(`${name}, on a phone in dark`, () =>
+    it(`${name}, on a phone in dark`, ({ expect }) =>
       onPage(
         path,
         async (page) => {
@@ -135,7 +136,7 @@ describe.concurrent('a dialog', () => {
   }
 
   for (const [name, opener] of Object.entries(dialogs)) {
-    it(`with ${name} passes axe, and hands the focus back`, () =>
+    it(`with ${name} passes axe, and hands the focus back`, ({ expect }) =>
       onPage('/', async (page) => {
         await opener(page).focus()
         const opened = await focusedName(page)
@@ -149,7 +150,7 @@ describe.concurrent('a dialog', () => {
       }))
   }
 
-  it('says which car a step brought', () =>
+  it('says which car a step brought', ({ expect }) =>
     onPage('/', async (page) => {
       await page.locator('article h2 a').first().press('Enter')
       const said = page.locator('dialog > [aria-live]')
@@ -160,7 +161,7 @@ describe.concurrent('a dialog', () => {
 })
 
 describe.concurrent('a control that goes hands the focus on', () => {
-  it('from one filter chip to the next, and then to the search', () =>
+  it('from one filter chip to the next, and then to the search', ({ expect }) =>
     onPage(pages['a filtered list'], async (page) => {
       const chips = page.getByRole('button', { name: /, fjarlægja síu$/ })
       const second = await chips.nth(1).getAttribute('aria-label')
@@ -173,7 +174,19 @@ describe.concurrent('a control that goes hands the focus on', () => {
       expect(await focusedName(page)).toBe('Leita')
     }))
 
-  it('from one compared car to the next', () =>
+  it('one chip at a time, however long the key is held', ({ expect }) =>
+    onPage(pages['a filtered list'], async (page) => {
+      const chips = page.getByRole('button', { name: /, fjarlægja síu$/ })
+      await chips.first().focus()
+      await page.keyboard.down('Enter')
+      await expect.poll(() => chips.count()).toBe(1)
+      // A key already down sends a repeat
+      await page.keyboard.down('Enter')
+      await page.waitForTimeout(300)
+      expect(await chips.count()).toBe(1)
+    }))
+
+  it('from one compared car to the next', ({ expect }) =>
     onPage('/', async (page) => {
       const toggles = page.getByRole('button', { name: 'Bera saman' })
       const removers = page.getByRole('button', { name: /úr samanburði$/ })
@@ -194,9 +207,105 @@ describe.concurrent('a control that goes hands the focus on', () => {
       await expect.poll(() => removers.count()).toBe(1)
       expect(await focusedName(page)).toBe(second)
     }))
+
+  it('from the last compared car, when a filter has it off the list', ({
+    expect,
+  }) =>
+    onPage('/', async (page) => {
+      const picked = page.locator('article').first()
+      const id = await picked.getAttribute('id')
+      await picked.getByRole('button', { name: 'Bera saman' }).press('Space')
+      const other = cars.find((car) => car.make !== cars[0]!.make)!
+      await page.goto(`/${serializeFilters({ make: [other.make] })}`)
+      expect(await page.locator(`[id="${id}"]`).count()).toBe(0)
+
+      const remover = page.getByRole('button', { name: /úr samanburði$/ })
+      await remover.press('Enter')
+      await remover.waitFor({ state: 'detached' })
+      expect(await focusedName(page)).toBe('Leita')
+    }))
 })
 
-it('keeps the sorting apart at twice the text size', () =>
+it('scrolls the focus clear of the compare tray and its pills', ({ expect }) =>
+  onPage(
+    '/',
+    async (page) => {
+      await page
+        .getByRole('button', { name: 'Bera saman' })
+        .first()
+        .press('Space')
+      const pills = page.getByRole('group', {
+        name: 'Bílar til að bera saman við',
+      })
+      await pills.waitFor()
+      const { y: top } = (await pills.boundingBox())!
+
+      // On screen but behind the pills, just over the tray
+      const link = page.locator('article h2 a').nth(4)
+      await link.evaluate((element, behind) => {
+        window.scrollBy(0, element.getBoundingClientRect().top - behind)
+      }, top + 10)
+      await page.waitForTimeout(300)
+      await link.evaluate((element: HTMLElement) => element.focus())
+
+      const { y, height } = (await link.boundingBox())!
+      expect(y + height).toBeLessThanOrEqual(top)
+    },
+    phone,
+  ))
+
+it('reads an answer as words, and keeps a wide table to itself', ({ expect }) =>
+  onPage(
+    '/',
+    async (page) => {
+      const answer = [
+        '## Tveir kostir',
+        '**Skoðaðu** [Kia](https://example.com/a_(b)).',
+        '| Bíll | Drægni | Verð | Hröðun | Rafhlaða | Sæti | Vefur |\n|--|--|--|--|--|--|--|\n| Kia EV4 | 612 km | 6.390.777 kr. | 7,7 s | 81,4 kWh | 5 | [Askja](https://example.com) |',
+      ].join('\n\n')
+      const chunks = [
+        { type: 'start', messageId: 'answer' },
+        { type: 'text-start', id: 'text' },
+        { type: 'text-delta', id: 'text', delta: answer },
+        { type: 'text-end', id: 'text' },
+        { type: 'finish' },
+      ]
+      // In place of the model, over the block on every other /api call
+      await page.route('**/api/chat', (route) =>
+        route.fulfill({
+          headers: {
+            'content-type': 'text/event-stream',
+            'x-vercel-ai-ui-message-stream': 'v1',
+          },
+          body: [...chunks.map((chunk) => JSON.stringify(chunk)), '[DONE]']
+            .map((data) => `data: ${data}\n\n`)
+            .join(''),
+        }),
+      )
+      const input = page.getByPlaceholder('Spurðu Veldu Rafbíl')
+      await input.fill('Hvaða bíll?')
+      await input.press('Enter')
+      await page.locator('dialog table').waitFor()
+
+      const said = page.locator('dialog section > [aria-live]')
+      await expect.poll(() => said.textContent()).toContain('Tveir kostir')
+      expect(await said.textContent()).toMatch(
+        /Skoðaðu Kia\.[^|*[\]-]*Kia EV4, 612 km, [^|*[\]-]*Askja, /,
+      )
+      expect(await violations(page)).toEqual([])
+
+      const sideways = await page.evaluate(() => {
+        const panel = document
+          .querySelector('dialog table')!
+          .closest('.overflow-y-auto')!
+        return panel.scrollWidth - panel.clientWidth
+      })
+      expect(sideways).toBe(0)
+    },
+    phone,
+  ))
+
+it('keeps the sorting apart at twice the text size', ({ expect }) =>
   onPage(
     '/',
     async (page) => {
