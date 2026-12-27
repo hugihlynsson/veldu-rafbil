@@ -5,7 +5,6 @@ import {
   filterUrlKeys,
   filtersFromValues,
   valuesFromFilters,
-  type FilterValues,
   type Filters,
 } from './filters'
 import {
@@ -34,7 +33,7 @@ export type SearchParams = Record<string, string | Array<string> | undefined>
 const loadFilterValues = createLoader(filterParsers, { urlKeys: filterUrlKeys })
 
 export const getFiltersFromQuery = (query: SearchParams): Filters =>
-  filtersFromValues(loadFilterValues(query) as FilterValues)
+  filtersFromValues(loadFilterValues(query))
 
 const serializeFilterValues = createSerializer(filterParsers, {
   urlKeys: filterUrlKeys,

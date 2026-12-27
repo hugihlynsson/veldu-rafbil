@@ -40,9 +40,9 @@ export const withSuggestion = (
   suggestion: Pick<FilterSuggestion, 'key' | 'value'>,
 ): Filters => ({ ...filters, [suggestion.key]: suggestion.value })
 
-const sameValue = (a: unknown, b: unknown) =>
+export const sameFilterValue = (a: unknown, b: unknown): boolean =>
   Array.isArray(a) && Array.isArray(b)
-    ? [...a].sort().join() === [...b].sort().join()
+    ? a.map(String).sort().join() === b.map(String).sort().join()
     : a === b
 
 const suggestionSchema = z.object({
@@ -134,7 +134,7 @@ export const rankSuggestions = (
   for (const offered of ordered) {
     const suggestion = joinedMakes(offered, current)
     if (kept.length === MAX_SUGGESTIONS) break
-    if (sameValue(current[suggestion.key], suggestion.value)) continue
+    if (sameFilterValue(current[suggestion.key], suggestion.value)) continue
     if (kept.some(({ key }) => key === suggestion.key)) continue
 
     const alone = count(withSuggestion(current, suggestion))

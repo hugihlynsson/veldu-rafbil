@@ -7,7 +7,7 @@ import { sellerLink } from '@/modules/sellerLink'
 
 const run = async (car: string) =>
   // The options are only along for the ride; this tool reads none of them
-  (await getSellerLinkTool.execute!({ car }, {
+  (await getSellerLinkTool.execute({ car }, {
     toolCallId: 'test',
     messages: [],
   } as never)) as { carName: string; sellerPage?: string; error?: string }

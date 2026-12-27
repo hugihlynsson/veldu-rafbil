@@ -14,7 +14,7 @@ const run = async (
   tool: Tool = createFetchCarDetailsTool(),
 ): Promise<{ specifications: string; source?: string; found?: boolean }> => {
   // The options are only along for the ride; this tool reads none of them
-  const result = await tool.execute!({ car }, {
+  const result = await tool.execute({ car }, {
     toolCallId: 'test',
     messages: [],
   } as never)
