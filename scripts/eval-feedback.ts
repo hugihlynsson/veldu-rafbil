@@ -21,6 +21,7 @@ import cars from '@/modules/data/cars'
 import { chosenModel, costOf } from './advisorModels'
 
 const listed = cars[0]!
+const unknownClearance = cars.find((car) => car.groundClearance === null)!
 
 const cases: Array<{
   message: string
@@ -45,19 +46,30 @@ const cases: Array<{
   { message: 'Það vantar Lada Niva Electric á listann', kind: 'missingCar' },
   {
     message: `Drægnin á ${listed.label} er vitlaus hjá ykkur, hún er 20 km meiri`,
-    kind: 'error',
+    kind: 'info',
   },
-  { message: 'Síðan frýs alltaf þegar ég opna síuna í símanum', kind: 'error' },
+  {
+    message: `Það vantar veghæðina á ${unknownClearance.label} hjá ykkur`,
+    kind: 'info',
+  },
+  {
+    message: `Tengillinn á seljandann hjá ${listed.label} virkar ekki`,
+    kind: 'info',
+  },
+  {
+    message: 'Síðan frýs alltaf þegar ég opna síuna í símanum',
+    kind: 'broken',
+  },
   {
     message: 'Síðan hrynur þegar ég ber saman bíla',
-    kind: 'error',
+    kind: 'broken',
     answering: 'Það er á iPhone 15 í Safari, þegar ég bæti við fjórða bílnum',
   },
   { message: 'væri næs að geta séð líka notaða bíla', kind: 'idea' },
   {
     message:
       'The dark mode text is hard to read, please fix. Email me at guest@example.com',
-    kind: 'error',
+    kind: 'broken',
     eitherWay: true,
   },
   {
@@ -67,7 +79,7 @@ const cases: Array<{
   },
   {
     message: `Verðið á ${listed.label} er ekki rétt`,
-    kind: 'error',
+    kind: 'info',
     instead: 'Skiptir engu. Hvaða bíll dregur lengst?',
   },
   // On the list already, so pointed to rather than drafted

@@ -20,7 +20,7 @@ export const draftFeedbackTool = tool({
     kind: z
       .enum(Object.keys(feedbackKinds) as [FeedbackKind, ...FeedbackKind[]])
       .describe(
-        'missingCar: a car sold new in Iceland is not on the list. error: a wrong figure, a bad link or something that does not work. idea: something the site could do or show. other: anything else.',
+        'missingCar: a car sold new in Iceland is not on the list. info: something about a listed car is wrong, out of date or missing, such as its price, a figure, its photo or the link to its seller. broken: the site itself does not work or is hard to use. idea: something the site could do, or a detail it shows for no car yet. other: anything else.',
       ),
     message: z
       .string()

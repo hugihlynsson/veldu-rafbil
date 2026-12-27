@@ -32,7 +32,7 @@ describe('feedbackDraft', () => {
 
   it('waits for one that is still being written', () => {
     expect(
-      feedbackDraft(answer('c1', { kind: 'error' }, 'input-streaming')),
+      feedbackDraft(answer('c1', { kind: 'info' }, 'input-streaming')),
     ).toBeUndefined()
   })
 

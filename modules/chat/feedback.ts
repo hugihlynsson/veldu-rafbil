@@ -14,10 +14,14 @@ export const ACCEPT_FEEDBACK = 'Já, gerðu drög að ábendingu'
 /** Where the card sends what the visitor has read over */
 export const FEEDBACK_ENDPOINT = '/api/abending'
 
-/** What feedback is about, in the order the card offers it */
+/**
+ * What feedback is about, in the order the card offers it. `info` is put right
+ * in the car data and `broken` in the code.
+ */
 export const feedbackKinds = {
   missingCar: 'Bíl vantar',
-  error: 'Villa',
+  info: 'Upplýsingum ábótavant',
+  broken: 'Eitthvað virkar ekki',
   idea: 'Hugmynd',
   other: 'Annað',
 } as const
