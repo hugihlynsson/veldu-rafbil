@@ -12,6 +12,7 @@ import PricePill from '@/components/PricePill'
 import { photoZoom } from '@/components/photoZoom'
 import type { View } from '@/modules/list/view'
 import CompareToggle from '@/components/detail/CompareToggle'
+import { COMPARE_TRAY_ID } from '@/components/detail/CompareTray'
 import ShareButton from '@/components/ShareButton'
 import { carSlug } from '@/modules/data/getCarId'
 import { carPathOf } from '@/modules/detail/paths'
@@ -235,6 +236,17 @@ const NewCar: FunctionComponent<Props> = ({
                 'pointer-fine:opacity-0 pointer-fine:group-hover/car:opacity-100 pointer-fine:focus-visible:opacity-100',
             )}
           />
+
+          {/* The tray comes after every car, hundreds of tabs from here */}
+          {compared && (
+            <button
+              type="button"
+              onClick={() => document.getElementById(COMPARE_TRAY_ID)?.focus()}
+              className="sr-only border-0 rounded-full bg-cloud text-sm font-semibold text-tint cursor-pointer focus-visible:not-sr-only focus-visible:py-1 focus-visible:px-3"
+            >
+              Fara í samanburðinn
+            </button>
+          )}
         </div>
 
         <CarFigures

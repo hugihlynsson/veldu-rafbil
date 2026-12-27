@@ -21,6 +21,7 @@ import { getAnswerCards, getAnswerComparison } from '@/modules/chat/cars'
 import { getAnswerList, listHolds } from '@/modules/chat/answerList'
 import type { Filters } from '@/modules/list/filters'
 import { getRandomSuggestions } from '@/modules/chat/suggestions'
+import { spokenAnswer } from '@/modules/chat/spokenAnswer'
 import Modal, { panelMotion } from '@/components/Modal'
 import type { ChatSession } from './ChatEngine'
 import ChatHeader from './ChatHeader'
@@ -354,7 +355,7 @@ const ChatModal: React.FunctionComponent<Props> = ({
             {/* Announcing only the finished text keeps a screen reader from
             re-reading the whole message on every token */}
             <div aria-live="polite" className="sr-only">
-              {status !== 'streaming' ? lastAssistantText : ''}
+              {status !== 'streaming' ? spokenAnswer(lastAssistantText) : ''}
             </div>
           </section>
 

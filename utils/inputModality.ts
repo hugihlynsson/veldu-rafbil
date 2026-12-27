@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { type MouseEvent, useEffect } from 'react'
 
 type Modality = 'pointer' | 'touch' | 'keyboard'
 
@@ -8,6 +8,13 @@ let modality: Modality = 'pointer'
 let isTracking = false
 
 export const getInputModality = (): Modality => modality
+
+/**
+ * A button pressed by a key or a screen reader rather than pointed at. Asked of
+ * the click, as VoiceOver presses with ctrl and alt held, which are passed over
+ * below.
+ */
+export const isPressedByKey = (event: MouseEvent): boolean => event.detail === 0
 
 const handlePointerDown = (event: PointerEvent) => {
   modality = event.pointerType === 'touch' ? 'touch' : 'pointer'

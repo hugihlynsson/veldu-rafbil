@@ -1,4 +1,9 @@
-import { useEffect, useRef, type FunctionComponent } from 'react'
+import {
+  useEffect,
+  useRef,
+  type FunctionComponent,
+  type MouseEvent,
+} from 'react'
 import clsx from 'clsx'
 import { trackEvent } from 'fathom-client'
 import dynamic from 'next/dynamic'
@@ -9,7 +14,7 @@ import type { Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
 import { comparisonPathOf } from '@/modules/detail/paths'
 import { MAX_COMPARED, MIN_COMPARED } from '@/modules/detail/comparison'
-import { getInputModality } from '@/utils/inputModality'
+import { getInputModality, isPressedByKey } from '@/utils/inputModality'
 import { rememberListSearch } from '@/utils/listReturn'
 import CrossIcon from '@/components/CrossIcon'
 import PlusIcon from '@/components/PlusIcon'
@@ -27,6 +32,9 @@ interface Props {
   onRemove: (car: Car) => void
   onAdd: (car: Car) => void
 }
+
+/** What a compared car's card moves the focus to, past the rest of the list */
+export const COMPARE_TRAY_ID = 'samanburdur'
 
 const slot = 'relative h-12 w-18 shrink-0 rounded-xl'
 const button =
@@ -49,6 +57,19 @@ const CompareTray: FunctionComponent<Props> = ({ cars, onRemove, onAdd }) => {
     focusCompare.current = getInputModality() === 'keyboard'
     onAdd(car)
   }
+  // Nor does taking a car out by key: on to the next one's button, or back to
+  // the card of the last, as the tray goes with it
+  const buttons = useRef<HTMLUListElement>(null)
+  const remove = (car: Car, event: MouseEvent) => {
+    if (isPressedByKey(event)) {
+      const all = buttons.current?.querySelectorAll('button') ?? []
+      const index = cars.indexOf(car)
+      const next =
+        all[index + 1] ?? all[index - 1] ?? document.getElementById(car.id)
+      next?.focus()
+    }
+    onRemove(car)
+  }
   const count = cars.length
   useEffect(() => {
     if (!focusCompare.current) return
@@ -63,8 +84,10 @@ const CompareTray: FunctionComponent<Props> = ({ cars, onRemove, onAdd }) => {
       data-compare-suggestions={suggesting || undefined}
     >
       <section
+        id={COMPARE_TRAY_ID}
+        tabIndex={-1}
         aria-label="Samanburður"
-        className="pointer-events-auto w-[min(25rem,calc(100vw-1.5rem))] animate-bar-in"
+        className="pointer-events-auto rounded-sheet w-[min(25rem,calc(100vw-1.5rem))] animate-bar-in"
       >
         <div className="flex flex-col gap-2 p-2 bg-veil/70 backdrop-blur-xl rounded-sheet shadow-(--shadow-pill) border border-edge">
           <div className="flex items-center justify-between gap-3 pl-1.5">
@@ -107,7 +130,7 @@ const CompareTray: FunctionComponent<Props> = ({ cars, onRemove, onAdd }) => {
             )}
           </div>
 
-          <ul className="flex gap-1.5 m-0 p-0 list-none">
+          <ul ref={buttons} className="flex gap-1.5 m-0 p-0 list-none">
             {cars.map((car) => (
               <li key={car.id} className={clsx(slot, 'animate-bar-in')}>
                 {/* The size the box renders at, so the pair lands on 128 */}
@@ -121,7 +144,7 @@ const CompareTray: FunctionComponent<Props> = ({ cars, onRemove, onAdd }) => {
                 <button
                   type="button"
                   aria-label={`Taka ${car.label} úr samanburði`}
-                  onClick={() => onRemove(car)}
+                  onClick={(event) => remove(car, event)}
                   // A hit area past the small badge it draws
                   className="absolute -top-2.5 -right-2.5 p-1 border-0 bg-transparent cursor-pointer group"
                 >

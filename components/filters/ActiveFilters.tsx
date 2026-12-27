@@ -1,9 +1,10 @@
 import clsx from 'clsx'
 
 import type { Filters } from '@/modules/list/filters'
-import { activeChips } from '@/modules/list/filterChips'
+import { activeChips, removeChipLabel } from '@/modules/list/filterChips'
 import { agree } from '@/modules/copy/plural'
 import SearchIcon from '@/components/SearchIcon'
+import { isPressedByKey } from '@/utils/inputModality'
 import { chipOff, chipOn } from './chipTone'
 
 // Stone rather than clay for the label and the cross, which on the fill of a
@@ -40,12 +41,19 @@ const ActiveFilters = ({
         </div>
       )}
       <div className="flex flex-wrap gap-2 self-start max-w-full -ml-0.5">
-        {chips.map(({ name, label, value, removeLabel }) => (
+        {chips.map(({ name, label, value }) => (
           <button
             key={name}
-            aria-label={removeLabel}
+            aria-label={removeChipLabel({ label, value })}
             className={filterClasses}
-            onClick={() => onRemoveFilter(name)}
+            onClick={(event) => {
+              // The chip goes, and would take a keyboard's place on the page
+              // with it. There is always a next one: Leita comes last.
+              const next = event.currentTarget.nextElementSibling
+              if (isPressedByKey(event) && next instanceof HTMLElement)
+                next.focus()
+              onRemoveFilter(name)
+            }}
           >
             {label}{' '}
             <span className="text-tint transition-colors ml-0.75">{value}</span>

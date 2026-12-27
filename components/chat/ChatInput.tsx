@@ -287,6 +287,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
               onChange={handleInputChange}
               onFocus={handleFocus}
               placeholder={PLACEHOLDER}
+              aria-label={PLACEHOLDER}
               // The ring lives on the form, so it wraps the whole pill. Free to
               // shrink, as a field's own width of some 20 characters would push
               // the button out of a pill that larger text has filled
