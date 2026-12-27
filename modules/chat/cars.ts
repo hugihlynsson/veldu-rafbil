@@ -36,15 +36,17 @@ export const getAnswerCars = (message: ChatMessage): Car[] => {
 
 /**
  * The cars to show under an answer. None when the page in view is about every
- * one of them already; beside another car the page's own stays, as the two
- * are there to compare.
+ * one of them already, unless they narrow its comparison to fewer cars;
+ * beside another car the page's own stays, as the two are there to compare.
  */
 export const getAnswerCards = (
   message: ChatMessage,
   about: ReadonlyArray<string> = [],
 ): Car[] => {
   const answerCars = getAnswerCars(message)
-  return answerCars.every((car) => about.includes(carSlug(car)))
+  const narrows =
+    answerCars.length >= MIN_COMPARED && answerCars.length < about.length
+  return !narrows && answerCars.every((car) => about.includes(carSlug(car)))
     ? []
     : answerCars
 }

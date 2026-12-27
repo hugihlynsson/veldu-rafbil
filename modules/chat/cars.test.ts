@@ -112,6 +112,15 @@ describe('getAnswerCards', () => {
     expect(getAnswerCards(answer('…', [second.id, first.id]), page)).toEqual([])
   })
 
+  it('keeps the ones that narrow a comparison to fewer cars', () => {
+    const page = [first, second, third].map(carSlug)
+    expect(getAnswerCards(answer('…', [second.id, first.id]), page)).toEqual([
+      second,
+      first,
+    ])
+    expect(getAnswerCards(answer('…', [first.id]), page)).toEqual([])
+  })
+
   it('keeps the car the page is about beside another', () => {
     expect(
       getAnswerCards(answer('…', [first.id, second.id]), [carSlug(first)]),
