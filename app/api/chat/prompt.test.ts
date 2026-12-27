@@ -203,6 +203,12 @@ describe('the assistant system prompt', () => {
     expect(systemPrompt).toContain(`[q:${ACCEPT_FEEDBACK}]`)
   })
 
+  // Few visitors know the name, and feedback to a stranger feels personal
+  it('does not say who gets the feedback unless asked', () => {
+    expect(systemPrompt).toContain('Nefndu ekki hver fær ábendinguna')
+    expect(systemPrompt).not.toContain('til Huga')
+  })
+
   it("leaves the visitor's gender out of how it is addressed", () => {
     expect(systemPrompt).toContain('Þú veist ekki kyn notandans')
     expect(systemPrompt).not.toContain('sendir sjálfur')

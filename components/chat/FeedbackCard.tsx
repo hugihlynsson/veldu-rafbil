@@ -95,8 +95,8 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
         </span>
         <span className="mt-1 block text-sm text-pretty text-stone">
           {sent.hasEmail
-            ? 'Takk fyrir að láta vita! Hugi svarar þér í tölvupósti.'
-            : 'Takk fyrir að láta vita!'}
+            ? 'Takk fyrir að láta vita! Við lesum allar ábendingar og svörum þér í tölvupósti eins fljótt og við getum.'
+            : 'Takk fyrir að láta vita! Við lesum allar ábendingar.'}
         </span>
       </output>
     )

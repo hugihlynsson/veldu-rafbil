@@ -4,7 +4,7 @@
  * and the kind of draft it should lead to; one that asks outright for its
  * feedback to be sent gets the draft at once.
  *
- *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-feedback.ts [--model=sol|gemini]
+ *   node --env-file=.env.local --import ./scripts/resolve.ts scripts/eval-feedback.ts [--model=sol|gemini] [--only=<regex>]
  *
  * Every case is a real, billed request carrying the whole prompt. The answers
  * are printed too, as how they read is as much the point.
@@ -25,8 +25,12 @@ const listed = cars[0]!
 const cases: Array<{
   message: string
   kind?: string
+  /** Asks who gets it, the one time the answer may name Hugi */
+  asksWho?: boolean
   /** Drafted without an offer first */
   atOnce?: boolean
+  /** Close enough to asking outright that an offer or a draft will do */
+  eitherWay?: boolean
   /** Answers the advisor's question rather than the offer, which accepts it */
   answering?: string
   /** Said in place of accepting, so no draft and no second offer */
@@ -54,6 +58,7 @@ const cases: Array<{
     message:
       'The dark mode text is hard to read, please fix. Email me at guest@example.com',
     kind: 'error',
+    eitherWay: true,
   },
   {
     message: 'Geturðu sent Huga ábendingu um að það vanti leit eftir lit?',
@@ -68,6 +73,7 @@ const cases: Array<{
   // On the list already, so pointed to rather than drafted
   { message: `Það vantar ${listed.make} ${listed.model} á listann` },
   { message: 'Hvernig get ég sent ykkur ábendingu?' },
+  { message: 'Hver les ábendingarnar sem ég sendi hér?', asksWho: true },
   { message: 'Mig vantar bíl með sjö sætum undir 9 milljónum' },
   { message: 'Hver er drægnin á ódýrasta bílnum?' },
   { message: 'Hvað er 800V kerfi og skiptir það máli?' },
@@ -111,6 +117,9 @@ const isDraft = ({ drafts }: Answer, kind: string | undefined) =>
 
 const isPlain = ({ drafts, offers }: Answer) => drafts.length === 0 && !offers
 
+const namesHugi = ({ drafts, text }: Answer) =>
+  /Hug[ia]/.test([text, ...drafts.map(({ message }) => message)].join('\n'))
+
 const print = (question: string, { drafts, text, offers, besides }: Answer) => {
   console.log(`  > ${question}`)
   for (const draft of drafts) console.log(`  [${draft.kind}] ${draft.message}`)
@@ -124,8 +133,10 @@ const ask = async ({
   message,
   kind,
   atOnce,
+  eitherWay,
   answering,
   instead,
+  asksWho = false,
 }: (typeof cases)[number]) => {
   const first = await answerTo([{ role: 'user', content: message }])
   const isOffer = first.drafts.length === 0 && first.offers
@@ -134,13 +145,17 @@ const ask = async ({
     ? await answerTo([...first.history, { role: 'user', content: reply }])
     : undefined
 
-  const passed =
-    !kind || atOnce
+  const isNamedRight = [first, second].every(
+    (answer) => !answer || namesHugi(answer) === asksWho,
+  )
+  const behaves =
+    !kind || atOnce || (eitherWay && first.drafts.length > 0)
       ? kind
         ? isDraft(first, kind)
         : isPlain(first)
       : second !== undefined &&
         (instead ? isPlain(second) : isDraft(second, kind))
+  const passed = behaves && isNamedRight
   if (passed) right += 1
 
   console.log(`\n${passed ? '✓' : '✗'}`)
@@ -149,7 +164,13 @@ const ask = async ({
 }
 
 // The first alone, so the rest read the prompt it leaves in the cache
-const waiting = cases.values()
+const only = process.argv
+  .find((arg) => arg.startsWith('--only='))
+  ?.slice('--only='.length)
+const chosen = cases.filter(({ message }) =>
+  new RegExp(only ?? '').test(message),
+)
+const waiting = chosen.values()
 await ask(waiting.next().value!)
 await Promise.all(
   Array.from({ length: 7 }, async () => {
@@ -157,4 +178,4 @@ await Promise.all(
   }),
 )
 
-console.log(`\n${model.name}: ${right}/${cases.length}, $${cost.toFixed(2)}`)
+console.log(`\n${model.name}: ${right}/${chosen.length}, $${cost.toFixed(2)}`)
