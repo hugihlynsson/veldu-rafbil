@@ -455,7 +455,7 @@
   html:has(#samanburdur) {
     scroll-padding-bottom: 9.5rem;
   }
-  html:has([data-compare-suggestions]) {
+  html:has(#samanburdur):has([data-compare-suggestions]) {
     scroll-padding-bottom: 15.5rem;
   }
 
@@ -608,7 +608,10 @@
     --cell-x: 10px;
     /* Out to the panel's edges, which the message's px-5 holds the text off,
        and back in by less than that: by a cell's padding and the border
-       less, so the first column's text lines up with the answer's */
+       less, so the first column's text lines up with the answer's.
+       Positioned, so it holds a link's sr-only text, which would otherwise
+       scroll the chat sideways */
+    position: relative;
     overflow-x: auto;
     margin: 0.75em calc(var(--spacing) * -5);
     padding: 0 calc(var(--spacing) * 5 - var(--cell-x) - 1px);
