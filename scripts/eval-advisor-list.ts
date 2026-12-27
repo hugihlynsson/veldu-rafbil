@@ -170,7 +170,7 @@ const main = async () => {
     Object.fromEntries(
       Object.entries(filters).map(([key, value]) => [
         key,
-        Array.isArray(value) ? value.toSorted() : value,
+        Array.isArray(value) ? value.map(String).toSorted() : value,
       ]),
     )
   const right = (result: Result) =>

@@ -26,7 +26,6 @@ export const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
-  reactStrictMode: true,
   reactCompiler: true,
   experimental: {
     // Turned off, the compiler falls back to babel-plugin-react-compiler,
@@ -49,7 +48,6 @@ const nextConfig: NextConfig = {
     // No query string, so a photo already cached cannot be asked for again
     // under a fresh URL
     localPatterns: [{ pathname: '/images/**', search: '' }],
-    qualities: [75],
     // 31 days: the point Vercel stops counting the cache write
     minimumCacheTTL: 2678400,
   },

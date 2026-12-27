@@ -69,12 +69,15 @@ describe('splitting markers out of an answer', () => {
   })
 
   it('gives the same result a character at a time', () => {
-    expect(streamed([...answer])).toMatchObject({ text: clean, ...markers })
+    expect(streamed(answer.split(''))).toMatchObject({
+      text: clean,
+      ...markers,
+    })
   })
 
   // Nothing of a marker may flash on screen before it is recognised
   it('never shows part of a marker', () => {
-    for (const chunk of streamed([...answer]).shown) {
+    for (const chunk of streamed(answer.split('')).shown) {
       expect(chunk).not.toMatch(/\[|q:|car:|list:|listi:/)
     }
   })
@@ -185,7 +188,7 @@ describe('splitting markers out of an answer', () => {
         lists: [],
       }
       expect(splitMarkers(text), stray).toEqual(expected)
-      expect(streamed([...text]), stray).toMatchObject(expected)
+      expect(streamed(text.split('')), stray).toMatchObject(expected)
     }
   })
 
@@ -201,7 +204,7 @@ describe('splitting markers out of an answer', () => {
         lists: [],
       }
       expect(splitMarkers(text), text).toEqual(expected)
-      expect(streamed([...text]), text).toMatchObject(expected)
+      expect(streamed(text.split('')), text).toMatchObject(expected)
     }
   })
 

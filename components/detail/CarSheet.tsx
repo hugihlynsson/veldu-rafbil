@@ -170,7 +170,6 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
             {/* Scroll padding for the chat bar raised over it, which a link
                 tabbed to would otherwise scroll in behind */}
             {/* Only links are clicked here, and Enter on one clicks it too */}
-            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
             <div
               ref={panelRef}
               tabIndex={-1}

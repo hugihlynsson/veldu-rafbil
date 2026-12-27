@@ -69,9 +69,10 @@ describe('getFiltersFromQuery', () => {
   })
 
   it('accepts a repeated param as well as the comma form', () => {
-    expect(
-      getFiltersFromQuery({ drif: ['AWD', 'RWD'] as unknown as string }).drive,
-    ).toEqual(['AWD', 'RWD'])
+    expect(getFiltersFromQuery({ drif: ['AWD', 'RWD'] }).drive).toEqual([
+      'AWD',
+      'RWD',
+    ])
   })
 
   it('treats separators on their own as no filter at all', () => {

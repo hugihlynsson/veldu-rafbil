@@ -14,9 +14,9 @@ const googlebot =
 // The cache is Next's and the writing a model's: both stand in here, so what
 // is tested is who gets as far as buying a verdict
 const loadGet = async ({
-  written = null as Verdict | null,
-  slugs = undefined as unknown,
-} = {}) => {
+  written = null,
+  slugs,
+}: { written?: Verdict | null; slugs?: unknown } = {}) => {
   vi.resetModules()
   const writeVerdict = vi.fn(() => ({
     events: [{ type: 'verdict', verdict }],

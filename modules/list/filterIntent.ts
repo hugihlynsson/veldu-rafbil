@@ -241,9 +241,9 @@ const inflectionsOf = (make: string) =>
 /** Whether two words are one swap of neighbouring letters apart */
 const oneSwapApart = (a: string, b: string) => {
   if (a.length !== b.length) return false
-  const [first, second, ...more] = [...a].flatMap((letter, i) =>
-    letter === b[i] ? [] : [i],
-  )
+  const [first, second, ...more] = a
+    .split('')
+    .flatMap((letter, i) => (letter === b[i] ? [] : [i]))
   return (
     first !== undefined &&
     second === first + 1 &&

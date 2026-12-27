@@ -1,6 +1,6 @@
 import { useQueryStates } from 'nuqs'
 
-import type { Filters, FilterValues } from '@/modules/list/filters'
+import type { Filters } from '@/modules/list/filters'
 import { liftMakes } from '@/modules/list/makes'
 import type { Sorting } from '@/modules/list/sorting'
 import type { View } from '@/modules/list/view'
@@ -29,7 +29,7 @@ export const useFilters = () => {
 
   // Read lifted, so an old link's make shows in the row; written as given, as
   // CarList lifts what it sets to tell whether anything changed
-  const filters = liftMakes(filtersFromValues(values as FilterValues))
+  const filters = liftMakes(filtersFromValues(values))
 
   const setFilters = (next: Filters) => void setValues(valuesFromFilters(next))
 

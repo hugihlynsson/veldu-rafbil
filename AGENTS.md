@@ -18,13 +18,14 @@ anything beyond a data edit. The first three run on every pull request; Vercel
 builds the preview, so CI does not repeat the build. The build needs no
 environment variables and should print no warnings.
 
-The lint budget is zero. `.oxlintrc.json` keeps a few rules at warning rather
-than error, where the real fix would be a bigger refactor than whatever you came
-here to do, and a clean checkout produces none of them. A warning your change
-introduces is yours to fix; downgrading a rule to clear a run is not a fix.
+Every lint rule is an error, and the ones that need types run too, which is
+what `oxlint-tsgolint` is installed for. Downgrading a rule to clear a run is
+not a fix.
 
-Formatting takes care of itself — a husky pre-commit hook runs oxfmt over the
-staged files and then oxlint over the repo, so don't hand-format.
+Formatting takes care of itself — the pre-commit hook in `.husky/` runs oxfmt
+over the staged files and then oxlint over the repo, so don't hand-format. A new
+worktree has the hook from the start, and needs `npm ci` before its first
+commit.
 
 Tests are Vitest and live next to what they test. They cover the pure logic in
 `modules/` and beside the routes; there are no component tests. Two kinds are

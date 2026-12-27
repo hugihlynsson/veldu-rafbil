@@ -1,4 +1,5 @@
 import type { FilterKey, Filters, FilterValue } from '@/modules/list/filters'
+import { sameFilterValue } from '@/modules/list/filterSuggestions'
 import { buildIntentQuestions } from './questions'
 
 /** The labels of the model's options any one of which reads the request right */
@@ -864,9 +865,7 @@ const sameValue = (
       sameValue(key, values.get(label) as Expectation[FilterKey], actual),
     )
   }
-  return Array.isArray(expected) && Array.isArray(actual)
-    ? [...expected].sort().join() === [...actual].sort().join()
-    : expected === actual
+  return sameFilterValue(expected, actual)
 }
 
 export interface CaseScore {

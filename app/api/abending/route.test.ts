@@ -30,7 +30,7 @@ const load = async ({ apiKey = 're_test', status = 200 } = {}) => {
       }),
     )
   const sent = (call = 0) =>
-    JSON.parse(String(resend.mock.calls[call]?.[1]?.body))
+    JSON.parse(resend.mock.calls[call]?.[1]?.body as string)
   return { post, resend, sent }
 }
 

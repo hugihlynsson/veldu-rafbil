@@ -5,22 +5,22 @@ on:
   push:
     branches: [main]
 
+# The repo's default token can write, and this runs whatever npm installed
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        # Every major package.json engines promises
-        node: [26]
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node }}
+          node-version-file: package.json
           cache: npm
 
-      # husky's prepare script has nothing to install in CI
+      # prepare only sets up the pre-commit hook
       - run: npm ci --ignore-scripts
 
       # The pre-commit hook formats, but a commit from the web editor skips it
