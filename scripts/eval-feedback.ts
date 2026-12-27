@@ -110,7 +110,9 @@ const answerTo = async (messages: ModelMessage[]) => {
   const drafts = steps
     .flatMap(({ toolCalls }) => toolCalls)
     .filter(({ toolName }) => toolName === FEEDBACK_TOOL)
-    .map(({ input }) => input as { kind: string; message: string })
+    .map(
+      ({ input }) => input as { kind: string; title: string; message: string },
+    )
   cost += costOf(model, totalUsage)
   const answer = splitMarkers(text)
   return {
@@ -130,11 +132,16 @@ const isDraft = ({ drafts }: Answer, kind: string | undefined) =>
 const isPlain = ({ drafts, offers }: Answer) => drafts.length === 0 && !offers
 
 const namesHugi = ({ drafts, text }: Answer) =>
-  /Hug[ia]/.test([text, ...drafts.map(({ message }) => message)].join('\n'))
+  /Hug[ia]/.test(
+    [text, ...drafts.flatMap(({ title, message }) => [title, message])].join(
+      '\n',
+    ),
+  )
 
 const print = (question: string, { drafts, text, offers, besides }: Answer) => {
   console.log(`  > ${question}`)
-  for (const draft of drafts) console.log(`  [${draft.kind}] ${draft.message}`)
+  for (const draft of drafts)
+    console.log(`  [${draft.kind}] ${draft.title}: ${draft.message}`)
   console.log(`  ${text.replaceAll('\n', '\n  ')}${offers ? ' (offers)' : ''}`)
   if (drafts.length > 0 && besides > 0) {
     console.log('  (with cars or follow-ups beside the draft)')

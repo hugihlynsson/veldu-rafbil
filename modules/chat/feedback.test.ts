@@ -30,6 +30,15 @@ describe('feedbackDraft', () => {
     expect(feedbackDraft(answer('c1', draft))).toEqual({ id: 'c1', ...draft })
   })
 
+  it('goes without a title the route would refuse, or that is not there', () => {
+    const titled = (title: unknown) =>
+      feedbackDraft(answer('c1', { ...draft, title }))?.title
+    expect(titled(' BYD Sealion 7 ')).toBe('BYD Sealion 7')
+    for (const title of [undefined, 3, ' ', 'a'.repeat(101)]) {
+      expect(titled(title)).toBeUndefined()
+    }
+  })
+
   it('waits for one that is still being written', () => {
     expect(
       feedbackDraft(answer('c1', { kind: 'info' }, 'input-streaming')),
