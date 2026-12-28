@@ -32,7 +32,7 @@ const read = async ({ params }: Props) => {
 export const generateMetadata = async (props: Props): Promise<Metadata> => {
   const page = await read(props)
   const [newest] = page?.days ?? []
-  if (!page || !newest) return { title: 'Veldu Rafbíl' }
+  if (!page || !newest) return { title: 'Síðan fannst ekki – Veldu Rafbíl' }
 
   const title = `Uppfærslur ${daysRangeText(page.days)} – Veldu Rafbíl`
   return {

@@ -11,50 +11,41 @@ export type ChipText = {
   label: string
   /** The value as the chip shows it, arrow included */
   value: string
-  /** The whole button's label, since the visible text alone reads as a fragment */
-  removeLabel: string
 }
 
-// Written out one by one because the aria-label needs the Icelandic case after
-// "Fjarlægja". Mapped over `Filters`, so a new filter has to be given a chip
-// before it compiles, and a filter on the page can always be switched off.
+// Mapped over `Filters`, so a new filter has to be given a chip before it
+// compiles, and a filter on the page can always be switched off.
 const chipText: {
   [Key in keyof Filters]-?: (value: FilterValue<Key>) => ChipText
 } = {
   make: (makes) => ({
     label: 'Merki:',
     value: makes.join(', '),
-    removeLabel: `Fjarlægja merkjasíu: ${makes.join(', ')}`,
   }),
   name: (names) => ({
     label: 'Nafn:',
     value: names.join(', '),
-    removeLabel: `Fjarlægja nafnasíu: ${names.join(', ')}`,
   }),
   price: (max) => {
     const price = addDecimalSeparators(max)
     return {
       label: 'Verð:',
       value: `↓${price} kr.`,
-      removeLabel: `Fjarlægja verðsíu: hámark ${price} kr.`,
     }
   },
   range: (min) => ({
     label: 'Drægni:',
     value: `↑${min} km.`,
-    removeLabel: `Fjarlægja drægnisíu: lágmark ${min} km`,
   }),
   seats: (min) => ({
     label: 'Sæti:',
     value: `${min}+`,
-    removeLabel: `Fjarlægja sætasíu: lágmark ${min} sæti`,
   }),
   towing: (min) => {
     const kg = addDecimalSeparators(min)
     return {
       label: 'Dráttargeta:',
       value: `↑${kg} kg`,
-      removeLabel: `Fjarlægja dráttargetusíu: lágmark ${kg} kg`,
     }
   },
   groundClearance: (min) => {
@@ -62,13 +53,11 @@ const chipText: {
     return {
       label: 'Veghæð:',
       value: `↑${mm} mm`,
-      removeLabel: `Fjarlægja veghæðarsíu: lágmark ${mm} mm`,
     }
   },
   drive: (drives) => ({
     label: 'Drif:',
     value: drives.join(', '),
-    removeLabel: `Fjarlægja drifsíu: ${drives.join(', ')}`,
   }),
   acceleration: (max) => {
     const seconds = fixedText(max, 1)
@@ -76,7 +65,6 @@ const chipText: {
       // The only one without a colon, as it has always read
       label: 'Hröðun',
       value: `↓${seconds} s`,
-      removeLabel: `Fjarlægja hröðunarsíu: hámark ${seconds} sekúndur`,
     }
   },
   value: (max) => {
@@ -84,7 +72,6 @@ const chipText: {
     return {
       label: 'Verði á km:',
       value: `↓${value} kr.`,
-      removeLabel: `Fjarlægja síu á verði á km: hámark ${value} kr.`,
     }
   },
   fastcharge: (min) => {
@@ -92,7 +79,6 @@ const chipText: {
     return {
       label: 'Hraðhleðsla:',
       value: `↑${kmPerMinute} km/mín`,
-      removeLabel: `Fjarlægja hraðhleðslusíu: lágmark ${kmPerMinute} km á mínútu`,
     }
   },
   availability: (availability) => {
@@ -100,9 +86,6 @@ const chipText: {
     return {
       label: 'Framboð:',
       value: isAvailable ? 'Fáanlegir' : 'Væntanlegir',
-      removeLabel: `Fjarlægja framboðssíu: ${
-        isAvailable ? 'fáanlegir' : 'væntanlegir'
-      }`,
     }
   },
 }
@@ -112,6 +95,20 @@ export const filterChipText = <Key extends FilterKey>(
   name: Key,
   value: FilterValue<Key>,
 ): ChipText => (chipText[name] as (value: unknown) => ChipText)(value)
+
+const limits: Record<string, string> = {
+  '↓': ' að hámarki',
+  '↑': ' að lágmarki',
+}
+
+/**
+ * The name of the button a chip is. It opens with the chip's own text, so a
+ * voice command that reads it out finds it, and says the arrow in words.
+ */
+export const removeChipLabel = ({ label, value }: ChipText): string => {
+  const limit = limits[value.charAt(0)]
+  return `${label} ${limit ? value.slice(1) + limit : value}, fjarlægja síu`
+}
 
 /**
  * The chips for the filters set, in their order whatever order they came in.

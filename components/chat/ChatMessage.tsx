@@ -119,6 +119,7 @@ const ChatMessage: React.FunctionComponent<Props> = ({
                         }}
                       >
                         {children}
+                        <span className="sr-only"> (opnast í nýjum flipa)</span>
                       </a>
                     ) : (
                       <a href={href} title={title}>

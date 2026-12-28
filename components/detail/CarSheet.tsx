@@ -231,6 +231,11 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
             </div>
             {canStep && <StepButton to="next" car={next} onStep={step} />}
           </div>
+          {/* A step keeps the focus where it is, so nothing else says which
+              car it brought */}
+          <div aria-live="polite" className="sr-only">
+            {car.label}
+          </div>
           {/* Beside the panel: its translate would hold the fixed bar inside */}
           <div ref={chatSlotRef} className="contents" />
         </>

@@ -7,6 +7,7 @@ import { trackEvent } from 'fathom-client'
 import {
   Field,
   FilterSelect,
+  hintIdOf,
   inputClasses,
 } from '@/components/filters/FilterField'
 import {
@@ -224,6 +225,7 @@ const FeedbackCard: React.FunctionComponent<Props> = ({
           <input
             id={`${id}-email`}
             type="email"
+            aria-describedby={hintIdOf(`${id}-email`)}
             autoComplete="email"
             maxLength={254}
             placeholder="nafn@netfang.is"

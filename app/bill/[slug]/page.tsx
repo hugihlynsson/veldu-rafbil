@@ -34,7 +34,7 @@ export const generateMetadata = async (props: Props): Promise<Metadata> => {
     cars: [car],
     slugs: [slug],
   } = await read(props)
-  if (!car || !slug) return { title: 'Veldu Rafbíl' }
+  if (!car || !slug) return { title: 'Síðan fannst ekki – Veldu Rafbíl' }
 
   const title = `${car.label} – Veldu Rafbíl`
   const notice = deprecatedNotice(car)

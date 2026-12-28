@@ -1,9 +1,10 @@
 import clsx from 'clsx'
 
 import type { Filters } from '@/modules/list/filters'
-import { activeChips } from '@/modules/list/filterChips'
+import { activeChips, removeChipLabel } from '@/modules/list/filterChips'
 import { agree } from '@/modules/copy/plural'
 import SearchIcon from '@/components/SearchIcon'
+import { ignoreHeldKey, isPressedByKey } from '@/utils/inputModality'
 import { chipOff, chipOn } from './chipTone'
 
 // Stone rather than clay for the label and the cross, which on the fill of a
@@ -13,6 +14,9 @@ const filterClasses = clsx(
   chipOn,
   'text-stone',
 )
+
+/** Always on the list, for the focus of what goes from it */
+export const SEARCH_BUTTON_ID = 'leita'
 
 interface FilterButtonsProps {
   filters: Filters
@@ -40,18 +44,27 @@ const ActiveFilters = ({
         </div>
       )}
       <div className="flex flex-wrap gap-2 self-start max-w-full -ml-0.5">
-        {chips.map(({ name, label, value, removeLabel }) => (
+        {chips.map(({ name, label, value }) => (
           <button
             key={name}
-            aria-label={removeLabel}
+            aria-label={removeChipLabel({ label, value })}
             className={filterClasses}
-            onClick={() => onRemoveFilter(name)}
+            onKeyDown={ignoreHeldKey}
+            onClick={(event) => {
+              // The chip goes, and would take a keyboard's place on the page
+              // with it. There is always a next one: Leita comes last.
+              const next = event.currentTarget.nextElementSibling
+              if (isPressedByKey(event) && next instanceof HTMLElement)
+                next.focus()
+              onRemoveFilter(name)
+            }}
           >
             {label}{' '}
             <span className="text-tint transition-colors ml-0.75">{value}</span>
           </button>
         ))}
         <button
+          id={SEARCH_BUTTON_ID}
           className={clsx(
             'flex justify-center items-center shrink-0 gap-1.5 py-2 pr-4 pl-3 border-0 rounded-full text-control font-semibold cursor-pointer text-center text-tint transition duration-150 active:scale-96 active:duration-75',
             chipOff,

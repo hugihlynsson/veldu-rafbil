@@ -25,6 +25,7 @@ import Modal, { panelMotion } from '@/components/Modal'
 import type { ChatSession } from './ChatEngine'
 import ChatHeader from './ChatHeader'
 import ChatMessage from './ChatMessage'
+import SpokenAnswer from './SpokenAnswer'
 import PageMarker from './PageMarker'
 import MentionedCars from './MentionedCars'
 import CompareAnswerCars from './CompareAnswerCars'
@@ -354,7 +355,9 @@ const ChatModal: React.FunctionComponent<Props> = ({
             {/* Announcing only the finished text keeps a screen reader from
             re-reading the whole message on every token */}
             <div aria-live="polite" className="sr-only">
-              {status !== 'streaming' ? lastAssistantText : ''}
+              {status !== 'streaming' && (
+                <SpokenAnswer text={lastAssistantText} />
+              )}
             </div>
           </section>
 
