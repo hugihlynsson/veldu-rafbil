@@ -28,3 +28,20 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+
+  # What only a browser can tell: axe on each kind of page, and where the
+  # focus goes. Beside the checks rather than after them, as it needs a build.
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      # In the Chrome the runner comes with
+      - run: npm run test:browser

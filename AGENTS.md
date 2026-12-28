@@ -14,9 +14,12 @@ need to touch this file.
 ## Verifying a change
 
 `npm test`, `npm run typecheck` and `npm run lint`, plus `npm run build` for
-anything beyond a data edit. The first three run on every pull request; Vercel
-builds the preview, so CI does not repeat the build. The build needs no
-environment variables and should print no warnings.
+anything beyond a data edit. The build needs no environment variables and
+should print no warnings.
+
+A change to what someone sees or presses also runs `npm run test:browser`,
+which opens the last build in the Chrome on the machine: axe on each kind of
+page, and where the focus goes. All of these run on every pull request.
 
 Every lint rule is an error, and the ones that need types run too, which is
 what `oxlint-tsgolint` is installed for. Downgrading a rule to clear a run is
@@ -28,7 +31,8 @@ worktree has the hook from the start, and needs `npm ci` before its first
 commit.
 
 Tests are Vitest and live next to what they test. They cover the pure logic in
-`modules/` and beside the routes; there are no component tests. Two kinds are
+`modules/` and beside the routes; there are no component tests, and the ones
+in `browser/` are for what only a browser can tell. Two kinds are
 worth writing: tests that pin a contract two places have to agree on (a URL
 round trip, a query mapping), and tests over the car data itself — most
 commits edit that file, and most corrections to it have been a bad link or a
@@ -164,6 +168,16 @@ sets is what it has to stop, which is what its hourly budget is for.
 changes them, so their shape is a promise and deliberately not `NewCar`: a field
 added to a car does not reach them unless it is added there on purpose. The
 reasoning is in `app/api/cars/carApi.ts`, and its test fails if it is broken.
+
+## Keyboards and screen readers
+
+The linter and axe catch what is wrong with the markup. Two rules they cannot
+see, each with a test in `browser/a11y.test.ts` to add to:
+
+- **A control that removes itself hands the focus on**, to the next one like it
+  or to what opened it. Left alone, the focus falls to the top of the page.
+- **A change away from the focus is announced**, in an `aria-live` region that
+  was on the page before the change.
 
 ## Styling
 
