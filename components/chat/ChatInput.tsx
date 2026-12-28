@@ -25,8 +25,10 @@ const importFilterSuggestions = () =>
 const FilterSuggestions = dynamic(importFilterSuggestions)
 
 // The pill the bar is drawn in, as an input or as the chat it stands for
+// The photos pass under the bar, so its fill and the placeholder's are what keep
+// 4.5:1 over a black one in light and a white one in dark
 const pill =
-  'pointer-events-auto flex items-center gap-2 p-2 pl-5 bg-veil/70 backdrop-blur-xl rounded-full shadow-(--shadow-pill) w-80 max-w-[90vw] transition-[width,scale] duration-300 ease-in-out border border-edge'
+  'pointer-events-auto flex items-center gap-2 p-2 pl-5 bg-veil/80 backdrop-blur-xl rounded-full shadow-(--shadow-pill) w-80 max-w-[90vw] transition-[width,scale] duration-300 ease-in-out border border-edge'
 
 const PLACEHOLDER = 'Spurðu Veldu Rafbíl'
 
@@ -253,7 +255,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
             <span
               className={clsx(
                 'flex-1 min-w-0 truncate py-2 text-base',
-                value ? 'text-tint' : 'text-stone',
+                value ? 'text-tint' : 'text-tint/80',
               )}
             >
               {value || PLACEHOLDER}
@@ -291,7 +293,7 @@ const ChatInput: React.FunctionComponent<Props> = ({
               // The ring lives on the form, so it wraps the whole pill. Free to
               // shrink, as a field's own width of some 20 characters would push
               // the button out of a pill that larger text has filled
-              className="flex-1 min-w-0 border-0 bg-transparent py-2 text-base font-normal text-tint outline-none placeholder:text-stone disabled:opacity-60"
+              className="flex-1 min-w-0 border-0 bg-transparent py-2 text-base font-normal text-tint outline-none placeholder:text-tint/80 disabled:opacity-60"
             />
             <button
               onFocus={handleFocusRing}
