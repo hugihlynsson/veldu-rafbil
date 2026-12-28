@@ -91,7 +91,7 @@ UI goes through `addDecimalSeparators`.
 The grant is worth stating twice, because getting it wrong is silent:
 `car.price` is the _list_ price, everything user-facing reads
 `car.priceWithGrant`, and raw `car.price` is only ever the "full price without
-grant" tooltip. The one other list price shown is a past one, from the change
+grant", in the price's tooltip and under it on a car's page. The one other list price shown is a past one, from the change
 log in `modules/data/carChanges.ts`: what the grant was on a past day is not
 kept, so the news and a car's history give the price the seller set and call
 it listaverð.
