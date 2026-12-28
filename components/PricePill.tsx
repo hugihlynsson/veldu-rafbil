@@ -6,7 +6,6 @@ import { trackEvent } from 'fathom-client'
 import type { Car } from '@/modules/data/cars'
 import { carSlug } from '@/modules/data/getCarId'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
-import { fullPriceText } from '@/modules/copy/grantCopy'
 import { sellerLink } from '@/modules/sellerLink'
 import { track } from '@/utils/track'
 import LinkPill from './LinkPill'
@@ -56,7 +55,11 @@ const PricePill: FunctionComponent<Props> = ({
           undefined
     }
     description="(á vef seljanda, opnast í nýjum flipa)"
-    title={car.hasGrant ? fullPriceText(car.price) : undefined}
+    title={
+      car.hasGrant
+        ? `Fullt verð án styrks: ${addDecimalSeparators(car.price)} kr.`
+        : undefined
+    }
     onClick={() => {
       trackEvent('Seller clicked')
       track({ name: 'seller_clicked', car: carSlug(car) })

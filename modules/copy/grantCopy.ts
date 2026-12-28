@@ -25,10 +25,6 @@ const ceilingText = (ceiling: number, singular: string, plural: string) => {
   return `${millionsText(ceiling)} ${word}`
 }
 
-/** The list price of a car that gets the grant, beside what is left to pay */
-export const fullPriceText = (price: number) =>
-  `Fullt verð án styrks: ${amountText(price)}`
-
 /** The grant itself, e.g. "400.000 kr." */
 export const grantAmountText = amountText(grantAmount)
 

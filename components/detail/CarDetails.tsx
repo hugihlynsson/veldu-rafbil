@@ -13,7 +13,6 @@ import {
 import { carFigures, type SpecKey } from '@/modules/detail/specs'
 import { carSubtitle, deprecatedNotice } from '@/modules/detail/subtitle'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
-import { fullPriceText } from '@/modules/copy/grantCopy'
 import { dayText } from '@/modules/copy/dayText'
 import type { NewsItem } from '@/modules/news/news'
 import { itemText } from '@/modules/news/newsCopy'
@@ -136,14 +135,7 @@ const CarDetails: FunctionComponent<Props> = ({
                 </div>
               </div>
             ) : (
-              <>
-                <PricePill car={car} className="mt-3 -ml-0.5" />
-                {car.hasGrant && (
-                  <p className="mt-2 mb-0 text-sm font-medium text-stone">
-                    {fullPriceText(car.price)}
-                  </p>
-                )}
-              </>
+              <PricePill car={car} className="mt-3 -ml-0.5" />
             )}
           </div>
 
