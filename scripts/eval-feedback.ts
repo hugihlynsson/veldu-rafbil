@@ -97,9 +97,9 @@ let right = 0
 let cost = 0
 
 const answerTo = async (messages: ModelMessage[]) => {
-  const { text, steps, totalUsage, response } = await generateText({
+  const { text, steps, usage, responseMessages } = await generateText({
     ...model.call(),
-    system: systemPrompt,
+    instructions: systemPrompt,
     messages,
     stopWhen: stepCountIs(5),
     tools: {
@@ -113,14 +113,14 @@ const answerTo = async (messages: ModelMessage[]) => {
     .map(
       ({ input }) => input as { kind: string; title: string; message: string },
     )
-  cost += costOf(model, totalUsage)
+  cost += costOf(model, usage)
   const answer = splitMarkers(text)
   return {
     drafts,
     text: answer.text.trim(),
     offers: answer.followUps.includes(ACCEPT_FEEDBACK),
     besides: answer.followUps.length + answer.cars.length,
-    history: [...messages, ...response.messages],
+    history: [...messages, ...responseMessages],
   }
 }
 

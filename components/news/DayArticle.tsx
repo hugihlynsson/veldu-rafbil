@@ -124,7 +124,7 @@ const DayArticle: FunctionComponent<Props> = ({ day, page, className }) => {
             {daySummary(day)}
           </p>
         )}
-        <NewsDaySections day={day} />
+        <NewsDaySections day={day} heading={page ? 'h2' : 'h3'} />
       </div>
     </article>
   )

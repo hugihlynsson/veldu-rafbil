@@ -10,6 +10,9 @@ export const inputClasses = `${controlClasses} placeholder:text-clay`
 
 const selectClasses = `${controlClasses} appearance-none pr-10 cursor-pointer`
 
+/** The hint's id, for the control to be described by */
+export const hintIdOf = (id: string) => `${id}-hint`
+
 interface LabelProps {
   id: string
   label: string
@@ -32,13 +35,17 @@ export const Field: React.FunctionComponent<LabelProps> = ({
       <label htmlFor={id} className="text-tint text-xs font-semibold">
         {label}
       </label>
-      {hint && <p className="m-0 text-xs text-clay">{hint}</p>}
+      {hint && (
+        <p id={hintIdOf(id)} className="m-0 text-xs text-clay">
+          {hint}
+        </p>
+      )}
     </div>
     {children}
   </div>
 )
 
-type ControlEvent = React.FormEvent<HTMLInputElement | HTMLSelectElement>
+type ControlEvent = React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
 type ControlKeyEvent = React.KeyboardEvent<HTMLInputElement | HTMLSelectElement>
 
 interface InputProps {
@@ -71,6 +78,7 @@ export const FilterInput: React.FunctionComponent<InputProps> = ({
       ref={inputRef}
       id={id}
       type={type}
+      aria-describedby={hint && hintIdOf(id)}
       placeholder={placeholder}
       onChange={onChange}
       onKeyDown={onKeyDown}

@@ -68,7 +68,7 @@ const listQueries: [string, string][] = [
   ['the grid', serializeView('grid')],
   ...Object.entries(everyFilter).map(([key, value]): [string, string] => [
     `the ${key} filter`,
-    serializeFilters({ [key]: value } as Filters),
+    serializeFilters({ [key]: value }),
   ]),
 ]
 

@@ -186,7 +186,7 @@ interface Result {
 const ask = async (testCase: Case): Promise<Result> => {
   const { text, usage } = await generateText({
     ...model.call(),
-    system: systemPrompt,
+    instructions: systemPrompt,
     prompt: testCase.question,
   })
   const { text: answer, cars: refs } = splitMarkers(text)

@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
 import cars, { type Car } from '@/modules/data/cars'
+import { carSlug } from '@/modules/data/getCarId'
 import {
   carRef,
   COMPARED_FROM_ANSWER,
+  getAnswerCards,
   getAnswerCars,
   getAnswerComparison,
   resolveCarRefs,
@@ -99,23 +101,47 @@ describe('getAnswerCars', () => {
   })
 })
 
-describe('getAnswerComparison', () => {
-  it(`compares the first ${COMPARED_FROM_ANSWER} an answer recommends, in its order`, () => {
-    expect(
-      getAnswerComparison(
-        answer('…', [third.id, first.id, fourth.id, second.id]),
-      ),
-    ).toEqual([third, first, fourth])
+describe('getAnswerCards', () => {
+  it('shows every car where the page is about none', () => {
+    expect(getAnswerCards(answer('…', [first.id]))).toEqual([first])
   })
 
-  it('compares two when an answer tags two', () => {
-    expect(getAnswerComparison(answer('…', [second.id, first.id]))).toEqual([
+  it('shows none when the page is about all of them', () => {
+    const page = [carSlug(first), carSlug(second)]
+    expect(getAnswerCards(answer('…', [first.id]), page)).toEqual([])
+    expect(getAnswerCards(answer('…', [second.id, first.id]), page)).toEqual([])
+  })
+
+  it('keeps the ones that narrow a comparison to fewer cars', () => {
+    const page = [first, second, third].map(carSlug)
+    expect(getAnswerCards(answer('…', [second.id, first.id]), page)).toEqual([
       second,
       first,
     ])
+    expect(getAnswerCards(answer('…', [first.id]), page)).toEqual([])
   })
 
-  it('has nothing to compare in an answer about one car', () => {
-    expect(getAnswerComparison(answer('…', [first.id]))).toEqual([])
+  it('keeps the car the page is about beside another', () => {
+    expect(
+      getAnswerCards(answer('…', [first.id, second.id]), [carSlug(first)]),
+    ).toEqual([first, second])
+  })
+})
+
+describe('getAnswerComparison', () => {
+  it(`compares the first ${COMPARED_FROM_ANSWER} cards, in their order`, () => {
+    expect(getAnswerComparison([third, first, fourth, second])).toEqual([
+      third,
+      first,
+      fourth,
+    ])
+  })
+
+  it('compares two cards', () => {
+    expect(getAnswerComparison([second, first])).toEqual([second, first])
+  })
+
+  it('has nothing to compare in one card', () => {
+    expect(getAnswerComparison([first])).toEqual([])
   })
 })

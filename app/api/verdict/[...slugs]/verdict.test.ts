@@ -53,8 +53,8 @@ const answering = (...answers: Answer[]) => {
         })(),
         finishReason: Promise.resolve(finish),
         rawFinishReason: Promise.resolve(finish.toUpperCase()),
-        totalUsage: Promise.resolve({ outputTokens: 10 }),
-        response: Promise.resolve({ modelId }),
+        usage: Promise.resolve({ outputTokens: 10 }),
+        finalStep: Promise.resolve({ response: { modelId } }),
       }
     },
   }))
@@ -152,7 +152,7 @@ describe('writeVerdict', () => {
     expect(calls).toHaveLength(1)
     expect(calls[0]).toMatchObject({
       model: 'claude',
-      system: verdictPrompt([a, b]).system,
+      instructions: verdictPrompt([a, b]).system,
       providerOptions: { anthropic: { effort: 'low', fallbacks: 'default' } },
     })
     await vi.waitFor(() => expect(logged).toHaveLength(1))
@@ -166,7 +166,7 @@ describe('writeVerdict', () => {
     expect(events.some((event) => event.type === 'restart')).toBe(false)
     expect(calls[1]).toMatchObject({
       model: 'sol',
-      system: solVerdictPrompt([a, b]).system,
+      instructions: solVerdictPrompt([a, b]).system,
       providerOptions: { openai: { reasoningEffort: 'low' } },
     })
     await vi.waitFor(() => expect(logged).toHaveLength(1))

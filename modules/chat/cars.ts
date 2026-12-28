@@ -23,8 +23,8 @@ export const resolveCarRefs = (refs: string[]): string[] => {
 }
 
 /**
- * The cars to show under an answer: the ones the model tagged, best first.
- * One it tagged none in falls back to the cars its text names.
+ * The cars an answer is about: the ones the model tagged, best first. One it
+ * tagged none in falls back to the cars its text names.
  */
 export const getAnswerCars = (message: ChatMessage): Car[] => {
   // A stored answer can name a car that has since left the list
@@ -34,15 +34,30 @@ export const getAnswerCars = (message: ChatMessage): Car[] => {
   return tagged.length > 0 ? tagged : findMentionedCars(getMessageText(message))
 }
 
+/**
+ * The cars to show under an answer. None when the page in view is about every
+ * one of them already, unless they narrow its comparison to fewer cars;
+ * beside another car the page's own stays, as the two are there to compare.
+ */
+export const getAnswerCards = (
+  message: ChatMessage,
+  about: ReadonlyArray<string> = [],
+): Car[] => {
+  const answerCars = getAnswerCars(message)
+  const narrows =
+    answerCars.length >= MIN_COMPARED && answerCars.length < about.length
+  return !narrows && answerCars.every((car) => about.includes(carSlug(car)))
+    ? []
+    : answerCars
+}
+
 // Three is enough to choose between, and the most a comparison shows in
 // columns without crowding a phone
 export const COMPARED_FROM_ANSWER = 3
 
 /**
- * The cars an answer's comparison link compares: the first it recommends,
- * as it lists them best first. None for an answer about one car or none.
+ * The cars the comparison link under an answer's cards compares: the first of
+ * them, as they are listed best first. None for one card or none.
  */
-export const getAnswerComparison = (message: ChatMessage): Car[] => {
-  const answerCars = getAnswerCars(message).slice(0, COMPARED_FROM_ANSWER)
-  return answerCars.length >= MIN_COMPARED ? answerCars : []
-}
+export const getAnswerComparison = (cards: ReadonlyArray<Car>): Car[] =>
+  cards.length >= MIN_COMPARED ? cards.slice(0, COMPARED_FROM_ANSWER) : []

@@ -127,6 +127,9 @@
   /* The narrowest the car page's suggestions stay three across from md, each
      column wide enough in rem for a price; under it they go two across */
   --container-tiles: 25.5rem;
+  /* Narrower than any phone leaves the column at its own text size, which is
+     18rem, so what wraps under it does so only for larger text */
+  --container-tight: 14rem;
 
   /* Radii, written at their round-corner size. A continuous corner of the
      same radius hugs the corner more tightly, so `--corner` grows them where
@@ -447,6 +450,15 @@
     scroll-padding-bottom: 6rem;
   }
 
+  /* The comparison tray in the bar's place, and the pills it raises over it,
+     for which the footer makes the same room */
+  html:has(#samanburdur) {
+    scroll-padding-bottom: 9.5rem;
+  }
+  html:has(#samanburdur):has([data-compare-suggestions]) {
+    scroll-padding-bottom: 15.5rem;
+  }
+
   body {
     color: var(--color-tint);
     background-color: var(--color-lab);
@@ -596,7 +608,10 @@
     --cell-x: 10px;
     /* Out to the panel's edges, which the message's px-5 holds the text off,
        and back in by less than that: by a cell's padding and the border
-       less, so the first column's text lines up with the answer's */
+       less, so the first column's text lines up with the answer's.
+       Positioned, so it holds a link's sr-only text, which would otherwise
+       scroll the chat sideways */
+    position: relative;
     overflow-x: auto;
     margin: 0.75em calc(var(--spacing) * -5);
     padding: 0 calc(var(--spacing) * 5 - var(--cell-x) - 1px);

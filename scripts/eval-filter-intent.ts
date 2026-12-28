@@ -160,7 +160,8 @@ const withModel = async (name: string) => {
         maxRetries: 0,
         abortSignal: AbortSignal.timeout(MODEL_TIMEOUT),
       }).catch((error: unknown) => {
-        if (verbose) console.log(`  ${JSON.stringify(testCase.text)} ${error}`)
+        if (verbose)
+          console.log(`  ${JSON.stringify(testCase.text)} ${String(error)}`)
         throw error
       })
       millis = Math.round(performance.now() - started)

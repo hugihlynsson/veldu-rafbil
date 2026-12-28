@@ -102,7 +102,7 @@ const namedIn = (text: string, tagged: number) =>
 const ask = async (testCase: Case): Promise<Result> => {
   const { text, usage } = await generateText({
     ...model.call(),
-    system: systemPrompt,
+    instructions: systemPrompt,
     prompt: testCase.question,
   })
   const split = splitMarkers(text)
@@ -170,7 +170,7 @@ const main = async () => {
     Object.fromEntries(
       Object.entries(filters).map(([key, value]) => [
         key,
-        Array.isArray(value) ? value.toSorted() : value,
+        Array.isArray(value) ? value.map(String).toSorted() : value,
       ]),
     )
   const right = (result: Result) =>

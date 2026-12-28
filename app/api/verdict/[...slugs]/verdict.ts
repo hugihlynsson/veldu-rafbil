@@ -194,7 +194,7 @@ const write = async (
   const ask = async ({ model, providerOptions, system, prompt }: Writer) => {
     const result = streamText({
       model,
-      system,
+      instructions: system,
       prompt: `${prompt}\n\n${verdictDetails(pages)}`,
       providerOptions,
       maxOutputTokens: 16_384,
@@ -220,8 +220,8 @@ const write = async (
           throw part.error
         }
       }
-      usage.total = await result.totalUsage
-      usage.model = (await result.response).modelId
+      usage.total = await result.usage
+      usage.model = (await result.finalStep).response.modelId
     } catch (error) {
       // Out of time, there is none left to ask another
       if (abortSignal.aborted) throw error

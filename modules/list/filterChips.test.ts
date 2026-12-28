@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { activeChips, filterChipText } from './filterChips'
+import { activeChips, filterChipText, removeChipLabel } from './filterChips'
 
 describe('activeChips', () => {
   it('stands the chips in their order, whatever order the filters came in', () => {
@@ -23,7 +23,6 @@ describe('filterChipText', () => {
     expect(filterChipText('price', 6_500_000)).toEqual({
       label: 'Verð:',
       value: '↓6.500.000 kr.',
-      removeLabel: 'Fjarlægja verðsíu: hámark 6.500.000 kr.',
     })
   })
 
@@ -31,7 +30,6 @@ describe('filterChipText', () => {
     expect(filterChipText('towing', 1500)).toEqual({
       label: 'Dráttargeta:',
       value: '↑1.500 kg',
-      removeLabel: 'Fjarlægja dráttargetusíu: lágmark 1.500 kg',
     })
   })
 
@@ -39,7 +37,6 @@ describe('filterChipText', () => {
     expect(filterChipText('groundClearance', 180)).toEqual({
       label: 'Veghæð:',
       value: '↑180 mm',
-      removeLabel: 'Fjarlægja veghæðarsíu: lágmark 180 mm',
     })
     // The URL is not bounded, and a number in the list takes a thousands dot
     expect(filterChipText('groundClearance', 1500).value).toBe('↑1.500 mm')
@@ -51,5 +48,22 @@ describe('filterChipText', () => {
 
   it('writes a fast charge with a decimal comma', () => {
     expect(filterChipText('fastcharge', 12.5).value).toBe('↑12,5 km/mín')
+  })
+})
+
+describe('removeChipLabel', () => {
+  it('says the arrow in words', () => {
+    expect(removeChipLabel(filterChipText('price', 6_500_000))).toBe(
+      'Verð: 6.500.000 kr. að hámarki, fjarlægja síu',
+    )
+    expect(removeChipLabel(filterChipText('towing', 1500))).toBe(
+      'Dráttargeta: 1.500 kg að lágmarki, fjarlægja síu',
+    )
+  })
+
+  it('leaves a value without an arrow as it is', () => {
+    expect(removeChipLabel(filterChipText('drive', ['AWD']))).toBe(
+      'Drif: AWD, fjarlægja síu',
+    )
   })
 })

@@ -38,7 +38,7 @@ export const generateMetadata = async ({
   params,
 }: Props): Promise<Metadata> => {
   const day = dayOn((await params).dagur)
-  if (!day) return { title: 'Veldu Rafbíl' }
+  if (!day) return { title: 'Síðan fannst ekki – Veldu Rafbíl' }
 
   const title = `${headlineOf(day)} – Veldu Rafbíl`
   const description = dayDescription(day, labelOf)

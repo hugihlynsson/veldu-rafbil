@@ -156,7 +156,7 @@ const FiltersModal: React.FunctionComponent<Props> = ({
 
   const handleFilterChange =
     (name: FilterKey) =>
-    (event: React.FormEvent<HTMLInputElement | HTMLSelectElement>) => {
+    (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
       const value = event.currentTarget.value
       setValues((values) => ({ ...values, [name]: value }))
     }
@@ -184,6 +184,7 @@ const FiltersModal: React.FunctionComponent<Props> = ({
           if (
             event.key !== 'Enter' ||
             event.nativeEvent.isComposing ||
+            // oxlint-disable-next-line typescript/no-deprecated
             event.keyCode === 229
           )
             return

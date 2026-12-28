@@ -236,7 +236,7 @@ export const valuesFromFilters = (filters: Filters): FilterValues =>
       if (value === undefined) return [key, null]
 
       const { parser } = filterDefinitions[key] as SomeFilterDefinition
-      const written = parser.serialize(value as never)
+      const written = parser.serialize(value)
       return [key, parser.parse(written as never)]
     }),
   ) as FilterValues
@@ -277,7 +277,7 @@ export const fieldFromFilter = <Key extends FilterKey>(
   // As people type a list, where the URL leaves out the space
   if (Array.isArray(value)) return value.join(', ')
   const { parser } = filterDefinitions[key] as SomeFilterDefinition
-  return parser.serialize(value as never) as string
+  return parser.serialize(value) as string
 }
 
 export const fieldsFromFilters = (filters: Filters): FilterFields =>
@@ -291,4 +291,4 @@ export const fieldsFromFilters = (filters: Filters): FilterFields =>
 const loadFilterFields = createLoader(filterParsers)
 
 export const filtersFromFields = (fields: FilterFields): Filters =>
-  filtersFromValues(loadFilterFields(fields) as FilterValues)
+  filtersFromValues(loadFilterFields(fields))

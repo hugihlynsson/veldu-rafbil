@@ -1,2 +1,14 @@
-npx lint-staged
-npx oxlint
+#!/bin/sh
+# Git runs this itself: `prepare` points core.hooksPath at this folder. It is
+# tracked, so a new worktree has it before anything is installed there, where a
+# hooks folder made by an install would be missing and git would skip it silently.
+set -e
+
+PATH="$PWD/node_modules/.bin:$PATH"
+if ! [ -x node_modules/.bin/lint-staged ]; then
+  echo 'pre-commit: nothing installed here to format and lint with, run npm ci' >&2
+  exit 1
+fi
+
+lint-staged
+oxlint

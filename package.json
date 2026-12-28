@@ -34,17 +34,20 @@
     "dev": "next dev",
     "typecheck": "tsc",
     "test": "vitest run",
-    "prepare": "husky"
+    "test:browser": "vitest run --config vitest.browser.config.mts",
+    "prepare": "git config core.hooksPath .husky || true"
   },
   "devDependencies": {
     "@types/hast": "^3.0.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "husky": "^9.1.7",
+    "axe-core": "^4.14.1",
     "lint-staged": "^17.7.1",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "playwright-core": "^1.66.1",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
@@ -52,7 +55,6 @@
     "*": "oxfmt --no-error-on-unmatched-pattern"
   },
   "allowScripts": {
-    "fsevents@2.3.3": true,
-    "esbuild": false
+    "fsevents@2.3.3": true
   }
 }

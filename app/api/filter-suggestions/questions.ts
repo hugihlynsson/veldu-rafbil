@@ -94,7 +94,7 @@ const statedNumber =
     if (!within(value, min, max)) return undefined
     return {
       label: label(value),
-      value: value as FilterValue<Key>,
+      value,
       description: `${theNumber(text)} ${description(value)}`,
     }
   }

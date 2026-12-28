@@ -61,6 +61,7 @@ import useComparison, {
 import useInputModality from '@/utils/inputModality'
 import useSheetReturn from '@/utils/useSheetReturn'
 import CompareTray from '@/components/detail/CompareTray'
+import { MAX_COMPARED } from '@/modules/detail/comparison'
 import type { SheetChat } from '@/components/detail/CarSheet'
 import { track } from '@/utils/track'
 import type { TrackedEvent } from '@/modules/analytics/events'
@@ -305,39 +306,41 @@ export default function CarList({ latest }: Props) {
           Raða eftir:
         </div>
 
-        <div className="flex items-start gap-3">
-          <Toggles<Sorting>
-            currentValue={sorting}
-            items={toggleSortings.map((value): [string, Sorting] => [
-              sortingDefinitions[value].label,
-              value,
-            ])}
-            onClick={changeSorting}
-            labelledBy="sorting-label"
-            indicatorLabel={
-              direction === 'desc' ? 'lækkandi röð' : 'hækkandi röð'
-            }
-            indicator={
-              <span
-                aria-hidden
-                className={clsx(
-                  'leading-none ease-in-out transition-transform duration-150 -mr-1',
-                  direction === 'desc' && 'rotate-180',
-                )}
-              >
-                ↑
-              </span>
-            }
-          />
-
-          {/* Below md the grid would be one column, the list again */}
-          <div className="hidden md:block">
-            <Toggles<View>
-              currentValue={view}
-              items={viewItems}
-              onClick={changeView}
-              label="Útlit"
+        <div className="@container">
+          <div className="flex items-start gap-3">
+            <Toggles<Sorting>
+              currentValue={sorting}
+              items={toggleSortings.map((value): [string, Sorting] => [
+                sortingDefinitions[value].label,
+                value,
+              ])}
+              onClick={changeSorting}
+              labelledBy="sorting-label"
+              indicatorLabel={
+                direction === 'desc' ? 'lækkandi röð' : 'hækkandi röð'
+              }
+              indicator={
+                <span
+                  aria-hidden
+                  className={clsx(
+                    'leading-none ease-in-out transition-transform duration-150 -mr-1',
+                    direction === 'desc' && 'rotate-180',
+                  )}
+                >
+                  ↑
+                </span>
+              }
             />
+
+            {/* Below md the grid would be one column, the list again */}
+            <div className="hidden md:block">
+              <Toggles<View>
+                currentValue={view}
+                items={viewItems}
+                onClick={changeView}
+                label="Útlit"
+              />
+            </div>
           </div>
         </div>
 
@@ -360,6 +363,11 @@ export default function CarList({ latest }: Props) {
           {`${filteredCars.length} ${carWord(filteredCars.length)} á listanum, raðað eftir ${sortingDefinitions[
             listSorting
           ].label.toLowerCase()}, ${listDirection === 'desc' ? 'lækkandi' : 'hækkandi'} röð.`}
+        </div>
+        {/* Nor would it hear of the tray, which opens at the page's foot */}
+        <div aria-live="polite" className="sr-only">
+          {isComparing &&
+            `${comparison.selected.length} af ${MAX_COMPARED} í samanburði`}
         </div>
       </header>
 

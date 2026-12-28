@@ -247,7 +247,7 @@ const Row: FunctionComponent<{ item: NewsItem }> = ({ item }) => {
           {parts.map((part, index) => (
             <span key={part}>
               {index > 0 && ' · '}
-              <span className="whitespace-nowrap">{part}</span>
+              <span className="inline-block">{part}</span>
             </span>
           ))}
         </div>
@@ -269,7 +269,11 @@ const featureOf = (items: ReadonlyArray<NewsItem>) => {
  * are told in the rail beside the day, so here they are only read out, and
  * the kinds are set apart by the space a heading would have opened
  */
-const NewsDaySections: FunctionComponent<{ day: NewsDay }> = ({ day }) =>
+const NewsDaySections: FunctionComponent<{
+  day: NewsDay
+  /** One under the day's own heading, which is the page's on its own page */
+  heading: 'h2' | 'h3'
+}> = ({ day, heading: Heading }) =>
   dayKinds.map((kind) => {
     const items = day.items[kind]
     const feature = tiled(kind) ? featureOf(items) : undefined
@@ -286,12 +290,12 @@ const NewsDaySections: FunctionComponent<{ day: NewsDay }> = ({ day }) =>
             feature && 'max-md:[&+section]:mt-12',
           )}
         >
-          <h3 className="m-0 text-sm font-semibold lg:sr-only">
+          <Heading className="m-0 text-sm font-semibold lg:sr-only">
             {kindLabel(kind, day.items[kind].length)}
             {notesPrice(kind) && (
               <span className="font-medium text-stone"> · {priceNote}</span>
             )}
-          </h3>
+          </Heading>
           <ul
             className={clsx(
               'mb-0 p-0 list-none',

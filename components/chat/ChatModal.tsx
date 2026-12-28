@@ -17,7 +17,7 @@ import {
 import { isAwaitingText, unansweredReason } from '@/modules/chat/progress'
 import { answerActivity } from '@/modules/chat/activity'
 import { feedbackDraft, openDraftId } from '@/modules/chat/feedback'
-import { getAnswerCars, getAnswerComparison } from '@/modules/chat/cars'
+import { getAnswerCards, getAnswerComparison } from '@/modules/chat/cars'
 import { getAnswerList, listHolds } from '@/modules/chat/answerList'
 import type { Filters } from '@/modules/list/filters'
 import { getRandomSuggestions } from '@/modules/chat/suggestions'
@@ -25,6 +25,7 @@ import Modal, { panelMotion } from '@/components/Modal'
 import type { ChatSession } from './ChatEngine'
 import ChatHeader from './ChatHeader'
 import ChatMessage from './ChatMessage'
+import SpokenAnswer from './SpokenAnswer'
 import PageMarker from './PageMarker'
 import MentionedCars from './MentionedCars'
 import CompareAnswerCars from './CompareAnswerCars'
@@ -138,13 +139,12 @@ const ChatModal: React.FunctionComponent<Props> = ({
   // may not be: its follow-ups and its comparison wait for a question here
   const elsewhere = askedElsewhere(messages, about)
   const followUps = elsewhere ? [] : getFollowUps(lastMessage)
-  const answerCars =
-    lastMessage?.role === 'assistant' && !elsewhere
-      ? getAnswerComparison(lastMessage)
-      : []
+  const answerCards =
+    lastMessage?.role === 'assistant' ? getAnswerCards(lastMessage, about) : []
+  const compared = elsewhere ? [] : getAnswerComparison(answerCards)
   // Nor is a link to the comparison the page already is any use
   const answerComparison =
-    about && sameCarSet(answerCars.map(carSlug), about) ? [] : answerCars
+    about && sameCarSet(compared.map(carSlug), about) ? [] : compared
   // Not held back elsewhere, as the comparison is: a filter reads the same
   // on any page
   const answerList =
@@ -303,9 +303,9 @@ const ChatModal: React.FunctionComponent<Props> = ({
                           />
                         )}
                         {unansweredAlert}
-                        {status !== 'streaming' && lastMessage && (
+                        {status !== 'streaming' && (
                           <MentionedCars
-                            lastMessage={lastMessage}
+                            cars={answerCards}
                             animate={animateExtras}
                             onPick={(car) => {
                               track({
@@ -321,10 +321,7 @@ const ChatModal: React.FunctionComponent<Props> = ({
                         {status !== 'streaming' && answerList && listFrom && (
                           <ListAnswerCars
                             list={answerList}
-                            underCards={
-                              lastMessage !== undefined &&
-                              getAnswerCars(lastMessage).length > 0
-                            }
+                            underCards={answerCards.length > 0}
                             from={listFrom}
                             animate={animateExtras}
                             onOpen={(filters) => {
@@ -358,7 +355,9 @@ const ChatModal: React.FunctionComponent<Props> = ({
             {/* Announcing only the finished text keeps a screen reader from
             re-reading the whole message on every token */}
             <div aria-live="polite" className="sr-only">
-              {status !== 'streaming' ? lastAssistantText : ''}
+              {status !== 'streaming' && (
+                <SpokenAnswer text={lastAssistantText} />
+              )}
             </div>
           </section>
 
