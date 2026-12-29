@@ -1039,7 +1039,6 @@ const newCars: Array<NewCar> = [
     model: 'EV3',
     subModel: 'Standard Range',
     heroImageName: 'kia-ev3',
-    rearImageName: 'kia-ev3-rear',
     price: 5_690_777,
     sellerUrl: 'https://www.kia.com/is/nyir-bilar/ev-3/upplifdu/',
     acceleration: 7.5,
