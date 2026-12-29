@@ -219,10 +219,14 @@ itself, where a dark override would never reach it.
   kilobytes back into what every visitor downloads, though most never chat.
 - **`next/image` `sizes` is load-bearing.** A typo in it is silent: the browser
   falls back to `100vw` and fetches the largest candidate. `deviceSizes` in
-  `next.config.ts` is tuned to the phones people actually use. A `sizes` with
-  no `vw` in it is worse than none — Next then puts every configured width in
-  the srcset — and an image without one gets a 1x/2x pair off its `width`
-  prop, so that prop has to be the size the box really renders at.
+  `modules/photos/photoWidths.ts` is tuned to the phones people actually use. A
+  `sizes` with no `vw` in it is worse than none — Next then puts every
+  configured width in the srcset — and an image without one gets a 1x/2x pair
+  off its `width` prop, so that prop has to be the size the box really renders
+  at.
+- **The photos are resized before the build, not by Vercel**, whose optimizer is
+  metered. `npm run build` does it, so `next build` on its own leaves a site
+  with no photos; `scripts/render-photos.ts` is the place to start.
 - **A `showModal()` dialog makes the page behind it inert**, so anything that
   must stay usable while one is open belongs _inside_ it, and anything fixed
   belongs beside the panel rather than within it — a transform or a filter

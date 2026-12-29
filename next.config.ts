@@ -3,6 +3,7 @@ import type { NextConfig } from 'next'
 import { filterUrlKeys } from './modules/list/filters'
 import { sortingUrlKeys } from './modules/list/sorting'
 import { viewUrlKeys } from './modules/list/view'
+import { deviceSizes, imageSizes } from './modules/photos/photoWidths'
 
 // Every parameter that changes what the list shows, or how, read from the
 // tables nuqs reads, so a new filter is rendered per request and cached at the
@@ -33,23 +34,14 @@ const nextConfig: NextConfig = {
     turbopackRustReactCompiler: true,
   },
   images: {
-    deviceSizes: [
-      540, // Screen wider than 1024px @1x
-      828, // DPR2 phones and tablets, which otherwise round up to 1080
-      1080, // Screen wider than 1024px @2x
-      1180, // 390pt iPhones (12-14, 16e) and 393pt ones (14 Pro, 15, 16)
-      1320, // iPhone 16 Pro Max
-      1920, // A car page's 960px photo @2x, and the photos' own width
-    ],
-    // The two widths either side of MiniCar's 120px box, which is all that
-    // reads this list but the smaller thumbnails on a car's page and in the
-    // comparison tray
-    imageSizes: [128, 256],
-    // No query string, so a photo already cached cannot be asked for again
-    // under a fresh URL
+    loader: 'custom',
+    loaderFile: './modules/photos/photoLoader.ts',
+    deviceSizes,
+    imageSizes,
+    // Vercel's optimizer still answers, though nothing here asks it. Without
+    // a query string, so nobody can spend its allowance on one photo under
+    // ever new URLs.
     localPatterns: [{ pathname: '/images/**', search: '' }],
-    // 31 days: the point Vercel stops counting the cache write
-    minimumCacheTTL: 2678400,
   },
   // The share images' fonts, read from disk; their photos come from the CDN
   outputFileTracingIncludes: {
@@ -78,6 +70,17 @@ const nextConfig: NextConfig = {
       {
         source: '/:path*',
         headers: securityHeaders,
+      },
+      // A photo's address stays the same when it is replaced, so a browser
+      // asks again after a day, showing the one it has meanwhile
+      {
+        source: '/photos/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
+        ],
       },
       // Next marks the rewritten page uncacheable, but its HTML depends on
       // nothing but the URL and the deployment, which is part of Vercel's
