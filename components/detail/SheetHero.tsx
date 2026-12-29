@@ -6,18 +6,24 @@ import clsx from 'clsx'
 import Image from 'next/image'
 
 import type { Car } from '@/modules/data/cars'
-import { heroImageProps } from './heroImage'
+import { carSlug } from '@/modules/data/getCarId'
+import { photosOf } from '@/modules/detail/photos'
+import CarPhotos from './CarPhotos'
+import { photoProps } from './photoProps'
 
 interface Props {
   car: Car
+  /** The one of the car's photos in view, which the reflection is of */
+  shownImage: string
+  onShow: (image: string) => void
 }
 
 /**
- * The sheet's photo, which fades into the next car's as the sheet steps. The
+ * The sheet's photos, which fade into the next car's as the sheet steps. The
  * last one stays the same element underneath until the new one is in: a new
  * <img> paints blank until it has decoded, even from the cache.
  */
-const SheetHero: FunctionComponent<Props> = ({ car }) => {
+const SheetHero: FunctionComponent<Props> = ({ car, shownImage, onShow }) => {
   const [layers, setLayers] = useState<ReadonlyArray<Car>>([car])
   const [loaded, setLoaded] = useState<Car | null>(null)
 
@@ -40,18 +46,21 @@ const SheetHero: FunctionComponent<Props> = ({ car }) => {
           const isTop = layer.id === car.id
           const fading = isTop && layers.length > 1
           return (
-            <Image
+            <CarPhotos
               key={layer.id}
-              {...heroImageProps(layer, true)}
-              preload
+              photos={photosOf(layer)}
+              car={carSlug(layer)}
+              sheet
+              inert={!isTop}
               className={clsx(
-                'w-full h-auto block',
+                'w-full',
                 // Positioned either way, so the new one stays over the old as its
                 // fade ends: an opacity of 1 would drop it under the absolute one
                 isTop ? 'relative' : 'absolute top-0 left-0',
                 fading && (loaded === layer ? 'animate-hero-in' : 'opacity-0'),
               )}
-              onLoad={isTop ? () => setLoaded(layer) : undefined}
+              onFirstLoad={isTop ? () => setLoaded(layer) : undefined}
+              onShow={isTop ? onShow : undefined}
               onAnimationEnd={fading ? () => setLayers([layer]) : undefined}
             />
           )
@@ -67,10 +76,10 @@ const SheetHero: FunctionComponent<Props> = ({ car }) => {
       >
         {/* Wider than the sheet, so the blur's own faded edges fall outside it */}
         <div className="absolute inset-0 scale-x-110 blur-lg [mask-image:linear-gradient(to_top,black,transparent)]">
-          <Reflection car={car} />
+          <Reflection image={shownImage} />
         </div>
         <div className="absolute inset-0 [mask-image:linear-gradient(to_top,black,transparent_50%)]">
-          <Reflection car={car} />
+          <Reflection image={shownImage} />
         </div>
       </div>
     </div>
@@ -78,9 +87,9 @@ const SheetHero: FunctionComponent<Props> = ({ car }) => {
 }
 
 // Eager: it is outside the sheet's view, where a lazy one would never load
-const Reflection: FunctionComponent<Props> = ({ car }) => (
+const Reflection: FunctionComponent<{ image: string }> = ({ image }) => (
   <Image
-    {...heroImageProps(car, true)}
+    {...photoProps(image, true)}
     loading="eager"
     className="absolute bottom-0 left-0 w-full h-auto -scale-y-100"
   />

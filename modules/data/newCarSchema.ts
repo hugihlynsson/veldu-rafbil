@@ -4,6 +4,8 @@ import { drives } from './drives'
 
 export const driveSchema = z.enum(drives)
 
+const imageName = z.string().regex(/^[a-z0-9-]+$/)
+
 /**
  * What a hand-written entry in newCars.ts has to be. The bounds are
  * plausibility, not physics: each has caught a typo that still type-checked.
@@ -12,7 +14,11 @@ export const newCarSchema = z.strictObject({
   make: z.string().trim().min(1),
   model: z.string().trim().min(1),
   subModel: z.string().trim().min(1).optional(),
-  heroImageName: z.string().regex(/^[a-z0-9-]+$/),
+  heroImageName: imageName,
+  // The rest of its photos, shown after that one on its page. Unlike it, the
+  // variants of a model can share these, where they look the same.
+  dashboardImageName: imageName.optional(),
+  rearImageName: imageName.optional(),
   // ISK has no subunit, unlike the measurements below
   price: z.int().positive(),
   sellerUrl: z.url({ protocol: /^https$/ }),

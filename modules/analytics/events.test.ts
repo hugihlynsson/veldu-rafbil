@@ -51,6 +51,13 @@ const tracked = {
     cars: ['skoda-elroq', 'hyundai-kona'],
     sheet: true,
   },
+  car_photo_shown: {
+    name: 'car_photo_shown',
+    car: 'kia-ev3',
+    photo: 'dashboard',
+    method: 'swipe',
+    sheet: true,
+  },
   car_sheet_stepped: {
     name: 'car_sheet_stepped',
     car: 'kia-ev3',

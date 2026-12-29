@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 import { feedbackKinds, type FeedbackKind } from '@/modules/chat/feedback'
 import { MAX_COMPARED } from '@/modules/detail/comparison'
+import { photoKinds } from '@/modules/detail/photos'
 import { filterKeys, type FilterKey } from '@/modules/list/filters'
 import { sortings, type Sorting } from '@/modules/list/sorting'
 import {
@@ -103,6 +104,14 @@ export const productEventSchema = z.discriminatedUnion('name', [
   event('similar_seen', {
     car: slug,
     cars: z.array(slug).min(1).max(10),
+    sheet: z.literal(true).optional(),
+  }),
+  // Another of a car's photos than the one it opens on, or back to that one:
+  // each once a view of the car, by a swipe, a button or a key
+  event('car_photo_shown', {
+    car: slug,
+    photo: z.enum(photoKinds),
+    method: z.enum(['swipe', 'button', 'key']),
     sheet: z.literal(true).optional(),
   }),
   // To the car beside it in the list, `car` being the one stepped to
