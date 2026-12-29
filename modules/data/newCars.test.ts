@@ -5,7 +5,7 @@ import newCars from './newCars'
 import getCarId, { carLabel } from './getCarId'
 import { z } from 'zod'
 
-import { newCarSchema } from './newCarSchema'
+import { newCarSchema, type NewCar } from './newCarSchema'
 
 // Most corrections to this file have been a bad link or a missing photo
 describe('the car data', () => {
@@ -13,16 +13,24 @@ describe('the car data', () => {
     expect(newCars.length).toBeGreaterThan(100)
   })
 
+  const imagesOf = (car: NewCar) =>
+    [car.heroImageName, car.dashboardImageName, car.rearImageName].filter(
+      (name) => name !== undefined,
+    )
+
   it.each(newCars.map((car) => [carLabel(car), car] as const))(
-    'has a hero image for %s',
+    'has every photo it names for %s',
     (_name, car) => {
-      expect(existsSync(`public/images/${car.heroImageName}.jpg`)).toBe(true)
+      const missing = imagesOf(car).filter(
+        (name) => !existsSync(`public/images/${name}.jpg`),
+      )
+      expect(missing).toEqual([])
     },
   )
 
   // Dropping a car used to leave its photo behind, and they piled up
   it('leaves no photo behind for a car that is gone', () => {
-    const used = new Set(newCars.map((car) => car.heroImageName))
+    const used = new Set(newCars.flatMap(imagesOf))
     const orphans = readdirSync('public/images')
       .filter((file) => file.endsWith('.jpg'))
       .map((file) => file.replace(/\.jpg$/, ''))

@@ -13,7 +13,7 @@ import { carSlug } from '@/modules/data/getCarId'
 import type { SheetStep } from '@/modules/detail/sheetStep'
 import { carAtPath } from '@/modules/detail/slugs'
 import { neighboursOf } from '@/modules/list/neighbours'
-import { heroImageProps } from '@/components/detail/heroImage'
+import { photoProps } from '@/components/detail/photoProps'
 import { prefetchCarReview } from './carFiles'
 import { isPlainClick, sheetStepOf, showCarSheet } from './carSheet'
 import { track } from './track'
@@ -71,7 +71,7 @@ export default function useSheetNavigation(
     for (const other of [previous, next]) {
       if (!other) continue
       prefetchCarReview(carSlug(other))
-      const { props } = getImageProps(heroImageProps(other, true))
+      const { props } = getImageProps(photoProps(other.heroImageName, true))
       preload(props.src, {
         as: 'image',
         imageSrcSet: props.srcSet,

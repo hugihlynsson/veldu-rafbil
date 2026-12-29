@@ -81,9 +81,13 @@ export const scrollSheetToTop = () =>
     behavior: prefersReducedMotion() ? 'auto' : 'smooth',
   })
 
+const TAKES_ARROW_KEYS = 'data-takes-arrow-keys'
+
+/** Spread on a strip that takes the focus for ←→ to scroll it */
+export const takesArrowKeys = { [TAKES_ARROW_KEYS]: '' }
+
 // Where ←→ already mean something, as moving a caret or a choice
-const ARROW_KEY_OWNERS =
-  'input, textarea, select, [role=slider], [role=radiogroup], [role=tablist], [role=listbox], [role=menu]'
+const ARROW_KEY_OWNERS = `input, textarea, select, [role=slider], [role=radiogroup], [role=tablist], [role=listbox], [role=menu], [${TAKES_ARROW_KEYS}]`
 
 /**
  * Where an arrow key steps the sheet to, unless the key is another's: a field

@@ -168,6 +168,25 @@ Mazda show Chinese-market renders (the CX-6e's twin, the EZ-60, has camera
 mirrors and an "EZ-60" plate). Take the European location shoots instead,
 such as the CX-6e press kit's `01-germany-slp` folder.
 
+Kia's are on `press-eu.kia.com/document/1126#/passenger-cars/<model>`, which
+only a browser reads. Each photo is `media.ffycdn.net/eu/kia/<id>.jpg`, with
+`?width=300` for picking, and more of them arrive as the page is scrolled.
+On 2026-12-29 its certificate named another host and the browser refused it;
+`kia.com/eu/new-cars/<model>` embeds 1920-pixel photos that curl reads.
+Leapmotor's are on `media.stellantis.com/em-en/leapmotor/<model>`: a link ending
+in `?dl=true&fileName=` is a photo's download, and the same address without that
+shows it. The `uk-en` pages of the same site have UK albums. An album can hold
+others by colour, listed only in its filter. MG's are on
+`mgmotor-next.imgix.net`, named by scene and side, as `Night Rear LHD.jpg`.
+Tesla's gallery offers only ZIPs of 118–284 MB per model, on terms that
+downloading one says you are news media: leave that to the user to decide.
+Volvo's are on `volvocars.com/uk/media/models/<model>/<year>/images/`, read in a
+browser: the page's own `images/search` request returns each photo's title and
+download address. smart's are on `media.smart.com`, in each release: `-large-` in
+an address becomes `-original-` for the full size. The electric GLC's are in
+the "Press Test Drive in Portugal" article on `media.mercedes-benz.com`, whose
+image API gives at most 1800 pixels across.
+
 The listing's HTML embeds each document as JSON with its `documentId` (the
 upload timestamp), `title` and `uri`, so one curl of `?ps=100` maps every
 recent upload to its slug without opening the documents.

@@ -147,6 +147,8 @@ describe('the published car payload', () => {
       'acceleration',
       'power',
       'heroImageName',
+      'dashboardImageName',
+      'rearImageName',
       'timeToCharge10To80',
       'id',
     ]) {

@@ -1,7 +1,7 @@
 'use client'
 
 import type { FunctionComponent } from 'react'
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import { getImageProps } from 'next/image'
 
@@ -59,10 +59,10 @@ const stepMotion =
  * photo's top edge, stretched so tall that the gap is a smear of its first
  * rows. Only the top half: a bounce at the bottom shows the surface.
  */
-const overscrollFill = (car: Car) => {
+const overscrollFill = (image: string) => {
   const { src } = getImageProps({
     alt: '',
-    src: `/images/${car.heroImageName}.jpg`,
+    src: `/images/${image}.jpg`,
     width: 64,
     height: 43,
   }).props
@@ -136,6 +136,9 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
     shown,
     panelRef,
   )
+  // The photo in view, which what a bounce shows is made from
+  const [photo, setPhoto] = useState({ car, image: car.heroImageName })
+  if (photo.car.id !== car.id) setPhoto({ car, image: car.heroImageName })
   const canStep = Boolean(previous || next)
   useSheetPanel(panelRef)
 
@@ -166,7 +169,7 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
             {/* The car page's photo width, which is the list's content, less
                 room at either side for a step button and its gap, kept when
                 there are none so the sheet is one width. The sheet's photo
-                `sizes` in heroImage.ts is worked out from it. */}
+                `sizes` in photoProps.ts is worked out from it. */}
             {/* Scroll padding for the chat bar raised over it, which a link
                 tabbed to would otherwise scroll in behind */}
             {/* Only links are clicked here, and Enter on one clicks it too */}
@@ -174,7 +177,7 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
               ref={panelRef}
               tabIndex={-1}
               onClickCapture={openLinkedCar}
-              style={{ background: overscrollFill(car) }}
+              style={{ background: overscrollFill(photo.image) }}
               className={clsx(
                 'relative w-[min(960px,calc(100vw-11.5rem))] max-h-[calc(100dvh-4rem)] overflow-x-hidden overflow-y-auto overscroll-contain scroll-pb-24 outline-none rounded-modal shadow-(--shadow-modal)',
                 panelMotion,
@@ -219,7 +222,11 @@ const CarSheet: FunctionComponent<Props> = ({ car, shown, onChat }) => {
               {/* The list behind is the page, with its own landmark and logo.
                   Its end scrolls clear of the chat bar raised over it. */}
               <article className="bg-surface pb-24">
-                <SheetHero car={car} />
+                <SheetHero
+                  car={car}
+                  shownImage={photo.image}
+                  onShow={(image) => setPhoto({ car, image })}
+                />
                 <SheetDetails
                   car={car}
                   similar={similarTo(car)}
