@@ -2,6 +2,8 @@
 .env.local
 node_modules
 .next/
+# Rendered from public/images before each build
+/public/photos/
 .vscode
 .vercel
 .env*.local
