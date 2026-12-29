@@ -168,6 +168,16 @@ Mazda show Chinese-market renders (the CX-6e's twin, the EZ-60, has camera
 mirrors and an "EZ-60" plate). Take the European location shoots instead,
 such as the CX-6e press kit's `01-germany-slp` folder.
 
+Kia's are on `press-eu.kia.com/document/1126#/passenger-cars/<model>`, which
+only a browser reads. Each photo is `media.ffycdn.net/eu/kia/<id>.jpg`, with
+`?width=300` for picking, and more of them arrive as the page is scrolled.
+Leapmotor's are on `media.stellantis.com/em-en/leapmotor/<model>`: a link ending
+in `?dl=true&fileName=` is a photo's download, and the same address without that
+shows it. The `uk-en` pages of the same site have UK albums. MG's are on
+`mgmotor-next.imgix.net`, named by scene and side, as `Night Rear LHD.jpg`.
+Tesla's gallery offers only ZIPs of 118–284 MB per model, on terms that
+downloading one says you are news media: leave that to the user to decide.
+
 The listing's HTML embeds each document as JSON with its `documentId` (the
 upload timestamp), `title` and `uri`, so one curl of `?ps=100` maps every
 recent upload to its slug without opening the documents.

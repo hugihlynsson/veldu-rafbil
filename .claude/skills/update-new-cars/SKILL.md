@@ -748,6 +748,30 @@ other one there.
    (multiply by 2^EV, with a soft roll-off near white) rather than with
    sharp's `modulate`, which flattens the sky.
 
+#### Dashboard and rear photos
+
+`dashboardImageName` and `rearImageName` are optional, and with either the
+car's page shows its photos in a carousel. They are made like a hero photo,
+from the same press set, and asked for the same way. What differs:
+
+- **The dashboard is left-hand drive.** UK press sites, and the UK albums on a
+  shared one, are mostly right-hand drive. Take a shot from the middle of the
+  car with the screen on and the whole dashboard in view.
+- **The rear matches the colour of the front photo**, or the two read as
+  different cars. Where no such shot exists, changing the front photo to a
+  colour that has both is better than a mismatch.
+- **Variants may share both**, unlike the front, as long as the colour and what
+  the dashboard shows are right for each. A sportier trim often has its own
+  steering wheel and seats: the EV3 dashboard is the GT-Line's, which is sold
+  here only with the bigger battery, so the Standard Range goes without.
+- **Check it is the electric car, and the current one.** Look for the badge: a
+  petrol version can share the body and the press set, and a make's own page
+  can keep the photos of the car before a facelift.
+- **A dashboard comes out darker than a car does**: a mean grey of 47–59 looked
+  right, where a car's photo is 95–135.
+- **Paint shows compression first.** A rear at quality 60 came out blotchy, so
+  go up to 400 KB rather than below about 75.
+
 Work in the scratchpad and only the final JPEG goes into `public/images/`.
 
 ### 5. Verify
