@@ -50,6 +50,20 @@ const scrollingWidth: Record<number, string> = {
   3: 'max-md:w-[max(100%,calc(3*9.5rem+1.5rem+2*var(--gutter)))]',
   4: 'max-md:w-[max(100%,calc(4*9.5rem+1.5rem+2*var(--gutter)))]',
 }
+// A column and its photo's 8px overhang. From md the columns share the page
+// less its gutters and their gaps
+const columnSizes: Record<number, string> = {
+  2: '(max-width: 1023px) calc(50vw - 48px), 464px',
+  3: '(max-width: 1023px) calc(33.33vw - 40px), (max-width: 1199px) 34vw, 400px',
+  4: '(max-width: 1023px) calc(25vw - 36px), (max-width: 1199px) 25vw, 300px',
+}
+// On a phone two share the page, and three or four are as wide as
+// scrollingWidth leaves them until the page is wider than that
+const phoneSizes: Record<number, string> = {
+  2: '(max-width: 374px) calc(50vw - 18px), (max-width: 767px) calc(50vw - 26px)',
+  3: '(max-width: 527px) 155px, (max-width: 767px) 34vw',
+  4: '(max-width: 679px) 154px, (max-width: 767px) 25vw',
+}
 const eyebrow =
   'm-0 uppercase text-eyebrow font-semibold tracking-wider text-stone'
 const secondaryButton =
@@ -87,8 +101,6 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
     wide && 'lg:px-0',
     scrollingWidth[cars.length],
   )
-  // The width the columns share: the page less its edges, or the grid's
-  const pageWidth = wide ? 1200 : 944
   const rows = specRows(cars)
   // A car no longer sold shows a notice in place of its price, with no mark
   const marked = (row: SpecRow, index: number) => {
@@ -150,11 +162,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                 >
                   <Image
                     alt=""
-                    sizes={
-                      wide
-                        ? `(max-width: 767px) 45vw, (max-width: ${pageWidth - 1}px) ${Math.ceil(100 / cars.length)}vw, ${Math.ceil(pageWidth / cars.length)}px`
-                        : `(max-width: ${pageWidth - 1}px) ${Math.ceil(100 / cars.length)}vw, ${Math.ceil(pageWidth / cars.length)}px`
-                    }
+                    sizes={`${phoneSizes[cars.length]}, ${columnSizes[cars.length]}`}
                     src={`/images/${car.heroImageName}.jpg`}
                     width={1920}
                     height={1280}
@@ -424,7 +432,7 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
           suggested={suggested}
           className={clsx(lane, 'mt-10 md:mt-12')}
           contentClassName={clsx(gutter, wide && 'lg:px-0')}
-          imageSizes={`${stackedPhotoSizes}, (max-width: 767px) 128px, (max-width: ${pageWidth - 1}px) ${Math.ceil(100 / cars.length)}vw, ${Math.ceil(pageWidth / cars.length)}px`}
+          imageSizes={`${stackedPhotoSizes}, (max-width: 767px) 128px, ${columnSizes[cars.length]}`}
         />
       )}
     </main>

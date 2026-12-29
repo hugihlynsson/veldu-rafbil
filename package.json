@@ -28,6 +28,7 @@
     "zod": "^4.6.7"
   },
   "scripts": {
+    "prebuild": "node --import ./scripts/resolve.ts scripts/render-photos.ts",
     "build": "next build",
     "format": "oxfmt",
     "lint": "oxlint",
@@ -48,6 +49,7 @@
     "oxlint": "^1.99.0",
     "oxlint-tsgolint": "^7.1.2000",
     "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
