@@ -84,7 +84,13 @@ describe.concurrent('a photo is the smallest that is sharp', () => {
             )
             expect(wrong).toEqual([])
           },
-          { viewport: { width, height }, deviceScaleFactor },
+          {
+            viewport: { width, height },
+            deviceScaleFactor,
+            // Draws the scrollbar over the page, as phones and tablets do; on
+            // Linux it would take 15px from every photo
+            isMobile: width < 1024,
+          },
         ))
     }
   }
