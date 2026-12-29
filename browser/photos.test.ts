@@ -4,6 +4,7 @@ import { describe, it } from 'vitest'
 
 import cars, { carWithSlug } from '@/modules/data/cars'
 import { carPathOf, comparisonPathOf } from '@/modules/detail/paths'
+import { photosOf } from '@/modules/detail/photos'
 import { serializeView } from '@/modules/list/query'
 import { days } from '@/modules/news/feed'
 import { NEWS_PATH, newsDayPath } from '@/modules/news/paths'
@@ -33,7 +34,12 @@ const loneCarDay = days.find(
 const pages = {
   'the list': '/',
   'the grid': `/${serializeView('grid')}`,
-  'a car': carPathOf(cars[0]!),
+  'a car with one photo': carPathOf(
+    cars.find((car) => photosOf(car).length === 1)!,
+  ),
+  'a car with several': carPathOf(
+    cars.find((car) => photosOf(car).length > 2)!,
+  ),
   'a comparison of two': comparisonPathOf(cars.slice(0, 2)),
   'a comparison of three': comparisonPathOf(cars.slice(0, 3)),
   'a comparison of four': comparisonPathOf(cars.slice(0, 4)),

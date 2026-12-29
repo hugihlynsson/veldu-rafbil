@@ -306,8 +306,8 @@ describe.concurrent("a car's photos", () => {
       // Never in, so the first car's photos stay under it
       await page.route(
         (url) =>
-          url.pathname === '/_next/image' &&
-          url.searchParams.get('url') === `/images/${other.heroImageName}.jpg`,
+          url.pathname.startsWith('/photos/') &&
+          url.pathname.endsWith(`/${other.heroImageName}.webp`),
         () => {},
       )
 
@@ -330,10 +330,12 @@ describe.concurrent("a car's photos", () => {
           .locator('[aria-hidden] img')
           .evaluateAll((images) =>
             images.map((image) =>
-              new URL((image as HTMLImageElement).src).searchParams.get('url'),
+              new URL((image as HTMLImageElement).src).pathname
+                .split('/')
+                .at(-1),
             ),
           )
-      const image = `/images/${photos[1]!.image}.jpg`
+      const image = `${photos[1]!.image}.webp`
       await expect.poll(reflected).toEqual([image, image])
     }))
 })
