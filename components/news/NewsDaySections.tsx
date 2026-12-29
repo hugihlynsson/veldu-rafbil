@@ -42,9 +42,10 @@ const frame =
 const carLink =
   'font-semibold text-tint no-underline after:absolute after:inset-0'
 
-// What a photo resolves to, with a tile's 8px overhang from md. The section is
-// the column on a phone, two tiles to it, the window less 80px from md, 720px
-// beside the rail from lg and 944px once the rail is in the margin from xl
+// What a photo resolves to, with its 8px overhang: a tile's from md, a
+// feature's always. The section is the column on a phone, two tiles to it, the
+// window less 80px from md, 720px beside the rail from lg and 944px once the
+// rail is in the margin from xl
 const phoneTile =
   '(max-width: 374px) calc(50vw - 22px), (max-width: 767px) calc(50vw - 30px)'
 const tileSizes = {
@@ -52,7 +53,7 @@ const tileSizes = {
   halves: `${phoneTile}, (max-width: 1023px) calc(50vw - 44px), (max-width: 1399px) 356px, 468px`,
 }
 const featureSizes =
-  '(max-width: 767px) 100vw, (max-width: 1023px) calc(50vw - 40px), (max-width: 1399px) 360px, 472px'
+  '(max-width: 374px) calc(100vw - 24px), (max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 40px), (max-width: 1399px) 360px, 472px'
 
 // A new car, or a new version of one, is a tile, its photo over its name: two
 // to a line on a phone, three from md, where the photo reaches 4px past the

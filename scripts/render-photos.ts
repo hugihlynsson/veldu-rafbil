@@ -60,9 +60,12 @@ const renderPhoto = async (file: string) => {
     const entry = `${key}-${width}.webp`
     used.add(entry)
     if (!cached.has(entry)) {
-      // Renamed into place, so a build stopped halfway leaves no broken photo
-      const partial = path.join(cache, `${entry}.partial`)
+      // Renamed into place, so a build stopped halfway leaves no broken photo,
+      // from a name of its own, as two files can hold the same photo
+      const partial = path.join(cache, `${entry}.${file}.partial`)
       await sharp(photo)
+        // The WebP loses the tag that turns a camera's photo upright
+        .autoOrient()
         .resize({ width, withoutEnlargement: true })
         .webp({ quality })
         .toFile(partial)

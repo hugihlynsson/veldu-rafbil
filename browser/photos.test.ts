@@ -2,10 +2,11 @@ import type { Page } from 'playwright-core'
 // `expect` comes from each test, as those run at once cannot share one
 import { describe, it } from 'vitest'
 
-import cars from '@/modules/data/cars'
+import cars, { carWithSlug } from '@/modules/data/cars'
 import { carPathOf, comparisonPathOf } from '@/modules/detail/paths'
 import { serializeView } from '@/modules/list/query'
-import { NEWS_PATH } from '@/modules/news/paths'
+import { days } from '@/modules/news/feed'
+import { NEWS_PATH, newsDayPath } from '@/modules/news/paths'
 import { photoWidths } from '@/modules/photos/photoWidths'
 import { onPage } from './onPage'
 
@@ -24,6 +25,11 @@ const screens = {
   'a desktop': [1920, 1080, 1],
 } as const
 
+// A day's one new car has a larger photo than two or more do
+const loneCarDay = days.find(
+  ({ items }) => items.added.length === 1 && carWithSlug(items.added[0]!.slug),
+)!
+
 const pages = {
   'the list': '/',
   'the grid': `/${serializeView('grid')}`,
@@ -32,6 +38,7 @@ const pages = {
   'a comparison of three': comparisonPathOf(cars.slice(0, 3)),
   'a comparison of four': comparisonPathOf(cars.slice(0, 4)),
   'the updates': NEWS_PATH,
+  'a day with one new car': newsDayPath(loneCarDay.date),
 }
 
 const widths = [...photoWidths].sort((a, b) => a - b)
