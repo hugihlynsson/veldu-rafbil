@@ -42,14 +42,14 @@ const frame =
 const carLink =
   'font-semibold text-tint no-underline after:absolute after:inset-0'
 
-// What a photo resolves to, with a tile's 8px overhang. The section is the
-// column on a phone, the window less 80px from md, 720px beside the rail from
-// lg and 944px once the rail is in the margin from xl
+// What a photo resolves to, with a tile's 8px overhang from md. The section is
+// the column on a phone, two tiles to it, the window less 80px from md, 720px
+// beside the rail from lg and 944px once the rail is in the margin from xl
+const phoneTile =
+  '(max-width: 374px) calc(50vw - 22px), (max-width: 767px) calc(50vw - 30px)'
 const tileSizes = {
-  thirds:
-    '(max-width: 767px) 50vw, (max-width: 1023px) calc(33.33vw - 35px), (max-width: 1399px) 232px, 307px',
-  halves:
-    '(max-width: 767px) 50vw, (max-width: 1023px) calc(50vw - 44px), (max-width: 1399px) 356px, 468px',
+  thirds: `${phoneTile}, (max-width: 1023px) calc(33.33vw - 35px), (max-width: 1399px) 232px, 307px`,
+  halves: `${phoneTile}, (max-width: 1023px) calc(50vw - 44px), (max-width: 1399px) 356px, 468px`,
 }
 const featureSizes =
   '(max-width: 767px) 100vw, (max-width: 1023px) calc(50vw - 40px), (max-width: 1399px) 360px, 472px'

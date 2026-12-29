@@ -1,69 +1,21 @@
 import { createRequire } from 'node:module'
 import type Axe from 'axe-core'
-import {
-  chromium,
-  type Browser,
-  type BrowserContextOptions,
-  type Page,
-} from 'playwright-core'
+import type { Page } from 'playwright-core'
 // `expect` comes from each test, as those run at once cannot share one
-import { afterAll, beforeAll, describe, inject, it } from 'vitest'
+import { describe, it } from 'vitest'
 
 import cars from '@/modules/data/cars'
 import { carPathOf, comparisonPathOf } from '@/modules/detail/paths'
 import { serializeFilters } from '@/modules/list/query'
 import { frontDays } from '@/modules/news/feed'
 import { NEWS_PATH, newsDayPath } from '@/modules/news/paths'
+import { onPage, phone } from './onPage'
 
 // What a linter cannot see: the page as a browser builds it, and where the
 // focus goes. Pages and cars are taken from the data, so an edit to it does
 // not break a test.
 
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
-
-const desktop = { viewport: { width: 1280, height: 900 } }
-const phone = { viewport: { width: 390, height: 844 }, hasTouch: true }
-
-let browser: Browser
-
-beforeAll(async () => {
-  // The Chrome already on the machine, as it is on GitHub's, so none is
-  // downloaded
-  browser = await chromium.launch({ channel: 'chrome', timeout: 60_000 })
-})
-afterAll(() => browser.close())
-
-/** Runs a test on a page of its own, closed after it */
-const onPage = async (
-  path: string,
-  test: (page: Page) => Promise<void>,
-  options: BrowserContextOptions = desktop,
-) => {
-  const baseURL = inject('baseUrl')
-  const context = await browser.newContext({
-    baseURL,
-    locale: 'is-IS',
-    reducedMotion: 'reduce',
-    ...options,
-  })
-  try {
-    // Nothing leaves the machine, and nothing here asks a model, which a
-    // checkout with keys would be billed for
-    await context.route('**/*', (route) => {
-      const url = new URL(route.request().url())
-      return url.origin === baseURL && !url.pathname.startsWith('/api/')
-        ? route.continue()
-        : route.abort()
-    })
-    const page = await context.newPage()
-    await page.goto(path)
-    // The bar arrives once the page has hydrated
-    await page.getByPlaceholder('Spurðu Veldu Rafbíl').waitFor()
-    await test(page)
-  } finally {
-    await context.close()
-  }
-}
 
 const violations = async (page: Page) => {
   await page.addScriptTag({ path: axePath })
