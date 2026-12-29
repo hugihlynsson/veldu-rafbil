@@ -1,7 +1,7 @@
 'use client'
 
 import type { FunctionComponent, KeyboardEvent } from 'react'
-import { useRef, useState } from 'react'
+import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import Image from 'next/image'
 
@@ -9,6 +9,7 @@ import type { CarPhoto } from '@/modules/detail/photos'
 import { stepOfKey, type SheetStep } from '@/modules/detail/sheetStep'
 import ChevronIcon from '@/components/ChevronIcon'
 import { takesArrowKeys } from '@/utils/carSheet'
+import { getInputModality } from '@/utils/inputModality'
 import prefersReducedMotion from '@/utils/prefersReducedMotion'
 import { track } from '@/utils/track'
 import { photoProps } from './photoProps'
@@ -55,6 +56,7 @@ const CarPhotos: FunctionComponent<Props> = ({
   const counted = useRef(new Set([0]))
   const [shown, setShown] = useState(0)
   const [fetched, setFetched] = useState(1)
+  const [focusedByKey, setFocusedByKey] = useState(false)
 
   const show = (index: number, method: Method) => {
     const photo = photos[index]
@@ -97,6 +99,16 @@ const CarPhotos: FunctionComponent<Props> = ({
   const letGo = () => {
     headingTo.current = null
   }
+
+  const catchUp = useEffectEvent(() => {
+    if (inert) return
+    if (shown > 0) onShow?.(photos[shown]!.image)
+    onScroll()
+  })
+
+  // No scroll tells of a swipe made before the page hydrated, nor of the photo
+  // still in view as the sheet steps back to a car
+  useLayoutEffect(() => catchUp(), [inert])
 
   // Prevented even at either end, where the sheet would step to another car
   const onKeyDown = (event: KeyboardEvent) => {
@@ -150,6 +162,8 @@ const CarPhotos: FunctionComponent<Props> = ({
       className={clsx('isolate', className)}
       onAnimationEnd={onAnimationEnd}
     >
+      {/* Its focus handler only notes how the focus came, and is no control */}
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
       <section
         ref={stripRef}
         aria-label="Myndir"
@@ -157,7 +171,10 @@ const CarPhotos: FunctionComponent<Props> = ({
         // which Safari leaves to the page
         // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
-        {...takesArrowKeys}
+        // Not after a click, which leaves ←→ to the sheet as on any other photo.
+        // :focus-visible cannot tell, as the key press itself turns it on.
+        {...(focusedByKey && takesArrowKeys)}
+        onFocus={() => setFocusedByKey(getInputModality() === 'keyboard')}
         className={clsx(
           'flex overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory no-scrollbar focus-visible:-outline-offset-4',
           rounded,

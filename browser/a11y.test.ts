@@ -298,6 +298,92 @@ describe.concurrent("a car's photos", () => {
       expect(new URL(page.url()).pathname).toBe(path)
       expect(await violations(page)).toEqual([])
     }))
+
+  it('leave the arrow keys to the sheet after a click', ({ expect }) =>
+    onPage('/', async (page) => {
+      const path = pages['a car with several photos']
+      await page.locator(`article h2 a[href="${path}"]`).press('Enter')
+      await page.locator('dialog[data-state=visible]').waitFor()
+
+      await strip(page).click()
+      await page.keyboard.press('ArrowRight')
+      await expect.poll(() => new URL(page.url()).pathname).not.toBe(path)
+    }))
+
+  it('keep up with a swipe made before the page hydrates', ({ expect }) =>
+    onPage(pages['a car with several photos'], async (page) => {
+      let hydrate = () => {}
+      const held = new Promise<void>((resolve) => {
+        hydrate = resolve
+      })
+      await page.route('**/*.js*', async (route) => {
+        await held
+        await route.fallback()
+      })
+      await page.reload({ waitUntil: 'commit' })
+      // Again until it holds, as there is no scrolling before the styles are in
+      await expect
+        .poll(() =>
+          strip(page).evaluate((element) => {
+            element.scrollLeft = element.scrollWidth
+            return element.scrollLeft
+          }),
+        )
+        .toBeGreaterThan(0)
+      hydrate()
+
+      await expect
+        .poll(() => place(page).textContent())
+        .toBe(`Mynd ${photos.length} af ${photos.length}`)
+      expect(await strip(page).getByRole('img').count()).toBe(photos.length)
+    }))
+
+  it('are reflected as shown after a step to another car and back', ({
+    expect,
+  }) =>
+    onPage('/', async (page) => {
+      const path = pages['a car with several photos']
+      const paths = await page
+        .locator('article h2 a')
+        .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
+      const at = paths.indexOf(path)
+      const to = paths[at + 1] ? 'Næsti bíll' : 'Fyrri bíll'
+      const back = paths[at + 1] ? 'Fyrri bíll' : 'Næsti bíll'
+      const otherPath = paths[at + 1] ?? paths[at - 1]
+      const other = cars.find((car) => carPathOf(car) === otherPath)!
+      // Never in, so the first car's photos stay under it
+      await page.route(
+        (url) =>
+          url.pathname === '/_next/image' &&
+          url.searchParams.get('url') === `/images/${other.heroImageName}.jpg`,
+        () => {},
+      )
+
+      await page.locator(`article h2 a[href="${path}"]`).press('Enter')
+      const dialog = page.locator('dialog[data-state=visible]')
+      await dialog.waitFor()
+      await dialog.getByRole('button', { name: 'Næsta mynd' }).click()
+      const pathname = () => new URL(page.url()).pathname
+      const heading = dialog.getByRole('heading').first()
+      const name = await heading.textContent()
+      await dialog.getByRole('button', { name: to }).click()
+      await expect.poll(pathname).toBe(otherPath)
+      await expect.poll(() => heading.textContent()).not.toBe(name)
+      await dialog.getByRole('button', { name: back }).click()
+      await expect.poll(() => heading.textContent()).toBe(name)
+
+      expect(await place(page).textContent()).toBe(`Mynd 2 af ${photos.length}`)
+      const reflected = () =>
+        dialog
+          .locator('[aria-hidden] img')
+          .evaluateAll((images) =>
+            images.map((image) =>
+              new URL((image as HTMLImageElement).src).searchParams.get('url'),
+            ),
+          )
+      const image = `/images/${photos[1]!.image}.jpg`
+      await expect.poll(reflected).toEqual([image, image])
+    }))
 })
 
 it('scrolls the focus clear of the compare tray and its pills', ({ expect }) =>
