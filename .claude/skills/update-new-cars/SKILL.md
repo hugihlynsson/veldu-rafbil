@@ -764,11 +764,13 @@ from the same press set, and asked for the same way. What differs:
   the dashboard shows are right for each. A sportier trim often has its own
   steering wheel and seats: the EV3 dashboard is the GT-Line's, which is sold
   here only with the bigger battery, so the Standard Range goes without.
+  Screens differ too, so read the equipment in the seller's list: Askja's puts
+  the smart #5's passenger screen on the Pulse, not the Pro.
 - **Check it is the electric car, and the current one.** Look for the badge: a
   petrol version can share the body and the press set, and a make's own page
   can keep the photos of the car before a facelift.
-- **A dashboard comes out darker than a car does**: a mean grey of 47–59 looked
-  right, where a car's photo is 95–135.
+- **A dashboard can be darker than a car**: a mean grey from about 50 looked
+  right with a black cabin, where a car's photo is 95–135.
 - **Paint shows compression first.** A rear at quality 60 came out blotchy, so
   go up to 400 KB rather than below about 75.
 
