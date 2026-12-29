@@ -2,6 +2,7 @@ import { type ReactNode, useState } from 'react'
 import clsx from 'clsx'
 
 import { carCountOf, makes, rowMakes } from '@/modules/list/makes'
+import CheckIcon from '@/components/CheckIcon'
 import { chipOff, chipOn } from './chipTone'
 
 interface ChipProps {
@@ -38,7 +39,16 @@ export function MakeChip({
       {count !== undefined && (
         <>
           {' '}
-          <span className="font-medium text-stone">{count}</span>
+          {/* The check stands over the count, so a chip switched on keeps its
+              size, and its name to a screen reader */}
+          <span className="relative min-w-3 text-center font-medium text-stone">
+            <span className={clsx(pressed && 'opacity-0')}>{count}</span>
+            {pressed && (
+              <span className="absolute inset-0 flex items-center justify-center text-tint">
+                <CheckIcon size={12} />
+              </span>
+            )}
+          </span>
         </>
       )}
     </button>

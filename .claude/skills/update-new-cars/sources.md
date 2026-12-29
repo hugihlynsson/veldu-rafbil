@@ -300,6 +300,23 @@ comes off too.
   European pre-orders opened in October 2026 at €19.990, and full sales
   start in 2027. Look on Askja's `askja.is/rafdrifnir-bilar` and smart's
   list on its issuu.
+- **Toyota Corolla** (electric, next generation), added 2026-12-28 at the
+  owner's request, ahead of a reveal. Toyota has shown the 2025 concept and,
+  in December 2026, a mock-up; the press expects a debut in 2027 with petrol,
+  hybrid, plug-in and electric versions, the electric one at 400 km or more.
+  Nikkei has the electric one built in China from 2028, and Toyota has
+  confirmed neither its sale in Europe nor a battery or price, so wait for
+  the reveal before estimating. What looks like an electric Corolla Cross
+  was photographed near Toyota's European headquarters, reported on
+  2026-11-02. Look under `RAFMAGN` in Toyota's list, where the hybrid
+  Corolla does not count.
+- **Volkswagen ID. Up** (city car, the ID. EVERY1 concept's production
+  version), added 2026-12-28 at the owner's request, ahead of a reveal.
+  Volkswagen has said 2027 and about €20.000; the name is reported, not
+  official, so look for ID.1 too. 3,88 m long and expected from Palmela in
+  Portugal, with sales reported for autumn 2027. Battery and range are not
+  confirmed, so wait for the reveal before estimating. Look on
+  volkswagen.is's price list page and in Hekla's showroom.
 - **XPENG P7+, L05 and the new P7**, added 2026-12-11. The P7+ saloon is
   already sold and assembled in Europe; the L05 SUV makes its European
   debut at the Brussels Motor Show in January 2027, and the new P7 saloon

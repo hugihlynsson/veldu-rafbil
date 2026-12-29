@@ -28,7 +28,7 @@ const Footer: FunctionComponent<{}> = () => (
           .
         </p>
         <p className="m-0">
-          Ef þú ert með ábendingu eða fyrirspurn geturu skrifað hana í spjallið
+          Ef þú ert með ábendingu eða fyrirspurn geturðu skrifað hana í spjallið
           á forsíðunni eða sent póst á{' '}
           <TextLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</TextLink>.
         </p>
