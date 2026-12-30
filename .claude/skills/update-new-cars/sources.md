@@ -178,12 +178,9 @@ in `?dl=true&fileName=` is a photo's download, and the same address without that
 shows it. The `uk-en` pages of the same site have UK albums. An album can hold
 others by colour, listed only in its filter. MG's are on
 `mgmotor-next.imgix.net`, named by scene and side, as `Night Rear LHD.jpg`.
-Tesla's are in the ZIPs of 118–284 MB per version at `tesla.com/tesla-gallery`,
-on terms that downloading one says you are news media, that the use is not
-commercial and that each photo says "Courtesy of Tesla, Inc.": leave that to the
-user to decide, as was done for the Model 3 and Model Y on 2026-12-30. The
-Standard cars have their own ZIPs, and some cabins in the Performance ones are
-right-hand drive.
+Tesla's are in the ZIPs of 118–284 MB per version at `tesla.com/tesla-gallery`;
+ask the user before downloading one. The Standard cars have their own ZIPs, and
+some cabins in the Performance ones are right-hand drive.
 Volvo's are on `volvocars.com/uk/media/models/<model>/<year>/images/`, read in a
 browser: the page's own `images/search` request returns each photo's title and
 download address. smart's are on `media.smart.com`, in each release: `-large-` in
