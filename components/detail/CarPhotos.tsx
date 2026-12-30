@@ -22,7 +22,8 @@ interface Props {
   className?: string
   /** While it is under another car's, fading in over it */
   inert?: boolean
-  onFirstLoad?: () => void
+  /** Once the first photo has loaded or failed */
+  onFirstSettled?: () => void
   onShow?: (image: string) => void
   onAnimationEnd?: () => void
 }
@@ -45,7 +46,7 @@ const CarPhotos: FunctionComponent<Props> = ({
   sheet,
   className,
   inert,
-  onFirstLoad,
+  onFirstSettled,
   onShow,
   onAnimationEnd,
 }) => {
@@ -136,7 +137,7 @@ const CarPhotos: FunctionComponent<Props> = ({
           ? undefined
           : () => {
               setFetched((count) => Math.max(count, 2))
-              onFirstLoad?.()
+              onFirstSettled?.()
             }
       }
     />
@@ -148,7 +149,9 @@ const CarPhotos: FunctionComponent<Props> = ({
     return (
       <div
         inert={inert}
-        className={clsx('overflow-hidden', rounded, className)}
+        className={clsx('overflow-hidden bg-cloud', rounded, className)}
+        // Not the image's own onError, for which next/image fetches it again
+        onErrorCapture={onFirstSettled}
         onAnimationEnd={onAnimationEnd}
       >
         {images}
@@ -160,39 +163,52 @@ const CarPhotos: FunctionComponent<Props> = ({
     <div
       inert={inert}
       className={clsx('isolate', className)}
+      onErrorCapture={onFirstSettled}
       onAnimationEnd={onAnimationEnd}
     >
-      {/* Its focus handler only notes how the focus came, and is no control */}
-      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
-      <section
-        ref={stripRef}
-        aria-label="Myndir"
-        // A strip that scrolls has to take the focus for the keys to scroll it,
-        // which Safari leaves to the page
-        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-        tabIndex={0}
-        // Not after a click, which leaves ←→ to the sheet as on any other photo.
-        // :focus-visible cannot tell, as the key press itself turns it on.
-        {...(focusedByKey && takesArrowKeys)}
-        onFocus={() => setFocusedByKey(getInputModality() === 'keyboard')}
-        className={clsx(
-          'flex overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory no-scrollbar focus-visible:-outline-offset-4',
-          rounded,
-        )}
-        onScroll={onScroll}
-        onScrollEnd={letGo}
-        onPointerDown={letGo}
-        onWheel={letGo}
-      >
-        {photos.map((photo, index) => (
-          <div
-            key={photo.kind}
-            className="w-full shrink-0 snap-start snap-always bg-cloud"
-          >
-            {images[index]}
-          </div>
-        ))}
-      </section>
+      <div className="relative">
+        {/* Its focus handler only notes how the focus came, and is no control */}
+        {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
+        <section
+          ref={stripRef}
+          aria-label="Myndir"
+          // A strip that scrolls has to take the focus for the keys to scroll it,
+          // which Safari leaves to the page
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+          tabIndex={0}
+          // Not after a click, which leaves ←→ to the sheet as on any other photo.
+          // :focus-visible cannot tell, as the key press itself turns it on.
+          {...(focusedByKey && takesArrowKeys)}
+          onFocus={() => setFocusedByKey(getInputModality() === 'keyboard')}
+          className={clsx(
+            'peer flex overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory no-scrollbar outline-none',
+            rounded,
+          )}
+          onScroll={onScroll}
+          onScrollEnd={letGo}
+          onPointerDown={letGo}
+          onWheel={letGo}
+        >
+          {photos.map((photo, index) => (
+            <div
+              key={photo.kind}
+              className="w-full shrink-0 snap-start snap-always bg-cloud"
+            >
+              {images[index]}
+            </div>
+          ))}
+        </section>
+        {/* The strip's focus ring, over the photos, which would cover a shadow
+            of its own. Two-toned, as either tone alone is lost on some photo;
+            one of these is always 3:1 against what is under it */}
+        <div
+          aria-hidden
+          className={clsx(
+            'hidden absolute inset-0 pointer-events-none border-2 border-sky outline-2 outline-on-sky -outline-offset-4 forced-colors:outline-[Canvas] peer-focus-visible:block',
+            rounded,
+          )}
+        />
+      </div>
 
       {/* At the photo's foot, or over the chat bar while that is off screen */}
       <div className="sticky bottom-20 z-1 h-0">
@@ -212,7 +228,10 @@ const CarPhotos: FunctionComponent<Props> = ({
                 key={photo.kind}
                 className={clsx(
                   'w-1.5 h-1.5 rounded-full bg-tint transition-opacity duration-200',
-                  index !== shown && 'opacity-30',
+                  // Without its colours a dot is filled or hollow instead
+                  index === shown
+                    ? 'forced-colors:bg-[CanvasText]'
+                    : 'opacity-30 forced-colors:border forced-colors:opacity-100',
                 )}
               />
             ))}
@@ -227,7 +246,7 @@ const CarPhotos: FunctionComponent<Props> = ({
       </div>
 
       <div aria-live="polite" className="sr-only">
-        Mynd {shown + 1} af {photos.length}
+        Mynd {shown + 1} af {photos.length}: {photos[shown]!.alt}
       </div>
     </div>
   )

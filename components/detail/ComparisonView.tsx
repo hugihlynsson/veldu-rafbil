@@ -16,6 +16,7 @@ import { specRows, type SpecRow } from '@/modules/detail/specs'
 import { deprecatedNotice } from '@/modules/detail/subtitle'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
 import { agree } from '@/modules/copy/plural'
+import { upTo2x } from '@/modules/photos/upTo2x'
 import PricePill from '@/components/PricePill'
 import EvDatabaseLink from '@/components/EvDatabaseLink'
 import CompareMoreLink from './CompareMoreLink'
@@ -162,7 +163,9 @@ const ComparisonView: FunctionComponent<Props> = ({ cars, slugs, verdict }) => {
                 >
                   <Image
                     alt=""
-                    sizes={`${phoneSizes[cars.length]}, ${columnSizes[cars.length]}`}
+                    sizes={upTo2x(
+                      `${phoneSizes[cars.length]}, ${columnSizes[cars.length]}`,
+                    )}
                     src={`/images/${car.heroImageName}.jpg`}
                     width={1920}
                     height={1280}

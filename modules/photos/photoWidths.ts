@@ -3,13 +3,14 @@
  * before a build, by scripts/render-photos.ts, so one more adds a file per
  * photo. Where they sit matters more than how many there are: two more, for
  * the gaps under 540 and 828, would save under 1% of what visitors download.
+ * No screen asks for more than 2x, which upTo2x.ts sees to.
  */
 export const deviceSizes = [
   540, // Screen wider than 1024px @1x
-  828, // DPR2 phones and tablets, which otherwise round up to 1082
-  1082, // Screen wider than 1024px @2x, and 412pt Androids @2.625
-  1206, // 402pt iPhones (16 Pro, 17), and the 390pt and 393pt ones
-  1320, // iPhone 16 Pro Max
+  828, // Phones up to 414pt, and tablets, which otherwise round up to 1082
+  1082, // Screen wider than 1024px @2x, and the largest phones
+  1206, // A car page's 944px photo on a laptop at 125%, and 600px tablets @2x
+  1320, // Little: a window up to 660px wide @2x, or a page zoomed in
   1920, // A car page's 960px photo @2x, and the photos' own width
 ]
 

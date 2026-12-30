@@ -186,7 +186,22 @@ describe.concurrent('a control that goes hands the focus on', () => {
 describe.concurrent("a car's photos", () => {
   const photos = photosOf(photographed)
   const strip = (page: Page) => page.getByRole('region', { name: 'Myndir' })
-  const place = (page: Page) => page.getByText(/^Mynd \d af \d$/)
+  const place = (page: Page) => page.getByText(/^Mynd \d af \d: /)
+  const placeOf = (nth: number) =>
+    `Mynd ${nth} af ${photos.length}: ${photos[nth - 1]!.alt}`
+
+  // The car beside one in the list, and the sheet's buttons there and back
+  const neighbourOf = async (page: Page, path: string) => {
+    const paths = await page
+      .locator('article h2 a')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
+    const at = paths.indexOf(path)
+    const steps = ['Næsti bíll', 'Fyrri bíll'] as const
+    const [to, back] = paths[at + 1] ? steps : steps.toReversed()
+    const otherPath = paths[at + 1] ?? paths[at - 1]
+    const other = cars.find((car) => carPathOf(car) === otherPath)!
+    return { to, back, other, otherPath }
+  }
 
   it('are fetched one ahead, until someone moves', ({ expect }) =>
     onPage(pages['a car with several photos'], async (page) => {
@@ -220,7 +235,7 @@ describe.concurrent("a car's photos", () => {
 
       await next.press('Enter')
       await expect.poll(inView).toEqual([photos[1]!.alt])
-      expect(await said.textContent()).toBe(`Mynd 2 af ${photos.length}`)
+      expect(await said.textContent()).toBe(placeOf(2))
 
       await page.keyboard.press('ArrowRight')
       await expect.poll(inView).toEqual([photos[2]!.alt])
@@ -238,15 +253,11 @@ describe.concurrent("a car's photos", () => {
       await dialog.waitFor()
 
       await strip(page).press('ArrowRight')
-      await expect
-        .poll(() => place(page).textContent())
-        .toBe(`Mynd 2 af ${photos.length}`)
+      await expect.poll(() => place(page).textContent()).toBe(placeOf(2))
 
       const next = dialog.getByRole('button', { name: 'Næsta mynd' })
       for (const _ of photos) await next.press('ArrowRight')
-      expect(await place(page).textContent()).toBe(
-        `Mynd ${photos.length} af ${photos.length}`,
-      )
+      expect(await place(page).textContent()).toBe(placeOf(photos.length))
       expect(new URL(page.url()).pathname).toBe(path)
       expect(await violations(page)).toEqual([])
     }))
@@ -286,7 +297,7 @@ describe.concurrent("a car's photos", () => {
 
       await expect
         .poll(() => place(page).textContent())
-        .toBe(`Mynd ${photos.length} af ${photos.length}`)
+        .toBe(placeOf(photos.length))
       expect(await strip(page).getByRole('img').count()).toBe(photos.length)
     }))
 
@@ -295,14 +306,7 @@ describe.concurrent("a car's photos", () => {
   }) =>
     onPage('/', async (page) => {
       const path = pages['a car with several photos']
-      const paths = await page
-        .locator('article h2 a')
-        .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
-      const at = paths.indexOf(path)
-      const to = paths[at + 1] ? 'Næsti bíll' : 'Fyrri bíll'
-      const back = paths[at + 1] ? 'Fyrri bíll' : 'Næsti bíll'
-      const otherPath = paths[at + 1] ?? paths[at - 1]
-      const other = cars.find((car) => carPathOf(car) === otherPath)!
+      const { to, back, other, otherPath } = await neighbourOf(page, path)
       // Never in, so the first car's photos stay under it
       await page.route(
         (url) =>
@@ -324,7 +328,7 @@ describe.concurrent("a car's photos", () => {
       await dialog.getByRole('button', { name: back }).click()
       await expect.poll(() => heading.textContent()).toBe(name)
 
-      expect(await place(page).textContent()).toBe(`Mynd 2 af ${photos.length}`)
+      expect(await place(page).textContent()).toBe(placeOf(2))
       const reflected = () =>
         dialog
           .locator('[aria-hidden] img')
@@ -337,6 +341,60 @@ describe.concurrent("a car's photos", () => {
           )
       const image = `${photos[1]!.image}.webp`
       await expect.poll(reflected).toEqual([image, image])
+    }))
+
+  it('say which is shown without colours of their own', ({ expect }) =>
+    onPage(
+      pages['a car with several photos'],
+      async (page) => {
+        const dots = page
+          .getByRole('button', { name: 'Næsta mynd' })
+          .locator('xpath=preceding-sibling::div/div')
+        const looks = await dots.evaluateAll((elements) =>
+          elements.map((element) => {
+            const { backgroundColor, borderTopWidth } =
+              getComputedStyle(element)
+            return `${backgroundColor} ${borderTopWidth}`
+          }),
+        )
+        const hollow = 'rgb(255, 255, 255) 1px'
+        expect(looks).toEqual([
+          'rgb(0, 0, 0) 0px',
+          ...photos.slice(1).map(() => hollow),
+        ])
+      },
+      {
+        viewport: { width: 1280, height: 900 },
+        colorScheme: 'light',
+        forcedColors: 'active',
+      },
+    ))
+
+  it("leave none of the last car's up when the next one's fail", ({ expect }) =>
+    onPage('/', async (page) => {
+      const path = pages['a car with several photos']
+      const { to, other, otherPath } = await neighbourOf(page, path)
+      await page.route(
+        (url) =>
+          url.pathname.startsWith('/photos/') &&
+          url.pathname.endsWith(`/${other.heroImageName}.webp`),
+        (route) => route.fulfill({ status: 404 }),
+      )
+
+      await page.locator(`article h2 a[href="${path}"]`).press('Enter')
+      const dialog = page.locator('dialog[data-state=visible]')
+      await dialog.waitFor()
+      const last = dialog.locator(`img[src$="/${photos[0]!.image}.webp"]`)
+      await expect.poll(() => last.count()).toBeGreaterThan(0)
+      await dialog.getByRole('button', { name: to }).click()
+      await expect.poll(() => new URL(page.url()).pathname).toBe(otherPath)
+      await expect.poll(() => last.count()).toBe(0)
+
+      const photo = dialog.locator(
+        `:not([aria-hidden]) > img[src$="/${other.heroImageName}.webp"]`,
+      )
+      const { width, height } = (await photo.first().boundingBox())!
+      expect(width / height).toBeCloseTo(1.5, 1)
     }))
 })
 

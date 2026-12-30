@@ -38,10 +38,9 @@ const nextConfig: NextConfig = {
     loaderFile: './modules/photos/photoLoader.ts',
     deviceSizes,
     imageSizes,
-    // Vercel's optimizer still answers, though nothing here asks it. Without
-    // a query string, so nobody can spend its allowance on one photo under
-    // ever new URLs.
-    localPatterns: [{ pathname: '/images/**', search: '' }],
+    // Vercel's optimizer still answers, though nothing here asks it, so it is
+    // left no photo to spend its allowance on. Without the list it takes any.
+    localPatterns: [],
   },
   // The share images' fonts, read from disk; their photos come from the CDN
   outputFileTracingIncludes: {

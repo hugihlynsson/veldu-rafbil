@@ -21,11 +21,12 @@ interface Props {
 /**
  * The sheet's photos, which fade into the next car's as the sheet steps. The
  * last one stays the same element underneath until the new one is in: a new
- * <img> paints blank until it has decoded, even from the cache.
+ * <img> paints blank until it has decoded, even from the cache. One that
+ * fails is let in too, or the last car's photo would stay under this one's name.
  */
 const SheetHero: FunctionComponent<Props> = ({ car, shownImage, onShow }) => {
   const [layers, setLayers] = useState<ReadonlyArray<Car>>([car])
-  const [loaded, setLoaded] = useState<Car | null>(null)
+  const [settled, setSettled] = useState<Car | null>(null)
 
   const top = layers.at(-1) ?? car
   if (top.id !== car.id) {
@@ -57,9 +58,9 @@ const SheetHero: FunctionComponent<Props> = ({ car, shownImage, onShow }) => {
                 // Positioned either way, so the new one stays over the old as its
                 // fade ends: an opacity of 1 would drop it under the absolute one
                 isTop ? 'relative' : 'absolute top-0 left-0',
-                fading && (loaded === layer ? 'animate-hero-in' : 'opacity-0'),
+                fading && (settled === layer ? 'animate-hero-in' : 'opacity-0'),
               )}
-              onFirstLoad={isTop ? () => setLoaded(layer) : undefined}
+              onFirstSettled={isTop ? () => setSettled(layer) : undefined}
               onShow={isTop ? onShow : undefined}
               onAnimationEnd={fading ? () => setLayers([layer]) : undefined}
             />

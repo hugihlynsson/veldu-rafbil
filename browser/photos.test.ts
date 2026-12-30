@@ -17,12 +17,16 @@ import { onPage } from './onPage'
 const screens = {
   'a 360pt Android': [360, 800, 3],
   'a 375pt iPhone @2x': [375, 667, 2],
+  'a 384pt Android': [384, 832, 2.8125],
+  'a 384pt Android @3.75': [384, 824, 3.75],
   'a 390pt iPhone': [390, 844, 3],
   'a 402pt iPhone': [402, 874, 3],
   'a 412pt Android': [412, 915, 2.625],
   'a 440pt iPhone': [440, 956, 3],
   'a tablet': [820, 1180, 2],
+  'a dense tablet': [800, 1280, 3],
   'a laptop': [1440, 900, 2],
+  'a dense laptop': [1280, 800, 2.5],
   'a desktop': [1920, 1080, 1],
 } as const
 
@@ -50,7 +54,7 @@ const pages = {
 
 const widths = [...photoWidths].sort((a, b) => a - b)
 
-/** The width each photo needs and the one the browser took, near the top */
+/** The width each photo needs, at 2x and no more, and the one the browser took, near the top */
 const photosOn = (page: Page) =>
   page.evaluate(async () => {
     const photos = [...document.images]
@@ -61,10 +65,7 @@ const photosOn = (page: Page) =>
     await Promise.all(photos.map((photo) => photo.decode()))
 
     return photos.map((photo) => ({
-      // Without a `sizes` the browser is offered a 1x and a 2x and no more
-      needed:
-        photo.offsetWidth *
-        (photo.sizes ? devicePixelRatio : Math.min(devicePixelRatio, 2)),
+      needed: photo.offsetWidth * Math.min(devicePixelRatio, 2),
       taken: Number(/\/photos\/(\d+)\//.exec(photo.currentSrc)?.[1]),
     }))
   })
