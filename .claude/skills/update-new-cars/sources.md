@@ -209,7 +209,7 @@ curl on 2026-12-30.
 KGM's are in the Torres EVX press folder on `newsroom.kgm.de`: `-medium-` in an
 address becomes `-original-`. Hongqi's EHS7 is in the Danish importer's
 releases at `mynewsdesk.com/dk/wismogroup`, where `fl_attachment/<id>` is the
-full size; the EHS5 photos on `hongqi.no` are 900 pixels wide. Subaru's are on
+full size, and so is the EHS5; its photos on `hongqi.no` are 900 pixels wide. Subaru's are on
 `mynewsdesk.com/se/subaru`. Volkswagen's are in the albums on
 `volkswagen-newsroom.com`. The facelifted EC40 is only in Volvo's "The new 40
 series" kit under `volvocars.com/us/media/media-kits/`. The G9 photos in XPENG's
@@ -223,6 +223,14 @@ their galleries in `data-gallery-url`; each returns JSON with a
 Coupé there is an S and the grey one (S-GO 428E) the plain car. Peugeot's whole
 album opens from "OTHER IMAGES" on `media.stellantis.com/em-en/peugeot/<model>`,
 with the electric versions named E2008 and E5008.
+
+Audi's A2 e-tron photos have a page each, `audi.com/en/images/detail/<slug>-<number>`,
+whose caption names the power and colour: IN-AE 218E is the 125 kW, 225E the
+140 kW and 232E the 240 kW. Go by the plate, since two captions swap the colours.
+XPENG's Danish releases on `mynewsdesk.com/dk/xpeng` have the G9L and L03, and
+its model pages the G9, no wider than 1500 pixels. The Kia EV3's base car,
+KSV 0523, is under `press.kia.com/content/dam/kiapress/PL/`, the front only
+1280 wide.
 
 Read the badge at full size, because several press sets mix versions: the
 e-2008's three-quarter rear has tailpipes, most of Audi's blue Q6 Sportbacks are SQ6s
