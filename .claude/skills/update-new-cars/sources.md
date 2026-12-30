@@ -188,7 +188,8 @@ the "Press Test Drive in Portugal" article on `media.mercedes-benz.com`, whose
 image API gives at most 1800 pixels across.
 
 More of them, read on 2026-12-30. JLR's are on `media.jlr.com/news/<year>/<month>/`,
-where each photo has a full-size link; its cabin shots are right-hand drive.
+where each photo has a full-size link; the Range Rover's cabin shots are right-hand
+drive, the Sport's left-hand.
 Ford's are in the articles on `fromtheroad.ford.com/eur/en/articles/`: the
 pages open only in a browser, and curl fetches the photos they name. Polestar's
 gallery at `media.polestar.com` lists its photos only to a browser, and curl
@@ -196,9 +197,33 @@ fetches each from `/assets/images/original/<name>`. BYD's and JAC's Icelandic
 pages, `byd.is/typur/<model>` and `jac.is`, embed `cdn.sanity.io` photos that
 take `?w=2880&fm=jpg`.
 
+Mercedes' newer cars are full size on `media.mercedes-benz.it`, which lists the
+files in the page. Toyota's and Lexus's are in the articles on
+`newsroom.toyota.eu`, their versions in the file names; `media.toyota.co.uk` is
+right-hand drive. The electric Proace vans are in the "raise their game"
+article. Volvo's `volvocars.com/intl/media/models/<model>/<year>/images/` and
+the albums under `media.stellantis.com/em-en/peugeot/media-library` open only
+in a browser. The Cyberster's are on `mgmotor.is/model/cyberster`, where the
+file names do not say which side the wheel is on. Ford's site began refusing
+curl on 2026-12-30.
+
+KGM's are in the Torres EVX press folder on `newsroom.kgm.de`: `-medium-` in an
+address becomes `-original-`. Hongqi's EHS7 is in the Danish importer's
+releases at `mynewsdesk.com/dk/wismogroup`, where `fl_attachment/<id>` is the
+full size; the EHS5 photos on `hongqi.no` are 900 pixels wide. Subaru's are on
+`mynewsdesk.com/se/subaru`. Volkswagen's are in the albums on
+`volkswagen-newsroom.com`. The facelifted EC40 is only in Volvo's "The new 40
+series" kit under `volvocars.com/us/media/media-kits/`. The G9 photos in XPENG's
+Danish leasing release are the car from before the facelift. The 2026 Ariya on
+`europe.nissannews.com` downloads at full size only after accepting terms:
+leave that to the user to decide.
+
 Read the badge at full size, because several press sets mix versions: the
-e-2008's three-quarter rear has tailpipes, Audi's blue Q6 Sportback is an SQ6,
-and the white electric GLB is a 250+, not the 350 sold here.
+e-2008's three-quarter rear has tailpipes, most of Audi's blue Q6 Sportbacks are SQ6s
+(the one with the plate IN-F 6454E is not), the grey EQA is a 250+,
+the white electric GLB is a 250+, not the 350 sold here, Audi's blue A6s are
+S6s, the red Mini Aceman is an SE and the white BMW iX1 an xDrive30. The body too:
+the ID.7 GTX sold here is the Tourer, and Volkswagen's album holds the saloon.
 
 The listing's HTML embeds each document as JSON with its `documentId` (the
 upload timestamp), `title` and `uri`, so one curl of `?ps=100` maps every
