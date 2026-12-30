@@ -60,6 +60,13 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
+      // Widths dropped on 30 December 2026, which a page opened before then
+      // still asks for; can go in February
+      {
+        source: '/photos/:width(1206|1320)/:photo',
+        destination: '/photos/1082/:photo',
+        permanent: false,
+      },
     ]
   },
   async headers() {

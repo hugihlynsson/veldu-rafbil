@@ -9,8 +9,9 @@ export const deviceSizes = [
   540, // Screen wider than 1024px @1x
   828, // Phones up to 414pt, and tablets, which otherwise round up to 1082
   1082, // Screen wider than 1024px @2x, and the largest phones
-  // Nothing between: a car page's photo on a laptop at 125% would take 1206, but
-  // it and 1320 were a third of all the photos' bytes, for few others
+  // Nothing between, though the sheet on an upright iPad would take 1320 and a
+  // car page's photo on a laptop at 125% would take 1206: the two were a third
+  // of all the photos' bytes, for few others
   1920, // A car page's 944px photo and the sheet's 960px @2x, and the photos' own width
 ]
 
