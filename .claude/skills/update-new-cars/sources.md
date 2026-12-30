@@ -376,11 +376,13 @@ comes off too.
   Corolla does not count.
 - **Volkswagen ID. Up** (city car, the ID. EVERY1 concept's production
   version), added 2026-12-28 at the owner's request, ahead of a reveal.
-  Volkswagen has said 2027 and about €20.000; the name is reported, not
-  official, so look for ID.1 too. 3,88 m long and expected from Palmela in
-  Portugal, with sales reported for autumn 2027. Battery and range are not
-  confirmed, so wait for the reveal before estimating. Look on
-  volkswagen.is's price list page and in Hekla's showroom.
+  Volkswagen has said 2027 and about €20.000, and made the name official on
+  2026-12-29. 3,88 m long with four seats, on the MEB Entry platform, and
+  expected from Palmela in Portugal, with sales reported for autumn 2027.
+  The concept had 70 kW and aimed for at least 250 km WLTP, but the
+  production car's power, battery and range are not confirmed, so wait for
+  the reveal before estimating. Look on volkswagen.is's price list page and
+  in Hekla's showroom.
 - **XPENG P7+, L05 and the new P7**, added 2026-12-11. The P7+ saloon is
   already sold and assembled in Europe; the L05 SUV makes its European
   debut at the Brussels Motor Show in January 2027, and the new P7 saloon
@@ -582,7 +584,9 @@ Read that way the same day, every Model 3 and Model Y price was unchanged.
   `vw/id-tiguan.pdf` answered that day, and `vw/tiguan.pdf` is a 2025
   placeholder saying there is no list. Check for a list each sweep, and add
   the Pure and Pro (rear-wheel drive) only if Hekla lists them: it sells the
-  ID.4 with four-wheel drive alone. The vans are
+  ID.4 with four-wheel drive alone. Look for a 90 kWh R-Line too: Volkswagen
+  UK has it coming in 2027, with a provisional 443 miles (about 713 km) WLTP
+  and 10–80 % in about 20 min, reported by Electrek on 2026-12-22. The vans are
   under `vw-atvinnubilar/`, linked from `volkswagen.is/is/bilar/nyr-transporter.html`.
   Only the five-seat crew van is in the list, from
   `e-transporter_lshape_2026.pdf` (uploaded 2026-09-03), and only the short
