@@ -187,6 +187,19 @@ an address becomes `-original-` for the full size. The electric GLC's are in
 the "Press Test Drive in Portugal" article on `media.mercedes-benz.com`, whose
 image API gives at most 1800 pixels across.
 
+More of them, read on 2026-12-30. JLR's are on `media.jlr.com/news/<year>/<month>/`,
+where each photo has a full-size link; its cabin shots are right-hand drive.
+Ford's are in the articles on `fromtheroad.ford.com/eur/en/articles/`: the
+pages open only in a browser, and curl fetches the photos they name. Polestar's
+gallery at `media.polestar.com` lists its photos only to a browser, and curl
+fetches each from `/assets/images/original/<name>`. BYD's and JAC's Icelandic
+pages, `byd.is/typur/<model>` and `jac.is`, embed `cdn.sanity.io` photos that
+take `?w=2880&fm=jpg`.
+
+Read the badge at full size, because several press sets mix versions: the
+e-2008's three-quarter rear has tailpipes, Audi's blue Q6 Sportback is an SQ6,
+and the white electric GLB is a 250+, not the 350 sold here.
+
 The listing's HTML embeds each document as JSON with its `documentId` (the
 upload timestamp), `title` and `uri`, so one curl of `?ps=100` maps every
 recent upload to its slug without opening the documents.
@@ -560,8 +573,8 @@ crew cabs, KGM's Musso EV, JAC's T9 EV, VW's e-Transporter in every body,
 Ford's E-Transit vans, Isuzu's D-Max EV (BL) and Maxus' eTerron 9 (Vatt). The
 Ford E-Tourneo Custom, eight seats, is an M1 people carrier on `ford.is/verdlistar`
 (`assets.mango.is/media/21/EKHnwu_tourneo_c.pdf`, page `ford.is/bill/tourneo-kombi`)
-and is not in the list yet, for want of a photo: `fromtheroad.ford.com` serves
-its press photos only to a browser.
+and is not in the list yet, for want of a photo: look on `fromtheroad.ford.com`,
+whose articles open only in a browser.
 
 **Read on 2026-11-10**: BL reissued its Hongqi, MG, Nissan, Renault and Subaru
 lists on 2026-10-31, KGM and Suzuki theirs on 2026-10-30, and every price
