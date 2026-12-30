@@ -92,6 +92,26 @@ const pairRenames = (
   return renames
 }
 
+// A car gone whose slug movedSlugs points at one that was already there: a new
+// version listed beside the old one while both were sold, now the only one. The
+// old car carries on under that slug, history and all.
+const pairMerges = (
+  gone: Map<string, CarVersion>,
+  before: Map<string, CarVersion>,
+  after: Map<string, CarVersion>,
+  movedSlugs: Readonly<Record<string, string>>,
+): Map<string, string> => {
+  const merges = new Map<string, string>()
+  for (const from of gone.keys()) {
+    const to = movedSlugs[from]
+    if (to && before.has(to) && after.has(to)) {
+      merges.set(from, to)
+      gone.delete(from)
+    }
+  }
+  return merges
+}
+
 // Only what a buyer would want told. Any other field changing is a
 // correction, and the data's own history keeps those.
 const changed = (before: CarVersion, after: CarVersion) => {
@@ -126,18 +146,30 @@ const changed = (before: CarVersion, after: CarVersion) => {
 }
 
 /**
- * What one change to the data did to each car, and the slugs it renamed,
- * which the entries before it are moved to
+ * What one change to the data did to each car, the slugs it renamed, which
+ * the entries before it are moved to, and where the entries of a car that
+ * another was merged into are kept apart
  */
 export const diffVersions = (
   before: Map<string, CarVersion>,
   after: Map<string, CarVersion>,
   date: string,
   movedSlugs: Readonly<Record<string, string>> = {},
-): { entries: CarChange[]; renames: Map<string, string> } => {
+): {
+  entries: CarChange[]
+  renames: Map<string, string>
+  retired: Map<string, string>
+} => {
   const gone = new Map([...before].filter(([slug]) => !after.has(slug)))
   const arrived = new Map([...after].filter(([slug]) => !before.has(slug)))
-  const renames = pairRenames(gone, arrived, movedSlugs)
+  const merges = pairMerges(gone, before, after, movedSlugs)
+  const renames = new Map([
+    ...merges,
+    ...pairRenames(gone, arrived, movedSlugs),
+  ])
+  const retired = new Map(
+    [...merges.values()].map((slug) => [slug, `${slug}~${date}`]),
+  )
   const formerSlug = new Map([...renames].map(([from, to]) => [to, from]))
 
   const entries: CarChange[] = []
@@ -162,6 +194,17 @@ export const diffVersions = (
     const change = changed(previous, car)
     if (change) entries.push({ date, slug, label, ...change })
   }
+  for (const [slug, apart] of retired) {
+    const car = before.get(slug)
+    if (!car) continue
+    entries.push({
+      date,
+      slug: apart,
+      label: carLabel(car as NewCar),
+      name: `${car.make} ${car.model}`,
+      removed: 'merged',
+    })
+  }
   for (const [slug, car] of gone) {
     entries.push({
       date,
@@ -171,23 +214,26 @@ export const diffVersions = (
       removed: true,
     })
   }
-  return { entries, renames }
+  return { entries, renames, retired }
 }
 
 /**
  * The log with each renamed car's entries under the slug it has now. A slug
  * a car is renamed to can have been another car's, one that left the data
  * since, and that car's entries keep its own history apart under the slug
- * and the day it left.
+ * and the day it left. `merged` names those a car was merged into, which left
+ * that day whatever their last entry says.
  */
 export const followRenames = (
   entries: ReadonlyArray<CarChange>,
   renames: Map<string, string>,
+  merged: ReadonlyMap<string, string> = new Map(),
 ): CarChange[] => {
-  const retired = new Map<string, string>()
+  const retired = new Map(merged)
   for (const slug of renames.values()) {
     const last = entries.findLast((entry) => entry.slug === slug)
-    if (last && !renames.has(slug)) retired.set(slug, `${slug}~${last.date}`)
+    if (last && !renames.has(slug) && !retired.has(slug))
+      retired.set(slug, `${slug}~${last.date}`)
   }
   return entries.map((entry) => {
     const slug = renames.get(entry.slug) ?? retired.get(entry.slug)

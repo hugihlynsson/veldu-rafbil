@@ -81,9 +81,9 @@ stops building the Capri and Explorer in June 2028.
 Askja's stock pages print each car twice, so count the links to a car, not the
 "Til á lager" badges.
 
-The two Volvos gave way to the P8 AWD in Volvo's lists. Brimborg's last ones
-count as gone once each is sold or reserved, so report one as **Likely gone**
-when no unreserved car is left.
+The older Volvo EX40 and EC40 (Twin Motor) were merged into the P8 AWD, their
+facelift, on 2026-12-30, when Brimborg had no 325 kW car left. Its list shuffles
+between loads, so read it a few times over before calling a car gone.
 
 | Car                               | Ended                | Stock read at                                                                                                         | Last seen                                                                         |
 | --------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
@@ -96,8 +96,6 @@ when no unreserved car is left.
 | Volkswagen ID.4 GTX               | 2026-11, reported    | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-29: 7                                                                     |
 | Volkswagen ID.4 Pro 4MOTION       | 2026-11, reported    | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-29: 7                                                                     |
 | Volkswagen ID.3 Pro               | 2026-04, ev-database | `hekla.is/is/bilar/nyir-bilar-syningasalur?page=N`                                                                    | 2026-12-29: 2                                                                     |
-| Volvo EC40 Twin Motor             | 2026-11, price list  | `nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2&page=N`, only those at 325 kW                                         | 2026-12-29: 1, not reserved                                                       |
-| Volvo EX40 Recharge Twin          | 2026-11, price list  | `nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2&page=N`, only those at 325 kW                                         | 2026-12-29: 1, not reserved                                                       |
 
 ## Importers with one page for several makes
 

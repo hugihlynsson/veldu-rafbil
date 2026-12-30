@@ -88,7 +88,10 @@ const rebuild = async (): Promise<CarChange[]> => {
   let before = new Map<string, CarVersion>()
   const apply = (after: Map<string, CarVersion>, date: string) => {
     const diff = diffVersions(before, after, date, movedSlugs)
-    entries = [...followRenames(entries, diff.renames), ...diff.entries]
+    entries = [
+      ...followRenames(entries, diff.renames, diff.retired),
+      ...diff.entries,
+    ]
     before = after
   }
 
@@ -151,13 +154,13 @@ const sinceMain = async (): Promise<CarChange[]> => {
       `main has no ${logFile} yet: run with --rebuild to write it from the history`,
     )
   }
-  const { entries, renames } = diffVersions(
+  const { entries, renames, retired } = diffVersions(
     await versionAt(base),
     working(),
     today(),
     movedSlugs,
   )
-  return [...followRenames(logged, renames), ...entries]
+  return [...followRenames(logged, renames, retired), ...entries]
 }
 
 const write = (entries: ReadonlyArray<CarChange>) => {
@@ -181,8 +184,12 @@ export interface CarChange {
   label: string
   /** It went on sale, or back on sale, as it was then: delivery, if any, and price */
   added?: true
-  /** It stopped being sold new: marked deprecated, or taken out of the data */
-  removed?: true
+  /**
+   * It stopped being sold new: marked deprecated, or taken out of the data.
+   * 'merged' is a new version that was listed beside the car it replaced, which
+   * carries on under the slug before the ~ with a history of its own
+   */
+  removed?: true | 'merged'
   /** The list price, before the grant, which changes by its own rules */
   price?: { from?: number; to: number }
   /** When it is expected; none for a car on sale now */
@@ -194,10 +201,11 @@ export interface CarChange {
   name?: string
 }
 
+// \`as const\` spares tsc a union of every entry's type, which is past its limit
 // prettier-ignore
 const carChanges: ReadonlyArray<CarChange> = [
 ${entries.map((entry) => `  ${JSON.stringify(entry)},`).join('\n')}
-]
+] as const
 
 export default carChanges
 `,

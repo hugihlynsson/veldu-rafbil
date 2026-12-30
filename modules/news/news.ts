@@ -20,6 +20,8 @@ export interface NewsItem {
   delivery?: { from?: string; to?: string }
   version?: { from?: string; to: string }
   renamedFrom?: string
+  /** Told of a new version while the old one was listed beside it */
+  beforeMerge?: true
 }
 
 // What the log has said of a car so far
@@ -58,11 +60,18 @@ const byDayAndCar = (entries: ReadonlyArray<CarChange>) => {
  * told as what the day did to it, so a car added and corrected the same day,
  * as two pull requests merged together can leave it, is one new car at its
  * corrected price rather than a new car and a price cut. A car no longer sold
- * changing is no news, and nor is one going on sale and off in one day.
+ * changing is no news, and nor is one going on sale and off in one day. A new
+ * version merged with the car it replaced has not left: what was told of it
+ * stays, as the car it carries on as.
  */
 export const readNews = (entries: ReadonlyArray<CarChange>): NewsItem[] => {
   const states = new Map<string, CarState>()
   const items: NewsItem[] = []
+  const merged = new Map(
+    entries.flatMap(({ slug, removed }) =>
+      removed === 'merged' ? [[slug, slug.replace(/~.*$/, '')] as const] : [],
+    ),
+  )
 
   for (const [date, cars] of byDayAndCar(entries)) {
     for (const [slug, ofDay] of cars) {
@@ -71,8 +80,16 @@ export const readNews = (entries: ReadonlyArray<CarChange>): NewsItem[] => {
       if (!after) continue
       states.set(slug, after)
 
+      const into = merged.get(slug)
       const item = (kind: NewsKind, extra: Partial<NewsItem> = {}) =>
-        items.push({ kind, date, slug, label: after.label, ...extra })
+        items.push({
+          kind,
+          date,
+          slug: into ?? slug,
+          label: after.label,
+          ...extra,
+          ...(into && { beforeMerge: true }),
+        })
       const { price, delivery, version } = after
 
       if (!before?.onSale) {
@@ -85,7 +102,7 @@ export const readNews = (entries: ReadonlyArray<CarChange>): NewsItem[] => {
         continue
       }
       if (!after.onSale) {
-        item('removed')
+        if (!into) item('removed')
         continue
       }
       if (before.label !== after.label) {

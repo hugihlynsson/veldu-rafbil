@@ -15,8 +15,12 @@ export interface CarChange {
   label: string
   /** It went on sale, or back on sale, as it was then: delivery, if any, and price */
   added?: true
-  /** It stopped being sold new: marked deprecated, or taken out of the data */
-  removed?: true
+  /**
+   * It stopped being sold new: marked deprecated, or taken out of the data.
+   * 'merged' is a new version that was listed beside the car it replaced, which
+   * carries on under the slug before the ~ with a history of its own
+   */
+  removed?: true | 'merged'
   /** The list price, before the grant, which changes by its own rules */
   price?: { from?: number; to: number }
   /** When it is expected; none for a car on sale now */
@@ -28,6 +32,7 @@ export interface CarChange {
   name?: string
 }
 
+// `as const` spares tsc a union of every entry's type, which is past its limit
 // prettier-ignore
 const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2020-04-26","slug":"audi-e-tron-55-quattro","label":"Audi e-tron 55","added":true,"price":{"to":10790000}},
@@ -1280,9 +1285,9 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2024-08-17","slug":"xpeng-g6-rwd-long-range","label":"XPENG G6 RWD Long Range","added":true,"price":{"to":7490000},"delivery":{"to":"2024"}},
   {"date":"2024-08-17","slug":"xpeng-g6-awd-performance","label":"XPENG G6 AWD Performance","added":true,"price":{"to":7890000},"delivery":{"to":"2024"}},
   {"date":"2024-08-17","slug":"volvo-ec40-recharge","label":"Volvo EC40 Recharge","added":true,"price":{"to":9990000}},
-  {"date":"2024-08-17","slug":"volvo-ec40-twin-motor","label":"Volvo EC40 Recharge Twin","added":true,"price":{"to":10990000}},
+  {"date":"2024-08-17","slug":"volvo-ec40-p8-awd","label":"Volvo EC40 Recharge Twin","added":true,"price":{"to":10990000}},
   {"date":"2024-08-17","slug":"volvo-ex40-recharge","label":"Volvo EX40 Recharge","added":true,"price":{"to":9990000}},
-  {"date":"2024-08-17","slug":"volvo-ex40-recharge-twin","label":"Volvo EX40 Recharge Twin","added":true,"price":{"to":10990000}},
+  {"date":"2024-08-17","slug":"volvo-ex40-p8-awd","label":"Volvo EX40 Recharge Twin","added":true,"price":{"to":10990000}},
   {"date":"2024-08-17","slug":"volvo-c40-recharge","label":"Volvo C40 Recharge","name":"Volvo C40","removed":true},
   {"date":"2024-08-17","slug":"volvo-c40-recharge-twin","label":"Volvo C40 Recharge Twin","name":"Volvo C40","removed":true},
   {"date":"2024-08-17","slug":"volvo-xc40-recharge","label":"Volvo XC40 Recharge","name":"Volvo XC40","removed":true},
@@ -1335,8 +1340,8 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2024-09-29","slug":"peugeot-e-rifter-base","label":"Peugeot e-Rifter","price":{"from":7340000,"to":7190000}},
   {"date":"2024-09-29","slug":"subaru-solterra-base","label":"Subaru Solterra","price":{"from":8590000,"to":8190000}},
   {"date":"2024-09-29","slug":"toyota-proace-verso-base","label":"Toyota Proace Verso","price":{"from":11390000,"to":11490000}},
-  {"date":"2024-09-29","slug":"volvo-ec40-twin-motor","label":"Volvo EC40 Recharge Twin","price":{"from":10990000,"to":9890000}},
-  {"date":"2024-09-29","slug":"volvo-ex40-recharge-twin","label":"Volvo EX40 Recharge Twin","price":{"from":10990000,"to":9890000}},
+  {"date":"2024-09-29","slug":"volvo-ec40-p8-awd","label":"Volvo EC40 Recharge Twin","price":{"from":10990000,"to":9890000}},
+  {"date":"2024-09-29","slug":"volvo-ex40-p8-awd","label":"Volvo EX40 Recharge Twin","price":{"from":10990000,"to":9890000}},
   {"date":"2024-09-29","slug":"volvo-ex30-single-motor","label":"Volvo EX30 Single Motor","price":{"from":6890000,"to":6390000}},
   {"date":"2024-09-29","slug":"volvo-ex30-single-motor-extended-range","label":"Volvo EX30 Single Motor Extended Range","price":{"from":7590000,"to":7490000}},
   {"date":"2024-09-29","slug":"volvo-ex30-twin-motor-performance","label":"Volvo EX30 Twin Motor Performance","price":{"from":8390000,"to":7790000}},
@@ -1720,8 +1725,8 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-02-15","slug":"toyota-bz4x-base","label":"Toyota bZ4X","price":{"from":8250000,"to":8690000}},
   {"date":"2026-02-15","slug":"volkswagen-id-4-gtx","label":"Volkswagen ID.4 GTX","price":{"from":8690000,"to":8490000}},
   {"date":"2026-02-15","slug":"hongqi-e-hs9-base","label":"Hongqi E-HS9","name":"Hongqi E-HS9","removed":true},
-  {"date":"2026-03-01","slug":"volvo-ec40-twin-motor","label":"Volvo EC40 Recharge Twin","price":{"from":9890000,"to":9190000}},
-  {"date":"2026-03-01","slug":"volvo-ex40-recharge-twin","label":"Volvo EX40 Recharge Twin","price":{"from":9890000,"to":9190000}},
+  {"date":"2026-03-01","slug":"volvo-ec40-p8-awd","label":"Volvo EC40 Recharge Twin","price":{"from":9890000,"to":9190000}},
+  {"date":"2026-03-01","slug":"volvo-ex40-p8-awd","label":"Volvo EX40 Recharge Twin","price":{"from":9890000,"to":9190000}},
   {"date":"2026-03-01","slug":"volvo-ex30-single-motor","label":"Volvo EX30 Single Motor","price":{"from":6490000,"to":6690000}},
   {"date":"2026-03-01","slug":"volvo-ex30-single-motor-extended-range","label":"Volvo EX30 Single Motor Extended Range","price":{"from":7490000,"to":7090000}},
   {"date":"2026-03-01","slug":"volvo-ex30-twin-motor-performance","label":"Volvo EX30 Twin Motor Performance","price":{"from":7790000,"to":7390000}},
@@ -1908,7 +1913,7 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-10-11","slug":"leapmotor-b05-design","label":"Leapmotor B05 ProMax","delivery":{"from":"2026","to":"lok 2026"}},
   {"date":"2026-10-11","slug":"volkswagen-id-polo-52-kwh","label":"Volkswagen ID. Polo","delivery":{"from":"2026","to":"lok 2026"}},
   {"date":"2026-10-18","slug":"peugeot-e-rifter-base","label":"Peugeot e-Rifter","removed":true},
-  {"date":"2026-10-18","slug":"volvo-ec40-twin-motor","label":"Volvo EC40 Twin Motor","renamedFrom":"Volvo EC40 Recharge Twin"},
+  {"date":"2026-10-18","slug":"volvo-ec40-p8-awd","label":"Volvo EC40 Twin Motor","renamedFrom":"Volvo EC40 Recharge Twin"},
   {"date":"2026-10-18","slug":"bmw-ix3-50-xdrive","label":"BMW iX3 50 xDrive","price":{"from":11990000,"to":11790000}},
   {"date":"2026-10-18","slug":"hongqi-ehs5-base","label":"Hongqi EHS5","price":{"from":6990000,"to":6490000}},
   {"date":"2026-10-18","slug":"hongqi-ehs7-premium","label":"Hongqi EHS7 Premium","price":{"from":8890000,"to":8490000}},
@@ -2007,8 +2012,8 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-11-07","slug":"audi-a2-e-tron-140-kw","label":"Audi A2 e-tron 140 kW","added":true,"price":{"to":7700000},"delivery":{"to":"2027"}},
   {"date":"2026-11-07","slug":"audi-a2-e-tron-170-kw","label":"Audi A2 e-tron 170 kW","added":true,"price":{"to":8900000},"delivery":{"to":"2027"}},
   {"date":"2026-11-07","slug":"audi-a2-e-tron-240-kw","label":"Audi A2 e-tron 240 kW","added":true,"price":{"to":9300000},"delivery":{"to":"2027"}},
-  {"date":"2026-11-07","slug":"volvo-ec40-p8-awd","label":"Volvo EC40 P8 Performance","added":true,"price":{"to":10500000},"delivery":{"to":"snemma 2027"}},
-  {"date":"2026-11-07","slug":"volvo-ex40-p8-awd","label":"Volvo EX40 P8 Performance","added":true,"price":{"to":10500000},"delivery":{"to":"snemma 2027"}},
+  {"date":"2026-11-07","slug":"volvo-ec40-p8-awd~2026-12-30","label":"Volvo EC40 P8 Performance","added":true,"price":{"to":10500000},"delivery":{"to":"snemma 2027"}},
+  {"date":"2026-11-07","slug":"volvo-ex40-p8-awd~2026-12-30","label":"Volvo EX40 P8 Performance","added":true,"price":{"to":10500000},"delivery":{"to":"snemma 2027"}},
   {"date":"2026-11-10","slug":"kia-pv5-base","label":"Kia PV5","price":{"from":7790777,"to":8690777}},
   {"date":"2026-11-10","slug":"volkswagen-id-3-neo-58-kwh","label":"Volkswagen ID.3 Neo 58 kWh","price":{"from":6390000,"to":6190000}},
   {"date":"2026-11-10","slug":"volkswagen-id-3-neo-79-kwh","label":"Volkswagen ID.3 Neo 79 kWh","added":true,"price":{"to":7490000},"delivery":{"to":"lok 2026"}},
@@ -2022,12 +2027,12 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-11-12","slug":"lexus-tz-450e-long-range","label":"Lexus TZ 450e Long Range","added":true,"price":{"to":19900000},"delivery":{"to":"snemma 2027"}},
   {"date":"2026-11-12","slug":"lexus-tz-550e","label":"Lexus TZ 550e","added":true,"price":{"to":21700000},"delivery":{"to":"snemma 2027"}},
   {"date":"2026-11-14","slug":"renault-r4-e-tech-base","label":"Renault R4 E-Tech","price":{"from":5390000,"to":5590000}},
-  {"date":"2026-11-14","slug":"volvo-ec40-p8-awd","label":"Volvo EC40 P8 AWD","renamedFrom":"Volvo EC40 P8 Performance"},
-  {"date":"2026-11-14","slug":"volvo-ex40-p8-awd","label":"Volvo EX40 P8 AWD","renamedFrom":"Volvo EX40 P8 Performance"},
+  {"date":"2026-11-14","slug":"volvo-ec40-p8-awd~2026-12-30","label":"Volvo EC40 P8 AWD","renamedFrom":"Volvo EC40 P8 Performance"},
+  {"date":"2026-11-14","slug":"volvo-ex40-p8-awd~2026-12-30","label":"Volvo EX40 P8 AWD","renamedFrom":"Volvo EX40 P8 Performance"},
   {"date":"2026-11-15","slug":"xpeng-g9l-rwd-long-range","label":"XPENG G9L RWD Long Range","added":true,"price":{"to":11400000},"delivery":{"to":"2027"}},
   {"date":"2026-11-15","slug":"xpeng-g9l-awd-performance","label":"XPENG G9L AWD Performance","added":true,"price":{"to":12100000},"delivery":{"to":"2027"}},
-  {"date":"2026-11-19","slug":"volvo-ex40-p8-awd","label":"Volvo EX40 P8 AWD","price":{"from":10500000,"to":9190000}},
-  {"date":"2026-11-19","slug":"volvo-ec40-p8-awd","label":"Volvo EC40 P8 AWD","price":{"from":10500000,"to":9190000}},
+  {"date":"2026-11-19","slug":"volvo-ex40-p8-awd~2026-12-30","label":"Volvo EX40 P8 AWD","price":{"from":10500000,"to":9190000}},
+  {"date":"2026-11-19","slug":"volvo-ec40-p8-awd~2026-12-30","label":"Volvo EC40 P8 AWD","price":{"from":10500000,"to":9190000}},
   {"date":"2026-11-25","slug":"mazda-6e-long-range","label":"Mazda 6e Long Range","price":{"from":6390000,"to":6090000}},
   {"date":"2026-11-26","slug":"peugeot-e-308-base","label":"Peugeot e-308","added":true,"price":{"to":6190000}},
   {"date":"2026-11-26","slug":"peugeot-e-308-sw-base","label":"Peugeot e-308 SW","added":true,"price":{"to":6290000}},
@@ -2084,9 +2089,13 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-23","slug":"volkswagen-id-polo-gti","label":"Volkswagen ID. Polo GTI","price":{"from":7610000,"to":6790000},"delivery":{"from":"2027","to":"fyrri hluta 2027"}},
   {"date":"2026-12-23","slug":"volkswagen-id-3-neo-58-kwh","label":"Volkswagen ID.3 Neo 58 kWh","delivery":{"from":"lok 2026","to":"fyrri hluta 2027"}},
   {"date":"2026-12-23","slug":"volkswagen-id-3-neo-79-kwh","label":"Volkswagen ID.3 Neo 79 kWh","delivery":{"from":"lok 2026","to":"fyrri hluta 2027"}},
-  {"date":"2026-12-26","slug":"volvo-ex40-p8-awd","label":"Volvo EX40 P8 AWD","delivery":{"from":"snemma 2027"}},
+  {"date":"2026-12-26","slug":"volvo-ex40-p8-awd~2026-12-30","label":"Volvo EX40 P8 AWD","delivery":{"from":"snemma 2027"}},
   {"date":"2026-12-30","slug":"volvo-es90-twin-motor","label":"Volvo ES90 Twin Motor","delivery":{"from":"snemma 2027","to":"síðsumars 2027"}},
   {"date":"2026-12-30","slug":"volvo-es90-twin-motor-performance","label":"Volvo ES90 Twin Motor Performance","delivery":{"from":"snemma 2027","to":"síðsumars 2027"}},
-]
+  {"date":"2026-12-30","slug":"volvo-ec40-p8-awd","label":"Volvo EC40 P8 AWD","version":{"to":"2027"},"renamedFrom":"Volvo EC40 Twin Motor"},
+  {"date":"2026-12-30","slug":"volvo-ex40-p8-awd","label":"Volvo EX40 P8 AWD","version":{"to":"2027"},"renamedFrom":"Volvo EX40 Recharge Twin"},
+  {"date":"2026-12-30","slug":"volvo-ec40-p8-awd~2026-12-30","label":"Volvo EC40 P8 AWD","name":"Volvo EC40","removed":"merged"},
+  {"date":"2026-12-30","slug":"volvo-ex40-p8-awd~2026-12-30","label":"Volvo EX40 P8 AWD","name":"Volvo EX40","removed":"merged"},
+] as const
 
 export default carChanges

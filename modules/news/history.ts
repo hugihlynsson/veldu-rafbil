@@ -10,4 +10,4 @@ export const allNews: ReadonlyArray<NewsItem> = items
 
 /** Everything the log tells of one car, newest first, from 2020 on */
 export const historyOf = (slug: string): NewsItem[] =>
-  items.filter((item) => item.slug === slug).toReversed()
+  items.filter((item) => item.slug === slug && !item.beforeMerge).toReversed()

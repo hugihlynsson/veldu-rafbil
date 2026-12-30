@@ -41,7 +41,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'mercedes-benz-cla-amg-45-4matic',
   ],
   'audi-q4-e-tron-quattro': [
-    'volvo-ex40-recharge-twin',
+    'volvo-ex40-p8-awd',
     'audi-a2-e-tron-240-kw',
     'mercedes-benz-gla-350-4matic',
   ],
@@ -118,7 +118,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'bmw-ix1-xdrive-30': [
     'mercedes-benz-eqa-suv-300-4matic',
     'mini-countryman-se-4x4',
-    'volvo-ex40-recharge-twin',
+    'volvo-ex40-p8-awd',
   ],
   'bmw-ix3-40': [
     'polestar-4-suv-long-range-dual-motor',
@@ -422,7 +422,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'kia-ev9-gt',
   ],
   'lexus-ux-300e': [
-    'volvo-ex40-recharge-twin',
+    'volvo-ex40-p8-awd',
     'audi-q4-e-tron-quattro',
     'mercedes-benz-eqa-suv-300-4matic',
   ],
@@ -694,7 +694,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'polestar-2-long-range-performance': [
     'mercedes-benz-cla-200',
     'tesla-model-3-performance',
-    'volvo-ec40-twin-motor',
+    'volvo-ec40-p8-awd',
   ],
   'polestar-3-base': [
     'mercedes-benz-glc-400-4matic',
@@ -1083,11 +1083,6 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'bmw-i3-40-xdrive',
     'audi-a6-e-tron-avant-quattro',
   ],
-  'volvo-ec40-twin-motor': [
-    'bmw-ix1-xdrive-30',
-    'audi-q4-e-tron-quattro',
-    'volvo-ex40-p8-awd',
-  ],
   'volvo-ec40-p8-awd': [
     'volvo-ex40-p8-awd',
     'audi-q4-e-tron-quattro',
@@ -1102,11 +1097,6 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
     'mercedes-benz-cla-amg-45-4matic',
     'porsche-taycan-plus',
     'lexus-es-500e',
-  ],
-  'volvo-ex40-recharge-twin': [
-    'audi-q4-e-tron-quattro',
-    'bmw-ix1-xdrive-30',
-    'volvo-ec40-twin-motor',
   ],
   'volvo-ex40-p8-awd': [
     'volvo-ec40-p8-awd',
@@ -1131,7 +1121,7 @@ const similarCars: Readonly<Record<string, ReadonlyArray<string>>> = {
   'volvo-ex30-cross-country-twin-motor-performance': [
     'mini-countryman-se-4x4',
     'smart-3-brabus',
-    'volvo-ex40-recharge-twin',
+    'volvo-ex40-p8-awd',
   ],
   'volvo-ex60-p10': [
     'audi-q6-e-tron-base',

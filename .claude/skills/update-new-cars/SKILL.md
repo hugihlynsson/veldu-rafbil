@@ -197,6 +197,13 @@ in error, as on the three Teslas of 2026-12-11, along with its entry in the
 change log. The XPENG G6 facelift of 2026-12 is the
 first.
 
+Where the seller has both for a while, the new version can go in as an entry
+of its own beside the old one. Once the old one is gone, merge them rather than
+marking it `deprecated`: delete its entry and photos, set `version` on the new
+one, and point the old slug at the new in `movedSlugs.ts`. The change log then
+gives the new one the old one's history, and keeps what was told of it in the
+meantime to the news. The Volvo EX40 and EC40 P8 AWD went this way.
+
 **A list that beats the car is a lead, not rounding.** Where a list prints
 more range or more power than the entry has, look for a newer ev-database
 page for the car before putting it down to the lower-of-two rule under
