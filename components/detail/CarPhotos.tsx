@@ -119,27 +119,37 @@ const CarPhotos: FunctionComponent<Props> = ({
   }
 
   const images = photos.slice(0, fetched).map((photo, index) => (
-    <Image
-      key={photo.kind}
-      {...photoProps(photo.image, sheet)}
-      alt={photo.alt}
-      // Not `preload` on the page, whose <link> starts the photo at low
-      // priority behind the scripts; React preloads an eager image at its own
-      {...(index > 0
-        ? { loading: 'eager', fetchPriority: 'low' }
-        : sheet
-          ? { preload: true }
-          : { loading: 'eager', fetchPriority: 'high' })}
-      className="w-full h-auto block"
-      onLoad={
-        index > 0
-          ? undefined
-          : () => {
-              setFetched((count) => Math.max(count, 2))
-              onFirstLoad?.()
-            }
-      }
-    />
+    <div key={photo.kind} className="relative">
+      <Image
+        {...photoProps(photo.image, sheet)}
+        alt={photo.alt}
+        // Not `preload` on the page, whose <link> starts the photo at low
+        // priority behind the scripts; React preloads an eager image at its own
+        {...(index > 0
+          ? { loading: 'eager', fetchPriority: 'low' }
+          : sheet
+            ? { preload: true }
+            : { loading: 'eager', fetchPriority: 'high' })}
+        className="w-full h-auto block"
+        onLoad={
+          index > 0
+            ? undefined
+            : () => {
+                setFetched((count) => Math.max(count, 2))
+                onFirstLoad?.()
+              }
+        }
+      />
+      {photo.credit && (
+        <small
+          lang="en"
+          // Small enough to clear the dots on the narrowest phone
+          className="absolute bottom-2 left-2 rounded-sm bg-glass/70 px-1.5 py-0.5 text-eyebrow text-tint backdrop-blur-md"
+        >
+          {photo.credit}
+        </small>
+      )}
+    </div>
   ))
 
   const rounded = !sheet && 'md:rounded-lg'

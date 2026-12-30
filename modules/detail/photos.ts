@@ -8,11 +8,18 @@ export interface CarPhoto {
   kind: (typeof photoKinds)[number]
   image: string
   alt: string
+  /** Shown on the photo itself, word for word */
+  credit?: string
+}
+
+// Tesla's gallery lends its photos on the condition that each carries this
+const credits: Partial<Record<string, string>> = {
+  Tesla: 'Courtesy of Tesla, Inc.',
 }
 
 type Photographed = Pick<
   Car,
-  'label' | 'heroImageName' | 'dashboardImageName' | 'rearImageName'
+  'make' | 'label' | 'heroImageName' | 'dashboardImageName' | 'rearImageName'
 >
 
 /** The photos of a car there are, the front always among them and first */
@@ -32,7 +39,7 @@ export const photosOf = (car: Photographed): CarPhoto[] => {
       alt: `${car.label} að aftan`,
     })
   }
-  return [
+  const photos: CarPhoto[] = [
     {
       kind: 'front',
       image: car.heroImageName,
@@ -41,4 +48,6 @@ export const photosOf = (car: Photographed): CarPhoto[] => {
     },
     ...further,
   ]
+  const credit = credits[car.make]
+  return credit ? photos.map((photo) => ({ ...photo, credit })) : photos
 }
