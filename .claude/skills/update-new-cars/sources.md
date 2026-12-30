@@ -511,9 +511,8 @@ it said 8.590.777 for the PV5 Passenger, which the list prices at 7.790.777.
   (`VOLVO_EX30_Verdlisti_20261028.pdf`). The menu sits in a shadow root, so
   open it in the built-in browser and walk shadow roots for "Verðlisti"; the
   links change with each upload. EX30, EX30 Cross Country, EX60, EX90 and ES90
-  have one, the EX40 and EC40 none, but `/is/cars/electric-cars/` prints their
-  "Verð frá". `pdf text` reads them; the one figure is the price before the
-  grant. Brimborg's stock (`nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2`,
+  have one, and since November the EX40 and EC40 too. `pdf text` reads them;
+  the one figure is the price before the grant. Brimborg's stock (`nyirbilar.brimborg.is/is/nyir-bilar?fueltype=2`,
   pages 1-7) shows what is on order and when, not the list price.
 - **Range Rover** (BL): `landrover.is/range-rover/<model>/electric` links its
   model's list under `landrover.is/uploads/` (`RangeRover-verðlisti-14.10.2026.pdf`,
@@ -1396,13 +1395,15 @@ EX40 and EC40 lists dated 2026-12-18 in their filenames, which the sweeps since
 had missed: open the page and read the filenames each time. Both Plus prices
 are still 9.190.000, and the 538 and 550 km are above the 536 and 549 the car
 list keeps by the lower-of-two rule. They print a „Veghæð“ of 18,1 cm (EX40)
-and 17,7 cm (EC40), against the car list's 175 and 171 mm; left for the owner.
+and 17,7 cm (EC40), against the car list's 175 and 171 mm; the owner took
+the lists' figures for every Volvo on 2026-12-30.
 The undated lists (Lexus, Peugeot, Tesla, Toyota) were read and every price
 matched; Toyota's still prints 14.12.2026, the Lexus TZ is still unpriced, and
 Peugeot's PDFs keep their `Last-Modified`. The stock of every car out of
 production is as it was on 2026-12-28. The EC40 P8 AWD is still only "Í
 pöntun", three due in December, and Brimborg's one ES90 on order is due in
-August 2027, where the car list says „snemma 2027“. The XPENG G9L's
+August 2027, so the car list says „síðsumars 2027“ since 2026-12-30. The
+XPENG G9L's
 `/is/model/g9l` still redirects to `/is/404`, and `vw/id-tiguan.pdf` is still a 404. Hekla's showroom has 153 cars, six of them ID. Buzz Pro Langur, each „5
 Sæta“ and 9.990.000 before any offer, and every ID. Polo still „Væntanlegur“.
 No watch-list car was among the 286 in `bl.overcast.is/api/cars/`, nor on
