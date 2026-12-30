@@ -163,7 +163,6 @@ const CarPhotos: FunctionComponent<Props> = ({
     <div
       inert={inert}
       className={clsx('isolate', className)}
-      onErrorCapture={onFirstSettled}
       onAnimationEnd={onAnimationEnd}
     >
       <div className="relative">
@@ -193,6 +192,7 @@ const CarPhotos: FunctionComponent<Props> = ({
             <div
               key={photo.kind}
               className="w-full shrink-0 snap-start snap-always bg-cloud"
+              onErrorCapture={index === 0 ? onFirstSettled : undefined}
             >
               {images[index]}
             </div>

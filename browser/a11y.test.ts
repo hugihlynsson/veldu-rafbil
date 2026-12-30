@@ -396,6 +396,40 @@ describe.concurrent("a car's photos", () => {
       const { width, height } = (await photo.first().boundingBox())!
       expect(width / height).toBeCloseTo(1.5, 1)
     }))
+
+  it("keep the last car's up while the first loads, though another fails", ({
+    expect,
+  }) =>
+    onPage('/', async (page) => {
+      const path = pages['a car with several photos']
+      const { back, otherPath } = await neighbourOf(page, path)
+      const [first, ...rest] = photos.map(({ image }) => `/${image}.webp`)
+      // Before the sheet opens, as it fetches the first photo of the cars beside
+      await page.route(
+        (url) => url.pathname.endsWith(first!),
+        () => {},
+      )
+      const failed = new Set<string>()
+      await page.route(
+        (url) => rest.some((name) => url.pathname.endsWith(name)),
+        (route) => {
+          failed.add(route.request().url().split('/').at(-1)!)
+          return route.fulfill({ status: 404 })
+        },
+      )
+
+      await page.locator(`article h2 a[href="${otherPath}"]`).press('Enter')
+      const dialog = page.locator('dialog[data-state=visible]')
+      await dialog.waitFor()
+      await dialog.getByRole('button', { name: back }).click()
+      const layers = dialog.locator('[data-overscroll-stretch] > div')
+      await expect.poll(() => layers.count()).toBe(2)
+      await layers.last().getByRole('button', { name: 'Næsta mynd' }).click()
+      await expect.poll(() => failed.size).toBe(rest.length)
+      // Long enough for the fade that would take the last car's away
+      await page.waitForTimeout(500)
+      expect(await layers.count()).toBe(2)
+    }))
 })
 
 it('scrolls the focus clear of the compare tray and its pills', ({ expect }) =>
