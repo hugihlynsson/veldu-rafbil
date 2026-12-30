@@ -217,6 +217,13 @@ Danish leasing release are the car from before the facelift. The 2026 Ariya on
 `europe.nissannews.com` downloads at full size only in a browser, behind an
 agreement: ask the user before accepting it, and to save the files.
 
+Porsche's model pages, `newsroom.porsche.com/en_US/model-range/<model>/`, name
+their galleries in `data-gallery-url`; each returns JSON with a
+`highResDownloadLink` per photo, sorted by version. The white electric Cayenne
+Coupé there is an S and the grey one (S-GO 428E) the plain car. Peugeot's whole
+album opens from "OTHER IMAGES" on `media.stellantis.com/em-en/peugeot/<model>`,
+with the electric versions named E2008 and E5008.
+
 Read the badge at full size, because several press sets mix versions: the
 e-2008's three-quarter rear has tailpipes, most of Audi's blue Q6 Sportbacks are SQ6s
 (the one with the plate IN-F 6454E is not), the grey EQA is a 250+,
