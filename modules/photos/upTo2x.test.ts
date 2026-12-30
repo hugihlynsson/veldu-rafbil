@@ -25,7 +25,7 @@ describe('upTo2x', () => {
     expect(asked).toEqual([...asked].sort((a, b) => b - a))
   })
 
-  it.each([2.25, 2.5, 2.625, 2.75, 2.8125, 3, 3.5, 3.75, 4])(
+  it.each([2.2, 2.25, 2.5, 2.625, 2.75, 2.8125, 3, 3.5, 3.75, 4])(
     'asks for 2x and no more at %d',
     (ratio) => {
       const share = Number(

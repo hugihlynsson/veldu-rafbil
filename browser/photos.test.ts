@@ -26,6 +26,7 @@ const screens = {
   'a tablet': [820, 1180, 2],
   'a dense tablet': [800, 1280, 3],
   'a laptop': [1440, 900, 2],
+  'a laptop zoomed to 110%': [1309, 818, 2.2],
   'a dense laptop': [1280, 800, 2.5],
   'a desktop': [1920, 1080, 1],
 } as const
@@ -85,7 +86,9 @@ const showOn = async (
     mobile: width < 1024,
   })
   await page.waitForFunction(
-    ([width, ratio]) => innerWidth === width && devicePixelRatio === ratio,
+    // Chrome rounds the ratio to a float, which 2.2 is not
+    ([width, ratio]) =>
+      innerWidth === width && devicePixelRatio === Math.fround(ratio),
     [width, deviceScaleFactor] as const,
   )
   await page.evaluate(async () => {

@@ -1,7 +1,7 @@
 // The pixel ratios over 2 that screens have, densest first: iPhones are 3,
-// laptops 2.25 and 2.5, and Androids most of the rest. One in between takes
-// the entry under it, and so a little over 2x.
-const denseRatios = [4, 3.75, 3.5, 3, 2.8125, 2.75, 2.625, 2.5, 2.25]
+// laptops 2.25 and 2.5, a 2x one zoomed to 110% is 2.2, and Androids are most
+// of the rest. One in between takes the entry under it, and so a little over 2x.
+const denseRatios = [4, 3.75, 3.5, 3, 2.8125, 2.75, 2.625, 2.5, 2.25, 2.2]
 
 /**
  * A photo's `sizes` that asks for no more than two pixels to a CSS pixel, as
