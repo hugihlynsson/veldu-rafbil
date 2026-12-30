@@ -27,6 +27,7 @@ import {
   withoutNeverListed,
   type CarVersion,
 } from './carChangeDiff'
+import { checkSkipped, isBrokenSource, withoutImports } from './carDataHistory'
 
 const root = path.join(import.meta.dirname, '..')
 const dataFile = 'modules/data/newCars.ts'
@@ -37,14 +38,13 @@ const git = (...args: string[]) =>
 
 const scratch = mkdtempSync(path.join(tmpdir(), 'car-changes-'))
 
-// A version of a file in the history, loaded as the module it was. Its
-// imports are of types only, which go when it is compiled, so it loads alone.
+// A version of a file in the history, loaded as the module it was
 const loadAt = async <T>(revision: string, file: string): Promise<T> => {
   const copy = path.join(
     scratch,
     `${revision}-${path.basename(file, '.ts')}.mts`,
   )
-  writeFileSync(copy, git('show', `${revision}:${file}`))
+  writeFileSync(copy, withoutImports(git('show', `${revision}:${file}`)))
   return (await import(pathToFileURL(copy).href)).default as T
 }
 
@@ -95,17 +95,25 @@ const rebuild = async (): Promise<CarChange[]> => {
     before = after
   }
 
+  const skipped: string[] = []
   for (const { hash, file, date } of commits) {
     let after: Map<string, CarVersion>
     try {
       after = await versionAt(hash, file)
-    } catch {
+    } catch (error) {
+      if (!isBrokenSource(error)) {
+        throw new Error(`Could not load ${file} at ${hash.slice(0, 8)}`, {
+          cause: error,
+        })
+      }
       // A few commits left the file broken and the next one mended it
       console.warn(`Skipped ${hash.slice(0, 8)}, which does not compile`)
+      skipped.push(hash)
       continue
     }
     apply(after, date)
   }
+  checkSkipped(skipped)
   apply(working(), today())
   return withoutNeverListed(entries)
 }
