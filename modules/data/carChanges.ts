@@ -2085,6 +2085,8 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-23","slug":"volkswagen-id-3-neo-58-kwh","label":"Volkswagen ID.3 Neo 58 kWh","delivery":{"from":"lok 2026","to":"fyrri hluta 2027"}},
   {"date":"2026-12-23","slug":"volkswagen-id-3-neo-79-kwh","label":"Volkswagen ID.3 Neo 79 kWh","delivery":{"from":"lok 2026","to":"fyrri hluta 2027"}},
   {"date":"2026-12-26","slug":"volvo-ex40-p8-awd","label":"Volvo EX40 P8 AWD","delivery":{"from":"snemma 2027"}},
+  {"date":"2026-12-30","slug":"volvo-es90-twin-motor","label":"Volvo ES90 Twin Motor","delivery":{"from":"snemma 2027","to":"síðsumars 2027"}},
+  {"date":"2026-12-30","slug":"volvo-es90-twin-motor-performance","label":"Volvo ES90 Twin Motor Performance","delivery":{"from":"snemma 2027","to":"síðsumars 2027"}},
 ]
 
 export default carChanges

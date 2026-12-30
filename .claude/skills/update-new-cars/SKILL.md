@@ -357,8 +357,10 @@ make, then model. The fields that are easy to get wrong:
     need a person or a real browser. Do not work around that. In a browser:
     - Tesla: the spec table on `tesla.com/is_is/modely` and `/model3`
       („Veghæð“), one tab per trim, also in the page's JSON.
-    - Volvo: the spec pages give none, but each model's "Car dimensions"
-      support article does, at kerb weight plus one person:
+    - Volvo: the Icelandic price list of each model gives „Veghæð“, and
+      „hækkanleg í“ for air suspension; use it. Each model's "Car
+      dimensions" support article is the fallback, but it measures at kerb
+      weight plus one person, 6 mm lower on the EX30, EX40 and EC40:
       `volvocars.com/uk/support/car/<model>/article/0ed816eed33d98cac0a8cc377bc12bc7-e6a7973b2bf222b2c0a8b09757c97ec8-8664b2fa77a7e089c0a8296870d1a409/`.
     - BMW: the specifications PDF attached to each model's article on
       `newsroom.bmwgroup.com`, "Ground clearance, empty" or "(unladen)".
