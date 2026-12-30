@@ -7,6 +7,7 @@ import type { Car } from '@/modules/data/cars'
 import type { TrackedEvent } from '@/modules/analytics/events'
 import { carPathOf } from '@/modules/detail/paths'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
+import { upTo2x } from '@/modules/photos/upTo2x'
 import { photoZoomFromMd } from '@/components/photoZoom'
 import TrackedLink from './TrackedLink'
 
@@ -128,7 +129,7 @@ const SuggestedCarCard: FunctionComponent<Props> = ({
     <div className="w-[128px] aspect-[3/2] shrink-0 self-stretch overflow-hidden max-md:@max-card-row:w-full md:w-full md:rounded-lg">
       <Image
         alt=""
-        sizes={sizes}
+        sizes={upTo2x(sizes)}
         src={`/images/${car.heroImageName}.jpg`}
         width={128}
         height={85}

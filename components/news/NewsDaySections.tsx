@@ -12,6 +12,7 @@ import { carPathOf } from '@/modules/detail/paths'
 import addDecimalSeparators from '@/modules/copy/addDecimalSeparators'
 import type { NewsDay, NewsItem } from '@/modules/news/news'
 import { dayKinds } from '@/modules/news/news'
+import { upTo2x } from '@/modules/photos/upTo2x'
 import {
   itemText,
   kindLabel,
@@ -80,7 +81,7 @@ const Tile: FunctionComponent<{
           <Image
             alt=""
             src={`/images/${car.heroImageName}.jpg`}
-            sizes={tileSizes[sizes]}
+            sizes={upTo2x(tileSizes[sizes])}
             width={470}
             height={313}
             className={clsx('w-full h-full object-cover', photoZoom)}
@@ -145,7 +146,7 @@ const Feature: FunctionComponent<{ item: NewsItem; car: Car }> = ({
         <Image
           alt=""
           src={`/images/${car.heroImageName}.jpg`}
-          sizes={featureSizes}
+          sizes={upTo2x(featureSizes)}
           width={472}
           height={315}
           className={clsx('w-full h-full object-cover', photoZoom)}

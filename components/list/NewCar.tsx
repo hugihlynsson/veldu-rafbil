@@ -16,6 +16,7 @@ import { COMPARE_TRAY_ID } from '@/components/detail/CompareTray'
 import ShareButton from '@/components/ShareButton'
 import { carSlug } from '@/modules/data/getCarId'
 import { carPathOf } from '@/modules/detail/paths'
+import { upTo2x } from '@/modules/photos/upTo2x'
 import { rememberListSearch } from '@/utils/listReturn'
 import { opensInSheet, showCarSheet } from '@/utils/carSheet'
 import { track } from '@/utils/track'
@@ -56,8 +57,10 @@ const sharedRowsInGrid =
 // md two columns of the page less its margins (ml-10, mr-8) and the gap
 // (gap-x-6); from lg three of the window less 5rem, up to --container-grid
 const sizes = {
-  list: '(max-width: 767px) 100vw, (max-width: 1023px) 40vw, 540px',
-  grid: '(max-width: 767px) 100vw, (max-width: 1023px) calc(50vw - 40px), (max-width: 1279px) calc(33.3vw - 34px), 392px',
+  list: upTo2x('(max-width: 767px) 100vw, (max-width: 1023px) 40vw, 540px'),
+  grid: upTo2x(
+    '(max-width: 767px) 100vw, (max-width: 1023px) calc(50vw - 40px), (max-width: 1279px) calc(33.3vw - 34px), 392px',
+  ),
 }
 
 // The first photo is the largest paint on every screen, so it alone is
