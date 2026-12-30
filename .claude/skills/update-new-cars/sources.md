@@ -183,7 +183,7 @@ on terms that downloading one says you are news media, that the use is not
 commercial and that each photo says "Courtesy of Tesla, Inc.": leave that to the
 user to decide, as was done for the Model 3 and Model Y on 2026-12-30. The
 Standard cars have their own ZIPs, and some cabins in the Performance ones are
-right-hand drive. `photosOf` puts the notice on every Tesla photo in the viewer.
+right-hand drive.
 Volvo's are on `volvocars.com/uk/media/models/<model>/<year>/images/`, read in a
 browser: the page's own `images/search` request returns each photo's title and
 download address. smart's are on `media.smart.com`, in each release: `-large-` in
