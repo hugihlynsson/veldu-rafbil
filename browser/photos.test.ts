@@ -68,36 +68,63 @@ const photosOn = (page: Page) =>
     }))
   })
 
+/** Shows the page on another screen, with the photos picked anew for it */
+const showOn = async (
+  page: Page,
+  [width, height, deviceScaleFactor]: (typeof screens)[keyof typeof screens],
+) => {
+  const devtools = await page.context().newCDPSession(page)
+  await devtools.send('Emulation.setDeviceMetricsOverride', {
+    width,
+    height,
+    deviceScaleFactor,
+    // Draws the scrollbar over the page, as phones and tablets do; on Linux it
+    // would take 15px from every photo
+    mobile: width < 1024,
+  })
+  await page.waitForFunction(
+    ([width, ratio]) => innerWidth === width && devicePixelRatio === ratio,
+    [width, deviceScaleFactor] as const,
+  )
+  await page.evaluate(async () => {
+    const nextFrame = () => new Promise(requestAnimationFrame)
+    await nextFrame()
+    await nextFrame()
+    // Chrome keeps to a larger photo it already has, so none may have the
+    // address it had on the last screen
+    for (const image of document.images) {
+      image.srcset = image.srcset.replaceAll(
+        /\.webp(\?\d+)?/g,
+        `.webp?${innerWidth}`,
+      )
+    }
+  })
+}
+
 describe.concurrent('a photo is the smallest that is sharp', () => {
-  for (const [screen, [width, height, deviceScaleFactor]] of Object.entries(
-    screens,
-  )) {
-    for (const [name, path] of Object.entries(pages)) {
-      it(`on ${name}, on ${screen}`, ({ expect }) =>
-        onPage(
-          path,
-          async (page) => {
-            // A card out of view skips its styles, and so has no real width
-            await page.addStyleTag({
-              content: '* { content-visibility: visible !important }',
-            })
+  for (const [name, path] of Object.entries(pages)) {
+    // One load for every screen, as loading is most of what this costs
+    it(`on ${name}, on every screen`, ({ expect }) =>
+      onPage(
+        path,
+        async (page) => {
+          // A card out of view skips its styles, and so has no real width
+          await page.addStyleTag({
+            content: '* { content-visibility: visible !important }',
+          })
+          for (const [screen, size] of Object.entries(screens)) {
+            await showOn(page, size)
             const photos = await photosOn(page)
-            expect(photos.length).toBeGreaterThan(0)
+            expect(photos.length, screen).toBeGreaterThan(0)
             // A box is rounded to a whole pixel, up to three of the screen's
             const wrong = photos.filter(
               ({ needed, taken }) =>
                 taken !== widths.find((each) => each >= needed - 2),
             )
-            expect(wrong).toEqual([])
-          },
-          {
-            viewport: { width, height },
-            deviceScaleFactor,
-            // Draws the scrollbar over the page, as phones and tablets do; on
-            // Linux it would take 15px from every photo
-            isMobile: width < 1024,
-          },
-        ))
-    }
+            expect.soft(wrong, screen).toEqual([])
+          }
+        },
+        { isMobile: true },
+      ))
   }
 })
