@@ -140,10 +140,10 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'audi-q4-e-tron-quattro': {
     paragraphs: [
-      'Audi Q4 e-tron quattro er jepplingur í millistærð með fjórhjóladrifi og vönduðu yfirbragði frá þýskum úrvalsframleiðanda. Hann er fyrir fólk sem vill þægilegan og hljóðlátan akstur í meðfærilegri stærð.',
-      'Hann má draga meira en flestir á svipuðu verði, svo hjólhýsi eða stór kerra er lítið mál. Drægni og hleðsla eru í meðallagi, sem dugar í flestar ferðir milli landshluta að sumri, og fjórhjóladrifið gefur gott grip í vetrarfærð. 515 l skottið rúmar farangur fjölskyldunnar vel.',
-      'Á móti kemur að hann er fremur dýr og bæði hægari og aflminni en flestir keppinautar hans. Mercedes-Benz GLA 350 4MATIC kostar það sama en drífur 100 km lengra og hleður með um 45% styttri stoppum.',
-      'Q4 hentar þeim sem meta merkið og fágaðan akstur meira en tölurnar á blaði.',
+      'Audi Q4 e-tron quattro er meðalstór, fjórhjóladrifinn jepplingur þar sem áherslan er á yfirvegaðan akstur og vandaða innréttingu frekar en snerpu. Hann er fyrir fólk sem vill hljóðlátan og þægilegan bíl með þýsku yfirbragði, í stærð sem hentar jafnt í bænum sem á þjóðveginum.',
+      'Krókurinn er sterkasta hliðin: hann má draga meira en flestir á svipuðu verði, svo hjólhýsið kemst með í sumarfríið. Drægnin er í meðallagi og dugar í flestar ferðir milli landshluta, þótt gera megi ráð fyrir stoppi á lengri leiðum þegar kólnar.',
+      'Fyrir sama pening eru keppinautarnir þó flestir bæði sneggri og aflmeiri, hlaða hraðar og eru með stærra skott. Mercedes-Benz GLA 350 4MATIC kostar það sama en drífur 100 km lengra, með um 45% styttri hleðslustoppum og 200 kg meiri dráttargetu. Volvo EX40 P8 AWD er 300.000 kr. ódýrari og 1,4 s sneggri í hundraðið, en með 74 l minna skott.',
+      'Eftir stendur fágaður og þægilegur bíll fyrir þá sem taka Audi fram yfir tölurnar.',
     ],
     questions: [
       'Af hverju frekar en Mercedes-Benz GLA?',
@@ -157,7 +157,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hvað drífur hann í raun í vetrarkulda?',
       'Fyrir hverja er hann besti kosturinn?',
     ],
-    facts: '564cdeb3ffb3',
+    facts: '928559b234f0',
   },
   'audi-q4-e-tron-sportback-quattro': {
     paragraphs: [
@@ -329,10 +329,10 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'bmw-ix1-xdrive-30': {
     paragraphs: [
-      'BMW iX1 xDrive 30 er meðalstór jepplingur með fjórhjóladrifi og góðum krafti, fyrir þá sem vilja lipran og vandaðan bíl í nettri stærð. Hann er stilltur fyrir akstursgleði frekar en langar dagleiðir.',
-      'Innanrýmið er með því sem BMW gerir vel: góð sæti, vandaður frágangur og skýr skjáuppsetning. Hann tekur líka vel við sér við framúrakstur, og það munar um það á þjóðveginum.',
-      'Verðið er erfiðara að réttlæta. Hann er meðal þeirra sem drífa styst í sínum verðflokki, hleður hægar en flestir og er með minna skott en gengur og gerist þar. Mini Countryman SE 4x4 er jafn aflmikill, með sama drif og sömu dráttargetu, og munar aðeins 6 km á drægninni og 30 l á skottinu, en hann er 1.500.000 kr. ódýrari. Þeir sem fara oft út á land eða draga þungt fá meira út úr Volvo EX40 Recharge Twin, sem drífur 99 km lengra og má draga 600 kg meira fyrir 700.000 kr. til viðbótar.',
-      'Eftir stendur góður bíll á háu verði, helst fyrir þá sem vilja einmitt BMW og finna muninn undir stýri.',
+      'BMW iX1 xDrive 30 er meðalstór, fjórhjóladrifinn jepplingur sem er lipur í akstri og svarar vel, eins og búast má við af BMW. Hann er fyrir þá sem vilja vandaðan bíl til daglegra nota og setja akstursánægju ofar löngum dagleiðum.',
+      'Innanrýmið er helsti styrkurinn: sætin eru góð, frágangurinn vandaður og skjárinn skýr. Hröðun og afl eru í meðallagi miðað við verðið, en duga vel til að taka fram úr á þjóðveginum.',
+      'Verðið er erfiðara að verja. Hann er meðal þeirra sem drífa styst í sínum verðflokki, hleður hægar en flestir og er með minna skott. Mini Countryman SE 4x4 er 1.500.000 kr. ódýrari með sama afl, drif og dráttargetu og nánast sömu drægni, en 30 l minna skott. Fyrir þá sem fara oft út á land eða draga þungt er Volvo EX40 P8 AWD sterkari kostur: hann er 700.000 kr. dýrari, en drífur 98 km lengra, hleðslustoppin eru um 20% styttri og hann má draga 600 kg meira.',
+      'Þetta er góður bíll á háu verði, helst fyrir þá sem vilja einmitt BMW.',
     ],
     questions: [
       'Hvað réttlætir muninn á Mini Countryman?',
@@ -346,7 +346,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Ræður hann við létt hjólhýsi?',
       'Er BMW iX3 mun betri ferðabíll?',
     ],
-    facts: '919e1532ba67',
+    facts: 'c88bb4bd9fda',
   },
   'bmw-ix3-40': {
     paragraphs: [
@@ -2335,16 +2335,16 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'polestar-2-long-range-performance': {
     paragraphs: [
-      'Polestar 2 Long Range Performance er stór fólksbíll með afturhlera, hannaður fyrir ökumenn sem vilja mikil afköst og stílhreint yfirbragð. Með öflugu fjórhjóladrifi og miklu afli fer hann létt með íslenskar vetraraðstæður og liggur vel á veginum.',
-      'Í sínum verðflokki drífur hann lengra en flestir og hleður hraðar en gengur og gerist á ferðalögum milli landshluta. Hann skarar einnig fram úr mörgum sportlegum fólksbílum með 1.500 kg dráttargetu, sem dugar vel fyrir fellihýsi eða hestakerru.',
-      'Skottið er hins vegar minna en hjá flestum sambærilegum bílum. Helsti keppinauturinn kemur úr eigin herbúðum, því Polestar 2 Long Range Dual Motor kostar 1.300.000 kr. minna, kemst örlítið lengra á hleðslunni og munurinn á hröðun finnst varla í daglegum akstri. Ef meira farangursrými skiptir öllu býður Tesla Model 3 Performance upp á mun stærra skott á lægra verði, en dregur aðeins þriðjung af því sem Polestar ræður við.',
-      'Bíllinn hentar þeim prýðilega sem leita að sportlegum akstri og góðri dráttargetu, svo lengi sem plássið í skottinu dugar.',
+      'Polestar 2 Long Range Performance er sportlegur fólksbíll með afturhlera og stílhreinu, skandinavísku yfirbragði. Hann er fyrir ökumenn sem vilja stinnari og snarpari bíl en gengur og gerist, án þess að gefa eftir í drægni.',
+      'Hann er sneggri og aflmeiri en flestir á svipuðu verði og drífur líka lengra, svo ferðir milli landshluta eru lítið mál, einnig þegar kólnar. Afturhlerinn auðveldar að koma stórum hlutum fyrir, sem er ekki sjálfsagt í sportlegum fólksbíl.',
+      'Skottið sjálft er samt minna en hjá flestum keppinautum hans og hann má líka draga minna en þeir. Erfiðasti keppinauturinn er úr sömu fjölskyldu: Polestar 2 Long Range Dual Motor er 1.300.000 kr. ódýrari, drífur 28 km lengra og er aðeins 0,3 s hægari í hundraðið. Tesla Model 3 Performance er líka ódýrari, 1,1 s sneggri og með 234 l stærra skott, en má draga 1.000 kg minna.',
+      'Performance er því fyrir þá sem vilja sportlegri akstur og eru tilbúnir að borga fyrir hann, en flestum öðrum dugar Dual Motor vel.',
     ],
     questions: [
       'Finnst aflmunurinn frá Dual Motor?',
       'Er hann þess virði umfram Dual Motor?',
       'Er hann betri en Tesla Model 3 Performance?',
-      'Af hverju hann en Volvo EC40 Twin Motor?',
+      'Af hverju hann frekar en Volvo EC40?',
       'Af hverju hann en Mercedes-Benz CLA 200?',
       'Er fjöðrunin of stíf í daglegum akstri?',
       'Hvað kemst mikið fyrir í skottinu?',
@@ -2352,7 +2352,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Ræður hann vel við 1.500 kg hestakerru?',
       'Hvernig er plássið í aftursætunum?',
     ],
-    facts: '735f3ea49409',
+    facts: 'eda67c291e09',
   },
   'polestar-3-base': {
     paragraphs: [
@@ -3975,27 +3975,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Hversu hratt hleður hann í miklu frosti?',
     ],
   },
-  'volvo-ec40-twin-motor': {
-    paragraphs: [
-      'Volvo EC40 Twin Motor er meðalstór jepplingur með sportlegu, hallandi þaki sem sameinar þægindi, öryggi og mikil afköst. Hann hentar vel þeim sem vilja vandaðan og sérlega kraftmikinn bíl sem er sneggri og skemmtilegri í akstri en flestir hefðbundnir fjölskyldubílar.',
-      'Helsti styrkur bílsins liggur í aflinu og dráttargetunni. Hann er sneggri en flestir aðrir í sínum verðflokki og fjórhjóladrifið veitir mikið öryggi í vetrarfærð. Dráttargetan upp á 1.800 kg sker sig einnig verulega úr, enda má hann draga mun þyngri kerrur eða vagna en flestir sambærilegir bílar. Drægnin og hleðsluhraðinn eru hins vegar í meðallagi og duga vel til daglegra nota og hefðbundinna langferða.',
-      'Helsti gallinn er farangursrýmið, en vegna hönnunarinnar er skottið með þeim allra minnstu miðað við samkeppnina. Þeir sem þurfa meira pláss fyrir mikinn farangur gætu fremur horft til Audi Q4 e-tron quattro, sem býður upp á 80 lítrum stærra skott en gefur á móti töluvert eftir í hröðun.',
-      'Bíllinn er því einkar laglegur og öflugur kostur fyrir þá sem vilja mikla dráttargetu og snörp viðbrögð, svo lengi sem skottið dugar fyrir þörfum heimilisins.',
-    ],
-    questions: [
-      'Hver er munurinn á honum og Volvo EX40?',
-      'Hvað gefur dýrari P8 AWD útfærslan?',
-      'Er Audi Q4 e-tron miklu rúmbetri?',
-      'Hvernig er hann miðað við BMW iX1?',
-      'Bitnar þaklínan á plássi í aftursætum?',
-      'Hversu mikið minna er skottið en í öðrum?',
-      'Hvernig nýtist 1.800 kg dráttargetan?',
-      'Hvernig virkar fjórhjóladrifið í hálku?',
-      'Er hann of stífur vegna mikils afls?',
-      'Hver er raundrægnin á þjóðveginum?',
-    ],
-    facts: 'd5c0d6db302b',
-  },
   'volvo-ec40-p8-awd': {
     paragraphs: [
       'Volvo EC40 P8 AWD er meðalstór jepplingur með aflíðandi baki. Hann höfðar einkum til þeirra sem leita að vönduðum bíl með traustu fjórhjóladrifi fyrir íslenskar aðstæður, en setja hönnun og kraft fram yfir mikið flutningsrými.',
@@ -4004,7 +3983,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     questions: [
       'Hvernig er hann miðað við Volvo EX40?',
-      'Hver er munurinn á Twin Motor útfærslunni?',
+      'Nýtist allt aflið í daglegum akstri?',
       'Er Skoda Enyaq RS betri fjölskyldubíll?',
       'Hvernig er hann miðað við Audi Q4 e-tron?',
       'Hvernig er lofthæðin í aftursætinu?',
@@ -4058,27 +4037,6 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     ],
     facts: '0ed8befa8ac7',
   },
-  'volvo-ex40-recharge-twin': {
-    paragraphs: [
-      'Volvo EX40 Recharge Twin er meðalstór jepplingur, sami bíll og hét áður XC40 Recharge: kassalaga, hár í sæti og með rólegu, skandinavísku innréttinguna sem Volvo er þekkt fyrir. Hann hentar þeim sem vilja þéttan og öruggan fjölskyldubíl sem á samt nóg inni þegar stigið er á gjöfina.',
-      'Og það á hann. Hann er sneggri og aflmeiri en flestir á svipuðu verði, og krókurinn ber meira en hjá flestum keppinautum hans, svo hjólhýsið eða stóra kerran er ekkert mál.',
-      'Gallinn er plássið aftast: skottið er með þeim minnstu miðað við keppinautana, og hver km drægni kostar meira en hjá flestum þeirra. BMW iX1 xDrive 30 er 700.000 kr. ódýrari og með 49 l stærra skott, en hann drífur 99 km styttra og hleðslustoppin eru um 25% lengri.',
-      'Uppfærður EX40, P8 AWD, er líka á listanum, með nýju andliti og stærri skjá en sama afli. EX40 er bíllinn fyrir þann sem vill kraft og krók í nettum pakka og getur lifað með minna skotti.',
-    ],
-    questions: [
-      'Hvað fæst með uppfærða EX40 P8 AWD?',
-      'Er hann betri kostur en Audi Q4 e-tron?',
-      'Borgar sig að spara og velja BMW iX1?',
-      'Hver er munurinn á EX40 og EC40?',
-      'Kemst barnavagn í skottið á honum?',
-      'Hvað má hann draga þungt hjólhýsi?',
-      'Nýtist allt þetta afl í daglegum akstri?',
-      'Hvernig er fjórhjóladrifið í snjó?',
-      'Hvernig er raunverulegur hleðsluhraði?',
-      'Hve mikið dregur kuldinn úr drægninni?',
-    ],
-    facts: '2d33964324fc',
-  },
   'volvo-ex40-p8-awd': {
     paragraphs: [
       'Volvo EX40 P8 AWD er meðalstór jepplingur með fjórhjóladrifi sem leggur áherslu á kraft og öryggi. Hann hentar þeim sem leita að þéttum og traustum bíl fyrir daglegt líf og ferðalög milli landshluta.',
@@ -4088,7 +4046,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
     questions: [
       'Hver er munurinn á honum og Volvo EC40?',
       'Er meiri lofthæð í honum en Volvo EC40?',
-      'Hvað skilur hann frá Recharge Twin?',
+      'Er hann hljóðlátur á grófu malbiki?',
       'Af hverju hann frekar en Audi Q4 e-tron?',
       'Er skottið miklu minna en í Skoda Enyaq RS?',
       'Er skottið of lítið fyrir fjölskyldu?',
@@ -4143,10 +4101,10 @@ const carReviews: Readonly<Record<string, CarReview>> = {
   },
   'volvo-ex30-cross-country-twin-motor-performance': {
     paragraphs: [
-      'Volvo EX30 Cross Country Twin Motor Performance er lítill jepplingur með sportbílaafl, hækkaða fjöðrun og grófara útlit en venjulegur EX30. Hann er fyrir þá sem vilja nettan bíl sem er bæði eldsnöggur og óhræddur við malarveg.',
-      'Hröðunin er með þeirri mestu í sínum verðflokki. Hann dregur líka meira en flestir keppinautar hans, sem er óvænt í svona litlum bíl og dugar fyrir fellihýsi eða þokkalega kerru. Öryggisbúnaðurinn er ríkulegur eins og Volvo er þekkt fyrir.',
-      'Plássið er stærsta fórnin. Skottið er með þeim minnstu, og þar sem hann drífur styttra en flestir og hleður fremur hægt hentar hann síður í langar ferðir með fulla fjölskyldu. Mini Countryman SE 4x4 er 600.000 kr. ódýrari, með 135 l stærra skott og álíka drægni, en er hægari og má draga 400 kg minna. Þeir sem vilja halda sig við Volvo en komast lengra ættu að líta á EX40 Recharge Twin, sem drífur 110 km lengra en kostar 1.600.000 kr. meira.',
-      'Þetta er leikfang með góðan krók, best fyrir einn eða tvo og hóflegan farangur.',
+      'Volvo EX30 Cross Country Twin Motor Performance er lítill jepplingur sem stendur hærra en venjulegur EX30, er grófari í útliti og með afl á við sportbíl. Hann er fyrir þá sem vilja nettan og eldsnöggan bíl sem þolir malarveginn upp að bústað.',
+      'Hann er meðal þeirra sneggstu á svipuðu verði og krókurinn kemur á óvart: hann má draga meira en flestir keppinautar hans, sem dugar fyrir fellihýsi eða þokkalega kerru. Öryggisbúnaðurinn er ríkulegur, eins og Volvo er þekkt fyrir.',
+      'Plássið er stærsta fórnin, því skottið er eitt það minnsta. Hann drífur líka styttra og hleður hægar en flestir, svo langferðir með fulla fjölskyldu eru ekki hans sterka hlið. Mini Countryman SE 4x4 er 600.000 kr. ódýrari, með 135 l stærra skott og álíka drægni, en má draga 400 kg minna. Þeir sem vilja komast lengra gætu litið á Volvo EX40 P8 AWD, sem drífur 109 km lengra og er með 116 l stærra skott, en kostar 1.600.000 kr. meira.',
+      'Þetta er skemmtilegur bíll með góðan krók, bestur fyrir einn eða tvo og hóflegan farangur.',
     ],
     questions: [
       'Er Mini Countryman SE 4x4 hagnýtari?',
@@ -4160,7 +4118,7 @@ const carReviews: Readonly<Record<string, CarReview>> = {
       'Er pirrandi að stjórna öllu á skjánum?',
       'Hvernig er að draga fellihýsi með honum?',
     ],
-    facts: '6a8a2c2919e1',
+    facts: '1581edb6acd2',
   },
   'volvo-ex60-p10': {
     paragraphs: [

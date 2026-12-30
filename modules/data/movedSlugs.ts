@@ -2,9 +2,12 @@
 // working after the car is renamed. So a slug no car has any more stays here,
 // pointing at the slug that replaced it, for good. A car no longer sold keeps
 // its slug: it is marked deprecated rather than taken out, unless it was only
-// ever expected, as a car never sold here has nothing to redirect to.
+// ever expected, as a car never sold here has nothing to redirect to. One a
+// new version took the place of moves to that version, which has its history.
 export const movedSlugs: Readonly<Record<string, string>> = {
-  'volvo-ec40-recharge-twin': 'volvo-ec40-twin-motor',
+  'volvo-ec40-recharge-twin': 'volvo-ec40-p8-awd',
+  'volvo-ec40-twin-motor': 'volvo-ec40-p8-awd',
+  'volvo-ex40-recharge-twin': 'volvo-ex40-p8-awd',
   'volvo-ec40-p8-performance': 'volvo-ec40-p8-awd',
   'volvo-ex40-p8-performance': 'volvo-ex40-p8-awd',
   'byd-evo-base': 'byd-atto-3-evo-base',

@@ -89,6 +89,29 @@ describe('readNews', () => {
   })
 })
 
+describe('readNews of a new version listed beside the old one', () => {
+  const items = readNews([
+    entry('2026-01-01', { added: true, price: { to: 2 } }, 'new'),
+    entry(
+      '2026-02-01',
+      { added: true, price: { to: 3 }, delivery: { to: 'lok 2026' } },
+      'new~2026-03-01',
+    ),
+    entry('2026-03-01', { version: { to: '2027' } }, 'new'),
+    entry('2026-03-01', { removed: 'merged' }, 'new~2026-03-01'),
+  ])
+
+  it('never tells it left, and tells the rest as the car it is now', () => {
+    expect(
+      items.map(({ kind, slug, beforeMerge }) => [kind, slug, beforeMerge]),
+    ).toEqual([
+      ['added', 'new', undefined],
+      ['added', 'new', true],
+      ['revised', 'new', undefined],
+    ])
+  })
+})
+
 describe('readNews on a day a car changed more than once', () => {
   it('tells a car added and corrected the same day as one new car', () => {
     const items = readNews([

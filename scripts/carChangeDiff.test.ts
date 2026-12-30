@@ -150,6 +150,39 @@ describe('diffVersions', () => {
     ])
   })
 
+  it('carries a car on as the new version listed beside it', () => {
+    const facelift = car({
+      subModel: 'LR',
+      price: 6_590_000,
+      expectedDelivery: 'vor 2027',
+      evDatabaseUrl: undefined,
+    })
+    const { entries, renames, retired } = diff(
+      [car(), facelift],
+      [{ ...facelift, expectedDelivery: undefined, version: '2027' }],
+      { 'kia-ev3-long-range': 'kia-ev3-lr' },
+    )
+    expect(renames).toEqual(new Map([['kia-ev3-long-range', 'kia-ev3-lr']]))
+    expect(retired).toEqual(new Map([['kia-ev3-lr', 'kia-ev3-lr~2026-11-05']]))
+    expect(entries).toEqual([
+      {
+        date: '2026-11-05',
+        slug: 'kia-ev3-lr',
+        label: 'Kia EV3 LR',
+        price: { from: 6_490_000, to: 6_590_000 },
+        version: { to: '2027' },
+        renamedFrom: 'Kia EV3 Long Range',
+      },
+      {
+        date: '2026-11-05',
+        slug: 'kia-ev3-lr~2026-11-05',
+        label: 'Kia EV3 LR',
+        name: 'Kia EV3',
+        removed: 'merged',
+      },
+    ])
+  })
+
   it('takes a car alike in nothing but its make for a new one', () => {
     const { renames, entries } = diff(
       [car()],
@@ -192,6 +225,15 @@ describe('followRenames', () => {
       new Map([['a', 'b']]),
     )
     expect(moved.map(({ slug }) => slug)).toEqual(['b~2024-01-01', 'b'])
+  })
+
+  it('keeps apart the new version a car was merged into, by that day', () => {
+    const moved = followRenames(
+      [entry('a', '2024-01-01'), entry('b', '2025-01-01')],
+      new Map([['a', 'b']]),
+      new Map([['b', 'b~2026-01-01']]),
+    )
+    expect(moved.map(({ slug }) => slug)).toEqual(['b', 'b~2026-01-01'])
   })
 })
 

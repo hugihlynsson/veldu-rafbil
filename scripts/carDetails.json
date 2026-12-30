@@ -1644,14 +1644,6 @@
     "segment": "E - Executive",
     "cargoWithFrunk": 605
   },
-  "volvo-ec40-twin-motor": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3156/Volvo-EC40-Twin-Motor",
-    "body": "SUV",
-    "segment": "C - Medium",
-    "cargoWithFrunk": 435
-  },
   "volvo-ec40-p8-awd": {
     "source": "https://ev-database.org/",
     "read": "2026-11-14",
@@ -1675,14 +1667,6 @@
     "body": "Liftback Sedan",
     "segment": "F - Luxury",
     "cargoWithFrunk": 468
-  },
-  "volvo-ex40-recharge-twin": {
-    "source": "https://ev-database.org/",
-    "read": "2026-11-14",
-    "evDatabaseUrl": "https://ev-database.org/car/3160/Volvo-EX40-Twin-Motor",
-    "body": "SUV",
-    "segment": "C - Medium",
-    "cargoWithFrunk": 441
   },
   "volvo-ex40-p8-awd": {
     "source": "https://ev-database.org/",
