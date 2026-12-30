@@ -42,6 +42,15 @@ jobs:
           cache: npm
 
       - run: npm ci --ignore-scripts
+
+      # Rendering every photo takes longer than the rest of the build. The
+      # script renders only what is missing here, and drops what is stale.
+      - uses: actions/cache@v6
+        with:
+          path: .next/cache/photos
+          key: photos-${{ hashFiles('public/images/**', 'scripts/render-photos.ts', 'modules/photos/photoWidths.ts', 'package-lock.json') }}
+          restore-keys: photos-
+
       - run: npm run build
       # In the Chrome the runner comes with
       - run: npm run test:browser
