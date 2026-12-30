@@ -31,12 +31,13 @@ const loneCarDay = days.find(
   ({ items }) => items.added.length === 1 && carWithSlug(items.added[0]!.slug),
 )!
 
+// Often a new car, and there may be none
+const onePhotoCar = cars.find((car) => photosOf(car).length === 1)
+
 const pages = {
   'the list': '/',
   'the grid': `/${serializeView('grid')}`,
-  'a car with one photo': carPathOf(
-    cars.find((car) => photosOf(car).length === 1)!,
-  ),
+  ...(onePhotoCar && { 'a car with one photo': carPathOf(onePhotoCar) }),
   'a car with several': carPathOf(
     cars.find((car) => photosOf(car).length > 2)!,
   ),
