@@ -216,14 +216,15 @@ full size; the EHS5 photos on `hongqi.no` are 900 pixels wide. Subaru's are on
 `volkswagen-newsroom.com`. The facelifted EC40 is only in Volvo's "The new 40
 series" kit under `volvocars.com/us/media/media-kits/`. The G9 photos in XPENG's
 Danish leasing release are the car from before the facelift. The 2026 Ariya on
-`europe.nissannews.com` downloads at full size only after accepting terms:
-leave that to the user to decide.
+`europe.nissannews.com` downloads at full size only in a browser, behind an
+agreement: ask the user before accepting it, and to save the files.
 
 Read the badge at full size, because several press sets mix versions: the
 e-2008's three-quarter rear has tailpipes, most of Audi's blue Q6 Sportbacks are SQ6s
 (the one with the plate IN-F 6454E is not), the grey EQA is a 250+,
 the white electric GLB is a 250+, not the 350 sold here, Audi's blue A6s are
-S6s, the red Mini Aceman is an SE and the white BMW iX1 an xDrive30. The body too:
+S6s, the red Mini Aceman is an SE, the white BMW iX1 an xDrive30 and the 2026
+Ariya's rear an e-4ORCE. The body too:
 the ID.7 GTX sold here is the Tourer, and Volkswagen's album holds the saloon.
 
 The listing's HTML embeds each document as JSON with its `documentId` (the
