@@ -203,7 +203,7 @@ describe.concurrent("a car's photos", () => {
     return { to, back, other, otherPath }
   }
 
-  it('are fetched one ahead, until someone moves', ({ expect }) =>
+  it('are fetched one ahead', ({ expect }) =>
     onPage(pages['a car with several photos'], async (page) => {
       const images = strip(page).getByRole('img')
       await expect.poll(() => images.count()).toBe(2)
