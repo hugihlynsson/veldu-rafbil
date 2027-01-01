@@ -243,6 +243,30 @@ describe.concurrent("a car's photos", () => {
       expect(await focusedName(page)).toBe('Næsta mynd')
     }))
 
+  it('slide on to the third when pressed twice in a row', ({ expect }) =>
+    onPage(
+      pages['a car with several photos'],
+      async (page) => {
+        const next = page.getByRole('button', { name: 'Næsta mynd' })
+        await next.press('Enter')
+        await next.press('Enter')
+        expect(await place(page).textContent()).toBe(placeOf(3))
+
+        const offset = () =>
+          strip(page).evaluate(
+            (element) =>
+              element.lastElementChild!.firstElementChild!.getBoundingClientRect()
+                .left - element.getBoundingClientRect().left,
+          )
+        await expect.poll(async () => Math.abs(await offset())).toBeLessThan(2)
+        expect(await place(page).textContent()).toBe(placeOf(3))
+      },
+      {
+        viewport: { width: 1280, height: 900 },
+        reducedMotion: 'no-preference',
+      },
+    ))
+
   it('keep the arrow keys from stepping the sheet to another car', ({
     expect,
   }) =>
