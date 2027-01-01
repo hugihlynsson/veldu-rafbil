@@ -5,7 +5,7 @@ import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import Image from 'next/image'
 
-import type { CarPhoto } from '@/modules/detail/photos'
+import { photosNeededAt, type CarPhoto } from '@/modules/detail/photos'
 import { stepOfKey, type SheetStep } from '@/modules/detail/sheetStep'
 import ChevronIcon from '@/components/ChevronIcon'
 import { takesArrowKeys } from '@/utils/carSheet'
@@ -38,7 +38,8 @@ const steps = {
 /**
  * A car's photos side by side, swiped by the browser's own scrolling. Only the
  * first is in the page to begin with, so the rest cost its load nothing: the
- * second follows once the first is in, and any others once someone moves.
+ * second follows once the first is in, and each of the others once someone
+ * moves to the one before it.
  */
 const CarPhotos: FunctionComponent<Props> = ({
   photos,
@@ -59,11 +60,14 @@ const CarPhotos: FunctionComponent<Props> = ({
   const [fetched, setFetched] = useState(1)
   const [focusedByKey, setFocusedByKey] = useState(false)
 
+  const fetchFor = (position: number) =>
+    setFetched((count) => Math.max(count, photosNeededAt(position)))
+
   const show = (index: number, method: Method) => {
     const photo = photos[index]
     if (!photo || index === shown) return
     setShown(index)
-    setFetched(photos.length)
+    fetchFor(index)
     onShow?.(photo.image)
     if (counted.current.has(index)) return
     counted.current.add(index)
@@ -91,8 +95,9 @@ const CarPhotos: FunctionComponent<Props> = ({
   const onScroll = () => {
     const strip = stripRef.current
     if (!strip?.clientWidth) return
-    if (strip.scrollLeft > 0) setFetched(photos.length)
-    const index = Math.round(strip.scrollLeft / strip.clientWidth)
+    const position = strip.scrollLeft / strip.clientWidth
+    fetchFor(position)
+    const index = Math.round(position)
     if (headingTo.current === null) show(index, 'swipe')
     else if (headingTo.current === index) headingTo.current = null
   }
