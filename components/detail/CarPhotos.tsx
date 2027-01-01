@@ -38,13 +38,18 @@ const steps = {
 /**
  * Slides the photos in from where they were before the strip jumped. A smooth
  * scroll sets its own pace, and starts over from a standstill at each press;
- * these add up, so a second press carries on from the speed of the first.
+ * these add up. The curve is quick off the mark but keeps an even speed, as one
+ * that brakes early would all but stop between two presses.
  */
 const slideIn = (strip: HTMLElement, distance: number) => {
   for (const { firstElementChild } of strip.children) {
     firstElementChild?.animate(
       { transform: [`translateX(${distance}px)`, 'translateX(0)'] },
-      { duration: 300, easing: 'ease-in-out', composite: 'add' },
+      {
+        duration: 350,
+        easing: 'cubic-bezier(0.2, 0, 0.6, 1)',
+        composite: 'add',
+      },
     )
   }
 }
