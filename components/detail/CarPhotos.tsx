@@ -36,6 +36,25 @@ const steps = {
 } as const
 
 /**
+ * Slides the photos in from where they were before the strip jumped. A smooth
+ * scroll sets its own pace, and starts over from a standstill at each press;
+ * these add up. The curve is quick off the mark but keeps an even speed, as one
+ * that brakes early would all but stop between two presses.
+ */
+const slideIn = (strip: HTMLElement, distance: number) => {
+  for (const { firstElementChild } of strip.children) {
+    firstElementChild?.animate(
+      { transform: [`translateX(${distance}px)`, 'translateX(0)'] },
+      {
+        duration: 350,
+        easing: 'cubic-bezier(0.2, 0, 0.6, 1)',
+        composite: 'add',
+      },
+    )
+  }
+}
+
+/**
  * A car's photos side by side, swiped by the browser's own scrolling. Only the
  * first is in the page to begin with, so the rest cost its load nothing: the
  * second follows once the first is in, and each of the others once someone
@@ -52,9 +71,6 @@ const CarPhotos: FunctionComponent<Props> = ({
   onAnimationEnd,
 }) => {
   const stripRef = useRef<HTMLDivElement>(null)
-  // Where a press is scrolling to, so the photo it leaves, still the nearest
-  // as it sets off, does not take the dots back
-  const headingTo = useRef<number | null>(null)
   const counted = useRef(new Set([0]))
   const [shown, setShown] = useState(0)
   const [fetched, setFetched] = useState(1)
@@ -84,11 +100,9 @@ const CarPhotos: FunctionComponent<Props> = ({
     const strip = stripRef.current
     const index = shown + steps[to].by
     if (!strip || !photos[index]) return
-    headingTo.current = index
-    strip.scrollTo({
-      left: index * strip.clientWidth,
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    })
+    const from = strip.scrollLeft
+    strip.scrollLeft = index * strip.clientWidth
+    if (!prefersReducedMotion()) slideIn(strip, strip.scrollLeft - from)
     show(index, method)
   }
 
@@ -97,13 +111,7 @@ const CarPhotos: FunctionComponent<Props> = ({
     if (!strip?.clientWidth) return
     const position = strip.scrollLeft / strip.clientWidth
     fetchFor(position)
-    const index = Math.round(position)
-    if (headingTo.current === null) show(index, 'swipe')
-    else if (headingTo.current === index) headingTo.current = null
-  }
-
-  const letGo = () => {
-    headingTo.current = null
+    show(Math.round(position), 'swipe')
   }
 
   const catchUp = useEffectEvent(() => {
@@ -189,17 +197,15 @@ const CarPhotos: FunctionComponent<Props> = ({
             rounded,
           )}
           onScroll={onScroll}
-          onScrollEnd={letGo}
-          onPointerDown={letGo}
-          onWheel={letGo}
         >
           {photos.map((photo, index) => (
             <div
               key={photo.kind}
-              className="w-full shrink-0 snap-start snap-always bg-cloud"
+              className="w-full shrink-0 snap-start snap-always"
               onErrorCapture={index === 0 ? onFirstSettled : undefined}
             >
-              {images[index]}
+              {/* What slideIn moves, as moving the slide would move its snap */}
+              <div className="h-full bg-cloud">{images[index]}</div>
             </div>
           ))}
         </section>
