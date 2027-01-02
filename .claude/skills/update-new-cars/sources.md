@@ -188,7 +188,8 @@ image API gives at most 1800 pixels across.
 
 More of them, read on 2026-12-30. JLR's are on `media.jlr.com/news/<year>/<month>/`,
 where each photo has a full-size link; the Range Rover's cabin shots are right-hand
-drive, the Sport's left-hand.
+drive, the Sport's left-hand. The same release under `range-rover/en-us/news/` has
+the Range Rover's left-hand one, a close view of the screen.
 Ford's are in the articles on `fromtheroad.ford.com/eur/en/articles/`: the
 pages open only in a browser, and curl fetches the photos they name. Polestar's
 gallery at `media.polestar.com` lists its photos only to a browser, and curl
@@ -205,6 +206,17 @@ the albums under `media.stellantis.com/em-en/peugeot/media-library` open only
 in a browser. The Cyberster's are on `mgmotor.is/model/cyberster`, where the
 file names do not say which side the wheel is on. Ford's site began refusing
 curl on 2026-12-30.
+
+Read on 2027-01-02, for the last gaps. Ford's rears are in the Capri and Explorer
+releases at `ford-no.mynewsdesk.com`, where curl reads `fl_attachment/<id>`. The
+smart #5's cabin with one screen is in the "Black Collection" release on
+`media.smart.com`, on a Pro+. Tesla's model pages embed square photos from
+`digitalassets.tesla.com`, 1491 pixels wide. The Lexus TZ 450e is in the TZ release on
+`pressroom.lexus.com`, under "Related Images": a download asks the user to agree to
+terms first, and curl then needs the release as its referer. Three cars have a photo that could
+not be found: the Ariya with front-wheel drive, whose rears all read e-4ORCE; the
+Taycan 4 Cross Turismo, whose facelifted rears read 4S, and whose own are from
+2021; and the Model Y Performance, whose gallery shows only the seats.
 
 KGM's are in the Torres EVX press folder on `newsroom.kgm.de`: `-medium-` in an
 address becomes `-original-`. Hongqi's EHS7 is in the Danish importer's
