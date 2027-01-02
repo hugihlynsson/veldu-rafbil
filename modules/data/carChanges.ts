@@ -2096,6 +2096,11 @@ const carChanges: ReadonlyArray<CarChange> = [
   {"date":"2026-12-30","slug":"volvo-ex40-p8-awd","label":"Volvo EX40 P8 AWD","version":{"to":"2027"},"renamedFrom":"Volvo EX40 Recharge Twin"},
   {"date":"2026-12-30","slug":"volvo-ec40-p8-awd~2026-12-30","label":"Volvo EC40 P8 AWD","name":"Volvo EC40","removed":"merged"},
   {"date":"2026-12-30","slug":"volvo-ex40-p8-awd~2026-12-30","label":"Volvo EX40 P8 AWD","name":"Volvo EX40","removed":"merged"},
+  {"date":"2027-01-02","slug":"leapmotor-b03x-life","label":"Leapmotor B03X Life","price":{"from":3490000,"to":3690000}},
+  {"date":"2027-01-02","slug":"leapmotor-b03x-design","label":"Leapmotor B03X Design","price":{"from":4090000,"to":4290000}},
+  {"date":"2027-01-02","slug":"leapmotor-b05-design","label":"Leapmotor B05 Design","price":{"from":4490000,"to":4690000}},
+  {"date":"2027-01-02","slug":"leapmotor-b10-design","label":"Leapmotor B10 Design","price":{"from":5290000,"to":5190000}},
+  {"date":"2027-01-02","slug":"leapmotor-c10-design-awd","label":"Leapmotor C10 Design AWD","price":{"from":6490000,"to":6390000}},
 ] as const
 
 export default carChanges
