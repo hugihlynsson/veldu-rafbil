@@ -203,7 +203,7 @@ describe.concurrent("a car's photos", () => {
     return { to, back, other, otherPath }
   }
 
-  it('are fetched one ahead, until someone moves', ({ expect }) =>
+  it('are fetched one ahead', ({ expect }) =>
     onPage(pages['a car with several photos'], async (page) => {
       const images = strip(page).getByRole('img')
       await expect.poll(() => images.count()).toBe(2)
@@ -242,6 +242,30 @@ describe.concurrent("a car's photos", () => {
       expect(await next.getAttribute('aria-disabled')).toBe('true')
       expect(await focusedName(page)).toBe('Næsta mynd')
     }))
+
+  it('slide on to the third when pressed twice in a row', ({ expect }) =>
+    onPage(
+      pages['a car with several photos'],
+      async (page) => {
+        const next = page.getByRole('button', { name: 'Næsta mynd' })
+        await next.press('Enter')
+        await next.press('Enter')
+        expect(await place(page).textContent()).toBe(placeOf(3))
+
+        const offset = () =>
+          strip(page).evaluate(
+            (element) =>
+              element.lastElementChild!.firstElementChild!.getBoundingClientRect()
+                .left - element.getBoundingClientRect().left,
+          )
+        await expect.poll(async () => Math.abs(await offset())).toBeLessThan(2)
+        expect(await place(page).textContent()).toBe(placeOf(3))
+      },
+      {
+        viewport: { width: 1280, height: 900 },
+        reducedMotion: 'no-preference',
+      },
+    ))
 
   it('keep the arrow keys from stepping the sheet to another car', ({
     expect,

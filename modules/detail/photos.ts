@@ -42,3 +42,12 @@ export const photosOf = (car: Photographed): CarPhoto[] => {
     ...further,
   ]
 }
+
+/**
+ * How many photos, from the first, the strip needs when scrolled to a position,
+ * which is 1.5 halfway from the second to the third: those in view and the one
+ * after. Only the first before anyone moves, as the second waits for it.
+ */
+export const photosNeededAt = (position: number) =>
+  // A strip at rest can be a fraction of a pixel past its photo
+  position > 0 ? Math.ceil(position - 0.01) + 2 : 1
