@@ -211,13 +211,12 @@ Read on 2027-01-02, for the last gaps. Ford's rears are in the Capri and Explore
 releases at `ford-no.mynewsdesk.com`, where curl reads `fl_attachment/<id>`. The
 smart #5's cabin with one screen is in the "Black Collection" release on
 `media.smart.com`, on a Pro+. Tesla's model pages embed square photos from
-`digitalassets.tesla.com`, 1491 pixels wide. The Lexus TZ 450e is in the TZ release on
-`pressroom.lexus.com`, under "Related Images": a download asks the user to agree to
-terms first, and curl then needs the release as its referer. Two cars have a photo that could
-not be found: the Taycan 4 Cross Turismo, whose facelifted rears read 4S, and whose
-own are from 2021; and the Model Y Performance, whose gallery shows only the seats.
-The Ariya with front-wheel drive shares the e-4ORCE's rear, badge and all, by the
-owner's choice: every rear found reads e-4ORCE.
+`digitalassets.tesla.com`, 1491 pixels wide. The Lexus TZ 450e is in the TZ release
+on `pressroom.lexus.com`, under "Related Images": a download asks the user to agree
+to terms first, and curl then needs the release as its referer. No rear with its own
+badge was found for the front-wheel-drive Ariya, where all read e-4ORCE, or the
+Taycan 4 Cross Turismo, where the facelifted ones read 4S and its own are from 2021.
+The Model Y Performance has no dashboard photo: its gallery shows only the seats.
 
 KGM's are in the Torres EVX press folder on `newsroom.kgm.de`: `-medium-` in an
 address becomes `-original-`. Hongqi's EHS7 is in the Danish importer's

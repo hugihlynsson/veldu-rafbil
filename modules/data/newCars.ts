@@ -3020,6 +3020,7 @@ const newCars: Array<NewCar> = [
     subModel: '4 Cross Turismo',
     heroImageName: 'porsche-taycan-cross-turismo',
     dashboardImageName: 'porsche-taycan-dashboard',
+    rearImageName: 'porsche-taycan-cross-turismo-4s-rear',
     price: 16_950_000,
     sellerUrl:
       'https://dealer.porsche.com/is/island/is-IS/nyir-bilar/Taycan-Cross-Turismo',

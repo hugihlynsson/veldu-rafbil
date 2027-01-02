@@ -656,13 +656,14 @@ And, for a car that is genuinely new to the list:
   When a second variant joins a model that had none, name the existing one as
   well (the EV2 became "Standard Range" beside a new "Long Range", as the EV3
   already is).
-- **Each variant gets its own photo where one can be found.** Variants sit side
-  by side in the list and in comparisons, where the same photo twice reads as a
-  duplicate. Makers often shoot each variant in its own colour and setting (the
-  AMG GT 53, 55 and 63 each have one), so look in that variant's own press
-  release before the model's. Share a photo, as the two i4 entries share
-  `bmw-i4`, only when no other usable shot of the model exists, and say so in
-  the report.
+- **Each variant gets a front photo of its own.** Variants sit side by side in
+  the list and in comparisons, where the same photo twice reads as a duplicate,
+  and a test fails when two cars on sale share one. Only the dashboard and rear
+  may be shared, as under "Dashboard and rear photos" below. Makers often shoot
+  each variant in its own colour and setting (the AMG GT 53, 55 and 63 each have
+  one), so look in that variant's own press release before the model's. When no
+  other usable shot of the model exists, name the photo in that test's
+  `sharedPhotos` and say so in the report.
 - **A new body style needs its own photo.** A test fails until the file exists,
   and a car with the wrong photo is worse than a missing car. Do not add the
   entry with a photo that does not exist: leave the tree passing, and put the
@@ -770,11 +771,13 @@ from the same press set, and asked for the same way. What differs:
   different cars. Where no such shot exists, changing the front photo to a
   colour that has both is better than a mismatch.
 - **Variants may share both**, unlike the front, as long as the colour and what
-  the dashboard shows are right for each. A sportier trim often has its own
-  steering wheel and seats: the EV3 dashboard is the GT-Line's, which is sold
-  here only with the bigger battery, so the Standard Range goes without.
-  Screens differ too, so read the equipment in the seller's list: Askja's puts
-  the smart #5's passenger screen on the Pulse, not the Pro.
+  the dashboard shows are right for each. A rear may even show a sibling's badge
+  when none of the variant's own can be found: the front-wheel-drive Ariya has
+  the e-4ORCE's, and the Taycan 4 Cross Turismo the 4S's. A sportier trim often
+  has its own steering wheel and seats: the EV3 dashboard is the GT-Line's,
+  which is sold here only with the bigger battery, so the Standard Range goes
+  without. Screens differ too, so read the equipment in the seller's list:
+  Askja's puts the smart #5's passenger screen on the Pulse, not the Pro.
 - **Check it is the electric car, and the current one.** Look for the badge: a
   petrol version can share the body and the press set, and a make's own page
   can keep the photos of the car before a facelift.
