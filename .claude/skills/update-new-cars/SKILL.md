@@ -662,8 +662,7 @@ And, for a car that is genuinely new to the list:
   may be shared, as under "Dashboard and rear photos" below. Makers often shoot
   each variant in its own colour and setting (the AMG GT 53, 55 and 63 each have
   one), so look in that variant's own press release before the model's. When no
-  other usable shot of the model exists, name the photo in that test's
-  `sharedPhotos` and say so in the report.
+  other usable shot of the model exists, ask the user.
 - **A new body style needs its own photo.** A test fails until the file exists,
   and a car with the wrong photo is worse than a missing car. Do not add the
   entry with a photo that does not exist: leave the tree passing, and put the

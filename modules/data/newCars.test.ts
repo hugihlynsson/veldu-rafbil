@@ -40,9 +40,7 @@ describe('the car data', () => {
   })
 
   // Variants sit side by side in the list and in comparisons, where one photo
-  // twice reads as a duplicate. These still share one for want of another shot.
-  const sharedPhotos = new Set(['mercedes-glc'])
-
+  // twice reads as a duplicate
   it('gives each car on sale a photo of its own', () => {
     const byPhoto = new Map<string, Array<string>>()
     for (const car of newCars.filter((car) => !car.deprecated)) {
@@ -51,10 +49,7 @@ describe('the car data', () => {
     }
     const shared = [...byPhoto].filter(([, cars]) => cars.length > 1)
 
-    expect(shared.filter(([name]) => !sharedPhotos.has(name))).toEqual([])
-    expect(
-      [...sharedPhotos].filter((name) => (byPhoto.get(name)?.length ?? 0) < 2),
-    ).toEqual([])
+    expect(shared).toEqual([])
   })
 
   // A collision is three bugs at once: two cards on one id, the chat scrolling

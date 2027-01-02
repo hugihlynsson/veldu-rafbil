@@ -216,7 +216,9 @@ on `pressroom.lexus.com`, under "Related Images": a download asks the user to ag
 to terms first, and curl then needs the release as its referer. No rear with its own
 badge was found for the front-wheel-drive Ariya, where all read e-4ORCE, or the
 Taycan 4 Cross Turismo, where the facelifted ones read 4S and its own are from 2021.
-The Model Y Performance has no dashboard photo: its gallery shows only the seats.
+The Model Y Performance has no dashboard photo: its gallery shows only the seats. The
+white GLC 400 is in the release of 2026-06-09 on `media.mercedes-benz.com`, where
+`/1920` after an image's address gives the largest size.
 
 KGM's are in the Torres EVX press folder on `newsroom.kgm.de`: `-medium-` in an
 address becomes `-original-`. Hongqi's EHS7 is in the Danish importer's
