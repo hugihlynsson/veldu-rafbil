@@ -2431,6 +2431,7 @@ const newCars: Array<NewCar> = [
     model: 'Ariya',
     heroImageName: 'nissan-ariya-alt',
     dashboardImageName: 'nissan-ariya-dashboard',
+    rearImageName: 'nissan-ariya-e-4orce-rear',
     price: 7_990_000,
     sellerUrl: 'https://www.nissan.is/vehicles/new-vehicles/ariya.html',
     acceleration: 7.6,
